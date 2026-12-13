@@ -1,0 +1,857 @@
+{
+  "application": false,
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "f3a44faa4338a550c4b1c4d9f76a32724351d451b3b5f06cc360e715dc523d53",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "72046497258d0767c988aa2a0e360807827fad78",
+      "tree": "d0fc2d56a5f706a086ae375fc795ccccdf2be442"
+    },
+    "B": {
+      "binary": "61fbd44b68fa35d36a1c26b7616daa9540d22e79899bc492a643dc3b17a2f4c7",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "1af0652ceaad9b0ad59b4bb04c89e2b61425200c",
+      "tree": "7c1dc57cfd659cd124897fee667a12673f770dfb"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "vm": {
+        "cases::cases::cancel_0": {
+          "gas": 70700,
+          "holes": 1,
+          "steps": 708
+        },
+        "cases::cases::cancel_128": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::cancel_192": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::cancel_64": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::clip_0": {
+          "builtin.range_check_builtin": 64,
+          "gas": 101620,
+          "holes": 65,
+          "steps": 966
+        },
+        "cases::cases::clip_128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 114420,
+          "holes": 1,
+          "steps": 1030
+        },
+        "cases::cases::clip_192": {
+          "builtin.range_check_builtin": 64,
+          "gas": 114420,
+          "holes": 1,
+          "steps": 1030
+        },
+        "cases::cases::clip_64": {
+          "builtin.range_check_builtin": 64,
+          "gas": 107220,
+          "holes": 37,
+          "steps": 994
+        },
+        "cases::cases::edges": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12520,
+          "holes": 27,
+          "steps": 93
+        },
+        "cases::cases::effects": {
+          "builtin.range_check_builtin": 5,
+          "gas": 20850,
+          "holes": 1,
+          "steps": 206
+        },
+        "cases::cases::guarded_0": {
+          "builtin.range_check_builtin": 118,
+          "gas": 138900,
+          "holes": 59,
+          "steps": 1218
+        },
+        "cases::cases::guarded_128": {
+          "builtin.range_check_builtin": 128,
+          "gas": 131700,
+          "holes": 65,
+          "steps": 1222
+        },
+        "cases::cases::guarded_192": {
+          "builtin.range_check_builtin": 128,
+          "gas": 131700,
+          "holes": 65,
+          "steps": 1222
+        },
+        "cases::cases::guarded_64": {
+          "builtin.range_check_builtin": 128,
+          "gas": 131700,
+          "holes": 65,
+          "steps": 1222
+        },
+        "cases::cases::index_0": {
+          "gas": 83500,
+          "holes": 1,
+          "steps": 836
+        },
+        "cases::cases::index_128": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::index_192": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::index_64": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::overflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3440,
+          "holes": 5,
+          "steps": 30
+        },
+        "cases::cases::product_overflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3340,
+          "holes": 5,
+          "steps": 29
+        },
+        "cases::cases::reverse_0": {
+          "builtin.range_check_builtin": 64,
+          "gas": 113060,
+          "holes": 21,
+          "steps": 1074
+        },
+        "cases::cases::reverse_128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 115060,
+          "holes": 1,
+          "steps": 1094
+        },
+        "cases::cases::reverse_192": {
+          "builtin.range_check_builtin": 64,
+          "gas": 115060,
+          "holes": 1,
+          "steps": 1094
+        },
+        "cases::cases::reverse_64": {
+          "builtin.range_check_builtin": 64,
+          "gas": 115060,
+          "holes": 1,
+          "steps": 1094
+        },
+        "cases::cases::scale_0": {
+          "gas": 83500,
+          "holes": 1,
+          "steps": 836
+        },
+        "cases::cases::scale_128": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::scale_192": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::scale_64": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::stride_0": {
+          "gas": 90100,
+          "holes": 1,
+          "steps": 902
+        },
+        "cases::cases::stride_128": {
+          "gas": 90100,
+          "holes": 1,
+          "steps": 902
+        },
+        "cases::cases::stride_192": {
+          "gas": 90100,
+          "holes": 1,
+          "steps": 902
+        },
+        "cases::cases::stride_64": {
+          "gas": 90100,
+          "holes": 1,
+          "steps": 902
+        },
+        "cases::cases::translate_0": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::translate_128": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::translate_192": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::translate_64": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::underflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3340,
+          "holes": 4,
+          "steps": 30
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::cases::cancel_0": {
+          "gas": 64300,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::cancel_128": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::cancel_192": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::cancel_64": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::clip_0": {
+          "builtin.range_check_builtin": 64,
+          "gas": 94580,
+          "holes": 1,
+          "steps": 902
+        },
+        "cases::cases::clip_128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 107380,
+          "holes": 1,
+          "steps": 966
+        },
+        "cases::cases::clip_192": {
+          "builtin.range_check_builtin": 64,
+          "gas": 107380,
+          "holes": 1,
+          "steps": 966
+        },
+        "cases::cases::clip_64": {
+          "builtin.range_check_builtin": 64,
+          "gas": 100180,
+          "holes": 1,
+          "steps": 930
+        },
+        "cases::cases::edges": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12320,
+          "holes": 27,
+          "steps": 91
+        },
+        "cases::cases::effects": {
+          "builtin.range_check_builtin": 5,
+          "gas": 20650,
+          "holes": 1,
+          "steps": 204
+        },
+        "cases::cases::guarded_0": {
+          "builtin.range_check_builtin": 118,
+          "gas": 131860,
+          "holes": 21,
+          "steps": 1164
+        },
+        "cases::cases::guarded_128": {
+          "builtin.range_check_builtin": 128,
+          "gas": 124660,
+          "holes": 1,
+          "steps": 1158
+        },
+        "cases::cases::guarded_192": {
+          "builtin.range_check_builtin": 128,
+          "gas": 124660,
+          "holes": 1,
+          "steps": 1158
+        },
+        "cases::cases::guarded_64": {
+          "builtin.range_check_builtin": 128,
+          "gas": 124660,
+          "holes": 1,
+          "steps": 1158
+        },
+        "cases::cases::index_0": {
+          "gas": 64300,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::index_128": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::index_192": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::index_64": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::overflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3440,
+          "holes": 5,
+          "steps": 30
+        },
+        "cases::cases::product_overflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3340,
+          "holes": 5,
+          "steps": 29
+        },
+        "cases::cases::reverse_0": {
+          "builtin.range_check_builtin": 64,
+          "gas": 112420,
+          "holes": 11,
+          "steps": 1020
+        },
+        "cases::cases::reverse_128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 114420,
+          "holes": 1,
+          "steps": 1030
+        },
+        "cases::cases::reverse_192": {
+          "builtin.range_check_builtin": 64,
+          "gas": 114420,
+          "holes": 1,
+          "steps": 1030
+        },
+        "cases::cases::reverse_64": {
+          "builtin.range_check_builtin": 64,
+          "gas": 114420,
+          "holes": 1,
+          "steps": 1030
+        },
+        "cases::cases::scale_0": {
+          "gas": 64300,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::scale_128": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::scale_192": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::scale_64": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::stride_0": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::stride_128": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::stride_192": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::stride_64": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::translate_0": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::translate_128": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::translate_192": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::translate_64": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::underflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3340,
+          "holes": 4,
+          "steps": 30
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::cases::cancel_0": {
+          "gas": 64300,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::cancel_128": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::cancel_192": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::cancel_64": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::clip_0": {
+          "builtin.range_check_builtin": 64,
+          "gas": 94580,
+          "holes": 1,
+          "steps": 902
+        },
+        "cases::cases::clip_128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 107380,
+          "holes": 1,
+          "steps": 966
+        },
+        "cases::cases::clip_192": {
+          "builtin.range_check_builtin": 64,
+          "gas": 107380,
+          "holes": 1,
+          "steps": 966
+        },
+        "cases::cases::clip_64": {
+          "builtin.range_check_builtin": 64,
+          "gas": 100180,
+          "holes": 1,
+          "steps": 930
+        },
+        "cases::cases::edges": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12320,
+          "holes": 27,
+          "steps": 91
+        },
+        "cases::cases::effects": {
+          "builtin.range_check_builtin": 5,
+          "gas": 20650,
+          "holes": 1,
+          "steps": 204
+        },
+        "cases::cases::guarded_0": {
+          "builtin.range_check_builtin": 118,
+          "gas": 131860,
+          "holes": 21,
+          "steps": 1164
+        },
+        "cases::cases::guarded_128": {
+          "builtin.range_check_builtin": 128,
+          "gas": 124660,
+          "holes": 1,
+          "steps": 1158
+        },
+        "cases::cases::guarded_192": {
+          "builtin.range_check_builtin": 128,
+          "gas": 124660,
+          "holes": 1,
+          "steps": 1158
+        },
+        "cases::cases::guarded_64": {
+          "builtin.range_check_builtin": 128,
+          "gas": 124660,
+          "holes": 1,
+          "steps": 1158
+        },
+        "cases::cases::index_0": {
+          "gas": 64300,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::index_128": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::index_192": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::index_64": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::overflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3440,
+          "holes": 5,
+          "steps": 30
+        },
+        "cases::cases::product_overflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3340,
+          "holes": 5,
+          "steps": 29
+        },
+        "cases::cases::reverse_0": {
+          "builtin.range_check_builtin": 64,
+          "gas": 112420,
+          "holes": 11,
+          "steps": 1020
+        },
+        "cases::cases::reverse_128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 114420,
+          "holes": 1,
+          "steps": 1030
+        },
+        "cases::cases::reverse_192": {
+          "builtin.range_check_builtin": 64,
+          "gas": 114420,
+          "holes": 1,
+          "steps": 1030
+        },
+        "cases::cases::reverse_64": {
+          "builtin.range_check_builtin": 64,
+          "gas": 114420,
+          "holes": 1,
+          "steps": 1030
+        },
+        "cases::cases::scale_0": {
+          "gas": 64300,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::scale_128": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::scale_192": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::scale_64": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::stride_0": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::stride_128": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::stride_192": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::stride_64": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::translate_0": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::translate_128": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::translate_192": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::translate_64": {
+          "gas": 64500,
+          "holes": 1,
+          "steps": 646
+        },
+        "cases::cases::underflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3340,
+          "holes": 4,
+          "steps": 30
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "vm": {
+        "cases::cases::cancel_0": {
+          "gas": 70700,
+          "holes": 1,
+          "steps": 708
+        },
+        "cases::cases::cancel_128": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::cancel_192": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::cancel_64": {
+          "gas": 70900,
+          "holes": 1,
+          "steps": 710
+        },
+        "cases::cases::clip_0": {
+          "builtin.range_check_builtin": 64,
+          "gas": 101620,
+          "holes": 65,
+          "steps": 966
+        },
+        "cases::cases::clip_128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 114420,
+          "holes": 1,
+          "steps": 1030
+        },
+        "cases::cases::clip_192": {
+          "builtin.range_check_builtin": 64,
+          "gas": 114420,
+          "holes": 1,
+          "steps": 1030
+        },
+        "cases::cases::clip_64": {
+          "builtin.range_check_builtin": 64,
+          "gas": 107220,
+          "holes": 37,
+          "steps": 994
+        },
+        "cases::cases::edges": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12520,
+          "holes": 27,
+          "steps": 93
+        },
+        "cases::cases::effects": {
+          "builtin.range_check_builtin": 5,
+          "gas": 20850,
+          "holes": 1,
+          "steps": 206
+        },
+        "cases::cases::guarded_0": {
+          "builtin.range_check_builtin": 118,
+          "gas": 138900,
+          "holes": 59,
+          "steps": 1218
+        },
+        "cases::cases::guarded_128": {
+          "builtin.range_check_builtin": 128,
+          "gas": 131700,
+          "holes": 65,
+          "steps": 1222
+        },
+        "cases::cases::guarded_192": {
+          "builtin.range_check_builtin": 128,
+          "gas": 131700,
+          "holes": 65,
+          "steps": 1222
+        },
+        "cases::cases::guarded_64": {
+          "builtin.range_check_builtin": 128,
+          "gas": 131700,
+          "holes": 65,
+          "steps": 1222
+        },
+        "cases::cases::index_0": {
+          "gas": 83500,
+          "holes": 1,
+          "steps": 836
+        },
+        "cases::cases::index_128": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::index_192": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::index_64": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::overflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3440,
+          "holes": 5,
+          "steps": 30
+        },
+        "cases::cases::product_overflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3340,
+          "holes": 5,
+          "steps": 29
+        },
+        "cases::cases::reverse_0": {
+          "builtin.range_check_builtin": 64,
+          "gas": 113060,
+          "holes": 21,
+          "steps": 1074
+        },
+        "cases::cases::reverse_128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 115060,
+          "holes": 1,
+          "steps": 1094
+        },
+        "cases::cases::reverse_192": {
+          "builtin.range_check_builtin": 64,
+          "gas": 115060,
+          "holes": 1,
+          "steps": 1094
+        },
+        "cases::cases::reverse_64": {
+          "builtin.range_check_builtin": 64,
+          "gas": 115060,
+          "holes": 1,
+          "steps": 1094
+        },
+        "cases::cases::scale_0": {
+          "gas": 83500,
+          "holes": 1,
+          "steps": 836
+        },
+        "cases::cases::scale_128": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::scale_192": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::scale_64": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::stride_0": {
+          "gas": 90100,
+          "holes": 1,
+          "steps": 902
+        },
+        "cases::cases::stride_128": {
+          "gas": 90100,
+          "holes": 1,
+          "steps": 902
+        },
+        "cases::cases::stride_192": {
+          "gas": 90100,
+          "holes": 1,
+          "steps": 902
+        },
+        "cases::cases::stride_64": {
+          "gas": 90100,
+          "holes": 1,
+          "steps": 902
+        },
+        "cases::cases::translate_0": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::translate_128": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::translate_192": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::translate_64": {
+          "gas": 83700,
+          "holes": 1,
+          "steps": 838
+        },
+        "cases::cases::underflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3340,
+          "holes": 4,
+          "steps": 30
+        }
+      }
+    }
+  ],
+  "source": "c2d42e068c4d3b503952a5b030d43819fb2e14b69b0a2f07d09c8cba5564a466"
+}
