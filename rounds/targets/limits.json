@@ -1,0 +1,212 @@
+{
+  "baseline": "8acab1ce102e730e3b2880b2d9cdd49f8adf581c9b4c0b6be4b63f8be5ee48ff",
+  "candidate": "e7ad24a1d516ec0bae78a70413a22525e7c200bc61fc7710ca4dd9b9942417a2",
+  "compiler": {
+    "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+    "commit": "e22a1bb7456cc8a74e1e4ea9244b1e116e3b55a1",
+    "tree": "28b33b0a1535e8e370cbe2a54a1b960ce78ff50a"
+  },
+  "programs": {
+    "body_narrow": {
+      "A": "0751adb8e798a64d3b1825a6d69e7224a63831eceaf57ff8439d10c73655e59f",
+      "B": "8e73f8573765195a886a3764989e09b0042d3bca05d21fe8f854658d13c5a986"
+    },
+    "changing_narrow": {
+      "A": "c5efff24a6b71fe46afb80d3c95aa5bdacfdb19327899d9f16dbdf753904089b",
+      "B": "c5efff24a6b71fe46afb80d3c95aa5bdacfdb19327899d9f16dbdf753904089b"
+    },
+    "packet_both": {
+      "A": "d7bd41ce146d0c6bd91180a31cb84c3315447b8fcb0a5d430e245daf7d950468",
+      "B": "ee3f877b095ac280d728ac4df39dee6d8e91d350b37d100b32ee0df333ffda50"
+    },
+    "packet_narrow": {
+      "A": "328e3da77fde86b7b7ea4f54b84250c1aed8c50b04c29c8708a2b5c3b3f5f698",
+      "B": "5d50271c48b94be8b76a2d0c650a966d59fbae2c5320b410639d0613f33489bc"
+    },
+    "recur_both": {
+      "A": "a8728b1a82eff86586fe20a3fa6b58afda44495d580bfdde7108c1f3f537e2a2",
+      "B": "14f4f0f13095527b042d56eeffe48ba79285c77c9ee702603fdc19aaae0b53b5"
+    },
+    "recur_narrow": {
+      "A": "785e6e26e60ceecd30edb223ee89a5c8ad4cffa2b21ed1009c0ba1561e9bb7ad",
+      "B": "bf38143881ba0f4d99bf5c5a60fe55d929a5b20d887c8181b98dc6736bff8ae0"
+    }
+  },
+  "runs": [
+    {
+      "error": "",
+      "exit": 0,
+      "name": "packet_both",
+      "options": [
+        "--max-sierra-words",
+        "402",
+        "--max-casm-words",
+        "842"
+      ],
+      "output": "d7bd41ce146d0c6bd91180a31cb84c3315447b8fcb0a5d430e245daf7d950468",
+      "words": 402
+    },
+    {
+      "error": "",
+      "exit": 0,
+      "name": "packet_both",
+      "options": [
+        "--max-sierra-words",
+        "491",
+        "--max-casm-words",
+        "838"
+      ],
+      "output": "ee3f877b095ac280d728ac4df39dee6d8e91d350b37d100b32ee0df333ffda50",
+      "words": 491
+    },
+    {
+      "error": "Error: Neither class fits ClassSize { sierra: 402, casm: 838 }: wide ClassSize { sierra: 402, casm: 842 }, specialized ClassSize { sierra: 491, casm: 838 }\n",
+      "exit": 1,
+      "name": "packet_both",
+      "options": [
+        "--max-sierra-words",
+        "402",
+        "--max-casm-words",
+        "838"
+      ],
+      "output": null,
+      "words": null
+    },
+    {
+      "error": "Error: Neither class fits ClassSize { sierra: 18446744073709551615, casm: 837 }: wide ClassSize { sierra: 402, casm: 842 }, specialized ClassSize { sierra: 491, casm: 838 }\n",
+      "exit": 1,
+      "name": "packet_both",
+      "options": [
+        "--max-casm-words",
+        "837"
+      ],
+      "output": null,
+      "words": null
+    },
+    {
+      "error": "Error: Neither class fits ClassSize { sierra: 401, casm: 18446744073709551615 }: wide ClassSize { sierra: 402, casm: 842 }, specialized ClassSize { sierra: 491, casm: 838 }\n",
+      "exit": 1,
+      "name": "packet_both",
+      "options": [
+        "--max-sierra-words",
+        "401"
+      ],
+      "output": null,
+      "words": null
+    },
+    {
+      "error": "",
+      "exit": 0,
+      "name": "recur_both",
+      "options": [
+        "--max-sierra-words",
+        "359",
+        "--max-casm-words",
+        "716"
+      ],
+      "output": "a8728b1a82eff86586fe20a3fa6b58afda44495d580bfdde7108c1f3f537e2a2",
+      "words": 359
+    },
+    {
+      "error": "Error: Neither class fits ClassSize { sierra: 18446744073709551615, casm: 715 }: wide ClassSize { sierra: 359, casm: 716 }, specialized ClassSize { sierra: 392, casm: 794 }\n",
+      "exit": 1,
+      "name": "recur_both",
+      "options": [
+        "--max-casm-words",
+        "715"
+      ],
+      "output": null,
+      "words": null
+    },
+    {
+      "error": "Error: Neither class fits ClassSize { sierra: 358, casm: 18446744073709551615 }: wide ClassSize { sierra: 359, casm: 716 }, specialized ClassSize { sierra: 392, casm: 794 }\n",
+      "exit": 1,
+      "name": "recur_both",
+      "options": [
+        "--max-sierra-words",
+        "358"
+      ],
+      "output": null,
+      "words": null
+    },
+    {
+      "error": "",
+      "exit": 0,
+      "name": "recur_narrow",
+      "options": [
+        "--max-sierra-words",
+        "294",
+        "--max-casm-words",
+        "398"
+      ],
+      "output": "bf38143881ba0f4d99bf5c5a60fe55d929a5b20d887c8181b98dc6736bff8ae0",
+      "words": 294
+    },
+    {
+      "error": "Error: Neither class fits ClassSize { sierra: 294, casm: 397 }: wide ClassSize { sierra: 299, casm: 443 }, specialized ClassSize { sierra: 294, casm: 398 }\n",
+      "exit": 1,
+      "name": "recur_narrow",
+      "options": [
+        "--max-sierra-words",
+        "294",
+        "--max-casm-words",
+        "397"
+      ],
+      "output": null,
+      "words": null
+    },
+    {
+      "error": "",
+      "exit": 0,
+      "name": "body_narrow",
+      "options": [
+        "--max-sierra-words",
+        "302",
+        "--max-casm-words",
+        "409"
+      ],
+      "output": "8e73f8573765195a886a3764989e09b0042d3bca05d21fe8f854658d13c5a986",
+      "words": 302
+    },
+    {
+      "error": "",
+      "exit": 0,
+      "name": "packet_narrow",
+      "options": [
+        "--max-sierra-words",
+        "333",
+        "--max-casm-words",
+        "309"
+      ],
+      "output": "5d50271c48b94be8b76a2d0c650a966d59fbae2c5320b410639d0613f33489bc",
+      "words": 333
+    },
+    {
+      "error": "Error: Neither class fits ClassSize { sierra: 332, casm: 309 }: wide ClassSize { sierra: 335, casm: 566 }, specialized ClassSize { sierra: 333, casm: 309 }\n",
+      "exit": 1,
+      "name": "packet_narrow",
+      "options": [
+        "--max-sierra-words",
+        "332",
+        "--max-casm-words",
+        "309"
+      ],
+      "output": null,
+      "words": null
+    },
+    {
+      "error": "",
+      "exit": 0,
+      "name": "changing_narrow",
+      "options": [
+        "--max-sierra-words",
+        "308",
+        "--max-casm-words",
+        "454"
+      ],
+      "output": "c5efff24a6b71fe46afb80d3c95aa5bdacfdb19327899d9f16dbdf753904089b",
+      "words": 308
+    }
+  ],
+  "script": "a990a93b218ad3bf134def0b5b5c3c775bda1d96cd86e4719c977019f85346cf"
+}
