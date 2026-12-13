@@ -119,3 +119,44 @@ python3 rounds/runtime128/review.py
 python3 rounds/runtime128/review.py --rebuild
 python3 rounds/runtime128/collect.py workspace/runtime128run/independent.json
 ```
+
+## Follow-up hypothesis
+
+For the combined guarded pricing branch `3f17988a1`, compare directly
+to `9e38028fa`. Expect both guarded quotient and remainder tuples to
+reduce to one site apiece and four fewer RC cells on success. Require
+typed equivalence of every caller, including the two widened paths and
+zero-divisor panics. Keep the same corpus, checks and A B B A schedule.
+These are deterministic artifact and constraint counts.
+
+## Follow-up result
+
+[The second capture](pricing.json) uses `9e38028fa` as A and
+`3f17988a10cc3da19947fae9a7d23fed0c9811a4` as B on the same machine.
+Two A B B A captures were identical and the overlapping compiler had
+exactly the same programs as in the original experiment.
+
+| Source | CASM words A → B | RC cells on success A → B | AP change A → B |
+| --- | ---: | ---: | ---: |
+| `guard` | 65 → 48 | 8 → 4 | 18 → 12 |
+| `both` | 73 → 56 | 8 → 4 | 20 → 14 |
+
+The other three caller bytecodes are unchanged. The same Lean relation
+certifies 14 sites and ten complete callers, with seven distinct
+images. The typed equivalence theorem now covers all five pairs. The
+two changed pairs each have one remaining division, a 50% reduction
+in RC cells on success and no change to the zero-divisor panic payload.
+The gain comes from using both results of one fully checked computation.
+The four necessary RC accesses of that computation are still present.
+There were 1,798 rejected site mutations, 252 rejected caller mutations,
+50,988 malformed scratch rejections and 5,838 wrong-branch rejections
+in this second comparison. The comparisons overlap and counts should
+be read separately.
+
+The extra worktree for a byte-exact rebuild is `workspace/pricing`.
+
+```sh
+python3 rounds/runtime128/review.py --pricing
+python3 rounds/runtime128/review.py --pricing --rebuild
+python3 rounds/runtime128/review.py --pricing --capture workspace/runtime128run/pricing-independent.json
+```
