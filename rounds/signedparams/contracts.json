@@ -1,0 +1,2308 @@
+{
+  "driver": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "signedparams": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "5de351274a90fd34a73004f52cbef796a7dc28b8",
+      "driver": "373eac7d6fbe7bca5e81db91fcd85fdad3ca63e57491b0f60b2c13621e8cae82",
+      "tree": "accafdd08367929480ad5b8d9f9af772dedc9cbb"
+    },
+    "spectrum": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "c06331688d5c1b677c9b4969c330dbb34461ab03",
+      "driver": "0bc4cf9769843d3cb4f2ba3728a8478143f626b9a3380b03b0138176029fca89",
+      "tree": "e887562e9d877dce399f1e132f0ee5b52c28f3d4"
+    }
+  },
+  "runner": "d9b5e90a1d18ec2c3477ac1977d0aee4ce31da043cb56b0608c5f4105462c8d1",
+  "samples": [
+    {
+      "arm": "spectrum",
+      "width_128_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1532,
+        "compiled_hash": "0x452049c7f88ead0725c7d3e2f22dd3388761e0634503975a22f87bd4d106015",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 657,
+        "unsupported": null
+      },
+      "width_128_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1260,
+        "compiled_hash": "0x40d78e1c7aec61589b1d1ef19c1efc5808d25d9ee83e399bba98d5951978132",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 583,
+        "unsupported": null
+      },
+      "width_128_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1248,
+        "compiled_hash": "0x457141542e714bd64c009213e157f58a46d88625497e85e836e744b4c0e7ff3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 580,
+        "unsupported": null
+      },
+      "width_32_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i8"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1346,
+        "compiled_hash": "0x49c873b7f8ce97250a40a35cce32374bfe557c0d99035a302861d7dd6b644f2",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 530,
+        "unsupported": null
+      },
+      "width_32_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i8"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1062,
+        "compiled_hash": "0x17e5a474ed4688712a74703dfd65e0f4628e27f7668674e8e8e470880a4fd1b",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 432,
+        "unsupported": null
+      },
+      "width_32_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1062,
+        "compiled_hash": "0x6e60b00518f2af63707a4a19d12c6d384dd4c89b6934161688e2cef7a3d7928",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 427,
+        "unsupported": null
+      },
+      "width_64_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1346,
+        "compiled_hash": "0x6a4849318e9833b41e5f5bd85f53a293082ea41bcd36adac303aa80b17a0cf",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 530,
+        "unsupported": null
+      },
+      "width_64_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1062,
+        "compiled_hash": "0x335c8a72b3242ce6ec57b0f8d2655389024b93cfdf08a2a43af524cd1851687",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 432,
+        "unsupported": null
+      },
+      "width_64_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1062,
+        "compiled_hash": "0x22f7e6ab7dfe6bb82613b6ca4a697936ce12abb274ca0eed7ab16dd3a4fa5ef",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 427,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "signedparams",
+      "width_128_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1536,
+        "compiled_hash": "0xfdab56097d9287c0fea2f3bba6efe60892d3ab20eaa3d0292a4fb7fb224eae",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 737,
+        "unsupported": null
+      },
+      "width_128_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 325,
+        "compiled_hash": "0x2af7484266154b0c19be4062a18cab5bc879ebe68fad9586f729e72251758b6",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 419,
+        "unsupported": null
+      },
+      "width_128_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1248,
+        "compiled_hash": "0x457141542e714bd64c009213e157f58a46d88625497e85e836e744b4c0e7ff3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 580,
+        "unsupported": null
+      },
+      "width_32_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i8"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1345,
+        "compiled_hash": "0x761b2ccf5d6969a39166c9528626742feee36483040ca12c474231417bc3fc8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 639,
+        "unsupported": null
+      },
+      "width_32_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i8"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 320,
+        "compiled_hash": "0x27905a4943a590245dae5e916d6f637693a2387c9d9a5d86d257b79f45b02a4",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 409,
+        "unsupported": null
+      },
+      "width_32_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1062,
+        "compiled_hash": "0x6e60b00518f2af63707a4a19d12c6d384dd4c89b6934161688e2cef7a3d7928",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 427,
+        "unsupported": null
+      },
+      "width_64_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1345,
+        "compiled_hash": "0x1f2b3e23fd9077b788d87d9ceaf50494da0911575fad0a4290adc0a85cab864",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 639,
+        "unsupported": null
+      },
+      "width_64_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 320,
+        "compiled_hash": "0x6213e3e1f4b661a9ffb4780707f2546dbcf3564b13c155bf31060166b69b4eb",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 409,
+        "unsupported": null
+      },
+      "width_64_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1062,
+        "compiled_hash": "0x22f7e6ab7dfe6bb82613b6ca4a697936ce12abb274ca0eed7ab16dd3a4fa5ef",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 427,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "signedparams",
+      "width_128_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1536,
+        "compiled_hash": "0xfdab56097d9287c0fea2f3bba6efe60892d3ab20eaa3d0292a4fb7fb224eae",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 737,
+        "unsupported": null
+      },
+      "width_128_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 325,
+        "compiled_hash": "0x2af7484266154b0c19be4062a18cab5bc879ebe68fad9586f729e72251758b6",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 419,
+        "unsupported": null
+      },
+      "width_128_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1248,
+        "compiled_hash": "0x457141542e714bd64c009213e157f58a46d88625497e85e836e744b4c0e7ff3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 580,
+        "unsupported": null
+      },
+      "width_32_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i8"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1345,
+        "compiled_hash": "0x761b2ccf5d6969a39166c9528626742feee36483040ca12c474231417bc3fc8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 639,
+        "unsupported": null
+      },
+      "width_32_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i8"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 320,
+        "compiled_hash": "0x27905a4943a590245dae5e916d6f637693a2387c9d9a5d86d257b79f45b02a4",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 409,
+        "unsupported": null
+      },
+      "width_32_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1062,
+        "compiled_hash": "0x6e60b00518f2af63707a4a19d12c6d384dd4c89b6934161688e2cef7a3d7928",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 427,
+        "unsupported": null
+      },
+      "width_64_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1345,
+        "compiled_hash": "0x1f2b3e23fd9077b788d87d9ceaf50494da0911575fad0a4290adc0a85cab864",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 639,
+        "unsupported": null
+      },
+      "width_64_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 320,
+        "compiled_hash": "0x6213e3e1f4b661a9ffb4780707f2546dbcf3564b13c155bf31060166b69b4eb",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 409,
+        "unsupported": null
+      },
+      "width_64_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1062,
+        "compiled_hash": "0x22f7e6ab7dfe6bb82613b6ca4a697936ce12abb274ca0eed7ab16dd3a4fa5ef",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 427,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "spectrum",
+      "width_128_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1532,
+        "compiled_hash": "0x452049c7f88ead0725c7d3e2f22dd3388761e0634503975a22f87bd4d106015",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 657,
+        "unsupported": null
+      },
+      "width_128_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1260,
+        "compiled_hash": "0x40d78e1c7aec61589b1d1ef19c1efc5808d25d9ee83e399bba98d5951978132",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 583,
+        "unsupported": null
+      },
+      "width_128_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1248,
+        "compiled_hash": "0x457141542e714bd64c009213e157f58a46d88625497e85e836e744b4c0e7ff3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 580,
+        "unsupported": null
+      },
+      "width_32_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i8"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1346,
+        "compiled_hash": "0x49c873b7f8ce97250a40a35cce32374bfe557c0d99035a302861d7dd6b644f2",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 530,
+        "unsupported": null
+      },
+      "width_32_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i8"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1062,
+        "compiled_hash": "0x17e5a474ed4688712a74703dfd65e0f4628e27f7668674e8e8e470880a4fd1b",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 432,
+        "unsupported": null
+      },
+      "width_32_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1062,
+        "compiled_hash": "0x6e60b00518f2af63707a4a19d12c6d384dd4c89b6934161688e2cef7a3d7928",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 427,
+        "unsupported": null
+      },
+      "width_64_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1346,
+        "compiled_hash": "0x6a4849318e9833b41e5f5bd85f53a293082ea41bcd36adac303aa80b17a0cf",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 530,
+        "unsupported": null
+      },
+      "width_64_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1062,
+        "compiled_hash": "0x335c8a72b3242ce6ec57b0f8d2655389024b93cfdf08a2a43af524cd1851687",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 432,
+        "unsupported": null
+      },
+      "width_64_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1062,
+        "compiled_hash": "0x22f7e6ab7dfe6bb82613b6ca4a697936ce12abb274ca0eed7ab16dd3a4fa5ef",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 427,
+        "unsupported": null
+      }
+    }
+  ],
+  "sources": {
+    "width_128_both": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\npub fn terms(a:i128,b:i128,c:i128,d:i128)->(i128,i128,i128,i128,i128,i128) {\n            (a*b-c*d,a+b+c+d,b*c-a*d,b*d-c*a,a*b-c*d+c*d,a*c+b*d)\n        }\n#[external(v0)]\nfn narrow(self:@ContractState,a:i32,b:i32,c:i32,d:i32)->(i128,i128,i128,i128,i128,i128) {\n    terms(a.into(),b.into(),c.into(),d.into())\n}\n#[external(v0)]\nfn wide(self:@ContractState,a:i128,b:i128,c:i128,d:i128)->(i128,i128,i128,i128,i128,i128) {\n    terms(a,b,c,d)\n}\n}\n",
+    "width_128_narrow": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\npub fn terms(a:i128,b:i128,c:i128,d:i128)->(i128,i128,i128,i128,i128,i128) {\n            (a*b-c*d,a+b+c+d,b*c-a*d,b*d-c*a,a*b-c*d+c*d,a*c+b*d)\n        }\n#[external(v0)]\nfn narrow(self:@ContractState,a:i32,b:i32,c:i32,d:i32)->(i128,i128,i128,i128,i128,i128) {\n    terms(a.into(),b.into(),c.into(),d.into())\n}\n}\n",
+    "width_128_wide": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\npub fn terms(a:i128,b:i128,c:i128,d:i128)->(i128,i128,i128,i128,i128,i128) {\n            (a*b-c*d,a+b+c+d,b*c-a*d,b*d-c*a,a*b-c*d+c*d,a*c+b*d)\n        }\n#[external(v0)]\nfn wide(self:@ContractState,a:i128,b:i128,c:i128,d:i128)->(i128,i128,i128,i128,i128,i128) {\n    terms(a,b,c,d)\n}\n}\n",
+    "width_32_both": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\npub fn terms(a:i32,b:i32,c:i32,d:i32)->(i32,i32,i32,i32,i32,i32) {\n            (a*b-c*d,a+b+c+d,b*c-a*d,b*d-c*a,a*b-c*d+c*d,a*c+b*d)\n        }\n#[external(v0)]\nfn narrow(self:@ContractState,a:i8,b:i8,c:i8,d:i8)->(i32,i32,i32,i32,i32,i32) {\n    terms(a.into(),b.into(),c.into(),d.into())\n}\n#[external(v0)]\nfn wide(self:@ContractState,a:i32,b:i32,c:i32,d:i32)->(i32,i32,i32,i32,i32,i32) {\n    terms(a,b,c,d)\n}\n}\n",
+    "width_32_narrow": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\npub fn terms(a:i32,b:i32,c:i32,d:i32)->(i32,i32,i32,i32,i32,i32) {\n            (a*b-c*d,a+b+c+d,b*c-a*d,b*d-c*a,a*b-c*d+c*d,a*c+b*d)\n        }\n#[external(v0)]\nfn narrow(self:@ContractState,a:i8,b:i8,c:i8,d:i8)->(i32,i32,i32,i32,i32,i32) {\n    terms(a.into(),b.into(),c.into(),d.into())\n}\n}\n",
+    "width_32_wide": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\npub fn terms(a:i32,b:i32,c:i32,d:i32)->(i32,i32,i32,i32,i32,i32) {\n            (a*b-c*d,a+b+c+d,b*c-a*d,b*d-c*a,a*b-c*d+c*d,a*c+b*d)\n        }\n#[external(v0)]\nfn wide(self:@ContractState,a:i32,b:i32,c:i32,d:i32)->(i32,i32,i32,i32,i32,i32) {\n    terms(a,b,c,d)\n}\n}\n",
+    "width_64_both": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\npub fn terms(a:i64,b:i64,c:i64,d:i64)->(i64,i64,i64,i64,i64,i64) {\n            (a*b-c*d,a+b+c+d,b*c-a*d,b*d-c*a,a*b-c*d+c*d,a*c+b*d)\n        }\n#[external(v0)]\nfn narrow(self:@ContractState,a:i16,b:i16,c:i16,d:i16)->(i64,i64,i64,i64,i64,i64) {\n    terms(a.into(),b.into(),c.into(),d.into())\n}\n#[external(v0)]\nfn wide(self:@ContractState,a:i64,b:i64,c:i64,d:i64)->(i64,i64,i64,i64,i64,i64) {\n    terms(a,b,c,d)\n}\n}\n",
+    "width_64_narrow": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\npub fn terms(a:i64,b:i64,c:i64,d:i64)->(i64,i64,i64,i64,i64,i64) {\n            (a*b-c*d,a+b+c+d,b*c-a*d,b*d-c*a,a*b-c*d+c*d,a*c+b*d)\n        }\n#[external(v0)]\nfn narrow(self:@ContractState,a:i16,b:i16,c:i16,d:i16)->(i64,i64,i64,i64,i64,i64) {\n    terms(a.into(),b.into(),c.into(),d.into())\n}\n}\n",
+    "width_64_wide": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\npub fn terms(a:i64,b:i64,c:i64,d:i64)->(i64,i64,i64,i64,i64,i64) {\n            (a*b-c*d,a+b+c+d,b*c-a*d,b*d-c*a,a*b-c*d+c*d,a*c+b*d)\n        }\n#[external(v0)]\nfn wide(self:@ContractState,a:i64,b:i64,c:i64,d:i64)->(i64,i64,i64,i64,i64,i64) {\n    terms(a,b,c,d)\n}\n}\n"
+  }
+}
