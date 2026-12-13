@@ -1,0 +1,398 @@
+{
+  "erc20": "af14c4ffd5bffcd3e9f5e56648fd6c3ae30f538118cf55e98ad0cefeeac273aa",
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "project": "bb0708c7bdc6b105efb17ffb723e910497290bdfb7269a4c4d6d284b5a9c08fa",
+  "revisions": {
+    "A": {
+      "binary": "17ffa6e653e73ae059d5dae0a388f0b7685aac438b0aa57f66afdc2088f37631",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "f8bc09b8fd32a6452fe9d41485df1f833f7223a9",
+      "tree": "16d9a92992e35b9ac58ccdbe94429336c448dde8"
+    },
+    "B": {
+      "binary": "fa3cc77638d07af716f13b1786fecb0032b9a99b8c825848cbb373bba62b5620",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "31eece53498ceca9814ea5f98a375a0867cd923b",
+      "tree": "664c6c021f6285fd79aac6ecedeb50be0da0c81c"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "vm": {
+        "cases::allowance_transfer": {
+          "builtin.pedersen_builtin": 17,
+          "builtin.range_check_builtin": 156,
+          "gas": 1217180,
+          "holes": 288,
+          "steps": 1890,
+          "syscall.CallContract": 6,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 4,
+          "syscall.GetExecutionInfo": 2,
+          "syscall.StorageRead": 14,
+          "syscall.StorageWrite": 15
+        },
+        "cases::checked_transfers": {
+          "builtin.pedersen_builtin": 18,
+          "builtin.range_check_builtin": 277,
+          "gas": 1782450,
+          "holes": 484,
+          "steps": 3302,
+          "syscall.CallContract": 9,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 4,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageRead": 24,
+          "syscall.StorageWrite": 19
+        },
+        "cases::credit_carry_overflow": {
+          "builtin.range_check_builtin": 4,
+          "gas": 7000,
+          "holes": 7,
+          "steps": 65
+        },
+        "cases::credit_high_overflow": {
+          "builtin.range_check_builtin": 4,
+          "gas": 7000,
+          "holes": 5,
+          "steps": 65
+        },
+        "cases::debit_before_credit": {
+          "builtin.range_check_builtin": 2,
+          "gas": 7000,
+          "holes": 18,
+          "steps": 47
+        },
+        "cases::debit_borrow_overflow": {
+          "builtin.range_check_builtin": 2,
+          "gas": 7000,
+          "holes": 18,
+          "steps": 47
+        },
+        "cases::debit_high_overflow": {
+          "builtin.range_check_builtin": 2,
+          "gas": 7000,
+          "holes": 15,
+          "steps": 49
+        },
+        "cases::effect_precedes_failure": {
+          "builtin.range_check_builtin": 10,
+          "gas": 20160,
+          "holes": 5,
+          "steps": 193
+        },
+        "cases::independent_amounts": {
+          "builtin.range_check_builtin": 120,
+          "gas": 243200,
+          "holes": 386,
+          "steps": 2018
+        },
+        "cases::insufficient": {
+          "builtin.pedersen_builtin": 4,
+          "builtin.range_check_builtin": 155,
+          "gas": 652360,
+          "holes": 278,
+          "steps": 1376,
+          "syscall.CallContract": 3,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 1,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageRead": 6,
+          "syscall.StorageWrite": 7
+        },
+        "cases::observed_tag": {
+          "builtin.range_check_builtin": 6,
+          "gas": 11990,
+          "holes": 9,
+          "steps": 113
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::allowance_transfer": {
+          "builtin.pedersen_builtin": 15,
+          "builtin.range_check_builtin": 130,
+          "gas": 1195030,
+          "holes": 284,
+          "steps": 1769,
+          "syscall.CallContract": 6,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 4,
+          "syscall.GetExecutionInfo": 2,
+          "syscall.StorageRead": 14,
+          "syscall.StorageWrite": 15
+        },
+        "cases::checked_transfers": {
+          "builtin.pedersen_builtin": 12,
+          "builtin.range_check_builtin": 219,
+          "gas": 1726730,
+          "holes": 476,
+          "steps": 3031,
+          "syscall.CallContract": 9,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 4,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageRead": 24,
+          "syscall.StorageWrite": 19
+        },
+        "cases::credit_carry_overflow": {
+          "builtin.range_check_builtin": 4,
+          "gas": 5580,
+          "holes": 2,
+          "steps": 53
+        },
+        "cases::credit_high_overflow": {
+          "builtin.range_check_builtin": 3,
+          "gas": 5580,
+          "holes": 5,
+          "steps": 48
+        },
+        "cases::debit_before_credit": {
+          "builtin.range_check_builtin": 2,
+          "gas": 5580,
+          "holes": 10,
+          "steps": 42
+        },
+        "cases::debit_borrow_overflow": {
+          "builtin.range_check_builtin": 2,
+          "gas": 5580,
+          "holes": 10,
+          "steps": 42
+        },
+        "cases::debit_high_overflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 5580,
+          "holes": 12,
+          "steps": 37
+        },
+        "cases::effect_precedes_failure": {
+          "builtin.range_check_builtin": 10,
+          "gas": 20160,
+          "holes": 5,
+          "steps": 193
+        },
+        "cases::independent_amounts": {
+          "builtin.range_check_builtin": 120,
+          "gas": 200600,
+          "holes": 326,
+          "steps": 1530
+        },
+        "cases::insufficient": {
+          "builtin.pedersen_builtin": 4,
+          "builtin.range_check_builtin": 94,
+          "gas": 624420,
+          "holes": 258,
+          "steps": 1144,
+          "syscall.CallContract": 3,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 1,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageRead": 6,
+          "syscall.StorageWrite": 7
+        },
+        "cases::observed_tag": {
+          "builtin.range_check_builtin": 6,
+          "gas": 11990,
+          "holes": 9,
+          "steps": 113
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::allowance_transfer": {
+          "builtin.pedersen_builtin": 15,
+          "builtin.range_check_builtin": 130,
+          "gas": 1195030,
+          "holes": 284,
+          "steps": 1769,
+          "syscall.CallContract": 6,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 4,
+          "syscall.GetExecutionInfo": 2,
+          "syscall.StorageRead": 14,
+          "syscall.StorageWrite": 15
+        },
+        "cases::checked_transfers": {
+          "builtin.pedersen_builtin": 12,
+          "builtin.range_check_builtin": 219,
+          "gas": 1726730,
+          "holes": 476,
+          "steps": 3031,
+          "syscall.CallContract": 9,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 4,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageRead": 24,
+          "syscall.StorageWrite": 19
+        },
+        "cases::credit_carry_overflow": {
+          "builtin.range_check_builtin": 4,
+          "gas": 5580,
+          "holes": 2,
+          "steps": 53
+        },
+        "cases::credit_high_overflow": {
+          "builtin.range_check_builtin": 3,
+          "gas": 5580,
+          "holes": 5,
+          "steps": 48
+        },
+        "cases::debit_before_credit": {
+          "builtin.range_check_builtin": 2,
+          "gas": 5580,
+          "holes": 10,
+          "steps": 42
+        },
+        "cases::debit_borrow_overflow": {
+          "builtin.range_check_builtin": 2,
+          "gas": 5580,
+          "holes": 10,
+          "steps": 42
+        },
+        "cases::debit_high_overflow": {
+          "builtin.range_check_builtin": 1,
+          "gas": 5580,
+          "holes": 12,
+          "steps": 37
+        },
+        "cases::effect_precedes_failure": {
+          "builtin.range_check_builtin": 10,
+          "gas": 20160,
+          "holes": 5,
+          "steps": 193
+        },
+        "cases::independent_amounts": {
+          "builtin.range_check_builtin": 120,
+          "gas": 200600,
+          "holes": 326,
+          "steps": 1530
+        },
+        "cases::insufficient": {
+          "builtin.pedersen_builtin": 4,
+          "builtin.range_check_builtin": 94,
+          "gas": 624420,
+          "holes": 258,
+          "steps": 1144,
+          "syscall.CallContract": 3,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 1,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageRead": 6,
+          "syscall.StorageWrite": 7
+        },
+        "cases::observed_tag": {
+          "builtin.range_check_builtin": 6,
+          "gas": 11990,
+          "holes": 9,
+          "steps": 113
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "vm": {
+        "cases::allowance_transfer": {
+          "builtin.pedersen_builtin": 17,
+          "builtin.range_check_builtin": 156,
+          "gas": 1217180,
+          "holes": 288,
+          "steps": 1890,
+          "syscall.CallContract": 6,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 4,
+          "syscall.GetExecutionInfo": 2,
+          "syscall.StorageRead": 14,
+          "syscall.StorageWrite": 15
+        },
+        "cases::checked_transfers": {
+          "builtin.pedersen_builtin": 18,
+          "builtin.range_check_builtin": 277,
+          "gas": 1782450,
+          "holes": 484,
+          "steps": 3302,
+          "syscall.CallContract": 9,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 4,
+          "syscall.GetExecutionInfo": 3,
+          "syscall.StorageRead": 24,
+          "syscall.StorageWrite": 19
+        },
+        "cases::credit_carry_overflow": {
+          "builtin.range_check_builtin": 4,
+          "gas": 7000,
+          "holes": 7,
+          "steps": 65
+        },
+        "cases::credit_high_overflow": {
+          "builtin.range_check_builtin": 4,
+          "gas": 7000,
+          "holes": 5,
+          "steps": 65
+        },
+        "cases::debit_before_credit": {
+          "builtin.range_check_builtin": 2,
+          "gas": 7000,
+          "holes": 18,
+          "steps": 47
+        },
+        "cases::debit_borrow_overflow": {
+          "builtin.range_check_builtin": 2,
+          "gas": 7000,
+          "holes": 18,
+          "steps": 47
+        },
+        "cases::debit_high_overflow": {
+          "builtin.range_check_builtin": 2,
+          "gas": 7000,
+          "holes": 15,
+          "steps": 49
+        },
+        "cases::effect_precedes_failure": {
+          "builtin.range_check_builtin": 10,
+          "gas": 20160,
+          "holes": 5,
+          "steps": 193
+        },
+        "cases::independent_amounts": {
+          "builtin.range_check_builtin": 120,
+          "gas": 243200,
+          "holes": 386,
+          "steps": 2018
+        },
+        "cases::insufficient": {
+          "builtin.pedersen_builtin": 4,
+          "builtin.range_check_builtin": 155,
+          "gas": 652360,
+          "holes": 278,
+          "steps": 1376,
+          "syscall.CallContract": 3,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 1,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageRead": 6,
+          "syscall.StorageWrite": 7
+        },
+        "cases::observed_tag": {
+          "builtin.range_check_builtin": 6,
+          "gas": 11990,
+          "holes": 9,
+          "steps": 113
+        }
+      }
+    }
+  ],
+  "source": "5dd97ce37330be01ced207880ff2f99868166ee2bf6aec9dd8122a7005620c59"
+}
