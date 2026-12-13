@@ -1,0 +1,1798 @@
+{
+  "libraries": {
+    "A": {
+      "cairo_lang_compiler": "584022172224b89a22c0b364422cc3cbbacbca4e1d1aa6509b7334df71985dd0",
+      "cairo_lang_filesystem": "b6b0b6883970b81a72ddc59050087dd91a7a3d80ff1c9d71a218222d1bca57eb",
+      "cairo_lang_lowering": "7a76255f6066a66add7d381d178333340f389e44f4faec65a3c2b92f338c9491",
+      "cairo_lang_starknet": "7f75e2c10b76c55dcf01d3012707436763fc4f6461d178a4079c1e62fd1777fe",
+      "cairo_lang_starknet_classes": "ec4e2a306aad110bcb2ed9dfc06f7f1b8a2716e6aca3a7d843ba2433b3307279",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    },
+    "B": {
+      "cairo_lang_compiler": "7b5c12022a50717a049be3e57c36a234cb6be59df7b05a548897afab998449ee",
+      "cairo_lang_filesystem": "d61192cf78ddec700081c2913001a7aa28e6ab6d0ab3110021a0f3dce8f39733",
+      "cairo_lang_lowering": "f5554dcc391ece7c40ca3c52612aac19ada65accb1c4a97fce44fa19c478b43b",
+      "cairo_lang_starknet": "5c763fe81eb3efd45e82db558c4fde98e0b12ff9f21caf81b77e5e4b75ddf396",
+      "cairo_lang_starknet_classes": "fbcc7e6008976f479a9481bebc17f6dd16116f301adf91f76558d189e0e5a8d5",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    }
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "cfb3e0263f40e5f037cbfd676ded37c5572d555e485f075b49694dedd1fa282a",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "b1225347895b106c6d332ff5c2106d363cddc665",
+      "driver": "5373695c078afedcbff8da7e738f2c6fdc85c7bb6da4175d0a62596dc93f4934",
+      "tree": "b229bbecedf3e7a18f21122951703d692ebc4344"
+    },
+    "B": {
+      "binary": "54e2d87de2db88c078e7978b5265046d8d828c79cee39c6bd9d8bb410d3de641",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "e1f000cd8b1596549363ee538b703059bd1eb65e",
+      "driver": "5fd4567aa208b2fce14aa672ec03eb578c360c195b3b4a0faecbd26024300792",
+      "tree": "43c24566e7b3e4edf9babc431a4fa92efbad124e"
+    }
+  },
+  "sources": {
+    "../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "../linearmul/deployed.py": "3bdf4633e9d5bfc9484368a78b49c58b57a233f94df9e8fff445d2f1d0b15986",
+    "billing/cairo_project.toml": "9fdb0c9f156e2ce1ad115f6dda32e8a51eaee7ed9ccc1d84c3305c34f7817e5c",
+    "billing/lib.cairo": "7cd41a9671bb9336ae51ebcfc5b4d3b47031cb27d92b855671f05278ba5bf7c6",
+    "contract.py": "95bcc22fef8d4e8cfe42aecbf83f4ad26534be19f24360d0a2d92b7425c2419f"
+  },
+  "trials": [
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "billing::IUsage",
+                "name": "Usage",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "local",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "transit",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "terminal",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "billing::Discounts",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<billing::Discounts>"
+                  }
+                ],
+                "name": "core::array::Span::<billing::Discounts>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<billing::Discounts>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "billing::IUsage",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "billing::usage::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 744,
+            "compiled_hash": "0x4781571712c80f8d935fdfe59f6b4ab2e20370faaebf54c89bf76f5bf95729c",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 420,
+            "unsupported": null
+          },
+          "vm": {
+            "billing::tests::batch": {
+              "builtin.range_check_builtin": 1185,
+              "gas": 1193770,
+              "holes": 6,
+              "steps": 8532,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::empty": {
+              "builtin.range_check_builtin": 33,
+              "gas": 306730,
+              "holes": 6,
+              "steps": 468,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::large": {
+              "builtin.range_check_builtin": 4641,
+              "gas": 3854890,
+              "holes": 6,
+              "steps": 32724,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::one": {
+              "builtin.range_check_builtin": 51,
+              "gas": 320590,
+              "holes": 6,
+              "steps": 594,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::single": {
+              "builtin.range_check_builtin": 25,
+              "gas": 198460,
+              "holes": 4,
+              "steps": 300,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "billing::IUsage",
+                "name": "Usage",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "local",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "transit",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "terminal",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "billing::Discounts",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<billing::Discounts>"
+                  }
+                ],
+                "name": "core::array::Span::<billing::Discounts>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<billing::Discounts>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "billing::IUsage",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "billing::usage::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 744,
+            "compiled_hash": "0x4781571712c80f8d935fdfe59f6b4ab2e20370faaebf54c89bf76f5bf95729c",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 420,
+            "unsupported": null
+          },
+          "vm": {
+            "billing::tests::batch": {
+              "builtin.range_check_builtin": 1185,
+              "gas": 1193770,
+              "holes": 6,
+              "steps": 8532,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::empty": {
+              "builtin.range_check_builtin": 33,
+              "gas": 306730,
+              "holes": 6,
+              "steps": 468,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::large": {
+              "builtin.range_check_builtin": 4641,
+              "gas": 3854890,
+              "holes": 6,
+              "steps": 32724,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::one": {
+              "builtin.range_check_builtin": 51,
+              "gas": 320590,
+              "holes": 6,
+              "steps": 594,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::single": {
+              "builtin.range_check_builtin": 25,
+              "gas": 198460,
+              "holes": 4,
+              "steps": 300,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "billing::IUsage",
+                "name": "Usage",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "local",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "transit",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "terminal",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "billing::Discounts",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<billing::Discounts>"
+                  }
+                ],
+                "name": "core::array::Span::<billing::Discounts>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<billing::Discounts>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "billing::IUsage",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "billing::usage::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 744,
+            "compiled_hash": "0x4781571712c80f8d935fdfe59f6b4ab2e20370faaebf54c89bf76f5bf95729c",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 420,
+            "unsupported": null
+          },
+          "vm": {
+            "billing::tests::batch": {
+              "builtin.range_check_builtin": 1185,
+              "gas": 1193770,
+              "holes": 6,
+              "steps": 8532,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::empty": {
+              "builtin.range_check_builtin": 33,
+              "gas": 306730,
+              "holes": 6,
+              "steps": 468,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::large": {
+              "builtin.range_check_builtin": 4641,
+              "gas": 3854890,
+              "holes": 6,
+              "steps": 32724,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::one": {
+              "builtin.range_check_builtin": 51,
+              "gas": 320590,
+              "holes": 6,
+              "steps": 594,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::single": {
+              "builtin.range_check_builtin": 25,
+              "gas": 198460,
+              "holes": 4,
+              "steps": 300,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "billing::IUsage",
+                "name": "Usage",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "local",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "transit",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "terminal",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "billing::Discounts",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<billing::Discounts>"
+                  }
+                ],
+                "name": "core::array::Span::<billing::Discounts>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<billing::Discounts>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "billing::IUsage",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "billing::usage::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 744,
+            "compiled_hash": "0x4781571712c80f8d935fdfe59f6b4ab2e20370faaebf54c89bf76f5bf95729c",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 420,
+            "unsupported": null
+          },
+          "vm": {
+            "billing::tests::batch": {
+              "builtin.range_check_builtin": 1185,
+              "gas": 1193770,
+              "holes": 6,
+              "steps": 8532,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::empty": {
+              "builtin.range_check_builtin": 33,
+              "gas": 306730,
+              "holes": 6,
+              "steps": 468,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::large": {
+              "builtin.range_check_builtin": 4641,
+              "gas": 3854890,
+              "holes": 6,
+              "steps": 32724,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::one": {
+              "builtin.range_check_builtin": 51,
+              "gas": 320590,
+              "holes": 6,
+              "steps": 594,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::single": {
+              "builtin.range_check_builtin": 25,
+              "gas": 198460,
+              "holes": 4,
+              "steps": 300,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "A"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "billing::IUsage",
+                "name": "Usage",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "local",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "transit",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "terminal",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "billing::Discounts",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<billing::Discounts>"
+                  }
+                ],
+                "name": "core::array::Span::<billing::Discounts>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<billing::Discounts>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "billing::IUsage",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "billing::usage::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 744,
+            "compiled_hash": "0x4781571712c80f8d935fdfe59f6b4ab2e20370faaebf54c89bf76f5bf95729c",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 420,
+            "unsupported": null
+          },
+          "vm": {
+            "billing::tests::batch": {
+              "builtin.range_check_builtin": 1185,
+              "gas": 1193770,
+              "holes": 6,
+              "steps": 8532,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::empty": {
+              "builtin.range_check_builtin": 33,
+              "gas": 306730,
+              "holes": 6,
+              "steps": 468,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::large": {
+              "builtin.range_check_builtin": 4641,
+              "gas": 3854890,
+              "holes": 6,
+              "steps": 32724,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::one": {
+              "builtin.range_check_builtin": 51,
+              "gas": 320590,
+              "holes": 6,
+              "steps": 594,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::single": {
+              "builtin.range_check_builtin": 25,
+              "gas": 198460,
+              "holes": 4,
+              "steps": 300,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "billing::IUsage",
+                "name": "Usage",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "local",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "transit",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "terminal",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "billing::Discounts",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<billing::Discounts>"
+                  }
+                ],
+                "name": "core::array::Span::<billing::Discounts>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<billing::Discounts>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "billing::IUsage",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "billing::usage::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 640,
+            "compiled_hash": "0x6b181772bc772d95a47f1559a47f4b5aae278f03cb53ac6bd660c3a0b5d7553",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 440,
+            "unsupported": null
+          },
+          "vm": {
+            "billing::tests::batch": {
+              "builtin.range_check_builtin": 795,
+              "gas": 1068970,
+              "holes": 6,
+              "steps": 7557,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::empty": {
+              "builtin.range_check_builtin": 27,
+              "gas": 304810,
+              "holes": 6,
+              "steps": 453,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::large": {
+              "builtin.range_check_builtin": 3099,
+              "gas": 3361450,
+              "holes": 6,
+              "steps": 28869,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::one": {
+              "builtin.range_check_builtin": 39,
+              "gas": 316750,
+              "holes": 6,
+              "steps": 564,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::single": {
+              "builtin.range_check_builtin": 19,
+              "gas": 196540,
+              "holes": 4,
+              "steps": 285,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "billing::IUsage",
+                "name": "Usage",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "local",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "transit",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "terminal",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "billing::Discounts",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<billing::Discounts>"
+                  }
+                ],
+                "name": "core::array::Span::<billing::Discounts>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<billing::Discounts>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "billing::IUsage",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "billing::usage::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 640,
+            "compiled_hash": "0x6b181772bc772d95a47f1559a47f4b5aae278f03cb53ac6bd660c3a0b5d7553",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 440,
+            "unsupported": null
+          },
+          "vm": {
+            "billing::tests::batch": {
+              "builtin.range_check_builtin": 795,
+              "gas": 1068970,
+              "holes": 6,
+              "steps": 7557,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::empty": {
+              "builtin.range_check_builtin": 27,
+              "gas": 304810,
+              "holes": 6,
+              "steps": 453,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::large": {
+              "builtin.range_check_builtin": 3099,
+              "gas": 3361450,
+              "holes": 6,
+              "steps": 28869,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::one": {
+              "builtin.range_check_builtin": 39,
+              "gas": 316750,
+              "holes": 6,
+              "steps": 564,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::single": {
+              "builtin.range_check_builtin": 19,
+              "gas": 196540,
+              "holes": 4,
+              "steps": 285,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "billing::IUsage",
+                "name": "Usage",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "local",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "transit",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "terminal",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "billing::Discounts",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<billing::Discounts>"
+                  }
+                ],
+                "name": "core::array::Span::<billing::Discounts>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<billing::Discounts>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "billing::IUsage",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "billing::usage::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 744,
+            "compiled_hash": "0x4781571712c80f8d935fdfe59f6b4ab2e20370faaebf54c89bf76f5bf95729c",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 420,
+            "unsupported": null
+          },
+          "vm": {
+            "billing::tests::batch": {
+              "builtin.range_check_builtin": 1185,
+              "gas": 1193770,
+              "holes": 6,
+              "steps": 8532,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::empty": {
+              "builtin.range_check_builtin": 33,
+              "gas": 306730,
+              "holes": 6,
+              "steps": 468,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::large": {
+              "builtin.range_check_builtin": 4641,
+              "gas": 3854890,
+              "holes": 6,
+              "steps": 32724,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::one": {
+              "builtin.range_check_builtin": 51,
+              "gas": 320590,
+              "holes": 6,
+              "steps": 594,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::single": {
+              "builtin.range_check_builtin": 25,
+              "gas": 198460,
+              "holes": 4,
+              "steps": 300,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "B"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "billing::IUsage",
+                "name": "Usage",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "local",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "transit",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "terminal",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "billing::Discounts",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<billing::Discounts>"
+                  }
+                ],
+                "name": "core::array::Span::<billing::Discounts>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<billing::Discounts>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "billing::IUsage",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "billing::usage::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 744,
+            "compiled_hash": "0x4781571712c80f8d935fdfe59f6b4ab2e20370faaebf54c89bf76f5bf95729c",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 420,
+            "unsupported": null
+          },
+          "vm": {
+            "billing::tests::batch": {
+              "builtin.range_check_builtin": 1185,
+              "gas": 1193770,
+              "holes": 6,
+              "steps": 8532,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::empty": {
+              "builtin.range_check_builtin": 33,
+              "gas": 306730,
+              "holes": 6,
+              "steps": 468,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::large": {
+              "builtin.range_check_builtin": 4641,
+              "gas": 3854890,
+              "holes": 6,
+              "steps": 32724,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::one": {
+              "builtin.range_check_builtin": 51,
+              "gas": 320590,
+              "holes": 6,
+              "steps": 594,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::single": {
+              "builtin.range_check_builtin": 25,
+              "gas": 198460,
+              "holes": 4,
+              "steps": 300,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "billing::IUsage",
+                "name": "Usage",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "local",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "transit",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "terminal",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "billing::Discounts",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<billing::Discounts>"
+                  }
+                ],
+                "name": "core::array::Span::<billing::Discounts>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<billing::Discounts>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "billing::IUsage",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "billing::usage::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 640,
+            "compiled_hash": "0x6b181772bc772d95a47f1559a47f4b5aae278f03cb53ac6bd660c3a0b5d7553",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 440,
+            "unsupported": null
+          },
+          "vm": {
+            "billing::tests::batch": {
+              "builtin.range_check_builtin": 795,
+              "gas": 1068970,
+              "holes": 6,
+              "steps": 7557,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::empty": {
+              "builtin.range_check_builtin": 27,
+              "gas": 304810,
+              "holes": 6,
+              "steps": 453,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::large": {
+              "builtin.range_check_builtin": 3099,
+              "gas": 3361450,
+              "holes": 6,
+              "steps": 28869,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::one": {
+              "builtin.range_check_builtin": 39,
+              "gas": 316750,
+              "holes": 6,
+              "steps": 564,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::single": {
+              "builtin.range_check_builtin": 19,
+              "gas": 196540,
+              "holes": 4,
+              "steps": 285,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "billing::IUsage",
+                "name": "Usage",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "local",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "transit",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "terminal",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "billing::Discounts",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<billing::Discounts>"
+                  }
+                ],
+                "name": "core::array::Span::<billing::Discounts>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<billing::Discounts>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "billing::IUsage",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "billing::usage::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 640,
+            "compiled_hash": "0x6b181772bc772d95a47f1559a47f4b5aae278f03cb53ac6bd660c3a0b5d7553",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 440,
+            "unsupported": null
+          },
+          "vm": {
+            "billing::tests::batch": {
+              "builtin.range_check_builtin": 795,
+              "gas": 1068970,
+              "holes": 6,
+              "steps": 7557,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::empty": {
+              "builtin.range_check_builtin": 27,
+              "gas": 304810,
+              "holes": 6,
+              "steps": 453,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::large": {
+              "builtin.range_check_builtin": 3099,
+              "gas": 3361450,
+              "holes": 6,
+              "steps": 28869,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::one": {
+              "builtin.range_check_builtin": 39,
+              "gas": 316750,
+              "holes": 6,
+              "steps": 564,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::single": {
+              "builtin.range_check_builtin": 19,
+              "gas": 196540,
+              "holes": 4,
+              "steps": 285,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "billing::IUsage",
+                "name": "Usage",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "local",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "transit",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "terminal",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "billing::Discounts",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<billing::Discounts>"
+                  }
+                ],
+                "name": "core::array::Span::<billing::Discounts>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<billing::Discounts>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "billing::IUsage",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "billing::usage::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 744,
+            "compiled_hash": "0x4781571712c80f8d935fdfe59f6b4ab2e20370faaebf54c89bf76f5bf95729c",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 420,
+            "unsupported": null
+          },
+          "vm": {
+            "billing::tests::batch": {
+              "builtin.range_check_builtin": 1185,
+              "gas": 1193770,
+              "holes": 6,
+              "steps": 8532,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::empty": {
+              "builtin.range_check_builtin": 33,
+              "gas": 306730,
+              "holes": 6,
+              "steps": 468,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::large": {
+              "builtin.range_check_builtin": 4641,
+              "gas": 3854890,
+              "holes": 6,
+              "steps": 32724,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::one": {
+              "builtin.range_check_builtin": 51,
+              "gas": 320590,
+              "holes": 6,
+              "steps": 594,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "billing::tests::single": {
+              "builtin.range_check_builtin": 25,
+              "gas": 198460,
+              "holes": 4,
+              "steps": 300,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "B"
+    }
+  ]
+}
