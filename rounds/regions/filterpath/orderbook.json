@@ -1,0 +1,2260 @@
+{
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "0c013b45157c928215e325f60335fdbef3a26d163b6a0ca87ab70ce4ed4d0956",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "bd1ebd09c6b0263c1c6f0c54b7697c450038b7fc",
+      "driver": "5f8836c85c2f6bba8824bb97b269a6ddc2ccb9b408a42ff442b842fbc3d5dfd2",
+      "tree": "5c941b7517737d35926237b522d5f5d82a273282"
+    },
+    "B": {
+      "binary": "35552a966561d5b45c97529aa5154f5476ad9b163e2c223578181b942de2ce00",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "9591728244da188701ceb0ba8e7c64432c2610d2",
+      "driver": "6767babe1a6332201e14c4054243921c82accb1cd3f06ca7ab0d7842a91089b6",
+      "tree": "b307d711ddec1ba5675d57dc0fc170743fb8db93"
+    }
+  },
+  "sources": {
+    "../../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../../flow/link.py": "766d1408f3382d4f628f1fe90974dd31a3aa0e7063d736335db652bd1a78ac60",
+    "../../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "contract.py": "d375ad4977d1c7b268fe331481cc8d4436f57210a1cc7901316f65565160bba9",
+    "orderbook/cairo_project.toml": "e16cc9d037abf57cf976ad621de32545497fe3fd54b34f95d3e349a1d59460ed",
+    "orderbook/lib.cairo": "13ede9b26248780bb2f53613126312287b284d1869218cc5b51e4b739f2194b8"
+  },
+  "trials": [
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orderbook::IOrderBook",
+                "name": "OrderBook",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "quotes",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "ceiling",
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "name": "screen",
+                    "outputs": [
+                      {
+                        "type": "core::array::Array::<core::integer::u32>"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "accepted",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orderbook::IOrderBook",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orderbook::orderbook::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 735,
+            "compiled_hash": "0x3a4bb7a97a9bfb6bf0d67320420aba6342758555d01a0ee2906d61d3e88b006",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x1104161c45a3245104f4140c83d1fe11fd80f76a0a34cf58df6d5011f4b2870"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x38bbd65b50e82ae3818297cfe1391f3cb9a915ed01593b962abae7845563a49"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 479,
+            "unsupported": null
+          },
+          "vm": {
+            "orderbook::tests::all": {
+              "builtin.range_check_builtin": 1461,
+              "gas": 1705000,
+              "holes": 6,
+              "steps": 14360,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::batch": {
+              "builtin.range_check_builtin": 964,
+              "gas": 1209420,
+              "holes": 77,
+              "steps": 9745,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::eight": {
+              "builtin.range_check_builtin": 106,
+              "gas": 292900,
+              "holes": 11,
+              "steps": 1187,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 202600,
+              "holes": 6,
+              "steps": 344,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::large": {
+              "builtin.range_check_builtin": 2517,
+              "gas": 2868840,
+              "holes": 198,
+              "steps": 25240,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::none": {
+              "builtin.range_check_builtin": 789,
+              "gas": 1034920,
+              "holes": 102,
+              "steps": 8120,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::skip_one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 211270,
+              "holes": 7,
+              "steps": 425,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::small": {
+              "builtin.range_check_builtin": 333,
+              "gas": 535880,
+              "holes": 30,
+              "steps": 3456,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::take_one": {
+              "builtin.range_check_builtin": 36,
+              "gas": 218250,
+              "holes": 6,
+              "steps": 490,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::three": {
+              "builtin.range_check_builtin": 52,
+              "gas": 235590,
+              "holes": 8,
+              "steps": 652,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::two": {
+              "builtin.range_check_builtin": 44,
+              "gas": 226920,
+              "holes": 7,
+              "steps": 571,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orderbook::IOrderBook",
+                "name": "OrderBook",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "quotes",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "ceiling",
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "name": "screen",
+                    "outputs": [
+                      {
+                        "type": "core::array::Array::<core::integer::u32>"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "accepted",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orderbook::IOrderBook",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orderbook::orderbook::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 735,
+            "compiled_hash": "0x3a4bb7a97a9bfb6bf0d67320420aba6342758555d01a0ee2906d61d3e88b006",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x1104161c45a3245104f4140c83d1fe11fd80f76a0a34cf58df6d5011f4b2870"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x38bbd65b50e82ae3818297cfe1391f3cb9a915ed01593b962abae7845563a49"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 479,
+            "unsupported": null
+          },
+          "vm": {
+            "orderbook::tests::all": {
+              "builtin.range_check_builtin": 1461,
+              "gas": 1705000,
+              "holes": 6,
+              "steps": 14360,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::batch": {
+              "builtin.range_check_builtin": 964,
+              "gas": 1209420,
+              "holes": 77,
+              "steps": 9745,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::eight": {
+              "builtin.range_check_builtin": 106,
+              "gas": 292900,
+              "holes": 11,
+              "steps": 1187,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 202600,
+              "holes": 6,
+              "steps": 344,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::large": {
+              "builtin.range_check_builtin": 2517,
+              "gas": 2868840,
+              "holes": 198,
+              "steps": 25240,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::none": {
+              "builtin.range_check_builtin": 789,
+              "gas": 1034920,
+              "holes": 102,
+              "steps": 8120,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::skip_one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 211270,
+              "holes": 7,
+              "steps": 425,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::small": {
+              "builtin.range_check_builtin": 333,
+              "gas": 535880,
+              "holes": 30,
+              "steps": 3456,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::take_one": {
+              "builtin.range_check_builtin": 36,
+              "gas": 218250,
+              "holes": 6,
+              "steps": 490,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::three": {
+              "builtin.range_check_builtin": 52,
+              "gas": 235590,
+              "holes": 8,
+              "steps": 652,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::two": {
+              "builtin.range_check_builtin": 44,
+              "gas": 226920,
+              "holes": 7,
+              "steps": 571,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orderbook::IOrderBook",
+                "name": "OrderBook",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "quotes",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "ceiling",
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "name": "screen",
+                    "outputs": [
+                      {
+                        "type": "core::array::Array::<core::integer::u32>"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "accepted",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orderbook::IOrderBook",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orderbook::orderbook::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 735,
+            "compiled_hash": "0x3a4bb7a97a9bfb6bf0d67320420aba6342758555d01a0ee2906d61d3e88b006",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x1104161c45a3245104f4140c83d1fe11fd80f76a0a34cf58df6d5011f4b2870"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x38bbd65b50e82ae3818297cfe1391f3cb9a915ed01593b962abae7845563a49"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 479,
+            "unsupported": null
+          },
+          "vm": {
+            "orderbook::tests::all": {
+              "builtin.range_check_builtin": 1461,
+              "gas": 1705000,
+              "holes": 6,
+              "steps": 14360,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::batch": {
+              "builtin.range_check_builtin": 964,
+              "gas": 1209420,
+              "holes": 77,
+              "steps": 9745,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::eight": {
+              "builtin.range_check_builtin": 106,
+              "gas": 292900,
+              "holes": 11,
+              "steps": 1187,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 202600,
+              "holes": 6,
+              "steps": 344,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::large": {
+              "builtin.range_check_builtin": 2517,
+              "gas": 2868840,
+              "holes": 198,
+              "steps": 25240,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::none": {
+              "builtin.range_check_builtin": 789,
+              "gas": 1034920,
+              "holes": 102,
+              "steps": 8120,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::skip_one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 211270,
+              "holes": 7,
+              "steps": 425,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::small": {
+              "builtin.range_check_builtin": 333,
+              "gas": 535880,
+              "holes": 30,
+              "steps": 3456,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::take_one": {
+              "builtin.range_check_builtin": 36,
+              "gas": 218250,
+              "holes": 6,
+              "steps": 490,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::three": {
+              "builtin.range_check_builtin": 52,
+              "gas": 235590,
+              "holes": 8,
+              "steps": 652,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::two": {
+              "builtin.range_check_builtin": 44,
+              "gas": 226920,
+              "holes": 7,
+              "steps": 571,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orderbook::IOrderBook",
+                "name": "OrderBook",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "quotes",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "ceiling",
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "name": "screen",
+                    "outputs": [
+                      {
+                        "type": "core::array::Array::<core::integer::u32>"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "accepted",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orderbook::IOrderBook",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orderbook::orderbook::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 735,
+            "compiled_hash": "0x3a4bb7a97a9bfb6bf0d67320420aba6342758555d01a0ee2906d61d3e88b006",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x1104161c45a3245104f4140c83d1fe11fd80f76a0a34cf58df6d5011f4b2870"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x38bbd65b50e82ae3818297cfe1391f3cb9a915ed01593b962abae7845563a49"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 479,
+            "unsupported": null
+          },
+          "vm": {
+            "orderbook::tests::all": {
+              "builtin.range_check_builtin": 1461,
+              "gas": 1705000,
+              "holes": 6,
+              "steps": 14360,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::batch": {
+              "builtin.range_check_builtin": 964,
+              "gas": 1209420,
+              "holes": 77,
+              "steps": 9745,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::eight": {
+              "builtin.range_check_builtin": 106,
+              "gas": 292900,
+              "holes": 11,
+              "steps": 1187,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 202600,
+              "holes": 6,
+              "steps": 344,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::large": {
+              "builtin.range_check_builtin": 2517,
+              "gas": 2868840,
+              "holes": 198,
+              "steps": 25240,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::none": {
+              "builtin.range_check_builtin": 789,
+              "gas": 1034920,
+              "holes": 102,
+              "steps": 8120,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::skip_one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 211270,
+              "holes": 7,
+              "steps": 425,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::small": {
+              "builtin.range_check_builtin": 333,
+              "gas": 535880,
+              "holes": 30,
+              "steps": 3456,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::take_one": {
+              "builtin.range_check_builtin": 36,
+              "gas": 218250,
+              "holes": 6,
+              "steps": 490,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::three": {
+              "builtin.range_check_builtin": 52,
+              "gas": 235590,
+              "holes": 8,
+              "steps": 652,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::two": {
+              "builtin.range_check_builtin": 44,
+              "gas": 226920,
+              "holes": 7,
+              "steps": 571,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "A"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orderbook::IOrderBook",
+                "name": "OrderBook",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "quotes",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "ceiling",
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "name": "screen",
+                    "outputs": [
+                      {
+                        "type": "core::array::Array::<core::integer::u32>"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "accepted",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orderbook::IOrderBook",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orderbook::orderbook::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 735,
+            "compiled_hash": "0x3a4bb7a97a9bfb6bf0d67320420aba6342758555d01a0ee2906d61d3e88b006",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x1104161c45a3245104f4140c83d1fe11fd80f76a0a34cf58df6d5011f4b2870"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x38bbd65b50e82ae3818297cfe1391f3cb9a915ed01593b962abae7845563a49"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 479,
+            "unsupported": null
+          },
+          "vm": {
+            "orderbook::tests::all": {
+              "builtin.range_check_builtin": 1461,
+              "gas": 1705000,
+              "holes": 6,
+              "steps": 14360,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::batch": {
+              "builtin.range_check_builtin": 964,
+              "gas": 1209420,
+              "holes": 77,
+              "steps": 9745,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::eight": {
+              "builtin.range_check_builtin": 106,
+              "gas": 292900,
+              "holes": 11,
+              "steps": 1187,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 202600,
+              "holes": 6,
+              "steps": 344,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::large": {
+              "builtin.range_check_builtin": 2517,
+              "gas": 2868840,
+              "holes": 198,
+              "steps": 25240,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::none": {
+              "builtin.range_check_builtin": 789,
+              "gas": 1034920,
+              "holes": 102,
+              "steps": 8120,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::skip_one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 211270,
+              "holes": 7,
+              "steps": 425,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::small": {
+              "builtin.range_check_builtin": 333,
+              "gas": 535880,
+              "holes": 30,
+              "steps": 3456,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::take_one": {
+              "builtin.range_check_builtin": 36,
+              "gas": 218250,
+              "holes": 6,
+              "steps": 490,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::three": {
+              "builtin.range_check_builtin": 52,
+              "gas": 235590,
+              "holes": 8,
+              "steps": 652,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::two": {
+              "builtin.range_check_builtin": 44,
+              "gas": 226920,
+              "holes": 7,
+              "steps": 571,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orderbook::IOrderBook",
+                "name": "OrderBook",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "quotes",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "ceiling",
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "name": "screen",
+                    "outputs": [
+                      {
+                        "type": "core::array::Array::<core::integer::u32>"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "accepted",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orderbook::IOrderBook",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orderbook::orderbook::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 756,
+            "compiled_hash": "0x57da06fd4eab5c7b389028d6e7dd6f32c514344cc4db79d184253221d0d38ce",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x1104161c45a3245104f4140c83d1fe11fd80f76a0a34cf58df6d5011f4b2870"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x38bbd65b50e82ae3818297cfe1391f3cb9a915ed01593b962abae7845563a49"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 482,
+            "unsupported": null
+          },
+          "vm": {
+            "orderbook::tests::all": {
+              "builtin.range_check_builtin": 1461,
+              "gas": 1676200,
+              "holes": 6,
+              "steps": 14072,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::batch": {
+              "builtin.range_check_builtin": 964,
+              "gas": 1165710,
+              "holes": 6,
+              "steps": 9315,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::eight": {
+              "builtin.range_check_builtin": 106,
+              "gas": 289450,
+              "holes": 6,
+              "steps": 1153,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 202600,
+              "holes": 6,
+              "steps": 344,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::large": {
+              "builtin.range_check_builtin": 2517,
+              "gas": 2751720,
+              "holes": 6,
+              "steps": 24088,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::none": {
+              "builtin.range_check_builtin": 789,
+              "gas": 985960,
+              "holes": 6,
+              "steps": 7640,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::skip_one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 210760,
+              "holes": 6,
+              "steps": 420,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::small": {
+              "builtin.range_check_builtin": 333,
+              "gas": 521240,
+              "holes": 6,
+              "steps": 3312,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::take_one": {
+              "builtin.range_check_builtin": 36,
+              "gas": 217950,
+              "holes": 6,
+              "steps": 487,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::three": {
+              "builtin.range_check_builtin": 52,
+              "gas": 234270,
+              "holes": 6,
+              "steps": 639,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::two": {
+              "builtin.range_check_builtin": 44,
+              "gas": 226110,
+              "holes": 6,
+              "steps": 563,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orderbook::IOrderBook",
+                "name": "OrderBook",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "quotes",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "ceiling",
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "name": "screen",
+                    "outputs": [
+                      {
+                        "type": "core::array::Array::<core::integer::u32>"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "accepted",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orderbook::IOrderBook",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orderbook::orderbook::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 756,
+            "compiled_hash": "0x57da06fd4eab5c7b389028d6e7dd6f32c514344cc4db79d184253221d0d38ce",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x1104161c45a3245104f4140c83d1fe11fd80f76a0a34cf58df6d5011f4b2870"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x38bbd65b50e82ae3818297cfe1391f3cb9a915ed01593b962abae7845563a49"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 482,
+            "unsupported": null
+          },
+          "vm": {
+            "orderbook::tests::all": {
+              "builtin.range_check_builtin": 1461,
+              "gas": 1676200,
+              "holes": 6,
+              "steps": 14072,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::batch": {
+              "builtin.range_check_builtin": 964,
+              "gas": 1165710,
+              "holes": 6,
+              "steps": 9315,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::eight": {
+              "builtin.range_check_builtin": 106,
+              "gas": 289450,
+              "holes": 6,
+              "steps": 1153,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 202600,
+              "holes": 6,
+              "steps": 344,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::large": {
+              "builtin.range_check_builtin": 2517,
+              "gas": 2751720,
+              "holes": 6,
+              "steps": 24088,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::none": {
+              "builtin.range_check_builtin": 789,
+              "gas": 985960,
+              "holes": 6,
+              "steps": 7640,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::skip_one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 210760,
+              "holes": 6,
+              "steps": 420,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::small": {
+              "builtin.range_check_builtin": 333,
+              "gas": 521240,
+              "holes": 6,
+              "steps": 3312,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::take_one": {
+              "builtin.range_check_builtin": 36,
+              "gas": 217950,
+              "holes": 6,
+              "steps": 487,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::three": {
+              "builtin.range_check_builtin": 52,
+              "gas": 234270,
+              "holes": 6,
+              "steps": 639,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::two": {
+              "builtin.range_check_builtin": 44,
+              "gas": 226110,
+              "holes": 6,
+              "steps": 563,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orderbook::IOrderBook",
+                "name": "OrderBook",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "quotes",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "ceiling",
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "name": "screen",
+                    "outputs": [
+                      {
+                        "type": "core::array::Array::<core::integer::u32>"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "accepted",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orderbook::IOrderBook",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orderbook::orderbook::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 735,
+            "compiled_hash": "0x3a4bb7a97a9bfb6bf0d67320420aba6342758555d01a0ee2906d61d3e88b006",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x1104161c45a3245104f4140c83d1fe11fd80f76a0a34cf58df6d5011f4b2870"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x38bbd65b50e82ae3818297cfe1391f3cb9a915ed01593b962abae7845563a49"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 479,
+            "unsupported": null
+          },
+          "vm": {
+            "orderbook::tests::all": {
+              "builtin.range_check_builtin": 1461,
+              "gas": 1705000,
+              "holes": 6,
+              "steps": 14360,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::batch": {
+              "builtin.range_check_builtin": 964,
+              "gas": 1209420,
+              "holes": 77,
+              "steps": 9745,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::eight": {
+              "builtin.range_check_builtin": 106,
+              "gas": 292900,
+              "holes": 11,
+              "steps": 1187,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 202600,
+              "holes": 6,
+              "steps": 344,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::large": {
+              "builtin.range_check_builtin": 2517,
+              "gas": 2868840,
+              "holes": 198,
+              "steps": 25240,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::none": {
+              "builtin.range_check_builtin": 789,
+              "gas": 1034920,
+              "holes": 102,
+              "steps": 8120,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::skip_one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 211270,
+              "holes": 7,
+              "steps": 425,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::small": {
+              "builtin.range_check_builtin": 333,
+              "gas": 535880,
+              "holes": 30,
+              "steps": 3456,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::take_one": {
+              "builtin.range_check_builtin": 36,
+              "gas": 218250,
+              "holes": 6,
+              "steps": 490,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::three": {
+              "builtin.range_check_builtin": 52,
+              "gas": 235590,
+              "holes": 8,
+              "steps": 652,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::two": {
+              "builtin.range_check_builtin": 44,
+              "gas": 226920,
+              "holes": 7,
+              "steps": 571,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "B"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orderbook::IOrderBook",
+                "name": "OrderBook",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "quotes",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "ceiling",
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "name": "screen",
+                    "outputs": [
+                      {
+                        "type": "core::array::Array::<core::integer::u32>"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "accepted",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orderbook::IOrderBook",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orderbook::orderbook::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 735,
+            "compiled_hash": "0x3a4bb7a97a9bfb6bf0d67320420aba6342758555d01a0ee2906d61d3e88b006",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x1104161c45a3245104f4140c83d1fe11fd80f76a0a34cf58df6d5011f4b2870"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x38bbd65b50e82ae3818297cfe1391f3cb9a915ed01593b962abae7845563a49"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 479,
+            "unsupported": null
+          },
+          "vm": {
+            "orderbook::tests::all": {
+              "builtin.range_check_builtin": 1461,
+              "gas": 1705000,
+              "holes": 6,
+              "steps": 14360,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::batch": {
+              "builtin.range_check_builtin": 964,
+              "gas": 1209420,
+              "holes": 77,
+              "steps": 9745,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::eight": {
+              "builtin.range_check_builtin": 106,
+              "gas": 292900,
+              "holes": 11,
+              "steps": 1187,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 202600,
+              "holes": 6,
+              "steps": 344,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::large": {
+              "builtin.range_check_builtin": 2517,
+              "gas": 2868840,
+              "holes": 198,
+              "steps": 25240,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::none": {
+              "builtin.range_check_builtin": 789,
+              "gas": 1034920,
+              "holes": 102,
+              "steps": 8120,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::skip_one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 211270,
+              "holes": 7,
+              "steps": 425,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::small": {
+              "builtin.range_check_builtin": 333,
+              "gas": 535880,
+              "holes": 30,
+              "steps": 3456,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::take_one": {
+              "builtin.range_check_builtin": 36,
+              "gas": 218250,
+              "holes": 6,
+              "steps": 490,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::three": {
+              "builtin.range_check_builtin": 52,
+              "gas": 235590,
+              "holes": 8,
+              "steps": 652,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::two": {
+              "builtin.range_check_builtin": 44,
+              "gas": 226920,
+              "holes": 7,
+              "steps": 571,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orderbook::IOrderBook",
+                "name": "OrderBook",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "quotes",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "ceiling",
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "name": "screen",
+                    "outputs": [
+                      {
+                        "type": "core::array::Array::<core::integer::u32>"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "accepted",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orderbook::IOrderBook",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orderbook::orderbook::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 756,
+            "compiled_hash": "0x57da06fd4eab5c7b389028d6e7dd6f32c514344cc4db79d184253221d0d38ce",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x1104161c45a3245104f4140c83d1fe11fd80f76a0a34cf58df6d5011f4b2870"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x38bbd65b50e82ae3818297cfe1391f3cb9a915ed01593b962abae7845563a49"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 482,
+            "unsupported": null
+          },
+          "vm": {
+            "orderbook::tests::all": {
+              "builtin.range_check_builtin": 1461,
+              "gas": 1676200,
+              "holes": 6,
+              "steps": 14072,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::batch": {
+              "builtin.range_check_builtin": 964,
+              "gas": 1165710,
+              "holes": 6,
+              "steps": 9315,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::eight": {
+              "builtin.range_check_builtin": 106,
+              "gas": 289450,
+              "holes": 6,
+              "steps": 1153,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 202600,
+              "holes": 6,
+              "steps": 344,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::large": {
+              "builtin.range_check_builtin": 2517,
+              "gas": 2751720,
+              "holes": 6,
+              "steps": 24088,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::none": {
+              "builtin.range_check_builtin": 789,
+              "gas": 985960,
+              "holes": 6,
+              "steps": 7640,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::skip_one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 210760,
+              "holes": 6,
+              "steps": 420,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::small": {
+              "builtin.range_check_builtin": 333,
+              "gas": 521240,
+              "holes": 6,
+              "steps": 3312,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::take_one": {
+              "builtin.range_check_builtin": 36,
+              "gas": 217950,
+              "holes": 6,
+              "steps": 487,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::three": {
+              "builtin.range_check_builtin": 52,
+              "gas": 234270,
+              "holes": 6,
+              "steps": 639,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::two": {
+              "builtin.range_check_builtin": 44,
+              "gas": 226110,
+              "holes": 6,
+              "steps": 563,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orderbook::IOrderBook",
+                "name": "OrderBook",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "quotes",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "ceiling",
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "name": "screen",
+                    "outputs": [
+                      {
+                        "type": "core::array::Array::<core::integer::u32>"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "accepted",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orderbook::IOrderBook",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orderbook::orderbook::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 756,
+            "compiled_hash": "0x57da06fd4eab5c7b389028d6e7dd6f32c514344cc4db79d184253221d0d38ce",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x1104161c45a3245104f4140c83d1fe11fd80f76a0a34cf58df6d5011f4b2870"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x38bbd65b50e82ae3818297cfe1391f3cb9a915ed01593b962abae7845563a49"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 482,
+            "unsupported": null
+          },
+          "vm": {
+            "orderbook::tests::all": {
+              "builtin.range_check_builtin": 1461,
+              "gas": 1676200,
+              "holes": 6,
+              "steps": 14072,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::batch": {
+              "builtin.range_check_builtin": 964,
+              "gas": 1165710,
+              "holes": 6,
+              "steps": 9315,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::eight": {
+              "builtin.range_check_builtin": 106,
+              "gas": 289450,
+              "holes": 6,
+              "steps": 1153,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 202600,
+              "holes": 6,
+              "steps": 344,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::large": {
+              "builtin.range_check_builtin": 2517,
+              "gas": 2751720,
+              "holes": 6,
+              "steps": 24088,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::none": {
+              "builtin.range_check_builtin": 789,
+              "gas": 985960,
+              "holes": 6,
+              "steps": 7640,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::skip_one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 210760,
+              "holes": 6,
+              "steps": 420,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::small": {
+              "builtin.range_check_builtin": 333,
+              "gas": 521240,
+              "holes": 6,
+              "steps": 3312,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::take_one": {
+              "builtin.range_check_builtin": 36,
+              "gas": 217950,
+              "holes": 6,
+              "steps": 487,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::three": {
+              "builtin.range_check_builtin": 52,
+              "gas": 234270,
+              "holes": 6,
+              "steps": 639,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::two": {
+              "builtin.range_check_builtin": 44,
+              "gas": 226110,
+              "holes": 6,
+              "steps": 563,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orderbook::IOrderBook",
+                "name": "OrderBook",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "quotes",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "ceiling",
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "name": "screen",
+                    "outputs": [
+                      {
+                        "type": "core::array::Array::<core::integer::u32>"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "accepted",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orderbook::IOrderBook",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orderbook::orderbook::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 735,
+            "compiled_hash": "0x3a4bb7a97a9bfb6bf0d67320420aba6342758555d01a0ee2906d61d3e88b006",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x1104161c45a3245104f4140c83d1fe11fd80f76a0a34cf58df6d5011f4b2870"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x38bbd65b50e82ae3818297cfe1391f3cb9a915ed01593b962abae7845563a49"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 479,
+            "unsupported": null
+          },
+          "vm": {
+            "orderbook::tests::all": {
+              "builtin.range_check_builtin": 1461,
+              "gas": 1705000,
+              "holes": 6,
+              "steps": 14360,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::batch": {
+              "builtin.range_check_builtin": 964,
+              "gas": 1209420,
+              "holes": 77,
+              "steps": 9745,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::eight": {
+              "builtin.range_check_builtin": 106,
+              "gas": 292900,
+              "holes": 11,
+              "steps": 1187,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 202600,
+              "holes": 6,
+              "steps": 344,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::large": {
+              "builtin.range_check_builtin": 2517,
+              "gas": 2868840,
+              "holes": 198,
+              "steps": 25240,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::none": {
+              "builtin.range_check_builtin": 789,
+              "gas": 1034920,
+              "holes": 102,
+              "steps": 8120,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::skip_one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 211270,
+              "holes": 7,
+              "steps": 425,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::small": {
+              "builtin.range_check_builtin": 333,
+              "gas": 535880,
+              "holes": 30,
+              "steps": 3456,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::take_one": {
+              "builtin.range_check_builtin": 36,
+              "gas": 218250,
+              "holes": 6,
+              "steps": 490,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::three": {
+              "builtin.range_check_builtin": 52,
+              "gas": 235590,
+              "holes": 8,
+              "steps": 652,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "orderbook::tests::two": {
+              "builtin.range_check_builtin": 44,
+              "gas": 226920,
+              "holes": 7,
+              "steps": 571,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "B"
+    }
+  ]
+}
