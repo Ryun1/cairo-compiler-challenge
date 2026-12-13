@@ -1,0 +1,693 @@
+{
+  "core": {
+    "singles": [
+      [
+        "core::test::array_test::test_array",
+        "gas",
+        2400,
+        300
+      ],
+      [
+        "core::test::array_test::test_array",
+        "holes",
+        9,
+        1
+      ],
+      [
+        "core::test::array_test::test_array",
+        "steps",
+        16,
+        4
+      ],
+      [
+        "core::test::array_test::test_span",
+        "gas",
+        3100,
+        300
+      ],
+      [
+        "core::test::array_test::test_span",
+        "holes",
+        9,
+        1
+      ],
+      [
+        "core::test::array_test::test_span",
+        "steps",
+        22,
+        4
+      ],
+      [
+        "core::test::byte_array_test::test_span_to_bytearray",
+        "gas",
+        34100,
+        33400
+      ],
+      [
+        "core::test::byte_array_test::test_span_to_bytearray",
+        "steps",
+        333,
+        326
+      ],
+      [
+        "core::test::language_features::early_return_test::test_loop_for_while",
+        "gas",
+        3800,
+        1200
+      ],
+      [
+        "core::test::language_features::early_return_test::test_loop_for_while",
+        "steps",
+        39,
+        13
+      ],
+      [
+        "core::test::language_features::early_return_test::test_while_for",
+        "gas",
+        2600,
+        900
+      ],
+      [
+        "core::test::language_features::early_return_test::test_while_for",
+        "steps",
+        27,
+        10
+      ],
+      [
+        "core::test::language_features::macro_test::repetition_macro_expansion::test_repetition_macro_expansion",
+        "gas",
+        13450,
+        12350
+      ],
+      [
+        "core::test::language_features::macro_test::repetition_macro_expansion::test_repetition_macro_expansion",
+        "steps",
+        132,
+        121
+      ],
+      [
+        "core::test::plugins_test::test_long_enum5_deserialize",
+        "gas",
+        2200,
+        1300
+      ],
+      [
+        "core::test::plugins_test::test_long_enum5_deserialize",
+        "steps",
+        23,
+        14
+      ]
+    ]
+  },
+  "hypotheses": "Pilot snapshots in one worktree. Intermediate programs and hashes identify observations only, unpinned and excluded from final paired results.",
+  "sierra": {
+    "cross": {
+      "payment": {
+        "array_append": 0,
+        "class_hash_try_from_felt252": 0,
+        "function_call": 0
+      },
+      "source": "e75f259c7b4c115cdedcfd09e86574dfb97b33ab6a69e1a35fc3eabb580d4b7e"
+    },
+    "final": {
+      "payment": {
+        "array_append": 0,
+        "class_hash_try_from_felt252": 0,
+        "function_call": 0
+      },
+      "source": "e75f259c7b4c115cdedcfd09e86574dfb97b33ab6a69e1a35fc3eabb580d4b7e"
+    },
+    "reader": {
+      "payment": {
+        "array_append": 0,
+        "class_hash_try_from_felt252": 1,
+        "function_call": 0
+      },
+      "source": "c062e28a4bc86a4684a7efafdbc0223689119003a2d2269e84774add1b86832b"
+    },
+    "singles": {
+      "payment": {
+        "array_append": 5,
+        "class_hash_try_from_felt252": 0,
+        "function_call": 1
+      },
+      "source": "fe106d9e28533d9fc94980d35e5384dbf72d934a5a7d5eb24892a95d008d5fec"
+    },
+    "trial": {
+      "payment": {
+        "array_append": 5,
+        "class_hash_try_from_felt252": 0,
+        "function_call": 1
+      },
+      "source": "670f599ab8afea41743dda29161bc4d4035925547a663fa1c684f4ac995a968c"
+    },
+    "typed": {
+      "payment": {
+        "array_append": 5,
+        "class_hash_try_from_felt252": 0,
+        "function_call": 1
+      },
+      "source": "fe106d9e28533d9fc94980d35e5384dbf72d934a5a7d5eb24892a95d008d5fec"
+    }
+  },
+  "sources": {
+    "codec.cairo": "327b02a594f662f6b8e7634f8973027a53b6b2eca8fd59dab904830dd06f404c",
+    "preview.cairo": "7a38f16e877dd3922b4a6cea09686535bf30475983f56dc8766ed5e60424bf0c",
+    "relay.cairo": "06432f5bb3690f4cca8bbfb6e3670d682b498ffcd02f84258eaa3ea7dd3409a6",
+    "trial.cairo": "f6743d24e01f12e57ccd945ff454319f49a2bfaf5f3af2905151dd2f317ea0a3"
+  },
+  "vm": {
+    "codec": {
+      "castpaths": {
+        "codec::codec::batch": {
+          "builtin.range_check_builtin": 1444,
+          "gas": 1953010,
+          "holes": 482,
+          "steps": 17877
+        },
+        "codec::codec::compact_256": {
+          "builtin.range_check_builtin": 2052,
+          "gas": 2707370,
+          "holes": 1026,
+          "steps": 24179
+        },
+        "codec::codec::compact_96": {
+          "builtin.range_check_builtin": 772,
+          "gas": 1022570,
+          "holes": 386,
+          "steps": 9139
+        },
+        "codec::codec::empty": {
+          "builtin.range_check_builtin": 4,
+          "gas": 11890,
+          "holes": 2,
+          "steps": 117
+        },
+        "codec::codec::extrema": {
+          "builtin.range_check_builtin": 14,
+          "gas": 17220,
+          "holes": 10,
+          "steps": 151
+        },
+        "codec::codec::large": {
+          "builtin.range_check_builtin": 3844,
+          "gas": 5188210,
+          "holes": 1282,
+          "steps": 47477
+        },
+        "codec::codec::single": {
+          "builtin.range_check_builtin": 19,
+          "gas": 32110,
+          "holes": 7,
+          "steps": 302
+        }
+      },
+      "cross": {
+        "codec::codec::batch": {
+          "builtin.range_check_builtin": 292,
+          "gas": 1040050,
+          "holes": 2,
+          "steps": 10197
+        },
+        "codec::codec::compact_256": {
+          "builtin.range_check_builtin": 1540,
+          "gas": 2039210,
+          "holes": 2,
+          "steps": 19315
+        },
+        "codec::codec::compact_96": {
+          "builtin.range_check_builtin": 580,
+          "gas": 772010,
+          "holes": 2,
+          "steps": 7315
+        },
+        "codec::codec::empty": {
+          "builtin.range_check_builtin": 4,
+          "gas": 11890,
+          "holes": 2,
+          "steps": 117
+        },
+        "codec::codec::extrema": {
+          "gas": 5100,
+          "holes": 1,
+          "steps": 52
+        },
+        "codec::codec::large": {
+          "builtin.range_check_builtin": 772,
+          "gas": 2753650,
+          "holes": 2,
+          "steps": 26997
+        },
+        "codec::codec::single": {
+          "builtin.range_check_builtin": 7,
+          "gas": 22600,
+          "holes": 2,
+          "steps": 222
+        }
+      },
+      "final": {
+        "codec::codec::batch": {
+          "builtin.range_check_builtin": 292,
+          "gas": 1040050,
+          "holes": 2,
+          "steps": 10197
+        },
+        "codec::codec::compact_256": {
+          "builtin.range_check_builtin": 1540,
+          "gas": 2039210,
+          "holes": 2,
+          "steps": 19315
+        },
+        "codec::codec::compact_96": {
+          "builtin.range_check_builtin": 580,
+          "gas": 772010,
+          "holes": 2,
+          "steps": 7315
+        },
+        "codec::codec::empty": {
+          "builtin.range_check_builtin": 4,
+          "gas": 11890,
+          "holes": 2,
+          "steps": 117
+        },
+        "codec::codec::extrema": {
+          "gas": 5100,
+          "holes": 1,
+          "steps": 52
+        },
+        "codec::codec::large": {
+          "builtin.range_check_builtin": 772,
+          "gas": 2753650,
+          "holes": 2,
+          "steps": 26997
+        },
+        "codec::codec::single": {
+          "builtin.range_check_builtin": 7,
+          "gas": 22600,
+          "holes": 2,
+          "steps": 222
+        }
+      },
+      "reader": {
+        "codec::codec::batch": {
+          "builtin.range_check_builtin": 772,
+          "gas": 1272370,
+          "holes": 386,
+          "steps": 11637
+        },
+        "codec::codec::compact_256": {
+          "builtin.range_check_builtin": 1540,
+          "gas": 2039210,
+          "holes": 2,
+          "steps": 19315
+        },
+        "codec::codec::compact_96": {
+          "builtin.range_check_builtin": 580,
+          "gas": 772010,
+          "holes": 2,
+          "steps": 7315
+        },
+        "codec::codec::empty": {
+          "builtin.range_check_builtin": 4,
+          "gas": 11890,
+          "holes": 2,
+          "steps": 117
+        },
+        "codec::codec::extrema": {
+          "builtin.range_check_builtin": 5,
+          "gas": 7520,
+          "holes": 5,
+          "steps": 67
+        },
+        "codec::codec::large": {
+          "builtin.range_check_builtin": 2052,
+          "gas": 3373170,
+          "holes": 1026,
+          "steps": 30837
+        },
+        "codec::codec::single": {
+          "builtin.range_check_builtin": 12,
+          "gas": 25020,
+          "holes": 6,
+          "steps": 237
+        }
+      },
+      "singles": {
+        "codec::codec::batch": {
+          "builtin.range_check_builtin": 1444,
+          "gas": 1953010,
+          "holes": 482,
+          "steps": 17877
+        },
+        "codec::codec::compact_256": {
+          "builtin.range_check_builtin": 1540,
+          "gas": 2039210,
+          "holes": 2,
+          "steps": 19315
+        },
+        "codec::codec::compact_96": {
+          "builtin.range_check_builtin": 580,
+          "gas": 772010,
+          "holes": 2,
+          "steps": 7315
+        },
+        "codec::codec::empty": {
+          "builtin.range_check_builtin": 4,
+          "gas": 11890,
+          "holes": 2,
+          "steps": 117
+        },
+        "codec::codec::extrema": {
+          "builtin.range_check_builtin": 12,
+          "gas": 14610,
+          "holes": 6,
+          "steps": 132
+        },
+        "codec::codec::large": {
+          "builtin.range_check_builtin": 3844,
+          "gas": 5188210,
+          "holes": 1282,
+          "steps": 47477
+        },
+        "codec::codec::single": {
+          "builtin.range_check_builtin": 19,
+          "gas": 32110,
+          "holes": 7,
+          "steps": 302
+        }
+      }
+    },
+    "preview": {
+      "arrayproof": {
+        "preview::tests::batch": {
+          "builtin.range_check_builtin": 2253,
+          "gas": 3032690,
+          "holes": 391,
+          "steps": 27230,
+          "syscall.LibraryCall": 2
+        },
+        "preview::tests::denied": {
+          "builtin.range_check_builtin": 17,
+          "gas": 88390,
+          "holes": 2,
+          "steps": 264,
+          "syscall.LibraryCall": 1
+        },
+        "preview::tests::empty": {
+          "builtin.range_check_builtin": 14,
+          "gas": 89810,
+          "holes": 5,
+          "steps": 280,
+          "syscall.LibraryCall": 1
+        },
+        "preview::tests::external": {
+          "builtin.range_check_builtin": 84,
+          "gas": 357950,
+          "holes": 39,
+          "steps": 1021,
+          "syscall.LibraryCall": 4
+        },
+        "preview::tests::large": {
+          "builtin.range_check_builtin": 5933,
+          "gas": 7754290,
+          "holes": 1031,
+          "steps": 71390,
+          "syscall.LibraryCall": 2
+        },
+        "preview::tests::one": {
+          "builtin.range_check_builtin": 68,
+          "gas": 229240,
+          "holes": 14,
+          "steps": 1010,
+          "syscall.LibraryCall": 2
+        }
+      },
+      "castpaths": {
+        "preview::tests::batch": {
+          "builtin.range_check_builtin": 2733,
+          "gas": 3559730,
+          "holes": 871,
+          "steps": 31166,
+          "syscall.LibraryCall": 2
+        },
+        "preview::tests::denied": {
+          "builtin.range_check_builtin": 22,
+          "gas": 94380,
+          "holes": 7,
+          "steps": 310,
+          "syscall.LibraryCall": 1
+        },
+        "preview::tests::empty": {
+          "builtin.range_check_builtin": 14,
+          "gas": 89810,
+          "holes": 5,
+          "steps": 280,
+          "syscall.LibraryCall": 1
+        },
+        "preview::tests::external": {
+          "builtin.range_check_builtin": 84,
+          "gas": 357950,
+          "holes": 39,
+          "steps": 1021,
+          "syscall.LibraryCall": 4
+        },
+        "preview::tests::large": {
+          "builtin.range_check_builtin": 7213,
+          "gas": 9159730,
+          "holes": 2311,
+          "steps": 81886,
+          "syscall.LibraryCall": 2
+        },
+        "preview::tests::one": {
+          "builtin.range_check_builtin": 73,
+          "gas": 234730,
+          "holes": 19,
+          "steps": 1051,
+          "syscall.LibraryCall": 2
+        }
+      }
+    },
+    "relay": {
+      "before": {
+        "relay::relay::batch": {
+          "builtin.range_check_builtin": 685,
+          "gas": 1077240,
+          "holes": 487,
+          "steps": 9284
+        },
+        "relay::relay::blocked": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12360,
+          "holes": 6,
+          "steps": 110
+        },
+        "relay::relay::empty": {
+          "builtin.range_check_builtin": 3,
+          "gas": 9020,
+          "holes": 2,
+          "steps": 89
+        },
+        "relay::relay::hostile": {
+          "builtin.range_check_builtin": 18,
+          "gas": 32860,
+          "holes": 39,
+          "steps": 247
+        },
+        "relay::relay::large": {
+          "builtin.range_check_builtin": 1805,
+          "gas": 2826040,
+          "holes": 1287,
+          "steps": 24324
+        },
+        "relay::relay::one": {
+          "builtin.range_check_builtin": 20,
+          "gas": 38890,
+          "holes": 12,
+          "steps": 354
+        },
+        "relay::relay::too_large": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12460,
+          "holes": 6,
+          "steps": 111
+        }
+      },
+      "cross": {
+        "relay::relay::batch": {
+          "builtin.range_check_builtin": 205,
+          "gas": 550200,
+          "holes": 7,
+          "steps": 5348
+        },
+        "relay::relay::blocked": {
+          "builtin.range_check_builtin": 1,
+          "gas": 6370,
+          "holes": 1,
+          "steps": 64
+        },
+        "relay::relay::empty": {
+          "builtin.range_check_builtin": 3,
+          "gas": 9020,
+          "holes": 2,
+          "steps": 89
+        },
+        "relay::relay::hostile": {
+          "builtin.range_check_builtin": 18,
+          "gas": 32860,
+          "holes": 39,
+          "steps": 247
+        },
+        "relay::relay::large": {
+          "builtin.range_check_builtin": 525,
+          "gas": 1420600,
+          "holes": 7,
+          "steps": 13828
+        },
+        "relay::relay::one": {
+          "builtin.range_check_builtin": 15,
+          "gas": 33400,
+          "holes": 7,
+          "steps": 313
+        },
+        "relay::relay::too_large": {
+          "builtin.range_check_builtin": 1,
+          "gas": 6370,
+          "holes": 1,
+          "steps": 64
+        }
+      },
+      "final": {
+        "relay::relay::batch": {
+          "builtin.range_check_builtin": 205,
+          "gas": 550200,
+          "holes": 7,
+          "steps": 5348
+        },
+        "relay::relay::blocked": {
+          "builtin.range_check_builtin": 1,
+          "gas": 6370,
+          "holes": 1,
+          "steps": 64
+        },
+        "relay::relay::empty": {
+          "builtin.range_check_builtin": 3,
+          "gas": 9020,
+          "holes": 2,
+          "steps": 89
+        },
+        "relay::relay::hostile": {
+          "builtin.range_check_builtin": 18,
+          "gas": 32860,
+          "holes": 39,
+          "steps": 247
+        },
+        "relay::relay::large": {
+          "builtin.range_check_builtin": 525,
+          "gas": 1420600,
+          "holes": 7,
+          "steps": 13828
+        },
+        "relay::relay::one": {
+          "builtin.range_check_builtin": 15,
+          "gas": 33400,
+          "holes": 7,
+          "steps": 313
+        },
+        "relay::relay::too_large": {
+          "builtin.range_check_builtin": 1,
+          "gas": 6370,
+          "holes": 1,
+          "steps": 64
+        }
+      },
+      "probe": {
+        "relay::relay::batch": {
+          "builtin.range_check_builtin": 685,
+          "gas": 1077240,
+          "holes": 487,
+          "steps": 9284
+        },
+        "relay::relay::blocked": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12360,
+          "holes": 6,
+          "steps": 110
+        },
+        "relay::relay::empty": {
+          "builtin.range_check_builtin": 3,
+          "gas": 9020,
+          "holes": 2,
+          "steps": 89
+        },
+        "relay::relay::hostile": {
+          "builtin.range_check_builtin": 18,
+          "gas": 32860,
+          "holes": 39,
+          "steps": 247
+        },
+        "relay::relay::large": {
+          "builtin.range_check_builtin": 1805,
+          "gas": 2826040,
+          "holes": 1287,
+          "steps": 24324
+        },
+        "relay::relay::one": {
+          "builtin.range_check_builtin": 20,
+          "gas": 38890,
+          "holes": 12,
+          "steps": 354
+        },
+        "relay::relay::too_large": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12460,
+          "holes": 6,
+          "steps": 111
+        }
+      },
+      "reader": {
+        "relay::relay::batch": {
+          "builtin.range_check_builtin": 205,
+          "gas": 550200,
+          "holes": 7,
+          "steps": 5348
+        },
+        "relay::relay::blocked": {
+          "builtin.range_check_builtin": 1,
+          "gas": 6470,
+          "holes": 1,
+          "steps": 65
+        },
+        "relay::relay::empty": {
+          "builtin.range_check_builtin": 3,
+          "gas": 9020,
+          "holes": 2,
+          "steps": 89
+        },
+        "relay::relay::hostile": {
+          "builtin.range_check_builtin": 18,
+          "gas": 32860,
+          "holes": 39,
+          "steps": 247
+        },
+        "relay::relay::large": {
+          "builtin.range_check_builtin": 525,
+          "gas": 1420600,
+          "holes": 7,
+          "steps": 13828
+        },
+        "relay::relay::one": {
+          "builtin.range_check_builtin": 15,
+          "gas": 33400,
+          "holes": 7,
+          "steps": 313
+        },
+        "relay::relay::too_large": {
+          "builtin.range_check_builtin": 1,
+          "gas": 6470,
+          "holes": 1,
+          "steps": 65
+        }
+      }
+    }
+  }
+}
