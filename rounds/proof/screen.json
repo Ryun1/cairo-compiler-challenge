@@ -1,0 +1,829 @@
+{
+  "changed_artifacts": [
+    "division.sierra",
+    "division.casm",
+    "template",
+    "hash.sierra",
+    "consumer.sierra"
+  ],
+  "judge": {
+    "assurance/Division.lean": "82127e6b57b17091b760bca0b883f2add857a2d51693bfdbe7b579c7ed8bfa13",
+    "assurance/gap.casm": "cdf9414a2788119a03a2acc1d12f307ac95333e8cca0256f8f85c93ad76d649a",
+    "assurance/scarb-lock.patch": "2c47958ffaed5b2b285cb19175393febdb86fe796238ed5c3ca93a24e158ff2a",
+    "assurance/shifted.casm": "e36960e4c8275561c17b53fc900141b077deb02450662e432bec89ef9cefed76",
+    "challenge.json": "76159c7f8f9f2577494b3911db4872ec4b83ff1909105efb2ad470201269b899",
+    "challenge.py": "3723fc02d5ca06d5b7e3f7b5ff01f9e3b6c1ca6622df845338b08bf3b9defbba",
+    "downstream.py": "54fbcd2b55a923497894fa9c3117acec315856fb0606b729932909a3a834dba2",
+    "judge.py": "b19731ccb3a70291fa00b53f417acb2c1597801cddaadf28afd26fabcc067405",
+    "workloads/consumer/Scarb.toml": "555d0230f0af2c872393f33f11f0310df7f829f45826f045b35c0e1d4bd2699a",
+    "workloads/consumer/src/lib.cairo": "ae13592ef9776155f5e5acfd12375fae6add25b61d2ceaf90add26ffa22788de",
+    "workloads/division.cairo": "1626ce6763aa6d9942e9df9d9f6889694d79c050e8e3e3723965aaeaf42958a5",
+    "workloads/hash.cairo": "ab9144e4518d6b336de7ca00a64a12d93c10fcefc2664436daf8d020c63e4c27"
+  },
+  "lean": "'Division.exact_division' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "metrics": {
+    "analysis.cpu_ms": {
+      "base": 1973.5994999999998,
+      "candidate": 2085.5805,
+      "delta": 0.05673947525827816,
+      "floor": 0.07301734723787666,
+      "signal": "inconclusive"
+    },
+    "analysis.rss_bytes": {
+      "base": 724279296.0,
+      "candidate": 748437504.0,
+      "delta": 0.03335482338570128,
+      "floor": 0.03,
+      "signal": "inconclusive"
+    },
+    "analysis.wall_ms": {
+      "base": 2168.9715619999997,
+      "candidate": 2290.876813,
+      "delta": 0.056204172122751084,
+      "floor": 0.10041558212002046,
+      "signal": "inconclusive"
+    },
+    "compile.consumer.cpu_ms": {
+      "base": 499.51699999999994,
+      "candidate": 500.8979999999999,
+      "delta": 0.0027646706718689185,
+      "floor": 0.0393179811698099,
+      "signal": "inconclusive"
+    },
+    "compile.consumer.rss_bytes": {
+      "base": 270565376.0,
+      "candidate": 271417344.0,
+      "delta": 0.003148843405595292,
+      "floor": 0.03,
+      "signal": "inconclusive"
+    },
+    "compile.consumer.wall_ms": {
+      "base": 569.999688,
+      "candidate": 526.421125,
+      "delta": -0.07645366114656549,
+      "floor": 0.25225138017970283,
+      "signal": "inconclusive"
+    },
+    "compile.division.cpu_ms": {
+      "base": 507.173,
+      "candidate": 454.26300000000003,
+      "delta": -0.10432337683591197,
+      "floor": 0.0792786682256352,
+      "signal": "inconclusive"
+    },
+    "compile.division.rss_bytes": {
+      "base": 266780672.0,
+      "candidate": 267051008.0,
+      "delta": 0.0010133267825338521,
+      "floor": 0.03,
+      "signal": "inconclusive"
+    },
+    "compile.division.wall_ms": {
+      "base": 666.3541875000001,
+      "candidate": 579.4217295000001,
+      "delta": -0.13045983597124167,
+      "floor": 0.3602819333974696,
+      "signal": "inconclusive"
+    },
+    "compile.hash.cpu_ms": {
+      "base": 559.677,
+      "candidate": 462.822,
+      "delta": -0.1730551728943659,
+      "floor": 0.05633249177650684,
+      "signal": "improvement"
+    },
+    "compile.hash.rss_bytes": {
+      "base": 269541376.0,
+      "candidate": 269549568.0,
+      "delta": 3.0392365437892366e-05,
+      "floor": 0.03,
+      "signal": "inconclusive"
+    },
+    "compile.hash.wall_ms": {
+      "base": 647.3681664999999,
+      "candidate": 468.2648125,
+      "delta": -0.2766638263483411,
+      "floor": 0.27269953657815527,
+      "signal": "inconclusive"
+    },
+    "consumer.casm.text_bytes": {
+      "base": 9038.0,
+      "candidate": 9038.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "consumer.sierra.text_bytes": {
+      "base": 13963.0,
+      "candidate": 13963.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "division.casm.text_bytes": {
+      "base": 446.0,
+      "candidate": 403.0,
+      "delta": -0.0964125560538116,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "division.sierra.text_bytes": {
+      "base": 1638.0,
+      "candidate": 1573.0,
+      "delta": -0.03968253968253965,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "edit.contract trivia edit.file_content": {
+      "base": 2998.0,
+      "candidate": 1.0,
+      "delta": -0.9996664442961974,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "edit.contract trivia edit.queries": {
+      "base": 3234.0,
+      "candidate": 237.0,
+      "delta": -0.9267161410018553,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "edit.plain trivia edit.file_content": {
+      "base": 2998.0,
+      "candidate": 1.0,
+      "delta": -0.9996664442961974,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "edit.plain trivia edit.queries": {
+      "base": 3214.0,
+      "candidate": 217.0,
+      "delta": -0.932482887367766,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "edit.structural edit (end).file_content": {
+      "base": 330.0,
+      "candidate": 1.0,
+      "delta": -0.996969696969697,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "edit.structural edit (end).queries": {
+      "base": 1910.0,
+      "candidate": 1581.0,
+      "delta": -0.17225130890052354,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "edit.structural edit (top).file_content": {
+      "base": 330.0,
+      "candidate": 1.0,
+      "delta": -0.996969696969697,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "edit.structural edit (top).queries": {
+      "base": 2713.0,
+      "candidate": 2384.0,
+      "delta": -0.12126796903796533,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "hash.casm.text_bytes": {
+      "base": 4266.0,
+      "candidate": 4266.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "hash.sierra.text_bytes": {
+      "base": 9132.0,
+      "candidate": 9132.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "lower.consumer.cpu_ms": {
+      "base": 3.3609999999999998,
+      "candidate": 3.3794999999999993,
+      "delta": 0.005504314192204651,
+      "floor": 0.03,
+      "signal": "inconclusive"
+    },
+    "lower.consumer.rss_bytes": {
+      "base": 5505024.0,
+      "candidate": 5554176.0,
+      "delta": 0.008928571428571397,
+      "floor": 0.03,
+      "signal": "inconclusive"
+    },
+    "lower.consumer.wall_ms": {
+      "base": 5.8015004999999995,
+      "candidate": 4.9057915,
+      "delta": -0.15439264376517747,
+      "floor": 0.3244276200613962,
+      "signal": "inconclusive"
+    },
+    "lower.division.cpu_ms": {
+      "base": 3.3259999999999996,
+      "candidate": 3.2664999999999997,
+      "delta": -0.01788935658448587,
+      "floor": 0.4034876728803368,
+      "signal": "inconclusive"
+    },
+    "lower.division.rss_bytes": {
+      "base": 5111808.0,
+      "candidate": 5210112.0,
+      "delta": 0.019230769230769162,
+      "floor": 0.03,
+      "signal": "inconclusive"
+    },
+    "lower.division.wall_ms": {
+      "base": 135.473875,
+      "candidate": 79.714604,
+      "delta": -0.41158689083042765,
+      "floor": 1.924843443062362,
+      "signal": "inconclusive"
+    },
+    "lower.hash.cpu_ms": {
+      "base": 2.9955,
+      "candidate": 3.0075000000000003,
+      "delta": 0.0040060090135203286,
+      "floor": 0.04707060590886345,
+      "signal": "inconclusive"
+    },
+    "lower.hash.rss_bytes": {
+      "base": 5390336.0,
+      "candidate": 5423104.0,
+      "delta": 0.006079027355623046,
+      "floor": 0.03,
+      "signal": "inconclusive"
+    },
+    "lower.hash.wall_ms": {
+      "base": 5.5223335,
+      "candidate": 4.5515,
+      "delta": -0.17580131659922393,
+      "floor": 0.270779191441444,
+      "signal": "inconclusive"
+    },
+    "test.consumer.cpu_ms": {
+      "base": 247.4445,
+      "candidate": 218.7945,
+      "delta": -0.11578353933912455,
+      "floor": 0.07383069738870739,
+      "signal": "improvement"
+    },
+    "test.consumer.rss_bytes": {
+      "base": 124723200.0,
+      "candidate": 123060224.0,
+      "delta": -0.013333333333333308,
+      "floor": 0.03,
+      "signal": "inconclusive"
+    },
+    "test.consumer.wall_ms": {
+      "base": 254.767813,
+      "candidate": 221.31929150000002,
+      "delta": -0.13129021718296874,
+      "floor": 0.08504721120324558,
+      "signal": "improvement"
+    },
+    "test.division.cpu_ms": {
+      "base": 253.95099999999996,
+      "candidate": 216.02749999999997,
+      "delta": -0.14933392662363998,
+      "floor": 0.12990695055345328,
+      "signal": "inconclusive"
+    },
+    "test.division.rss_bytes": {
+      "base": 124788736.0,
+      "candidate": 124551168.0,
+      "delta": -0.0019037615702750532,
+      "floor": 0.03,
+      "signal": "inconclusive"
+    },
+    "test.division.wall_ms": {
+      "base": 436.66775,
+      "candidate": 347.91614549999997,
+      "delta": -0.2032474449967968,
+      "floor": 0.8957382357639189,
+      "signal": "inconclusive"
+    },
+    "test.hash.cpu_ms": {
+      "base": 235.10499999999996,
+      "candidate": 210.357,
+      "delta": -0.1052636056230194,
+      "floor": 0.07261436379490005,
+      "signal": "improvement"
+    },
+    "test.hash.rss_bytes": {
+      "base": 123240448.0,
+      "candidate": 120193024.0,
+      "delta": -0.024727466099441653,
+      "floor": 0.03,
+      "signal": "inconclusive"
+    },
+    "test.hash.wall_ms": {
+      "base": 263.140229,
+      "candidate": 215.26375000000002,
+      "delta": -0.18194283398605682,
+      "floor": 0.03,
+      "signal": "improvement"
+    },
+    "vm.blake_chain.gas": {
+      "base": 528366.0,
+      "candidate": 528366.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.blake_chain.holes": {
+      "base": 23.0,
+      "candidate": 23.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.blake_chain.range_check_builtin": {
+      "base": 66.0,
+      "candidate": 66.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.blake_chain.steps": {
+      "base": 3167.0,
+      "candidate": 3167.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.boundaries.gas": {
+      "base": 9340.0,
+      "candidate": 8540.0,
+      "delta": -0.08565310492505351,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "vm.boundaries.holes": {
+      "base": 1.0,
+      "candidate": 1.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.boundaries.range_check_builtin": {
+      "base": 12.0,
+      "candidate": 12.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.boundaries.steps": {
+      "base": 86.0,
+      "candidate": 78.0,
+      "delta": -0.09302325581395354,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "vm.residue_chain.gas": {
+      "base": 1031420.0,
+      "candidate": 980220.0,
+      "delta": -0.049640301719958924,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "vm.residue_chain.holes": {
+      "base": 1.0,
+      "candidate": 1.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.residue_chain.range_check_builtin": {
+      "base": 1536.0,
+      "candidate": 1536.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.residue_chain.steps": {
+      "base": 9240.0,
+      "candidate": 8728.0,
+      "delta": -0.05541125541125547,
+      "floor": 0,
+      "signal": "improvement"
+    },
+    "vm.transfer_batch.gas": {
+      "base": 705170.0,
+      "candidate": 705170.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.transfer_batch.holes": {
+      "base": 483.0,
+      "candidate": 483.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.transfer_batch.range_check_builtin": {
+      "base": 517.0,
+      "candidate": 517.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.transfer_batch.steps": {
+      "base": 6009.0,
+      "candidate": 6009.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.truncated_transfer.gas": {
+      "base": 12000.0,
+      "candidate": 12000.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.truncated_transfer.holes": {
+      "base": 8.0,
+      "candidate": 8.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.truncated_transfer.range_check_builtin": {
+      "base": 3.0,
+      "candidate": 3.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    },
+    "vm.truncated_transfer.steps": {
+      "base": 74.0,
+      "candidate": 74.0,
+      "delta": 0.0,
+      "floor": 0,
+      "signal": "unchanged"
+    }
+  },
+  "review": "screening only, independent review required",
+  "revisions": {
+    "A": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "5972a12ede7ef3e197da187f10c5ff20ca47278b",
+      "executables": {
+        "cairo-compile": "22adc575ef3b7686d26761f7d6e47d430af555afefb8a5fea5156c667a7c4cef",
+        "cairo-test": "ceadacae0d74575ac0579ec9e053df7e6f4091a022e06f3ab3c1e319bef6c8df",
+        "ls_reexec": "f4df460342352fae047def7b9c91a134d2779739df3c9e76cdae6f695c8e0705",
+        "sierra-compile": "608223135cc6425aed7496cad94ecd06bbf21cd3c670398580af5beb29441ade"
+      },
+      "tree": "b1ebd1201d1760cc8225237f03c4ce56d36d592c"
+    },
+    "B": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "de542b264538ae2996a6a6c55018236f67d5374c",
+      "executables": {
+        "cairo-compile": "2792a5135782c012a92223b59a94ff1bdb6b57a75b55008bf3565d71a77ca49d",
+        "cairo-test": "23c948d787ee0db0925c461bca01a4ad6c5d20be8ead43b4b66acda4dc87ca72",
+        "ls_reexec": "2aeee25c2a6ce791879d1bb577a84fb430834e54c8cc5920a6f17bd199d7299b",
+        "sierra-compile": "ade3e0220a3f02c250509bf28afb2bca51bc9e981c7524c19b0d9369b8fe892f"
+      },
+      "tree": "91f37847a3787a8906c8933c33c1785dd866621e"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "artifacts": {
+        "consumer.casm": "1ac4f5c1d7b1891ebf89e70f81e5345a9b03e7368d0db08cccd441f3a15b045a",
+        "consumer.sierra": "8dc0173bc20b93152cd8488a8bd10b837e31d245dc432019e5eb1a53ae303013",
+        "division.casm": "cdf9414a2788119a03a2acc1d12f307ac95333e8cca0256f8f85c93ad76d649a",
+        "division.sierra": "5440600ba2fa02eddc062b969ad3b9a58522432b111783e4de015b56f7a8fafd",
+        "hash.casm": "c1deabefb97db39fe70dad80a1d27cc57e5b3755616c2a1dfcbb7e7c939bb667",
+        "hash.sierra": "3b081246ef053be287b7bf3fce96f0bae823eb1ac2da100a926d2b6ef1281c03",
+        "template": "gap"
+      },
+      "metrics": {
+        "analysis.cpu_ms": 1901.546,
+        "analysis.rss_bytes": 726368256,
+        "analysis.wall_ms": 2277.870833,
+        "compile.consumer.cpu_ms": 489.697,
+        "compile.consumer.rss_bytes": 270188544,
+        "compile.consumer.wall_ms": 498.108084,
+        "compile.division.cpu_ms": 487.06899999999996,
+        "compile.division.rss_bytes": 265732096,
+        "compile.division.wall_ms": 786.391875,
+        "compile.hash.cpu_ms": 575.441,
+        "compile.hash.rss_bytes": 269418496,
+        "compile.hash.wall_ms": 735.636666,
+        "consumer.casm.text_bytes": 9038,
+        "consumer.sierra.text_bytes": 13963,
+        "division.casm.text_bytes": 446,
+        "division.sierra.text_bytes": 1638,
+        "edit.contract trivia edit.file_content": 2998,
+        "edit.contract trivia edit.queries": 3234,
+        "edit.plain trivia edit.file_content": 2998,
+        "edit.plain trivia edit.queries": 3214,
+        "edit.structural edit (end).file_content": 330,
+        "edit.structural edit (end).queries": 1910,
+        "edit.structural edit (top).file_content": 330,
+        "edit.structural edit (top).queries": 2713,
+        "hash.casm.text_bytes": 4266,
+        "hash.sierra.text_bytes": 9132,
+        "lower.consumer.cpu_ms": 3.3169999999999997,
+        "lower.consumer.rss_bytes": 5505024,
+        "lower.consumer.wall_ms": 4.860417,
+        "lower.division.cpu_ms": 3.997,
+        "lower.division.rss_bytes": 5111808,
+        "lower.division.wall_ms": 265.856875,
+        "lower.hash.cpu_ms": 3.0660000000000003,
+        "lower.hash.rss_bytes": 5390336,
+        "lower.hash.wall_ms": 6.27,
+        "test.consumer.cpu_ms": 238.31,
+        "test.consumer.rss_bytes": 124108800,
+        "test.consumer.wall_ms": 243.934167,
+        "test.division.cpu_ms": 270.44599999999997,
+        "test.division.rss_bytes": 125337600,
+        "test.division.wall_ms": 632.23775,
+        "test.hash.cpu_ms": 226.569,
+        "test.hash.rss_bytes": 123338752,
+        "test.hash.wall_ms": 260.892,
+        "vm.blake_chain.gas": 528366,
+        "vm.blake_chain.holes": 23,
+        "vm.blake_chain.range_check_builtin": 66,
+        "vm.blake_chain.steps": 3167,
+        "vm.boundaries.gas": 9340,
+        "vm.boundaries.holes": 1,
+        "vm.boundaries.range_check_builtin": 12,
+        "vm.boundaries.steps": 86,
+        "vm.residue_chain.gas": 1031420,
+        "vm.residue_chain.holes": 1,
+        "vm.residue_chain.range_check_builtin": 1536,
+        "vm.residue_chain.steps": 9240,
+        "vm.transfer_batch.gas": 705170,
+        "vm.transfer_batch.holes": 483,
+        "vm.transfer_batch.range_check_builtin": 517,
+        "vm.transfer_batch.steps": 6009,
+        "vm.truncated_transfer.gas": 12000,
+        "vm.truncated_transfer.holes": 8,
+        "vm.truncated_transfer.range_check_builtin": 3,
+        "vm.truncated_transfer.steps": 74
+      },
+      "raw_downstream": {}
+    },
+    {
+      "arm": "B",
+      "artifacts": {
+        "consumer.casm": "1ac4f5c1d7b1891ebf89e70f81e5345a9b03e7368d0db08cccd441f3a15b045a",
+        "consumer.sierra": "78b13204217c50764d61b52cd351a64775e8fc11aad4455006472888ee0f19c4",
+        "division.casm": "e36960e4c8275561c17b53fc900141b077deb02450662e432bec89ef9cefed76",
+        "division.sierra": "3c5884c27c5269dd262407ae98d93d80fd25d729bea25f04a27571fc09287c8c",
+        "hash.casm": "c1deabefb97db39fe70dad80a1d27cc57e5b3755616c2a1dfcbb7e7c939bb667",
+        "hash.sierra": "f5b7d87467b152feb29e14c1890c152aa84d1e476c9f35b5d310a7bad6f4c891",
+        "template": "shifted"
+      },
+      "metrics": {
+        "analysis.cpu_ms": 1949.822,
+        "analysis.rss_bytes": 769146880,
+        "analysis.wall_ms": 2286.157209,
+        "compile.consumer.cpu_ms": 478.224,
+        "compile.consumer.rss_bytes": 270729216,
+        "compile.consumer.wall_ms": 498.309,
+        "compile.division.cpu_ms": 454.31,
+        "compile.division.rss_bytes": 265912320,
+        "compile.division.wall_ms": 700.973417,
+        "compile.hash.cpu_ms": 463.24,
+        "compile.hash.rss_bytes": 268845056,
+        "compile.hash.wall_ms": 468.534792,
+        "consumer.casm.text_bytes": 9038,
+        "consumer.sierra.text_bytes": 13963,
+        "division.casm.text_bytes": 403,
+        "division.sierra.text_bytes": 1573,
+        "edit.contract trivia edit.file_content": 1,
+        "edit.contract trivia edit.queries": 237,
+        "edit.plain trivia edit.file_content": 1,
+        "edit.plain trivia edit.queries": 217,
+        "edit.structural edit (end).file_content": 1,
+        "edit.structural edit (end).queries": 1581,
+        "edit.structural edit (top).file_content": 1,
+        "edit.structural edit (top).queries": 2384,
+        "hash.casm.text_bytes": 4266,
+        "hash.sierra.text_bytes": 9132,
+        "lower.consumer.cpu_ms": 3.4679999999999995,
+        "lower.consumer.rss_bytes": 5554176,
+        "lower.consumer.wall_ms": 5.020125,
+        "lower.division.cpu_ms": 4.015,
+        "lower.division.rss_bytes": 5210112,
+        "lower.division.wall_ms": 155.417958,
+        "lower.hash.cpu_ms": 3.216,
+        "lower.hash.rss_bytes": 5423104,
+        "lower.hash.wall_ms": 4.854,
+        "test.consumer.cpu_ms": 218.555,
+        "test.consumer.rss_bytes": 123617280,
+        "test.consumer.wall_ms": 222.223125,
+        "test.division.cpu_ms": 217.98299999999998,
+        "test.division.rss_bytes": 124502016,
+        "test.division.wall_ms": 478.316166,
+        "test.hash.cpu_ms": 209.046,
+        "test.hash.rss_bytes": 119472128,
+        "test.hash.wall_ms": 212.846125,
+        "vm.blake_chain.gas": 528366,
+        "vm.blake_chain.holes": 23,
+        "vm.blake_chain.range_check_builtin": 66,
+        "vm.blake_chain.steps": 3167,
+        "vm.boundaries.gas": 8540,
+        "vm.boundaries.holes": 1,
+        "vm.boundaries.range_check_builtin": 12,
+        "vm.boundaries.steps": 78,
+        "vm.residue_chain.gas": 980220,
+        "vm.residue_chain.holes": 1,
+        "vm.residue_chain.range_check_builtin": 1536,
+        "vm.residue_chain.steps": 8728,
+        "vm.transfer_batch.gas": 705170,
+        "vm.transfer_batch.holes": 483,
+        "vm.transfer_batch.range_check_builtin": 517,
+        "vm.transfer_batch.steps": 6009,
+        "vm.truncated_transfer.gas": 12000,
+        "vm.truncated_transfer.holes": 8,
+        "vm.truncated_transfer.range_check_builtin": 3,
+        "vm.truncated_transfer.steps": 74
+      },
+      "raw_downstream": {}
+    },
+    {
+      "arm": "B",
+      "artifacts": {
+        "consumer.casm": "1ac4f5c1d7b1891ebf89e70f81e5345a9b03e7368d0db08cccd441f3a15b045a",
+        "consumer.sierra": "78b13204217c50764d61b52cd351a64775e8fc11aad4455006472888ee0f19c4",
+        "division.casm": "e36960e4c8275561c17b53fc900141b077deb02450662e432bec89ef9cefed76",
+        "division.sierra": "3c5884c27c5269dd262407ae98d93d80fd25d729bea25f04a27571fc09287c8c",
+        "hash.casm": "c1deabefb97db39fe70dad80a1d27cc57e5b3755616c2a1dfcbb7e7c939bb667",
+        "hash.sierra": "f5b7d87467b152feb29e14c1890c152aa84d1e476c9f35b5d310a7bad6f4c891",
+        "template": "shifted"
+      },
+      "metrics": {
+        "analysis.cpu_ms": 2221.339,
+        "analysis.rss_bytes": 727728128,
+        "analysis.wall_ms": 2295.596417,
+        "compile.consumer.cpu_ms": 523.5719999999999,
+        "compile.consumer.rss_bytes": 272105472,
+        "compile.consumer.wall_ms": 554.53325,
+        "compile.division.cpu_ms": 454.216,
+        "compile.division.rss_bytes": 268189696,
+        "compile.division.wall_ms": 457.870042,
+        "compile.hash.cpu_ms": 462.404,
+        "compile.hash.rss_bytes": 270254080,
+        "compile.hash.wall_ms": 467.994833,
+        "consumer.casm.text_bytes": 9038,
+        "consumer.sierra.text_bytes": 13963,
+        "division.casm.text_bytes": 403,
+        "division.sierra.text_bytes": 1573,
+        "edit.contract trivia edit.file_content": 1,
+        "edit.contract trivia edit.queries": 237,
+        "edit.plain trivia edit.file_content": 1,
+        "edit.plain trivia edit.queries": 217,
+        "edit.structural edit (end).file_content": 1,
+        "edit.structural edit (end).queries": 1581,
+        "edit.structural edit (top).file_content": 1,
+        "edit.structural edit (top).queries": 2384,
+        "hash.casm.text_bytes": 4266,
+        "hash.sierra.text_bytes": 9132,
+        "lower.consumer.cpu_ms": 3.2909999999999995,
+        "lower.consumer.rss_bytes": 5554176,
+        "lower.consumer.wall_ms": 4.791458,
+        "lower.division.cpu_ms": 2.518,
+        "lower.division.rss_bytes": 5210112,
+        "lower.division.wall_ms": 4.01125,
+        "lower.hash.cpu_ms": 2.799,
+        "lower.hash.rss_bytes": 5423104,
+        "lower.hash.wall_ms": 4.249,
+        "test.consumer.cpu_ms": 219.034,
+        "test.consumer.rss_bytes": 122503168,
+        "test.consumer.wall_ms": 220.415458,
+        "test.division.cpu_ms": 214.07199999999997,
+        "test.division.rss_bytes": 124600320,
+        "test.division.wall_ms": 217.516125,
+        "test.hash.cpu_ms": 211.668,
+        "test.hash.rss_bytes": 120913920,
+        "test.hash.wall_ms": 217.681375,
+        "vm.blake_chain.gas": 528366,
+        "vm.blake_chain.holes": 23,
+        "vm.blake_chain.range_check_builtin": 66,
+        "vm.blake_chain.steps": 3167,
+        "vm.boundaries.gas": 8540,
+        "vm.boundaries.holes": 1,
+        "vm.boundaries.range_check_builtin": 12,
+        "vm.boundaries.steps": 78,
+        "vm.residue_chain.gas": 980220,
+        "vm.residue_chain.holes": 1,
+        "vm.residue_chain.range_check_builtin": 1536,
+        "vm.residue_chain.steps": 8728,
+        "vm.transfer_batch.gas": 705170,
+        "vm.transfer_batch.holes": 483,
+        "vm.transfer_batch.range_check_builtin": 517,
+        "vm.transfer_batch.steps": 6009,
+        "vm.truncated_transfer.gas": 12000,
+        "vm.truncated_transfer.holes": 8,
+        "vm.truncated_transfer.range_check_builtin": 3,
+        "vm.truncated_transfer.steps": 74
+      },
+      "raw_downstream": {}
+    },
+    {
+      "arm": "A",
+      "artifacts": {
+        "consumer.casm": "1ac4f5c1d7b1891ebf89e70f81e5345a9b03e7368d0db08cccd441f3a15b045a",
+        "consumer.sierra": "8dc0173bc20b93152cd8488a8bd10b837e31d245dc432019e5eb1a53ae303013",
+        "division.casm": "cdf9414a2788119a03a2acc1d12f307ac95333e8cca0256f8f85c93ad76d649a",
+        "division.sierra": "5440600ba2fa02eddc062b969ad3b9a58522432b111783e4de015b56f7a8fafd",
+        "hash.casm": "c1deabefb97db39fe70dad80a1d27cc57e5b3755616c2a1dfcbb7e7c939bb667",
+        "hash.sierra": "3b081246ef053be287b7bf3fce96f0bae823eb1ac2da100a926d2b6ef1281c03",
+        "template": "gap"
+      },
+      "metrics": {
+        "analysis.cpu_ms": 2045.6529999999998,
+        "analysis.rss_bytes": 722190336,
+        "analysis.wall_ms": 2060.072291,
+        "compile.consumer.cpu_ms": 509.33699999999993,
+        "compile.consumer.rss_bytes": 270942208,
+        "compile.consumer.wall_ms": 641.891292,
+        "compile.division.cpu_ms": 527.277,
+        "compile.division.rss_bytes": 267829248,
+        "compile.division.wall_ms": 546.3165,
+        "compile.hash.cpu_ms": 543.913,
+        "compile.hash.rss_bytes": 269664256,
+        "compile.hash.wall_ms": 559.099667,
+        "consumer.casm.text_bytes": 9038,
+        "consumer.sierra.text_bytes": 13963,
+        "division.casm.text_bytes": 446,
+        "division.sierra.text_bytes": 1638,
+        "edit.contract trivia edit.file_content": 2998,
+        "edit.contract trivia edit.queries": 3234,
+        "edit.plain trivia edit.file_content": 2998,
+        "edit.plain trivia edit.queries": 3214,
+        "edit.structural edit (end).file_content": 330,
+        "edit.structural edit (end).queries": 1910,
+        "edit.structural edit (top).file_content": 330,
+        "edit.structural edit (top).queries": 2713,
+        "hash.casm.text_bytes": 4266,
+        "hash.sierra.text_bytes": 9132,
+        "lower.consumer.cpu_ms": 3.4050000000000002,
+        "lower.consumer.rss_bytes": 5505024,
+        "lower.consumer.wall_ms": 6.742584,
+        "lower.division.cpu_ms": 2.655,
+        "lower.division.rss_bytes": 5111808,
+        "lower.division.wall_ms": 5.090875,
+        "lower.hash.cpu_ms": 2.925,
+        "lower.hash.rss_bytes": 5390336,
+        "lower.hash.wall_ms": 4.774667,
+        "test.consumer.cpu_ms": 256.579,
+        "test.consumer.rss_bytes": 125337600,
+        "test.consumer.wall_ms": 265.601459,
+        "test.division.cpu_ms": 237.45599999999996,
+        "test.division.rss_bytes": 124239872,
+        "test.division.wall_ms": 241.09775,
+        "test.hash.cpu_ms": 243.64099999999996,
+        "test.hash.rss_bytes": 123142144,
+        "test.hash.wall_ms": 265.388458,
+        "vm.blake_chain.gas": 528366,
+        "vm.blake_chain.holes": 23,
+        "vm.blake_chain.range_check_builtin": 66,
+        "vm.blake_chain.steps": 3167,
+        "vm.boundaries.gas": 9340,
+        "vm.boundaries.holes": 1,
+        "vm.boundaries.range_check_builtin": 12,
+        "vm.boundaries.steps": 86,
+        "vm.residue_chain.gas": 1031420,
+        "vm.residue_chain.holes": 1,
+        "vm.residue_chain.range_check_builtin": 1536,
+        "vm.residue_chain.steps": 9240,
+        "vm.transfer_batch.gas": 705170,
+        "vm.transfer_batch.holes": 483,
+        "vm.transfer_batch.range_check_builtin": 517,
+        "vm.transfer_batch.steps": 6009,
+        "vm.truncated_transfer.gas": 12000,
+        "vm.truncated_transfer.holes": 8,
+        "vm.truncated_transfer.range_check_builtin": 3,
+        "vm.truncated_transfer.steps": 74
+      },
+      "raw_downstream": {}
+    }
+  ],
+  "schema": 1,
+  "scope": "core",
+  "utc": "2026-12-13T14:27:55.387939+00:00"
+}

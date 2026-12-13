@@ -8,7 +8,7 @@ should be usable by upstream without a dependency on this repository.
 The first round covers Cairo source through Sierra and CASM, execution in the Cairo test
 runner, incremental analysis and a Scarb consumer. The long-term target is 100× on named
 workloads. Each result needs a specific unit, workload and comparison boundary.
-[Application execution and compiler optimization](rounds/flow/RESULTS.md) · [Incremental compilation and verified scalar rewrites](rounds/incremental/README.md) · [First review and measured tradeoffs](receipts/README.md) · [Review and adoption rules](REVIEW.md) · [Research targets](TASK.md) · [Pins](challenge.json)
+[Verified bounded arithmetic and product fusion](rounds/proof/README.md) · [Application execution and compiler optimization](rounds/flow/RESULTS.md) · [Incremental compilation and verified scalar rewrites](rounds/incremental/README.md) · [First review and measured tradeoffs](receipts/README.md) · [Review and adoption rules](REVIEW.md) · [Research targets](TASK.md) · [Pins](challenge.json)
 
 ## Quick start
 

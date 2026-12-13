@@ -1,0 +1,279 @@
+{
+  "inputs": {
+    "Arithmetic.lean": "eb46ceef62cc7a15ec8a755e80c3466a47bc816c9675636fe39a0fa6c9779b2f",
+    "Product.lean": "d9557aa015cfd6c98e1a3600d0731e6e937c01042eca42178691248ae6f89be6",
+    "pack.cairo": "624d924191a8d651a052b80db123b2ce22bb1489d1c56c9a58ed7c8e7a8b6e74",
+    "product.py": "a07bbae360e80759a6341077499da10b62781fc50f83f831f7d0a76128357bd7"
+  },
+  "instructions": [
+    "[ap + 0] = [fp + -4] * 256, ap++;",
+    "[ap + 0] = [ap + -1] + [fp + -3], ap++;",
+    "[ap + 0] = 0, ap++;",
+    "[ap + 0] = 0, ap++;",
+    "[ap + 0] = [ap + -3], ap++;",
+    "ret;"
+  ],
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "proof": "'Checked.sound_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.total' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.sub_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.exact_iff' depends on axioms: [propext, Quot.sound]\n'Checked.product_correct' depends on axioms: [propext, Quot.sound]\n'Checked.pack' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "revisions": {
+    "A": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "0068638b66b764fbbace91b2090c4d75f74df4ce",
+      "tools": {
+        "cairo-compile": "75df8fa6e877e165311804129ddbe6a9583df42fb2ee5bab221d7b955c22cec2",
+        "cairo-test": "cacfc718a7e90a94157ba5e07548cf6d7b71a8b96eaee2960c326e3aea945108",
+        "sierra-compile": "5325e874a25a7cc8ea704f79d3315df3526710595f39d5b9204fbead0d30f3ed"
+      },
+      "tree": "8429e84c38a242e6a4a6c1ca766ad9bef443d044"
+    },
+    "B": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "de542b264538ae2996a6a6c55018236f67d5374c",
+      "tools": {
+        "cairo-compile": "2792a5135782c012a92223b59a94ff1bdb6b57a75b55008bf3565d71a77ca49d",
+        "cairo-test": "23c948d787ee0db0925c461bca01a4ad6c5d20be8ead43b4b66acda4dc87ca72",
+        "sierra-compile": "ade3e0220a3f02c250509bf28afb2bca51bc9e981c7524c19b0d9369b8fe892f"
+      },
+      "tree": "91f37847a3787a8906c8933c33c1785dd866621e"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "vm": {
+        "products::products::must_fail": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4620,
+          "holes": 1,
+          "steps": 43
+        },
+        "products::products::packed_bytes": {
+          "builtin.range_check_builtin": 18,
+          "gas": 21960,
+          "holes": 49,
+          "steps": 154
+        },
+        "products::products::preserved_wide_16": {
+          "builtin.range_check_builtin": 111,
+          "gas": 184970,
+          "holes": 297,
+          "steps": 1440
+        },
+        "products::products::preserved_wide_32": {
+          "builtin.range_check_builtin": 111,
+          "gas": 184970,
+          "holes": 297,
+          "steps": 1440
+        },
+        "products::products::preserved_wide_8": {
+          "builtin.range_check_builtin": 111,
+          "gas": 184970,
+          "holes": 297,
+          "steps": 1440
+        },
+        "products::products::shared_partial_16": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        },
+        "products::products::shared_partial_32": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        },
+        "products::products::shared_partial_64": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        },
+        "products::products::shared_partial_8": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "products::products::must_fail": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4620,
+          "holes": 1,
+          "steps": 43
+        },
+        "products::products::packed_bytes": {
+          "gas": 8100,
+          "holes": 1,
+          "steps": 82
+        },
+        "products::products::preserved_wide_16": {
+          "gas": 84700,
+          "holes": 1,
+          "steps": 848
+        },
+        "products::products::preserved_wide_32": {
+          "gas": 84700,
+          "holes": 1,
+          "steps": 848
+        },
+        "products::products::preserved_wide_8": {
+          "gas": 84700,
+          "holes": 1,
+          "steps": 848
+        },
+        "products::products::shared_partial_16": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        },
+        "products::products::shared_partial_32": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        },
+        "products::products::shared_partial_64": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        },
+        "products::products::shared_partial_8": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "products::products::must_fail": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4620,
+          "holes": 1,
+          "steps": 43
+        },
+        "products::products::packed_bytes": {
+          "gas": 8100,
+          "holes": 1,
+          "steps": 82
+        },
+        "products::products::preserved_wide_16": {
+          "gas": 84700,
+          "holes": 1,
+          "steps": 848
+        },
+        "products::products::preserved_wide_32": {
+          "gas": 84700,
+          "holes": 1,
+          "steps": 848
+        },
+        "products::products::preserved_wide_8": {
+          "gas": 84700,
+          "holes": 1,
+          "steps": 848
+        },
+        "products::products::shared_partial_16": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        },
+        "products::products::shared_partial_32": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        },
+        "products::products::shared_partial_64": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        },
+        "products::products::shared_partial_8": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "vm": {
+        "products::products::must_fail": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4620,
+          "holes": 1,
+          "steps": 43
+        },
+        "products::products::packed_bytes": {
+          "builtin.range_check_builtin": 18,
+          "gas": 21960,
+          "holes": 49,
+          "steps": 154
+        },
+        "products::products::preserved_wide_16": {
+          "builtin.range_check_builtin": 111,
+          "gas": 184970,
+          "holes": 297,
+          "steps": 1440
+        },
+        "products::products::preserved_wide_32": {
+          "builtin.range_check_builtin": 111,
+          "gas": 184970,
+          "holes": 297,
+          "steps": 1440
+        },
+        "products::products::preserved_wide_8": {
+          "builtin.range_check_builtin": 111,
+          "gas": 184970,
+          "holes": 297,
+          "steps": 1440
+        },
+        "products::products::shared_partial_16": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        },
+        "products::products::shared_partial_32": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        },
+        "products::products::shared_partial_64": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        },
+        "products::products::shared_partial_8": {
+          "builtin.range_check_builtin": 37,
+          "gas": 73590,
+          "holes": 1,
+          "steps": 694
+        }
+      }
+    }
+  ],
+  "source": "02d311789b793e9e9fa4e7e7bec9628f61c8a1c01cf3a653aae0594806f8aeeb"
+}
