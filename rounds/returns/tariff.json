@@ -1,0 +1,1564 @@
+{
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "0c54a1b62530b9502a1e08b2472c4f1bfdbab45e18d5f16f214024b628050993",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "9956de4c06f1089fd0064e155ba907b687d17023",
+      "driver": "3d965d748f224c1e064a4b435b72d571531d89ebd72814f997186768972b42cc",
+      "tree": "ddc2d05eb41c90011a194ce23afcbe4a7870fe27"
+    },
+    "B": {
+      "binary": "0c9f14f094e0dfbe9e8cbcb5cb681de53894496d171fc035408ca971a69f35d8",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "2ffdb73ccf5ebe2a3b49bfd6d74fc66475a25b7e",
+      "driver": "2a0fc3027f9acbc03b161519ffdd83ff076e2646a6353e5af394aa482cc4b691",
+      "tree": "c36ad94f4394d360e6576088e46a12556d43ff03"
+    }
+  },
+  "sources": {
+    "../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../flow/link.py": "766d1408f3382d4f628f1fe90974dd31a3aa0e7063d736335db652bd1a78ac60",
+    "../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "contract.py": "099d38087cd45471ee048520f63ad8999b81ecb8caae3d57af9ef14328b20daf",
+    "tariff/cairo_project.toml": "5c4f29d0dd9dd5dec2bece869dab7cc4cb378ae441cbf2335435f76adc00aaf3",
+    "tariff/lib.cairo": "027483c46b864ea756f089f0a7b178a13e1901cf347d792f78177318b520221b"
+  },
+  "trials": [
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "tariff::IBilling",
+                "name": "Billing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "zone",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "core::integer::u16"
+                  },
+                  {
+                    "name": "surcharge",
+                    "type": "core::integer::u16"
+                  }
+                ],
+                "name": "tariff::Delivery",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<tariff::Delivery>"
+                  }
+                ],
+                "name": "core::array::Span::<tariff::Delivery>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<tariff::Delivery>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "tariff::IBilling",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "tariff::billing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 861,
+            "compiled_hash": "0x454ef949a9668c6cea7085c12e0ba00e4893645017339cfbd54b24f8ecb1386",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 501,
+            "unsupported": null
+          },
+          "vm": {
+            "tariff::tests::batch": {
+              "builtin.range_check_builtin": 1124,
+              "gas": 1332200,
+              "holes": 449,
+              "steps": 9411,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::empty": {
+              "builtin.range_check_builtin": 36,
+              "gas": 310120,
+              "holes": 17,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::one": {
+              "builtin.range_check_builtin": 53,
+              "gas": 326090,
+              "holes": 23,
+              "steps": 627,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "tariff::IBilling",
+                "name": "Billing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "zone",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "core::integer::u16"
+                  },
+                  {
+                    "name": "surcharge",
+                    "type": "core::integer::u16"
+                  }
+                ],
+                "name": "tariff::Delivery",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<tariff::Delivery>"
+                  }
+                ],
+                "name": "core::array::Span::<tariff::Delivery>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<tariff::Delivery>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "tariff::IBilling",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "tariff::billing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 861,
+            "compiled_hash": "0x454ef949a9668c6cea7085c12e0ba00e4893645017339cfbd54b24f8ecb1386",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 501,
+            "unsupported": null
+          },
+          "vm": {
+            "tariff::tests::batch": {
+              "builtin.range_check_builtin": 1124,
+              "gas": 1332200,
+              "holes": 449,
+              "steps": 9411,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::empty": {
+              "builtin.range_check_builtin": 36,
+              "gas": 310120,
+              "holes": 17,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::one": {
+              "builtin.range_check_builtin": 53,
+              "gas": 326090,
+              "holes": 23,
+              "steps": 627,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "tariff::IBilling",
+                "name": "Billing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "zone",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "core::integer::u16"
+                  },
+                  {
+                    "name": "surcharge",
+                    "type": "core::integer::u16"
+                  }
+                ],
+                "name": "tariff::Delivery",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<tariff::Delivery>"
+                  }
+                ],
+                "name": "core::array::Span::<tariff::Delivery>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<tariff::Delivery>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "tariff::IBilling",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "tariff::billing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 861,
+            "compiled_hash": "0x454ef949a9668c6cea7085c12e0ba00e4893645017339cfbd54b24f8ecb1386",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 501,
+            "unsupported": null
+          },
+          "vm": {
+            "tariff::tests::batch": {
+              "builtin.range_check_builtin": 1124,
+              "gas": 1332200,
+              "holes": 449,
+              "steps": 9411,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::empty": {
+              "builtin.range_check_builtin": 36,
+              "gas": 310120,
+              "holes": 17,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::one": {
+              "builtin.range_check_builtin": 53,
+              "gas": 326090,
+              "holes": 23,
+              "steps": 627,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "tariff::IBilling",
+                "name": "Billing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "zone",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "core::integer::u16"
+                  },
+                  {
+                    "name": "surcharge",
+                    "type": "core::integer::u16"
+                  }
+                ],
+                "name": "tariff::Delivery",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<tariff::Delivery>"
+                  }
+                ],
+                "name": "core::array::Span::<tariff::Delivery>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<tariff::Delivery>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "tariff::IBilling",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "tariff::billing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 861,
+            "compiled_hash": "0x454ef949a9668c6cea7085c12e0ba00e4893645017339cfbd54b24f8ecb1386",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 501,
+            "unsupported": null
+          },
+          "vm": {
+            "tariff::tests::batch": {
+              "builtin.range_check_builtin": 1124,
+              "gas": 1332200,
+              "holes": 449,
+              "steps": 9411,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::empty": {
+              "builtin.range_check_builtin": 36,
+              "gas": 310120,
+              "holes": 17,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::one": {
+              "builtin.range_check_builtin": 53,
+              "gas": 326090,
+              "holes": 23,
+              "steps": 627,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        }
+      ],
+      "second": "A"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "tariff::IBilling",
+                "name": "Billing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "zone",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "core::integer::u16"
+                  },
+                  {
+                    "name": "surcharge",
+                    "type": "core::integer::u16"
+                  }
+                ],
+                "name": "tariff::Delivery",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<tariff::Delivery>"
+                  }
+                ],
+                "name": "core::array::Span::<tariff::Delivery>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<tariff::Delivery>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "tariff::IBilling",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "tariff::billing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 861,
+            "compiled_hash": "0x454ef949a9668c6cea7085c12e0ba00e4893645017339cfbd54b24f8ecb1386",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 501,
+            "unsupported": null
+          },
+          "vm": {
+            "tariff::tests::batch": {
+              "builtin.range_check_builtin": 1124,
+              "gas": 1332200,
+              "holes": 449,
+              "steps": 9411,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::empty": {
+              "builtin.range_check_builtin": 36,
+              "gas": 310120,
+              "holes": 17,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::one": {
+              "builtin.range_check_builtin": 53,
+              "gas": 326090,
+              "holes": 23,
+              "steps": 627,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "tariff::IBilling",
+                "name": "Billing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "zone",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "core::integer::u16"
+                  },
+                  {
+                    "name": "surcharge",
+                    "type": "core::integer::u16"
+                  }
+                ],
+                "name": "tariff::Delivery",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<tariff::Delivery>"
+                  }
+                ],
+                "name": "core::array::Span::<tariff::Delivery>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<tariff::Delivery>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "tariff::IBilling",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "tariff::billing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 814,
+            "compiled_hash": "0x45d01e157caf5c4633e47179e891e57dbe38239ab8f765e0c51ccecb1e6ad65",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 501,
+            "unsupported": null
+          },
+          "vm": {
+            "tariff::tests::batch": {
+              "builtin.range_check_builtin": 994,
+              "gas": 1284100,
+              "holes": 449,
+              "steps": 9021,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::empty": {
+              "builtin.range_check_builtin": 34,
+              "gas": 309380,
+              "holes": 17,
+              "steps": 481,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::one": {
+              "builtin.range_check_builtin": 49,
+              "gas": 324610,
+              "holes": 23,
+              "steps": 615,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "tariff::IBilling",
+                "name": "Billing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "zone",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "core::integer::u16"
+                  },
+                  {
+                    "name": "surcharge",
+                    "type": "core::integer::u16"
+                  }
+                ],
+                "name": "tariff::Delivery",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<tariff::Delivery>"
+                  }
+                ],
+                "name": "core::array::Span::<tariff::Delivery>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<tariff::Delivery>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "tariff::IBilling",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "tariff::billing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 814,
+            "compiled_hash": "0x45d01e157caf5c4633e47179e891e57dbe38239ab8f765e0c51ccecb1e6ad65",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 501,
+            "unsupported": null
+          },
+          "vm": {
+            "tariff::tests::batch": {
+              "builtin.range_check_builtin": 994,
+              "gas": 1284100,
+              "holes": 449,
+              "steps": 9021,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::empty": {
+              "builtin.range_check_builtin": 34,
+              "gas": 309380,
+              "holes": 17,
+              "steps": 481,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::one": {
+              "builtin.range_check_builtin": 49,
+              "gas": 324610,
+              "holes": 23,
+              "steps": 615,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "tariff::IBilling",
+                "name": "Billing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "zone",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "core::integer::u16"
+                  },
+                  {
+                    "name": "surcharge",
+                    "type": "core::integer::u16"
+                  }
+                ],
+                "name": "tariff::Delivery",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<tariff::Delivery>"
+                  }
+                ],
+                "name": "core::array::Span::<tariff::Delivery>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<tariff::Delivery>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "tariff::IBilling",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "tariff::billing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 861,
+            "compiled_hash": "0x454ef949a9668c6cea7085c12e0ba00e4893645017339cfbd54b24f8ecb1386",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 501,
+            "unsupported": null
+          },
+          "vm": {
+            "tariff::tests::batch": {
+              "builtin.range_check_builtin": 1124,
+              "gas": 1332200,
+              "holes": 449,
+              "steps": 9411,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::empty": {
+              "builtin.range_check_builtin": 36,
+              "gas": 310120,
+              "holes": 17,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::one": {
+              "builtin.range_check_builtin": 53,
+              "gas": 326090,
+              "holes": 23,
+              "steps": 627,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        }
+      ],
+      "second": "B"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "tariff::IBilling",
+                "name": "Billing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "zone",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "core::integer::u16"
+                  },
+                  {
+                    "name": "surcharge",
+                    "type": "core::integer::u16"
+                  }
+                ],
+                "name": "tariff::Delivery",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<tariff::Delivery>"
+                  }
+                ],
+                "name": "core::array::Span::<tariff::Delivery>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<tariff::Delivery>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "tariff::IBilling",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "tariff::billing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 861,
+            "compiled_hash": "0x454ef949a9668c6cea7085c12e0ba00e4893645017339cfbd54b24f8ecb1386",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 501,
+            "unsupported": null
+          },
+          "vm": {
+            "tariff::tests::batch": {
+              "builtin.range_check_builtin": 1124,
+              "gas": 1332200,
+              "holes": 449,
+              "steps": 9411,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::empty": {
+              "builtin.range_check_builtin": 36,
+              "gas": 310120,
+              "holes": 17,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::one": {
+              "builtin.range_check_builtin": 53,
+              "gas": 326090,
+              "holes": 23,
+              "steps": 627,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "tariff::IBilling",
+                "name": "Billing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "zone",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "core::integer::u16"
+                  },
+                  {
+                    "name": "surcharge",
+                    "type": "core::integer::u16"
+                  }
+                ],
+                "name": "tariff::Delivery",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<tariff::Delivery>"
+                  }
+                ],
+                "name": "core::array::Span::<tariff::Delivery>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<tariff::Delivery>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "tariff::IBilling",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "tariff::billing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 814,
+            "compiled_hash": "0x45d01e157caf5c4633e47179e891e57dbe38239ab8f765e0c51ccecb1e6ad65",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 501,
+            "unsupported": null
+          },
+          "vm": {
+            "tariff::tests::batch": {
+              "builtin.range_check_builtin": 994,
+              "gas": 1284100,
+              "holes": 449,
+              "steps": 9021,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::empty": {
+              "builtin.range_check_builtin": 34,
+              "gas": 309380,
+              "holes": 17,
+              "steps": 481,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::one": {
+              "builtin.range_check_builtin": 49,
+              "gas": 324610,
+              "holes": 23,
+              "steps": 615,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "tariff::IBilling",
+                "name": "Billing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "zone",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "core::integer::u16"
+                  },
+                  {
+                    "name": "surcharge",
+                    "type": "core::integer::u16"
+                  }
+                ],
+                "name": "tariff::Delivery",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<tariff::Delivery>"
+                  }
+                ],
+                "name": "core::array::Span::<tariff::Delivery>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<tariff::Delivery>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "tariff::IBilling",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "tariff::billing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 814,
+            "compiled_hash": "0x45d01e157caf5c4633e47179e891e57dbe38239ab8f765e0c51ccecb1e6ad65",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 501,
+            "unsupported": null
+          },
+          "vm": {
+            "tariff::tests::batch": {
+              "builtin.range_check_builtin": 994,
+              "gas": 1284100,
+              "holes": 449,
+              "steps": 9021,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::empty": {
+              "builtin.range_check_builtin": 34,
+              "gas": 309380,
+              "holes": 17,
+              "steps": 481,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::one": {
+              "builtin.range_check_builtin": 49,
+              "gas": 324610,
+              "holes": 23,
+              "steps": 615,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "tariff::IBilling",
+                "name": "Billing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "zone",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "fallback",
+                    "type": "core::integer::u16"
+                  },
+                  {
+                    "name": "surcharge",
+                    "type": "core::integer::u16"
+                  }
+                ],
+                "name": "tariff::Delivery",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<tariff::Delivery>"
+                  }
+                ],
+                "name": "core::array::Span::<tariff::Delivery>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<tariff::Delivery>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "tariff::IBilling",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "tariff::billing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 861,
+            "compiled_hash": "0x454ef949a9668c6cea7085c12e0ba00e4893645017339cfbd54b24f8ecb1386",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 501,
+            "unsupported": null
+          },
+          "vm": {
+            "tariff::tests::batch": {
+              "builtin.range_check_builtin": 1124,
+              "gas": 1332200,
+              "holes": 449,
+              "steps": 9411,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::empty": {
+              "builtin.range_check_builtin": 36,
+              "gas": 310120,
+              "holes": 17,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "tariff::tests::one": {
+              "builtin.range_check_builtin": 53,
+              "gas": 326090,
+              "holes": 23,
+              "steps": 627,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        }
+      ],
+      "second": "B"
+    }
+  ]
+}
