@@ -4,8 +4,8 @@ open Checked.Signed
 set_option maxRecDepth 8192
 set_option maxHeartbeats 4000000
 
--- The only data operations in these functions are additions and
--- subtractions. Keep the three input coefficients and a constant.
+-- Affine arithmetic with up to three independent inputs and a constant.
+-- Scaling permits a repeated input to be represented by one immediate.
 structure Form where
   a : Int
   b : Int
@@ -18,6 +18,8 @@ def plus (x y : Form) : Form :=
 
 def minus (x y : Form) : Form :=
   ⟨x.a-y.a,x.b-y.b,x.c-y.c,x.k-y.k⟩
+
+def scale (x : Form) (n : Int) : Form := ⟨x.a*n,x.b*n,x.c*n,x.k*n⟩
 
 def eval (x : Form) (a b c : Int) := x.a*a+x.b*b+x.c*c+x.k
 
@@ -37,14 +39,22 @@ theorem exactSub (x y : Form) (a b c v : Int) :
     omega
   rw [e]
 
--- Concrete scalar domains implement only the operations over their own
--- symbolic forms. The affine instance deliberately excludes all products.
+theorem exactScale (x : Form) (n a b c : Int) :
+    enc (enc (eval x a b c) * enc n) = enc (eval (scale x n) a b c) := by
+  apply Eq.trans (b := enc (eval x a b c * n)) (Int.mul_emod _ _ _).symm
+  congr 1
+  simp only [eval,scale,Int.add_mul,Int.mul_assoc,Int.mul_comm n a,
+    Int.mul_comm n b,Int.mul_comm n c]
+
+-- Concrete domains must explicitly opt into each extra operation.
+-- Multiplication by two variable operands stays unavailable to Form.
 class Scalars (α : Type) where
   constant : Int → α
   asInt : α → Option Int
   add : α → α → α
   sub : α → α → α
   product : Nat → Nat → Option α
+  immediate : α → Int → Option α := fun _ _ => none
 
 instance : Scalars Form where
   constant n := ⟨0,0,0,n⟩
@@ -54,6 +64,7 @@ instance : Scalars Form where
   add := plus
   sub := minus
   product _ _ := none
+  immediate x n := some (scale x n)
 
 inductive Cell (α : Type) where
   | lin (x : α)
@@ -193,6 +204,10 @@ def run [Scalars α] [DecidableEq α] (words : Words) (size logSite payload : Na
         guard (n=1 ∧ s.allocated=false)
         step (pc+2) (put {s with allocated:=true} (.msg 0))
       else step (pc+2) {s with stk:=List.replicate n.toNat .hole ++ s.stk}
+    else if w = instr 18502 0 a 1 then
+      let n::_ := tail | none
+      let .lin x ← fp s a | none
+      step (pc+2) (put s (.lin (← Scalars.immediate x n)))
     else if w = instr 18470 0 a 1 then
       let n::_ := tail | none
       step (pc+2) (put s (← add (← fp s a) (num n)))
@@ -242,6 +257,7 @@ def run [Scalars α] [DecidableEq α] (words : Words) (size logSite payload : Na
 
 #print axioms exactAdd
 #print axioms exactSub
+#print axioms exactScale
 end Resolve
 
 namespace Resolve
