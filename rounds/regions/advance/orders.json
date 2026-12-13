@@ -1,0 +1,2320 @@
+{
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "4af4f2eb55cb2fb8fe1901ff75f42e17332ab6111e94ff1abd27fe968fcc1a93",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "48413c59a55bf31f09b399913b4ed79e47d8f06f",
+      "driver": "173f0d0c446b5089ac269d99a872bdcf45abdffd8fda6d5cc508f6c364681744",
+      "tree": "65eb210511e1f81be878971f87d4db716f5b4c5a"
+    },
+    "B": {
+      "binary": "f860006acaad6f8e8313ee813feba22d84d20f33d5b2a4e28f430d40ae9652ec",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "46e53d7d3bebb5664cd3e7fa0b8b252692f75cc9",
+      "driver": "ee298f07fa6fd1541b74b718e5c3dac4ab141a55b37f57d2c654b69a62b4e9ca",
+      "tree": "166af4dda399c6e49fc615ef88015fe2906a12ff"
+    }
+  },
+  "sources": {
+    "../../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../../flow/link.py": "766d1408f3382d4f628f1fe90974dd31a3aa0e7063d736335db652bd1a78ac60",
+    "../../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "../indexsum/orders/cairo_project.toml": "dc70d1f53001264afb2c496852132c16d49f7811df025747983593043b2384cd",
+    "../indexsum/orders/lib.cairo": "6e15927db0ec4f766f126c9ce6b9820562bb194850d4aa0080394c60647b2458",
+    "contract.py": "a98ccf05ef0cb18c85d41ca2c8044354b432b7167bbd7435f57280393fb0b498"
+  },
+  "trials": [
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ICart",
+                "name": "Cart",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "name": "fund",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "unit_prices",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "quantity",
+                        "type": "core::integer::u16"
+                      }
+                    ],
+                    "name": "order",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::u64>"
+                      },
+                      {
+                        "name": "counts",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      }
+                    ],
+                    "name": "checkout",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u128, core::integer::u128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ICart",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::cart::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1716,
+            "compiled_hash": "0x7e0a0e0bb8c2633f95d2b88695a90412ec20715ab078ed7a08aa13f1bf8eb56",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x1c0107378acb490e7190da71596effe409c128f08adcc5467b293f1f3a66431"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x21651a2349bcdb7013b1ff4b698174e0af10bca7624ae0e4f832dbb407eee20"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x307fefbf2d0200352df5229dc79b7015ab981f61bc8e0595cc884f554d9c90c"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 852,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch_256": {
+              "builtin.range_check_builtin": 1814,
+              "gas": 2374620,
+              "holes": 40,
+              "steps": 19597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_8": {
+              "builtin.range_check_builtin": 78,
+              "gas": 393100,
+              "holes": 40,
+              "steps": 997,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_96": {
+              "builtin.range_check_builtin": 694,
+              "gas": 1096220,
+              "holes": 40,
+              "steps": 7597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 329410,
+              "holes": 40,
+              "steps": 400,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::heterogeneous": {
+              "builtin.range_check_builtin": 1268,
+              "gas": 1621300,
+              "holes": 40,
+              "steps": 12446,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 337170,
+              "holes": 40,
+              "steps": 472,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ICart",
+                "name": "Cart",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "name": "fund",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "unit_prices",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "quantity",
+                        "type": "core::integer::u16"
+                      }
+                    ],
+                    "name": "order",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::u64>"
+                      },
+                      {
+                        "name": "counts",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      }
+                    ],
+                    "name": "checkout",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u128, core::integer::u128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ICart",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::cart::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1716,
+            "compiled_hash": "0x7e0a0e0bb8c2633f95d2b88695a90412ec20715ab078ed7a08aa13f1bf8eb56",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x1c0107378acb490e7190da71596effe409c128f08adcc5467b293f1f3a66431"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x21651a2349bcdb7013b1ff4b698174e0af10bca7624ae0e4f832dbb407eee20"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x307fefbf2d0200352df5229dc79b7015ab981f61bc8e0595cc884f554d9c90c"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 852,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch_256": {
+              "builtin.range_check_builtin": 1814,
+              "gas": 2374620,
+              "holes": 40,
+              "steps": 19597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_8": {
+              "builtin.range_check_builtin": 78,
+              "gas": 393100,
+              "holes": 40,
+              "steps": 997,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_96": {
+              "builtin.range_check_builtin": 694,
+              "gas": 1096220,
+              "holes": 40,
+              "steps": 7597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 329410,
+              "holes": 40,
+              "steps": 400,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::heterogeneous": {
+              "builtin.range_check_builtin": 1268,
+              "gas": 1621300,
+              "holes": 40,
+              "steps": 12446,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 337170,
+              "holes": 40,
+              "steps": 472,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ICart",
+                "name": "Cart",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "name": "fund",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "unit_prices",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "quantity",
+                        "type": "core::integer::u16"
+                      }
+                    ],
+                    "name": "order",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::u64>"
+                      },
+                      {
+                        "name": "counts",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      }
+                    ],
+                    "name": "checkout",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u128, core::integer::u128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ICart",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::cart::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1716,
+            "compiled_hash": "0x7e0a0e0bb8c2633f95d2b88695a90412ec20715ab078ed7a08aa13f1bf8eb56",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x1c0107378acb490e7190da71596effe409c128f08adcc5467b293f1f3a66431"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x21651a2349bcdb7013b1ff4b698174e0af10bca7624ae0e4f832dbb407eee20"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x307fefbf2d0200352df5229dc79b7015ab981f61bc8e0595cc884f554d9c90c"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 852,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch_256": {
+              "builtin.range_check_builtin": 1814,
+              "gas": 2374620,
+              "holes": 40,
+              "steps": 19597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_8": {
+              "builtin.range_check_builtin": 78,
+              "gas": 393100,
+              "holes": 40,
+              "steps": 997,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_96": {
+              "builtin.range_check_builtin": 694,
+              "gas": 1096220,
+              "holes": 40,
+              "steps": 7597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 329410,
+              "holes": 40,
+              "steps": 400,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::heterogeneous": {
+              "builtin.range_check_builtin": 1268,
+              "gas": 1621300,
+              "holes": 40,
+              "steps": 12446,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 337170,
+              "holes": 40,
+              "steps": 472,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ICart",
+                "name": "Cart",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "name": "fund",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "unit_prices",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "quantity",
+                        "type": "core::integer::u16"
+                      }
+                    ],
+                    "name": "order",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::u64>"
+                      },
+                      {
+                        "name": "counts",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      }
+                    ],
+                    "name": "checkout",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u128, core::integer::u128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ICart",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::cart::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1716,
+            "compiled_hash": "0x7e0a0e0bb8c2633f95d2b88695a90412ec20715ab078ed7a08aa13f1bf8eb56",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x1c0107378acb490e7190da71596effe409c128f08adcc5467b293f1f3a66431"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x21651a2349bcdb7013b1ff4b698174e0af10bca7624ae0e4f832dbb407eee20"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x307fefbf2d0200352df5229dc79b7015ab981f61bc8e0595cc884f554d9c90c"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 852,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch_256": {
+              "builtin.range_check_builtin": 1814,
+              "gas": 2374620,
+              "holes": 40,
+              "steps": 19597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_8": {
+              "builtin.range_check_builtin": 78,
+              "gas": 393100,
+              "holes": 40,
+              "steps": 997,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_96": {
+              "builtin.range_check_builtin": 694,
+              "gas": 1096220,
+              "holes": 40,
+              "steps": 7597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 329410,
+              "holes": 40,
+              "steps": 400,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::heterogeneous": {
+              "builtin.range_check_builtin": 1268,
+              "gas": 1621300,
+              "holes": 40,
+              "steps": 12446,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 337170,
+              "holes": 40,
+              "steps": 472,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        }
+      ],
+      "second": "A"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ICart",
+                "name": "Cart",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "name": "fund",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "unit_prices",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "quantity",
+                        "type": "core::integer::u16"
+                      }
+                    ],
+                    "name": "order",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::u64>"
+                      },
+                      {
+                        "name": "counts",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      }
+                    ],
+                    "name": "checkout",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u128, core::integer::u128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ICart",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::cart::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1716,
+            "compiled_hash": "0x7e0a0e0bb8c2633f95d2b88695a90412ec20715ab078ed7a08aa13f1bf8eb56",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x1c0107378acb490e7190da71596effe409c128f08adcc5467b293f1f3a66431"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x21651a2349bcdb7013b1ff4b698174e0af10bca7624ae0e4f832dbb407eee20"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x307fefbf2d0200352df5229dc79b7015ab981f61bc8e0595cc884f554d9c90c"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 852,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch_256": {
+              "builtin.range_check_builtin": 1814,
+              "gas": 2374620,
+              "holes": 40,
+              "steps": 19597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_8": {
+              "builtin.range_check_builtin": 78,
+              "gas": 393100,
+              "holes": 40,
+              "steps": 997,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_96": {
+              "builtin.range_check_builtin": 694,
+              "gas": 1096220,
+              "holes": 40,
+              "steps": 7597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 329410,
+              "holes": 40,
+              "steps": 400,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::heterogeneous": {
+              "builtin.range_check_builtin": 1268,
+              "gas": 1621300,
+              "holes": 40,
+              "steps": 12446,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 337170,
+              "holes": 40,
+              "steps": 472,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ICart",
+                "name": "Cart",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "name": "fund",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "unit_prices",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "quantity",
+                        "type": "core::integer::u16"
+                      }
+                    ],
+                    "name": "order",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::u64>"
+                      },
+                      {
+                        "name": "counts",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      }
+                    ],
+                    "name": "checkout",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u128, core::integer::u128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ICart",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::cart::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1701,
+            "compiled_hash": "0x557094281efe6b33d4ca36fd3ab38d703cd9caca70dbe98a75cb7171bbc08ea",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x1c0107378acb490e7190da71596effe409c128f08adcc5467b293f1f3a66431"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x21651a2349bcdb7013b1ff4b698174e0af10bca7624ae0e4f832dbb407eee20"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x307fefbf2d0200352df5229dc79b7015ab981f61bc8e0595cc884f554d9c90c"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 841,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch_256": {
+              "builtin.range_check_builtin": 1558,
+              "gas": 2254500,
+              "holes": 40,
+              "steps": 18575,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_8": {
+              "builtin.range_check_builtin": 70,
+              "gas": 389540,
+              "holes": 40,
+              "steps": 967,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_96": {
+              "builtin.range_check_builtin": 598,
+              "gas": 1051300,
+              "holes": 40,
+              "steps": 7215,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 329410,
+              "holes": 40,
+              "steps": 400,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::heterogeneous": {
+              "builtin.range_check_builtin": 1077,
+              "gas": 1531730,
+              "holes": 40,
+              "steps": 11684,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 28,
+              "gas": 336900,
+              "holes": 40,
+              "steps": 470,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ICart",
+                "name": "Cart",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "name": "fund",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "unit_prices",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "quantity",
+                        "type": "core::integer::u16"
+                      }
+                    ],
+                    "name": "order",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::u64>"
+                      },
+                      {
+                        "name": "counts",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      }
+                    ],
+                    "name": "checkout",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u128, core::integer::u128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ICart",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::cart::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1701,
+            "compiled_hash": "0x557094281efe6b33d4ca36fd3ab38d703cd9caca70dbe98a75cb7171bbc08ea",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x1c0107378acb490e7190da71596effe409c128f08adcc5467b293f1f3a66431"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x21651a2349bcdb7013b1ff4b698174e0af10bca7624ae0e4f832dbb407eee20"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x307fefbf2d0200352df5229dc79b7015ab981f61bc8e0595cc884f554d9c90c"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 841,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch_256": {
+              "builtin.range_check_builtin": 1558,
+              "gas": 2254500,
+              "holes": 40,
+              "steps": 18575,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_8": {
+              "builtin.range_check_builtin": 70,
+              "gas": 389540,
+              "holes": 40,
+              "steps": 967,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_96": {
+              "builtin.range_check_builtin": 598,
+              "gas": 1051300,
+              "holes": 40,
+              "steps": 7215,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 329410,
+              "holes": 40,
+              "steps": 400,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::heterogeneous": {
+              "builtin.range_check_builtin": 1077,
+              "gas": 1531730,
+              "holes": 40,
+              "steps": 11684,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 28,
+              "gas": 336900,
+              "holes": 40,
+              "steps": 470,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ICart",
+                "name": "Cart",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "name": "fund",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "unit_prices",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "quantity",
+                        "type": "core::integer::u16"
+                      }
+                    ],
+                    "name": "order",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::u64>"
+                      },
+                      {
+                        "name": "counts",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      }
+                    ],
+                    "name": "checkout",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u128, core::integer::u128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ICart",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::cart::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1716,
+            "compiled_hash": "0x7e0a0e0bb8c2633f95d2b88695a90412ec20715ab078ed7a08aa13f1bf8eb56",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x1c0107378acb490e7190da71596effe409c128f08adcc5467b293f1f3a66431"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x21651a2349bcdb7013b1ff4b698174e0af10bca7624ae0e4f832dbb407eee20"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x307fefbf2d0200352df5229dc79b7015ab981f61bc8e0595cc884f554d9c90c"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 852,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch_256": {
+              "builtin.range_check_builtin": 1814,
+              "gas": 2374620,
+              "holes": 40,
+              "steps": 19597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_8": {
+              "builtin.range_check_builtin": 78,
+              "gas": 393100,
+              "holes": 40,
+              "steps": 997,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_96": {
+              "builtin.range_check_builtin": 694,
+              "gas": 1096220,
+              "holes": 40,
+              "steps": 7597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 329410,
+              "holes": 40,
+              "steps": 400,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::heterogeneous": {
+              "builtin.range_check_builtin": 1268,
+              "gas": 1621300,
+              "holes": 40,
+              "steps": 12446,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 337170,
+              "holes": 40,
+              "steps": 472,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        }
+      ],
+      "second": "B"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ICart",
+                "name": "Cart",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "name": "fund",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "unit_prices",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "quantity",
+                        "type": "core::integer::u16"
+                      }
+                    ],
+                    "name": "order",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::u64>"
+                      },
+                      {
+                        "name": "counts",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      }
+                    ],
+                    "name": "checkout",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u128, core::integer::u128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ICart",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::cart::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1716,
+            "compiled_hash": "0x7e0a0e0bb8c2633f95d2b88695a90412ec20715ab078ed7a08aa13f1bf8eb56",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x1c0107378acb490e7190da71596effe409c128f08adcc5467b293f1f3a66431"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x21651a2349bcdb7013b1ff4b698174e0af10bca7624ae0e4f832dbb407eee20"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x307fefbf2d0200352df5229dc79b7015ab981f61bc8e0595cc884f554d9c90c"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 852,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch_256": {
+              "builtin.range_check_builtin": 1814,
+              "gas": 2374620,
+              "holes": 40,
+              "steps": 19597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_8": {
+              "builtin.range_check_builtin": 78,
+              "gas": 393100,
+              "holes": 40,
+              "steps": 997,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_96": {
+              "builtin.range_check_builtin": 694,
+              "gas": 1096220,
+              "holes": 40,
+              "steps": 7597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 329410,
+              "holes": 40,
+              "steps": 400,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::heterogeneous": {
+              "builtin.range_check_builtin": 1268,
+              "gas": 1621300,
+              "holes": 40,
+              "steps": 12446,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 337170,
+              "holes": 40,
+              "steps": 472,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ICart",
+                "name": "Cart",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "name": "fund",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "unit_prices",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "quantity",
+                        "type": "core::integer::u16"
+                      }
+                    ],
+                    "name": "order",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::u64>"
+                      },
+                      {
+                        "name": "counts",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      }
+                    ],
+                    "name": "checkout",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u128, core::integer::u128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ICart",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::cart::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1701,
+            "compiled_hash": "0x557094281efe6b33d4ca36fd3ab38d703cd9caca70dbe98a75cb7171bbc08ea",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x1c0107378acb490e7190da71596effe409c128f08adcc5467b293f1f3a66431"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x21651a2349bcdb7013b1ff4b698174e0af10bca7624ae0e4f832dbb407eee20"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x307fefbf2d0200352df5229dc79b7015ab981f61bc8e0595cc884f554d9c90c"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 841,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch_256": {
+              "builtin.range_check_builtin": 1558,
+              "gas": 2254500,
+              "holes": 40,
+              "steps": 18575,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_8": {
+              "builtin.range_check_builtin": 70,
+              "gas": 389540,
+              "holes": 40,
+              "steps": 967,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_96": {
+              "builtin.range_check_builtin": 598,
+              "gas": 1051300,
+              "holes": 40,
+              "steps": 7215,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 329410,
+              "holes": 40,
+              "steps": 400,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::heterogeneous": {
+              "builtin.range_check_builtin": 1077,
+              "gas": 1531730,
+              "holes": 40,
+              "steps": 11684,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 28,
+              "gas": 336900,
+              "holes": 40,
+              "steps": 470,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ICart",
+                "name": "Cart",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "name": "fund",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "unit_prices",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "quantity",
+                        "type": "core::integer::u16"
+                      }
+                    ],
+                    "name": "order",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::u64>"
+                      },
+                      {
+                        "name": "counts",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      }
+                    ],
+                    "name": "checkout",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u128, core::integer::u128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ICart",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::cart::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1701,
+            "compiled_hash": "0x557094281efe6b33d4ca36fd3ab38d703cd9caca70dbe98a75cb7171bbc08ea",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x1c0107378acb490e7190da71596effe409c128f08adcc5467b293f1f3a66431"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x21651a2349bcdb7013b1ff4b698174e0af10bca7624ae0e4f832dbb407eee20"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x307fefbf2d0200352df5229dc79b7015ab981f61bc8e0595cc884f554d9c90c"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 841,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch_256": {
+              "builtin.range_check_builtin": 1558,
+              "gas": 2254500,
+              "holes": 40,
+              "steps": 18575,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_8": {
+              "builtin.range_check_builtin": 70,
+              "gas": 389540,
+              "holes": 40,
+              "steps": 967,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_96": {
+              "builtin.range_check_builtin": 598,
+              "gas": 1051300,
+              "holes": 40,
+              "steps": 7215,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 329410,
+              "holes": 40,
+              "steps": 400,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::heterogeneous": {
+              "builtin.range_check_builtin": 1077,
+              "gas": 1531730,
+              "holes": 40,
+              "steps": 11684,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 28,
+              "gas": 336900,
+              "holes": 40,
+              "steps": 470,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ICart",
+                "name": "Cart",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "name": "fund",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "unit_prices",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      },
+                      {
+                        "name": "quantity",
+                        "type": "core::integer::u16"
+                      }
+                    ],
+                    "name": "order",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::u64>"
+                      },
+                      {
+                        "name": "counts",
+                        "type": "core::array::Span::<core::integer::u32>"
+                      }
+                    ],
+                    "name": "checkout",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u128, core::integer::u128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ICart",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::cart::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1716,
+            "compiled_hash": "0x7e0a0e0bb8c2633f95d2b88695a90412ec20715ab078ed7a08aa13f1bf8eb56",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x1c0107378acb490e7190da71596effe409c128f08adcc5467b293f1f3a66431"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x21651a2349bcdb7013b1ff4b698174e0af10bca7624ae0e4f832dbb407eee20"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x307fefbf2d0200352df5229dc79b7015ab981f61bc8e0595cc884f554d9c90c"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 852,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch_256": {
+              "builtin.range_check_builtin": 1814,
+              "gas": 2374620,
+              "holes": 40,
+              "steps": 19597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_8": {
+              "builtin.range_check_builtin": 78,
+              "gas": 393100,
+              "holes": 40,
+              "steps": 997,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::batch_96": {
+              "builtin.range_check_builtin": 694,
+              "gas": 1096220,
+              "holes": 40,
+              "steps": 7597,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 21,
+              "gas": 329410,
+              "holes": 40,
+              "steps": 400,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::heterogeneous": {
+              "builtin.range_check_builtin": 1268,
+              "gas": 1621300,
+              "holes": 40,
+              "steps": 12446,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 29,
+              "gas": 337170,
+              "holes": 40,
+              "steps": 472,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        }
+      ],
+      "second": "B"
+    }
+  ]
+}
