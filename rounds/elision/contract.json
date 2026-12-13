@@ -1,0 +1,566 @@
+{
+  "extract": "13fb5529a00ce069f33a75ddf9147788c8f6904915ec48ae0cf98917a6b89655",
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "proof": {
+    "mutations": 402,
+    "proof": "'Checked.sound_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.total' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.sub_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.exact_iff' depends on axioms: [propext, Quot.sound]\n'Checked.product_correct' depends on axioms: [propext, Quot.sound]\n'Checked.pack' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.Guarantee.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.Guarantee.certified' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.Guarantee.original_iff' depends on axioms: [propext, Quot.sound]\n'Checked.Translation.widen_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.Translation.sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.Translation.product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.DivMod.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.DivMod.interpret' depends on axioms: [propext]\n'Checked.DivMod.sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.DivMod.without_q' does not depend on any axioms\n'Checked.DivMod.without_r' does not depend on any axioms\n'Checked.DivMod.without_shift' does not depend on any axioms\n'Checked.DivMod.without_limit' does not depend on any axioms\n'Checked.DivMod.full_step' depends on axioms: [propext]\n'Checked.DivMod.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.DivMod.transport' depends on axioms: [propext]\n'Checked.DivMod.cost' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "source": "81f7f939657a5905bbcb38aed52c9a128e09d0840565e1c3c76f29beacc7fd08",
+    "stats": [
+      {
+        "length_1": 2,
+        "sites": 2
+      }
+    ]
+  },
+  "report": {
+    "hash": "0x4958491fd4a32c86d444e722d04617985632ddf7bef138b90f8a4dbda483bc5",
+    "rows": [
+      {
+        "ap": 4,
+        "cells": [
+          "[fp + -7] + 2",
+          "[ap + -5]",
+          "10000",
+          "[fp + -7] + 5",
+          "[ap + -4]",
+          "[ap + -3]"
+        ],
+        "hints": [
+          [
+            58,
+            [
+              {
+                "DivMod": {
+                  "lhs": {
+                    "Deref": {
+                      "offset": -5,
+                      "register": "AP"
+                    }
+                  },
+                  "quotient": {
+                    "offset": 0,
+                    "register": "AP"
+                  },
+                  "remainder": {
+                    "offset": 1,
+                    "register": "AP"
+                  },
+                  "rhs": {
+                    "Immediate": "0x2710"
+                  }
+                }
+              }
+            ]
+          ]
+        ],
+        "i": 28,
+        "pc": 58,
+        "straight": false,
+        "types": [
+          "u128",
+          "BoundedInt<10000, 10000>",
+          "BoundedInt<0, 34028236692093846346337460743176821>",
+          "BoundedInt<0, 9999>"
+        ],
+        "words": [
+          "5188850468909580289",
+          "5198420613823234049",
+          "340282366920938463463374607431768201456",
+          "5188850473204547584",
+          "5188850477499514877",
+          "4630967060774289407",
+          "10000",
+          "4625337544060403703"
+        ]
+      },
+      {
+        "ap": 4,
+        "cells": [
+          "[ap + -6]",
+          "[fp + -3]",
+          "10000",
+          "[ap + -10] + 3",
+          "[ap + -4]",
+          "[ap + -3]"
+        ],
+        "hints": [
+          [
+            324,
+            [
+              {
+                "DivMod": {
+                  "lhs": {
+                    "Deref": {
+                      "offset": -3,
+                      "register": "FP"
+                    }
+                  },
+                  "quotient": {
+                    "offset": 0,
+                    "register": "AP"
+                  },
+                  "remainder": {
+                    "offset": 1,
+                    "register": "AP"
+                  },
+                  "rhs": {
+                    "Immediate": "0x2710"
+                  }
+                }
+              }
+            ]
+          ]
+        ],
+        "i": 259,
+        "pc": 324,
+        "straight": false,
+        "types": [
+          "u128",
+          "BoundedInt<10000, 10000>",
+          "BoundedInt<0, 34028236692093846346337460743176821>",
+          "BoundedInt<0, 9999>"
+        ],
+        "words": [
+          "5188287510366289921",
+          "5198420613823234049",
+          "340282366920938463463374607431768201456",
+          "5188287514661126144",
+          "5188287518956027901",
+          "4630967060774289407",
+          "10000",
+          "4625619019037114365"
+        ]
+      }
+    ]
+  },
+  "revisions": {
+    "A": {
+      "binary": "acd25ff9f4f1ee4f208dae4af61d2cc75b842ddb694c5afa84c83c247c515297",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "fbf9cda8207660f167c57b81429b8d4ded5a5fe5",
+      "tree": "37191dd522a547548ffbba73c8b6fe2cd1c992e9"
+    },
+    "B": {
+      "binary": "a2aef19acc8fe93d4f9e6eda95a286804f0af3b8b4587096f5c27d9802e874c5",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "4126d91190b77c44152abbc2f437aa4fd0dfb0ed",
+      "tree": "19dd5c34e668ed55c4d8c6800f24e55b7cf8de55"
+    }
+  },
+  "samples": [
+    {
+      "abi": [
+        {
+          "interface_name": "fees::IFeeBook",
+          "name": "FeeBookImpl",
+          "type": "impl"
+        },
+        {
+          "members": [
+            {
+              "name": "low",
+              "type": "core::integer::u128"
+            },
+            {
+              "name": "high",
+              "type": "core::integer::u128"
+            }
+          ],
+          "name": "core::integer::u256",
+          "type": "struct"
+        },
+        {
+          "items": [
+            {
+              "inputs": [
+                {
+                  "name": "gross",
+                  "type": "core::integer::u128"
+                }
+              ],
+              "name": "split",
+              "outputs": [
+                {
+                  "type": "(core::integer::u256, core::integer::u256)"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "gross",
+                  "type": "core::integer::u128"
+                }
+              ],
+              "name": "record",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "total",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            }
+          ],
+          "name": "fees::IFeeBook",
+          "type": "interface"
+        },
+        {
+          "kind": "enum",
+          "name": "fees::FeeBook::Event",
+          "type": "event",
+          "variants": []
+        }
+      ],
+      "arm": "A",
+      "bytecode": 1041,
+      "compiled_hash": "0x3aa0d45960ae36e4096df2a2f71d5506ab0fe26f9f300ccb55bb6fb0e2dcc70",
+      "entries": {
+        "CONSTRUCTOR": [],
+        "EXTERNAL": [
+          {
+            "function_idx": 0,
+            "selector": "0x848b10f16d29a1fc9dc44de4931360e9627b85b65e94810389d8088709a6a0"
+          },
+          {
+            "function_idx": 2,
+            "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+          },
+          {
+            "function_idx": 1,
+            "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+          }
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra": 438,
+      "unsupported": null
+    },
+    {
+      "abi": [
+        {
+          "interface_name": "fees::IFeeBook",
+          "name": "FeeBookImpl",
+          "type": "impl"
+        },
+        {
+          "members": [
+            {
+              "name": "low",
+              "type": "core::integer::u128"
+            },
+            {
+              "name": "high",
+              "type": "core::integer::u128"
+            }
+          ],
+          "name": "core::integer::u256",
+          "type": "struct"
+        },
+        {
+          "items": [
+            {
+              "inputs": [
+                {
+                  "name": "gross",
+                  "type": "core::integer::u128"
+                }
+              ],
+              "name": "split",
+              "outputs": [
+                {
+                  "type": "(core::integer::u256, core::integer::u256)"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "gross",
+                  "type": "core::integer::u128"
+                }
+              ],
+              "name": "record",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "total",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            }
+          ],
+          "name": "fees::IFeeBook",
+          "type": "interface"
+        },
+        {
+          "kind": "enum",
+          "name": "fees::FeeBook::Event",
+          "type": "event",
+          "variants": []
+        }
+      ],
+      "arm": "B",
+      "bytecode": 741,
+      "compiled_hash": "0x4958491fd4a32c86d444e722d04617985632ddf7bef138b90f8a4dbda483bc5",
+      "entries": {
+        "CONSTRUCTOR": [],
+        "EXTERNAL": [
+          {
+            "function_idx": 0,
+            "selector": "0x848b10f16d29a1fc9dc44de4931360e9627b85b65e94810389d8088709a6a0"
+          },
+          {
+            "function_idx": 2,
+            "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+          },
+          {
+            "function_idx": 1,
+            "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+          }
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra": 391,
+      "unsupported": null
+    },
+    {
+      "abi": [
+        {
+          "interface_name": "fees::IFeeBook",
+          "name": "FeeBookImpl",
+          "type": "impl"
+        },
+        {
+          "members": [
+            {
+              "name": "low",
+              "type": "core::integer::u128"
+            },
+            {
+              "name": "high",
+              "type": "core::integer::u128"
+            }
+          ],
+          "name": "core::integer::u256",
+          "type": "struct"
+        },
+        {
+          "items": [
+            {
+              "inputs": [
+                {
+                  "name": "gross",
+                  "type": "core::integer::u128"
+                }
+              ],
+              "name": "split",
+              "outputs": [
+                {
+                  "type": "(core::integer::u256, core::integer::u256)"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "gross",
+                  "type": "core::integer::u128"
+                }
+              ],
+              "name": "record",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "total",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            }
+          ],
+          "name": "fees::IFeeBook",
+          "type": "interface"
+        },
+        {
+          "kind": "enum",
+          "name": "fees::FeeBook::Event",
+          "type": "event",
+          "variants": []
+        }
+      ],
+      "arm": "B",
+      "bytecode": 741,
+      "compiled_hash": "0x4958491fd4a32c86d444e722d04617985632ddf7bef138b90f8a4dbda483bc5",
+      "entries": {
+        "CONSTRUCTOR": [],
+        "EXTERNAL": [
+          {
+            "function_idx": 0,
+            "selector": "0x848b10f16d29a1fc9dc44de4931360e9627b85b65e94810389d8088709a6a0"
+          },
+          {
+            "function_idx": 2,
+            "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+          },
+          {
+            "function_idx": 1,
+            "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+          }
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra": 391,
+      "unsupported": null
+    },
+    {
+      "abi": [
+        {
+          "interface_name": "fees::IFeeBook",
+          "name": "FeeBookImpl",
+          "type": "impl"
+        },
+        {
+          "members": [
+            {
+              "name": "low",
+              "type": "core::integer::u128"
+            },
+            {
+              "name": "high",
+              "type": "core::integer::u128"
+            }
+          ],
+          "name": "core::integer::u256",
+          "type": "struct"
+        },
+        {
+          "items": [
+            {
+              "inputs": [
+                {
+                  "name": "gross",
+                  "type": "core::integer::u128"
+                }
+              ],
+              "name": "split",
+              "outputs": [
+                {
+                  "type": "(core::integer::u256, core::integer::u256)"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "gross",
+                  "type": "core::integer::u128"
+                }
+              ],
+              "name": "record",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "total",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            }
+          ],
+          "name": "fees::IFeeBook",
+          "type": "interface"
+        },
+        {
+          "kind": "enum",
+          "name": "fees::FeeBook::Event",
+          "type": "event",
+          "variants": []
+        }
+      ],
+      "arm": "A",
+      "bytecode": 1041,
+      "compiled_hash": "0x3aa0d45960ae36e4096df2a2f71d5506ab0fe26f9f300ccb55bb6fb0e2dcc70",
+      "entries": {
+        "CONSTRUCTOR": [],
+        "EXTERNAL": [
+          {
+            "function_idx": 0,
+            "selector": "0x848b10f16d29a1fc9dc44de4931360e9627b85b65e94810389d8088709a6a0"
+          },
+          {
+            "function_idx": 2,
+            "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+          },
+          {
+            "function_idx": 1,
+            "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+          }
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra": 438,
+      "unsupported": null
+    }
+  ],
+  "sources": {
+    "../division/../validation/../proof/Arithmetic.lean": "eb46ceef62cc7a15ec8a755e80c3466a47bc816c9675636fe39a0fa6c9779b2f",
+    "../division/../validation/../proof/Product.lean": "d9557aa015cfd6c98e1a3600d0731e6e937c01042eca42178691248ae6f89be6",
+    "../division/../validation/../radix/Guarantee.lean": "cbb4fd47cba8d86f1d3b7cf9a486601e78b7d9ce56960ebe0766f457297b1b46",
+    "../division/../validation/../radix/Verifier.lean": "15c92422713c9760fb13b0b561673c657b7f2bb3666b6b22eff2a30052a2bf1e",
+    "../division/../validation/Translation.lean": "da5d0dd4c678f51c7629a64152f394072ddd3faa121afc3c4aec6f4d0a08d60b",
+    "../division/Chains.lean": "e4a607174ea3d8fa9caf1e138199173e6e445e71807903be41ef629c173a60e4",
+    "../division/Division.lean": "da7486f9213b530b181d51d7dcdbdae19137fa03aba0e3d36637c3f96db48da3",
+    "../division/check_division.py": "89e5f5a8879a6f3033378eee3a888a7c93c6b39df34c803bc5d0861646b71715",
+    "../division/extract.rs": "a325befcea3556d46bce526b61576ff3beb7a5700537e1ed01383705c8e8b2d2",
+    "../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../flow/link.py": "766d1408f3382d4f628f1fe90974dd31a3aa0e7063d736335db652bd1a78ac60",
+    "../incremental/check.py": "aab8d23dc408b915abd8d7da705b727d8335655bfa6dc7819c4cf9ffe0b582c9",
+    "../validation/validate.py": "2a6c8a4e99fb50705fec446a132e8bc315faa261ec7f68e29114ff38961f0def",
+    "check_fees.py": "041544d6b330b562815d23b1fe9bc104f100d86cc2a65a0ac7559ece0ec3ada9",
+    "fees/cairo_project.toml": "57c532cb19476b2550192ca43af996078cce125004b65f031cf78b5ba6d7aaa7",
+    "fees/lib.cairo": "84ebdd8729336ff8bbb8a876928b7f7dd06e48f482e590456c4d7047cd880ab1"
+  }
+}
