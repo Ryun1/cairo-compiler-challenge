@@ -1,0 +1,1389 @@
+{
+  "crates/cairo-lang-starknet/cairo_level_tests/cairo_project.toml": "96716cdd296c82e8283b58f708a3411fd5d139bf50951989a97c3091d1b147f2",
+  "crates/cairo-lang-starknet/cairo_level_tests/contracts/erc20.cairo": "af14c4ffd5bffcd3e9f5e56648fd6c3ae30f538118cf55e98ad0cefeeac273aa",
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "8c9c56b63ba50284ad615cc3f7ebd95d0366ca5a1fc67df3508cae0b50cdf695",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "27aaeb132ccae23c08b6ce4db3dcca5d04576d08",
+      "tree": "5e1c08b821189a5c3aadb8b4e0a5e528e60b9ea2"
+    },
+    "B": {
+      "binary": "2822a0870cf873e942d9637c942966ce545f1c53f6d0224cb50e5a2d41c12b52",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "e30c07e3c3ed2030d4c8e56f7342ac3b55a16166",
+      "tree": "36a7eff023caaa37dbd8c3d9a178b8079e04f2e4"
+    }
+  },
+  "samples": [
+    {
+      "abi": [
+        {
+          "interface_name": "cairo_level_tests::IERC20",
+          "name": "IERC20Impl",
+          "type": "impl"
+        },
+        {
+          "members": [
+            {
+              "name": "low",
+              "type": "core::integer::u128"
+            },
+            {
+              "name": "high",
+              "type": "core::integer::u128"
+            }
+          ],
+          "name": "core::integer::u256",
+          "type": "struct"
+        },
+        {
+          "items": [
+            {
+              "inputs": [],
+              "name": "get_name",
+              "outputs": [
+                {
+                  "type": "core::felt252"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "get_symbol",
+              "outputs": [
+                {
+                  "type": "core::felt252"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "get_decimals",
+              "outputs": [
+                {
+                  "type": "core::integer::u8"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "get_total_supply",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "account",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                }
+              ],
+              "name": "balance_of",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                }
+              ],
+              "name": "allowance",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "recipient",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "amount",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "transfer",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "sender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "recipient",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "amount",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "transfer_from",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "amount",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "approve",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "added_value",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "increase_allowance",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "subtracted_value",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "decrease_allowance",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            }
+          ],
+          "name": "cairo_level_tests::IERC20",
+          "type": "interface"
+        },
+        {
+          "inputs": [
+            {
+              "name": "name_",
+              "type": "core::felt252"
+            },
+            {
+              "name": "symbol_",
+              "type": "core::felt252"
+            },
+            {
+              "name": "decimals_",
+              "type": "core::integer::u8"
+            },
+            {
+              "name": "initial_supply",
+              "type": "core::integer::u256"
+            },
+            {
+              "name": "recipient",
+              "type": "core::starknet::contract_address::ContractAddress"
+            }
+          ],
+          "name": "constructor",
+          "type": "constructor"
+        },
+        {
+          "kind": "struct",
+          "members": [
+            {
+              "kind": "data",
+              "name": "from",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "to",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "value",
+              "type": "core::integer::u256"
+            }
+          ],
+          "name": "cairo_level_tests::erc_20::Transfer",
+          "type": "event"
+        },
+        {
+          "kind": "struct",
+          "members": [
+            {
+              "kind": "data",
+              "name": "owner",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "spender",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "value",
+              "type": "core::integer::u256"
+            }
+          ],
+          "name": "cairo_level_tests::erc_20::Approval",
+          "type": "event"
+        },
+        {
+          "kind": "enum",
+          "name": "cairo_level_tests::erc_20::Event",
+          "type": "event",
+          "variants": [
+            {
+              "kind": "nested",
+              "name": "Transfer",
+              "type": "cairo_level_tests::erc_20::Transfer"
+            },
+            {
+              "kind": "nested",
+              "name": "Approval",
+              "type": "cairo_level_tests::erc_20::Approval"
+            }
+          ]
+        }
+      ],
+      "arm": "A",
+      "bytecode": 4703,
+      "compiled_hash": "0x767bb47ea0a8e8f5651e6cb6af1780539445c895c5b8c358733b7ea4261e31b",
+      "entries": {
+        "CONSTRUCTOR": [
+          {
+            "function_idx": 11,
+            "selector": "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+          }
+        ],
+        "EXTERNAL": [
+          {
+            "function_idx": 6,
+            "selector": "0x83afd3f4caedc6eebf44246fe54e38c95e3179a5ec9ea81740eca5b482d12e"
+          },
+          {
+            "function_idx": 2,
+            "selector": "0x16d9d5d83f8eecc5d7450519aad7e6e649be1a6c9d6df85bd0b177cc59a926a"
+          },
+          {
+            "function_idx": 9,
+            "selector": "0x1d13ab0a76d7407b1d5faccd4b3d8a9efe42f3d3c21766431d4fafb30f45bd4"
+          },
+          {
+            "function_idx": 5,
+            "selector": "0x1e888a1026b19c8c0b57c72d63ed1737106aa10034105b980ba117bd0c29fe1"
+          },
+          {
+            "function_idx": 8,
+            "selector": "0x219209e083275171774dab1df80982e9df2096516f06319c5c6d71ae0a8480c"
+          },
+          {
+            "function_idx": 3,
+            "selector": "0x2819e8b2b82ee4c56798709651ab9e8537f644c0823e42ba017efce4f2077e4"
+          },
+          {
+            "function_idx": 0,
+            "selector": "0x31341177714d81ad9ccd0c903211bc056a60e8af988d0fd918cc43874549653"
+          },
+          {
+            "function_idx": 1,
+            "selector": "0x351ccc9e7b13b17e701a7d4f5f85b525bac37b7648419fe194e6c15bc73da47"
+          },
+          {
+            "function_idx": 4,
+            "selector": "0x35a73cd311a05d46deda634c5ee045db92f811b4e74bca4437fcb5302b7af33"
+          },
+          {
+            "function_idx": 7,
+            "selector": "0x3704ffe8fba161be0e994951751a5033b1462b918ff785c0a636be718dfdb68"
+          },
+          {
+            "function_idx": 10,
+            "selector": "0x3b076186c19fe96221e4dfacd40c519f612eae02e0555e4e115a2a6cf2f1c1f"
+          }
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra": 1677,
+      "unsupported": null
+    },
+    {
+      "abi": [
+        {
+          "interface_name": "cairo_level_tests::IERC20",
+          "name": "IERC20Impl",
+          "type": "impl"
+        },
+        {
+          "members": [
+            {
+              "name": "low",
+              "type": "core::integer::u128"
+            },
+            {
+              "name": "high",
+              "type": "core::integer::u128"
+            }
+          ],
+          "name": "core::integer::u256",
+          "type": "struct"
+        },
+        {
+          "items": [
+            {
+              "inputs": [],
+              "name": "get_name",
+              "outputs": [
+                {
+                  "type": "core::felt252"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "get_symbol",
+              "outputs": [
+                {
+                  "type": "core::felt252"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "get_decimals",
+              "outputs": [
+                {
+                  "type": "core::integer::u8"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "get_total_supply",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "account",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                }
+              ],
+              "name": "balance_of",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                }
+              ],
+              "name": "allowance",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "recipient",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "amount",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "transfer",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "sender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "recipient",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "amount",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "transfer_from",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "amount",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "approve",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "added_value",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "increase_allowance",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "subtracted_value",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "decrease_allowance",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            }
+          ],
+          "name": "cairo_level_tests::IERC20",
+          "type": "interface"
+        },
+        {
+          "inputs": [
+            {
+              "name": "name_",
+              "type": "core::felt252"
+            },
+            {
+              "name": "symbol_",
+              "type": "core::felt252"
+            },
+            {
+              "name": "decimals_",
+              "type": "core::integer::u8"
+            },
+            {
+              "name": "initial_supply",
+              "type": "core::integer::u256"
+            },
+            {
+              "name": "recipient",
+              "type": "core::starknet::contract_address::ContractAddress"
+            }
+          ],
+          "name": "constructor",
+          "type": "constructor"
+        },
+        {
+          "kind": "struct",
+          "members": [
+            {
+              "kind": "data",
+              "name": "from",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "to",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "value",
+              "type": "core::integer::u256"
+            }
+          ],
+          "name": "cairo_level_tests::erc_20::Transfer",
+          "type": "event"
+        },
+        {
+          "kind": "struct",
+          "members": [
+            {
+              "kind": "data",
+              "name": "owner",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "spender",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "value",
+              "type": "core::integer::u256"
+            }
+          ],
+          "name": "cairo_level_tests::erc_20::Approval",
+          "type": "event"
+        },
+        {
+          "kind": "enum",
+          "name": "cairo_level_tests::erc_20::Event",
+          "type": "event",
+          "variants": [
+            {
+              "kind": "nested",
+              "name": "Transfer",
+              "type": "cairo_level_tests::erc_20::Transfer"
+            },
+            {
+              "kind": "nested",
+              "name": "Approval",
+              "type": "cairo_level_tests::erc_20::Approval"
+            }
+          ]
+        }
+      ],
+      "arm": "B",
+      "bytecode": 4613,
+      "compiled_hash": "0x3dea5be5999e3c6f9f857aa55f3da11913b23119af5e1786bbb9c131c53ef98",
+      "entries": {
+        "CONSTRUCTOR": [
+          {
+            "function_idx": 11,
+            "selector": "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+          }
+        ],
+        "EXTERNAL": [
+          {
+            "function_idx": 6,
+            "selector": "0x83afd3f4caedc6eebf44246fe54e38c95e3179a5ec9ea81740eca5b482d12e"
+          },
+          {
+            "function_idx": 2,
+            "selector": "0x16d9d5d83f8eecc5d7450519aad7e6e649be1a6c9d6df85bd0b177cc59a926a"
+          },
+          {
+            "function_idx": 9,
+            "selector": "0x1d13ab0a76d7407b1d5faccd4b3d8a9efe42f3d3c21766431d4fafb30f45bd4"
+          },
+          {
+            "function_idx": 5,
+            "selector": "0x1e888a1026b19c8c0b57c72d63ed1737106aa10034105b980ba117bd0c29fe1"
+          },
+          {
+            "function_idx": 8,
+            "selector": "0x219209e083275171774dab1df80982e9df2096516f06319c5c6d71ae0a8480c"
+          },
+          {
+            "function_idx": 3,
+            "selector": "0x2819e8b2b82ee4c56798709651ab9e8537f644c0823e42ba017efce4f2077e4"
+          },
+          {
+            "function_idx": 0,
+            "selector": "0x31341177714d81ad9ccd0c903211bc056a60e8af988d0fd918cc43874549653"
+          },
+          {
+            "function_idx": 1,
+            "selector": "0x351ccc9e7b13b17e701a7d4f5f85b525bac37b7648419fe194e6c15bc73da47"
+          },
+          {
+            "function_idx": 4,
+            "selector": "0x35a73cd311a05d46deda634c5ee045db92f811b4e74bca4437fcb5302b7af33"
+          },
+          {
+            "function_idx": 7,
+            "selector": "0x3704ffe8fba161be0e994951751a5033b1462b918ff785c0a636be718dfdb68"
+          },
+          {
+            "function_idx": 10,
+            "selector": "0x3b076186c19fe96221e4dfacd40c519f612eae02e0555e4e115a2a6cf2f1c1f"
+          }
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra": 1611,
+      "unsupported": null
+    },
+    {
+      "abi": [
+        {
+          "interface_name": "cairo_level_tests::IERC20",
+          "name": "IERC20Impl",
+          "type": "impl"
+        },
+        {
+          "members": [
+            {
+              "name": "low",
+              "type": "core::integer::u128"
+            },
+            {
+              "name": "high",
+              "type": "core::integer::u128"
+            }
+          ],
+          "name": "core::integer::u256",
+          "type": "struct"
+        },
+        {
+          "items": [
+            {
+              "inputs": [],
+              "name": "get_name",
+              "outputs": [
+                {
+                  "type": "core::felt252"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "get_symbol",
+              "outputs": [
+                {
+                  "type": "core::felt252"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "get_decimals",
+              "outputs": [
+                {
+                  "type": "core::integer::u8"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "get_total_supply",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "account",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                }
+              ],
+              "name": "balance_of",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                }
+              ],
+              "name": "allowance",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "recipient",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "amount",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "transfer",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "sender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "recipient",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "amount",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "transfer_from",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "amount",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "approve",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "added_value",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "increase_allowance",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "subtracted_value",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "decrease_allowance",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            }
+          ],
+          "name": "cairo_level_tests::IERC20",
+          "type": "interface"
+        },
+        {
+          "inputs": [
+            {
+              "name": "name_",
+              "type": "core::felt252"
+            },
+            {
+              "name": "symbol_",
+              "type": "core::felt252"
+            },
+            {
+              "name": "decimals_",
+              "type": "core::integer::u8"
+            },
+            {
+              "name": "initial_supply",
+              "type": "core::integer::u256"
+            },
+            {
+              "name": "recipient",
+              "type": "core::starknet::contract_address::ContractAddress"
+            }
+          ],
+          "name": "constructor",
+          "type": "constructor"
+        },
+        {
+          "kind": "struct",
+          "members": [
+            {
+              "kind": "data",
+              "name": "from",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "to",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "value",
+              "type": "core::integer::u256"
+            }
+          ],
+          "name": "cairo_level_tests::erc_20::Transfer",
+          "type": "event"
+        },
+        {
+          "kind": "struct",
+          "members": [
+            {
+              "kind": "data",
+              "name": "owner",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "spender",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "value",
+              "type": "core::integer::u256"
+            }
+          ],
+          "name": "cairo_level_tests::erc_20::Approval",
+          "type": "event"
+        },
+        {
+          "kind": "enum",
+          "name": "cairo_level_tests::erc_20::Event",
+          "type": "event",
+          "variants": [
+            {
+              "kind": "nested",
+              "name": "Transfer",
+              "type": "cairo_level_tests::erc_20::Transfer"
+            },
+            {
+              "kind": "nested",
+              "name": "Approval",
+              "type": "cairo_level_tests::erc_20::Approval"
+            }
+          ]
+        }
+      ],
+      "arm": "B",
+      "bytecode": 4613,
+      "compiled_hash": "0x3dea5be5999e3c6f9f857aa55f3da11913b23119af5e1786bbb9c131c53ef98",
+      "entries": {
+        "CONSTRUCTOR": [
+          {
+            "function_idx": 11,
+            "selector": "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+          }
+        ],
+        "EXTERNAL": [
+          {
+            "function_idx": 6,
+            "selector": "0x83afd3f4caedc6eebf44246fe54e38c95e3179a5ec9ea81740eca5b482d12e"
+          },
+          {
+            "function_idx": 2,
+            "selector": "0x16d9d5d83f8eecc5d7450519aad7e6e649be1a6c9d6df85bd0b177cc59a926a"
+          },
+          {
+            "function_idx": 9,
+            "selector": "0x1d13ab0a76d7407b1d5faccd4b3d8a9efe42f3d3c21766431d4fafb30f45bd4"
+          },
+          {
+            "function_idx": 5,
+            "selector": "0x1e888a1026b19c8c0b57c72d63ed1737106aa10034105b980ba117bd0c29fe1"
+          },
+          {
+            "function_idx": 8,
+            "selector": "0x219209e083275171774dab1df80982e9df2096516f06319c5c6d71ae0a8480c"
+          },
+          {
+            "function_idx": 3,
+            "selector": "0x2819e8b2b82ee4c56798709651ab9e8537f644c0823e42ba017efce4f2077e4"
+          },
+          {
+            "function_idx": 0,
+            "selector": "0x31341177714d81ad9ccd0c903211bc056a60e8af988d0fd918cc43874549653"
+          },
+          {
+            "function_idx": 1,
+            "selector": "0x351ccc9e7b13b17e701a7d4f5f85b525bac37b7648419fe194e6c15bc73da47"
+          },
+          {
+            "function_idx": 4,
+            "selector": "0x35a73cd311a05d46deda634c5ee045db92f811b4e74bca4437fcb5302b7af33"
+          },
+          {
+            "function_idx": 7,
+            "selector": "0x3704ffe8fba161be0e994951751a5033b1462b918ff785c0a636be718dfdb68"
+          },
+          {
+            "function_idx": 10,
+            "selector": "0x3b076186c19fe96221e4dfacd40c519f612eae02e0555e4e115a2a6cf2f1c1f"
+          }
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra": 1611,
+      "unsupported": null
+    },
+    {
+      "abi": [
+        {
+          "interface_name": "cairo_level_tests::IERC20",
+          "name": "IERC20Impl",
+          "type": "impl"
+        },
+        {
+          "members": [
+            {
+              "name": "low",
+              "type": "core::integer::u128"
+            },
+            {
+              "name": "high",
+              "type": "core::integer::u128"
+            }
+          ],
+          "name": "core::integer::u256",
+          "type": "struct"
+        },
+        {
+          "items": [
+            {
+              "inputs": [],
+              "name": "get_name",
+              "outputs": [
+                {
+                  "type": "core::felt252"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "get_symbol",
+              "outputs": [
+                {
+                  "type": "core::felt252"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "get_decimals",
+              "outputs": [
+                {
+                  "type": "core::integer::u8"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [],
+              "name": "get_total_supply",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "account",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                }
+              ],
+              "name": "balance_of",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "owner",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                }
+              ],
+              "name": "allowance",
+              "outputs": [
+                {
+                  "type": "core::integer::u256"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "recipient",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "amount",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "transfer",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "sender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "recipient",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "amount",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "transfer_from",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "amount",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "approve",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "added_value",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "increase_allowance",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "spender",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "subtracted_value",
+                  "type": "core::integer::u256"
+                }
+              ],
+              "name": "decrease_allowance",
+              "outputs": [],
+              "state_mutability": "external",
+              "type": "function"
+            }
+          ],
+          "name": "cairo_level_tests::IERC20",
+          "type": "interface"
+        },
+        {
+          "inputs": [
+            {
+              "name": "name_",
+              "type": "core::felt252"
+            },
+            {
+              "name": "symbol_",
+              "type": "core::felt252"
+            },
+            {
+              "name": "decimals_",
+              "type": "core::integer::u8"
+            },
+            {
+              "name": "initial_supply",
+              "type": "core::integer::u256"
+            },
+            {
+              "name": "recipient",
+              "type": "core::starknet::contract_address::ContractAddress"
+            }
+          ],
+          "name": "constructor",
+          "type": "constructor"
+        },
+        {
+          "kind": "struct",
+          "members": [
+            {
+              "kind": "data",
+              "name": "from",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "to",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "value",
+              "type": "core::integer::u256"
+            }
+          ],
+          "name": "cairo_level_tests::erc_20::Transfer",
+          "type": "event"
+        },
+        {
+          "kind": "struct",
+          "members": [
+            {
+              "kind": "data",
+              "name": "owner",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "spender",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "kind": "data",
+              "name": "value",
+              "type": "core::integer::u256"
+            }
+          ],
+          "name": "cairo_level_tests::erc_20::Approval",
+          "type": "event"
+        },
+        {
+          "kind": "enum",
+          "name": "cairo_level_tests::erc_20::Event",
+          "type": "event",
+          "variants": [
+            {
+              "kind": "nested",
+              "name": "Transfer",
+              "type": "cairo_level_tests::erc_20::Transfer"
+            },
+            {
+              "kind": "nested",
+              "name": "Approval",
+              "type": "cairo_level_tests::erc_20::Approval"
+            }
+          ]
+        }
+      ],
+      "arm": "A",
+      "bytecode": 4703,
+      "compiled_hash": "0x767bb47ea0a8e8f5651e6cb6af1780539445c895c5b8c358733b7ea4261e31b",
+      "entries": {
+        "CONSTRUCTOR": [
+          {
+            "function_idx": 11,
+            "selector": "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+          }
+        ],
+        "EXTERNAL": [
+          {
+            "function_idx": 6,
+            "selector": "0x83afd3f4caedc6eebf44246fe54e38c95e3179a5ec9ea81740eca5b482d12e"
+          },
+          {
+            "function_idx": 2,
+            "selector": "0x16d9d5d83f8eecc5d7450519aad7e6e649be1a6c9d6df85bd0b177cc59a926a"
+          },
+          {
+            "function_idx": 9,
+            "selector": "0x1d13ab0a76d7407b1d5faccd4b3d8a9efe42f3d3c21766431d4fafb30f45bd4"
+          },
+          {
+            "function_idx": 5,
+            "selector": "0x1e888a1026b19c8c0b57c72d63ed1737106aa10034105b980ba117bd0c29fe1"
+          },
+          {
+            "function_idx": 8,
+            "selector": "0x219209e083275171774dab1df80982e9df2096516f06319c5c6d71ae0a8480c"
+          },
+          {
+            "function_idx": 3,
+            "selector": "0x2819e8b2b82ee4c56798709651ab9e8537f644c0823e42ba017efce4f2077e4"
+          },
+          {
+            "function_idx": 0,
+            "selector": "0x31341177714d81ad9ccd0c903211bc056a60e8af988d0fd918cc43874549653"
+          },
+          {
+            "function_idx": 1,
+            "selector": "0x351ccc9e7b13b17e701a7d4f5f85b525bac37b7648419fe194e6c15bc73da47"
+          },
+          {
+            "function_idx": 4,
+            "selector": "0x35a73cd311a05d46deda634c5ee045db92f811b4e74bca4437fcb5302b7af33"
+          },
+          {
+            "function_idx": 7,
+            "selector": "0x3704ffe8fba161be0e994951751a5033b1462b918ff785c0a636be718dfdb68"
+          },
+          {
+            "function_idx": 10,
+            "selector": "0x3b076186c19fe96221e4dfacd40c519f612eae02e0555e4e115a2a6cf2f1c1f"
+          }
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra": 1677,
+      "unsupported": null
+    }
+  ]
+}
