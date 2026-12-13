@@ -4,10 +4,11 @@ from collections import Counter
 from itertools import product
 from random import Random
 
-from wide_vm import Invalid, P
-
 from frames import Frame, oracle
 from routing import require
+
+# isort: split
+from wide_vm import Invalid, P
 
 
 def inputs(widths):

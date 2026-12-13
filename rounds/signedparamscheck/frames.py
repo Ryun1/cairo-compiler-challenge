@@ -2,11 +2,13 @@
 
 from types import SimpleNamespace
 
+from routing import require
+
+# isort: split
+# routing initializes the adjacent checked-machine libraries.
 from kernels import Case
 from machine import Machine, Ptr
 from wide_vm import P, W, Wide, model
-
-from routing import require
 
 PRODUCT = SimpleNamespace(ex=Case("basic", ("i128", "i128")), mode="m")
 
