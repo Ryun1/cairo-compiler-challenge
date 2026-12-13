@@ -148,10 +148,18 @@ def store [Scalars α] (word : Int) (s : State α) : Option (State α) := do
     let .msg 0 ← ap s a | none
     guard (s.allocated && s.error.isNone)
     return {s with error:=some (← fp s d)}
-  else if word = instr 16384 d a 0 then
-    let .arr 0 ← ap s a | none
-    guard (s.logged && s.log.isNone)
-    return {s with log:=some (← ap s d)}
+  else if word = instr 16384 d a b then
+    -- A join can move the current RC cursor to the AP frame.
+    -- Resolve by pointer kind and check the exact absolute offset.
+    match ← ap s a with
+    | .arr 0 =>
+      guard (b=0 ∧ s.logged=true ∧ s.log.isNone=true)
+      return {s with log:=some (← ap s d)}
+    | .rc base =>
+      guard (base+b = (s.checks.length:Int))
+      let .lin x ← ap s d | none
+      return {s with checks:=.lin x::s.checks}
+    | _ => none
   else none
 
 def run [Scalars α] [DecidableEq α] (words : Words) (size logSite payload : Nat) :
