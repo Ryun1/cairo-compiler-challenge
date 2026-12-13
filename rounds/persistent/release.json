@@ -1,0 +1,862 @@
+{
+  "hashes": [
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70"
+  ],
+  "libraries": {
+    "A": {
+      "cairo_lang_compiler": "978971378c06bbd0663cc46a81e849767472f85b9ad1cb0f3e34f2f57a5a757a",
+      "cairo_lang_filesystem": "10a898583bcd2cbbc5221b5f4d8a554c1c13838780839b3d3af39b9a6905d617",
+      "cairo_lang_lowering": "c4cf887d756bf0e98b91f11f1ed96647b0248ff8bad2aa58321a9362e3ccdcbe",
+      "cairo_lang_starknet": "fa0a2f8c56b78169e24969abb5abe996ac75d37a5f9e7cb692a447429a6ff764",
+      "cairo_lang_starknet_classes": "7c8876e821b7efad783bf4a95b20ab72fe8a01cedee7b04f3f5db3e1d8b5d658",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    },
+    "C": {
+      "cairo_lang_compiler": "2076b4bea8ab62fb810d2380b2027a5aa7ce7bc83db055bc8d31ceca3e075017",
+      "cairo_lang_filesystem": "32a011ed941838438f5809e8cdcd2dffb5920e954336bef28f6f8634f173e9a1",
+      "cairo_lang_lowering": "c1ee9fe7d068671e66ff263da611adeeb296d53e15121185f6b72b986f6b51f2",
+      "cairo_lang_starknet": "e5423117ad28c2243b356150ac4d8efb1dc3644da546ca53f76221f0520b8798",
+      "cairo_lang_starknet_classes": "fcf8f84847ed509fa8a68681c114710fb400da6499b1db4aa78584ce438403b8",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    }
+  },
+  "revisions": {
+    "A": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "9c2251d537405dc5cce7ae70f41121122879090a",
+      "inputs": {
+        "corelib": "f5ef87e543391c0e4c2dbd7ac1834c26a11c744b",
+        "crates/cairo-lang-starknet/cairo_level_tests": "649e8643e44b28304f5717527ad8c233fcc36086",
+        "examples": "62d916109936637b874d496f8ddf33e471ece48e"
+      },
+      "programs": {
+        "cairo-compile": "4508fd18b2328347bfd0821b879bb29f24db3ab7b2d71c578841b3da963bc842",
+        "cairo-test": "8c75dbd2e9ad9b3c5041b86a64873c4e193a869e34e99300c5392518ab25c8e1",
+        "sierra-compile": "facaecaac7a2afa6cde66f72a4cddbf50df2cde3ee26bf8511d888656968ab9f",
+        "starknet-compile": "e0e20e1f5a5acd81d94c4c3d0d4d3ca7c08c534997034ff106c300bc87cbccc3"
+      },
+      "tree": "6d7f7ae5fd661dcc73dbdaa7e2204a8874808424"
+    },
+    "B": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "53676af865de854c8d165888a0bdb07f6555e79c",
+      "inputs": {
+        "corelib": "f5ef87e543391c0e4c2dbd7ac1834c26a11c744b",
+        "crates/cairo-lang-starknet/cairo_level_tests": "649e8643e44b28304f5717527ad8c233fcc36086",
+        "examples": "62d916109936637b874d496f8ddf33e471ece48e"
+      },
+      "programs": {
+        "cairo-compile": "ff39144905ff7024529be84eaf1fd8edfc60be9f53fe403a3158ded591ff7526",
+        "cairo-test": "6e85c74555d512237d81f2878ac6f81327c21a20f585a756441828cfb0801ac8",
+        "sierra-compile": "b955c81e1498d8597fbc8cb7e7cc07e1cc1090d7037445f6cec655c414e552d3",
+        "starknet-compile": "c149ee175d9b82c85fa3982bba7630d272540dbcee629f17095335ca70e04c31"
+      },
+      "tree": "4ac198e2dca26a987cfe7518c9833b8632238a7a"
+    },
+    "C": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "dac5d1457af84d96ea6ade000213fd821147144d",
+      "inputs": {
+        "corelib": "f5ef87e543391c0e4c2dbd7ac1834c26a11c744b",
+        "crates/cairo-lang-starknet/cairo_level_tests": "649e8643e44b28304f5717527ad8c233fcc36086",
+        "examples": "62d916109936637b874d496f8ddf33e471ece48e"
+      },
+      "programs": {
+        "cairo-compile": "ba11615546d817de3d42210bfbb28e6e99fbb1e9c3ff86a5b79c5e8ab7dee5f9",
+        "cairo-test": "cbdec4609ebb2d84c229eba0b1e78485173267763d10d8f1249fc80b7e1999bb",
+        "sierra-compile": "b955c81e1498d8597fbc8cb7e7cc07e1cc1090d7037445f6cec655c414e552d3",
+        "starknet-compile": "8eb2dab9bdec7020f4848c136ccc14004c3e32e27aeb3fa88f230905cee4de8a"
+      },
+      "tree": "e923c291e5cec0a73a48b5be9ac56dc194b72500"
+    },
+    "D": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "68d5fa23ca08173145d3be808725b1394e557fad",
+      "inputs": {
+        "corelib": "f5ef87e543391c0e4c2dbd7ac1834c26a11c744b",
+        "crates/cairo-lang-starknet/cairo_level_tests": "649e8643e44b28304f5717527ad8c233fcc36086",
+        "examples": "62d916109936637b874d496f8ddf33e471ece48e"
+      },
+      "programs": {
+        "cairo-compile": "58dd6297ae0e920e78624a1cf62f37353ae1f253ddf3f529253212e0fcdb89b4",
+        "cairo-test": "90e0e292fe84aa6c618c9b395b50bb0ce27f7fdd4893dd19ae425bb6c4ca2465",
+        "sierra-compile": "b955c81e1498d8597fbc8cb7e7cc07e1cc1090d7037445f6cec655c414e552d3",
+        "starknet-compile": "59d8cd2c2d16d1b475fbcbb19279a9c31589a3485bf605f5e05ee59a48177065"
+      },
+      "tree": "ad9a4f29fc020bc4fbde42b59ba7c8fcee057416"
+    }
+  },
+  "sample": {
+    "contract": {
+      "abi": [
+        {
+          "interface_name": "preview::IPreview",
+          "name": "Preview",
+          "type": "impl"
+        },
+        {
+          "members": [
+            {
+              "name": "low",
+              "type": "core::integer::u128"
+            },
+            {
+              "name": "high",
+              "type": "core::integer::u128"
+            }
+          ],
+          "name": "core::integer::u256",
+          "type": "struct"
+        },
+        {
+          "members": [
+            {
+              "name": "recipient",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "name": "amount",
+              "type": "core::integer::u256"
+            }
+          ],
+          "name": "preview::Transfer",
+          "type": "struct"
+        },
+        {
+          "members": [
+            {
+              "name": "snapshot",
+              "type": "@core::array::Array::<preview::Transfer>"
+            }
+          ],
+          "name": "core::array::Span::<preview::Transfer>",
+          "type": "struct"
+        },
+        {
+          "members": [
+            {
+              "name": "snapshot",
+              "type": "@core::array::Array::<core::felt252>"
+            }
+          ],
+          "name": "core::array::Span::<core::felt252>",
+          "type": "struct"
+        },
+        {
+          "members": [
+            {
+              "name": "to",
+              "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "name": "selector",
+              "type": "core::felt252"
+            },
+            {
+              "name": "calldata",
+              "type": "core::array::Span::<core::felt252>"
+            }
+          ],
+          "name": "core::starknet::account::Call",
+          "type": "struct"
+        },
+        {
+          "name": "core::option::Option::<core::array::Array::<core::starknet::account::Call>>",
+          "type": "enum",
+          "variants": [
+            {
+              "name": "Some",
+              "type": "core::array::Array::<core::starknet::account::Call>"
+            },
+            {
+              "name": "None",
+              "type": "()"
+            }
+          ]
+        },
+        {
+          "name": "core::bool",
+          "type": "enum",
+          "variants": [
+            {
+              "name": "False",
+              "type": "()"
+            },
+            {
+              "name": "True",
+              "type": "()"
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "inputs": [
+                {
+                  "name": "token",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                },
+                {
+                  "name": "entries",
+                  "type": "core::array::Span::<preview::Transfer>"
+                },
+                {
+                  "name": "denied",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                }
+              ],
+              "name": "preview",
+              "outputs": [
+                {
+                  "type": "core::option::Option::<core::array::Array::<core::starknet::account::Call>>"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            },
+            {
+              "inputs": [
+                {
+                  "name": "call",
+                  "type": "core::starknet::account::Call"
+                },
+                {
+                  "name": "denied",
+                  "type": "core::starknet::contract_address::ContractAddress"
+                }
+              ],
+              "name": "accepts",
+              "outputs": [
+                {
+                  "type": "core::bool"
+                }
+              ],
+              "state_mutability": "view",
+              "type": "function"
+            }
+          ],
+          "name": "preview::IPreview",
+          "type": "interface"
+        },
+        {
+          "kind": "enum",
+          "name": "preview::wallet::Event",
+          "type": "event",
+          "variants": []
+        }
+      ],
+      "bytecode": 1319,
+      "compiled_hash": "0x46b93855994e6ea24a72dc9ed2675837712ab58f36b09d7449b6f12648d4fb6",
+      "entries": {
+        "CONSTRUCTOR": [],
+        "EXTERNAL": [
+          {
+            "function_idx": 0,
+            "selector": "0x277ac1699ea4fbcffbe82bf94e436b88364a3e238c39d0e07f47f9b4749eeed"
+          },
+          {
+            "function_idx": 1,
+            "selector": "0x39e7864828d95caed34da911dccb2150d61d57d48b86fcedc7ae659dd987d32"
+          }
+        ],
+        "L1_HANDLER": []
+      },
+      "sierra": 673,
+      "unsupported": null
+    },
+    "vm": {
+      "codec::codec::batch": {
+        "builtin.range_check_builtin": 292,
+        "gas": 1040050,
+        "holes": 2,
+        "steps": 10197
+      },
+      "codec::codec::compact_256": {
+        "builtin.range_check_builtin": 1540,
+        "gas": 2039210,
+        "holes": 2,
+        "steps": 19315
+      },
+      "codec::codec::compact_96": {
+        "builtin.range_check_builtin": 580,
+        "gas": 772010,
+        "holes": 2,
+        "steps": 7315
+      },
+      "codec::codec::empty": {
+        "builtin.range_check_builtin": 4,
+        "gas": 11890,
+        "holes": 2,
+        "steps": 117
+      },
+      "codec::codec::extrema": {
+        "gas": 5100,
+        "holes": 1,
+        "steps": 52
+      },
+      "codec::codec::large": {
+        "builtin.range_check_builtin": 772,
+        "gas": 2753650,
+        "holes": 2,
+        "steps": 26997
+      },
+      "codec::codec::single": {
+        "builtin.range_check_builtin": 7,
+        "gas": 22600,
+        "holes": 2,
+        "steps": 222
+      },
+      "grid::grid::case_read_0_bbbb": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_bbbf": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_bbfb": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_bbff": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_bfbb": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_bfbf": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_bffb": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_bfff": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_fbbb": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_fbbf": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_fbfb": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_fbff": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_ffbb": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_ffbf": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_fffb": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_0_ffff": {
+        "gas": 1300,
+        "holes": 1,
+        "steps": 14
+      },
+      "grid::grid::case_read_1_bbbb": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_bbbf": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_bbfb": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_bbff": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_bfbb": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_bfbf": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_bffb": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_bfff": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_fbbb": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_fbbf": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_fbfb": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_fbff": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_ffbb": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_ffbf": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_fffb": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_1_ffff": {
+        "gas": 1400,
+        "holes": 1,
+        "steps": 15
+      },
+      "grid::grid::case_read_3_bbbb": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_bbbf": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_bbfb": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_bbff": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_bfbb": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_bfbf": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_bffb": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_bfff": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_fbbb": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_fbbf": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_fbfb": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_fbff": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_ffbb": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_ffbf": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_fffb": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_3_ffff": {
+        "gas": 1600,
+        "holes": 1,
+        "steps": 17
+      },
+      "grid::grid::case_read_4_bbbb": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_bbbf": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_bbfb": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_bbff": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_bfbb": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_bfbf": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_bffb": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_bfff": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_fbbb": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_fbbf": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_fbfb": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_fbff": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_ffbb": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_ffbf": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_fffb": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_4_ffff": {
+        "gas": 2700,
+        "holes": 1,
+        "steps": 28
+      },
+      "grid::grid::case_read_6_bbbb": {
+        "gas": 2900,
+        "holes": 1,
+        "steps": 30
+      },
+      "grid::grid::case_read_6_bbbf": {
+        "gas": 3100,
+        "holes": 1,
+        "steps": 32
+      },
+      "grid::grid::case_read_6_bbfb": {
+        "gas": 3100,
+        "holes": 1,
+        "steps": 32
+      },
+      "grid::grid::case_read_6_bbff": {
+        "gas": 3100,
+        "holes": 1,
+        "steps": 32
+      },
+      "grid::grid::case_read_6_bfbb": {
+        "gas": 3100,
+        "holes": 1,
+        "steps": 32
+      },
+      "grid::grid::case_read_6_bfbf": {
+        "gas": 3100,
+        "holes": 1,
+        "steps": 32
+      },
+      "grid::grid::case_read_6_bffb": {
+        "gas": 3100,
+        "holes": 1,
+        "steps": 32
+      },
+      "grid::grid::case_read_6_bfff": {
+        "gas": 2900,
+        "holes": 1,
+        "steps": 30
+      },
+      "grid::grid::case_read_6_fbbb": {
+        "gas": 3100,
+        "holes": 1,
+        "steps": 32
+      },
+      "grid::grid::case_read_6_fbbf": {
+        "gas": 3100,
+        "holes": 1,
+        "steps": 32
+      },
+      "grid::grid::case_read_6_fbfb": {
+        "gas": 3100,
+        "holes": 1,
+        "steps": 32
+      },
+      "grid::grid::case_read_6_fbff": {
+        "gas": 2900,
+        "holes": 1,
+        "steps": 30
+      },
+      "grid::grid::case_read_6_ffbb": {
+        "gas": 3100,
+        "holes": 1,
+        "steps": 32
+      },
+      "grid::grid::case_read_6_ffbf": {
+        "gas": 2900,
+        "holes": 1,
+        "steps": 30
+      },
+      "grid::grid::case_read_6_fffb": {
+        "gas": 2900,
+        "holes": 1,
+        "steps": 30
+      },
+      "grid::grid::case_read_6_ffff": {
+        "gas": 2900,
+        "holes": 1,
+        "steps": 30
+      },
+      "guards::guards::custom_cursor": {
+        "builtin.range_check_builtin": 2,
+        "gas": 12760,
+        "holes": 5,
+        "steps": 119
+      },
+      "guards::guards::escaping_cursor": {
+        "builtin.range_check_builtin": 2,
+        "gas": 7740,
+        "holes": 1,
+        "steps": 76
+      },
+      "guards::guards::merged_lengths": {
+        "builtin.range_check_builtin": 2,
+        "gas": 6080,
+        "holes": 3,
+        "steps": 58
+      },
+      "guards::guards::ordered": {
+        "gas": 3300,
+        "holes": 9,
+        "steps": 26
+      },
+      "guards::guards::partial_failure": {
+        "builtin.range_check_builtin": 19,
+        "gas": 32640,
+        "holes": 13,
+        "steps": 297
+      },
+      "guards::guards::preserve_aliases": {
+        "builtin.range_check_builtin": 5,
+        "gas": 15350,
+        "holes": 1,
+        "steps": 151
+      },
+      "guards::guards::rejected": {
+        "gas": 1900,
+        "holes": 1,
+        "steps": 20
+      },
+      "guards::guards::runtime_position": {
+        "builtin.range_check_builtin": 4,
+        "gas": 9860,
+        "holes": 5,
+        "steps": 96
+      },
+      "guards::guards::unused_effect": {
+        "gas": 2800,
+        "holes": 1,
+        "steps": 29
+      },
+      "preview::tests::batch": {
+        "builtin.range_check_builtin": 2253,
+        "gas": 3032690,
+        "holes": 391,
+        "steps": 27230,
+        "syscall.LibraryCall": 2
+      },
+      "preview::tests::denied": {
+        "builtin.range_check_builtin": 17,
+        "gas": 88390,
+        "holes": 2,
+        "steps": 264,
+        "syscall.LibraryCall": 1
+      },
+      "preview::tests::empty": {
+        "builtin.range_check_builtin": 14,
+        "gas": 89810,
+        "holes": 5,
+        "steps": 280,
+        "syscall.LibraryCall": 1
+      },
+      "preview::tests::external": {
+        "builtin.range_check_builtin": 84,
+        "gas": 357950,
+        "holes": 39,
+        "steps": 1021,
+        "syscall.LibraryCall": 4
+      },
+      "preview::tests::large": {
+        "builtin.range_check_builtin": 5933,
+        "gas": 7754290,
+        "holes": 1031,
+        "steps": 71390,
+        "syscall.LibraryCall": 2
+      },
+      "preview::tests::one": {
+        "builtin.range_check_builtin": 68,
+        "gas": 229240,
+        "holes": 14,
+        "steps": 1010,
+        "syscall.LibraryCall": 2
+      },
+      "relay::relay::batch": {
+        "builtin.range_check_builtin": 205,
+        "gas": 550200,
+        "holes": 7,
+        "steps": 5348
+      },
+      "relay::relay::blocked": {
+        "builtin.range_check_builtin": 1,
+        "gas": 6370,
+        "holes": 1,
+        "steps": 64
+      },
+      "relay::relay::empty": {
+        "builtin.range_check_builtin": 3,
+        "gas": 9020,
+        "holes": 2,
+        "steps": 89
+      },
+      "relay::relay::hostile": {
+        "builtin.range_check_builtin": 18,
+        "gas": 32860,
+        "holes": 39,
+        "steps": 247
+      },
+      "relay::relay::large": {
+        "builtin.range_check_builtin": 525,
+        "gas": 1420600,
+        "holes": 7,
+        "steps": 13828
+      },
+      "relay::relay::one": {
+        "builtin.range_check_builtin": 15,
+        "gas": 33400,
+        "holes": 7,
+        "steps": 313
+      },
+      "relay::relay::too_large": {
+        "builtin.range_check_builtin": 1,
+        "gas": 6370,
+        "holes": 1,
+        "steps": 64
+      }
+    }
+  },
+  "sources": {
+    "../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "../linearmul/deployed.py": "3bdf4633e9d5bfc9484368a78b49c58b57a233f94df9e8fff445d2f1d0b15986",
+    "codec.cairo": "327b02a594f662f6b8e7634f8973027a53b6b2eca8fd59dab904830dd06f404c",
+    "grid": "68bc2ccfacae1b9e83d58e1066ee4226c10b5fcd7647617143a13843f2ce055c",
+    "guards.cairo": "00c294dc81239a913a84a185b6d755fce7d6805bead0c37f382f79b07b9c62e8",
+    "manifest": "fc8d0840979710d227428f28035093861571944fef8551ae29b73ace3111aef1",
+    "preview.cairo": "7a38f16e877dd3922b4a6cea09686535bf30475983f56dc8766ed5e60424bf0c",
+    "project": "015c44170eef1b5356a1fd2102267cc49fcd4c4bf62eb48a50e58d9ff7335ae0",
+    "relay.cairo": "06432f5bb3690f4cca8bbfb6e3670d682b498ffcd02f84258eaa3ea7dd3409a6",
+    "run.py": "a600c5ff56e021d5ef498dfd351c23054998adb01a8f77e3fd02a009c429d86b"
+  }
+}
