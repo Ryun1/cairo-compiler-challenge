@@ -1,0 +1,3320 @@
+{
+  "deps": {
+    "endpoint": {
+      "cairo_lang_compiler": "fd22b26aab3d9a73ec80c6cd518f31af1c2a34a815353ac349c48477961ffc4a",
+      "cairo_lang_filesystem": "d919ee8ab2c91d79643e820cd71f1be52448fff1cbe7c3cd09ac0e16436e1dee",
+      "cairo_lang_lowering": "a428a6db3bd96c0ecc217bd78d5fb4090358c5a9a5eb69ff3d9152131f3be05e",
+      "cairo_lang_starknet": "6b3c32b0bc7c8ddd930050e89c26eb3520b81e2a1c40b69b85e82ba14eb18243",
+      "cairo_lang_starknet_classes": "0cf7330cd7f54cd4cbdcc5d70108fad808c75cfe22972d667a69c7295dafbe1b",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    },
+    "residual": {
+      "cairo_lang_compiler": "bf046f18d6420cfe55d5aea82e4ba082622e5cc7deead96abd867feff5e186ae",
+      "cairo_lang_filesystem": "4115ae37722b085e4a95795748709ea63be444475297f709ed2f693cfc25d89b",
+      "cairo_lang_lowering": "edf62a79d283331901d70bef304a17a563d52289b8fdcc3f5bcfdbb4fadda859",
+      "cairo_lang_starknet": "7d67a40f375749f8c47805e59f8f416b334bf3c651a4d767304594cede57c52e",
+      "cairo_lang_starknet_classes": "149c4203b2405a8b1118037bdd0fd646c47eeac45ae37d85a6dda7abd3dd8ccd",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    }
+  },
+  "driver": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+  "harness": "c871318cc06ad195342466b87c7e895eb745a783e52ab661a2a83004c218cae6",
+  "linker": "3bdf4633e9d5bfc9484368a78b49c58b57a233f94df9e8fff445d2f1d0b15986",
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "endpoint": {
+      "binary": "e077d193d5a12a0581372a8431ad60b88e624152481c1a764ed8557e9693fd73",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "44d78803adb3e088af3e6d811e6ba883bb6bc9ab",
+      "driver": "8e5a30c05098ce137f1c823d3b9886200ccbdd10dd9c224bd9416390e211ed6b",
+      "tree": "a638228318381d6e0e4f9ed62b8db8b853876dfd"
+    },
+    "residual": {
+      "binary": "0e6eba8ff26b285acc63bc0b4d6f6ae5857713b1079ebbfbebe05a54cc0709b0",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "7972960fe563455c13681eb5507aff851079180f",
+      "driver": "85f0273c8a864735305832afb39f825f7ef8e6f521d6744dff1cea83ef199a86",
+      "tree": "53faaa15771a2a9d8fbbd490c59629260857d365"
+    }
+  },
+  "runner": "8028ef92fcbeba8f9a5f5e315eec69525e8e343dd7cc362834fe664d66d09ccc",
+  "samples": [
+    {
+      "arm": "endpoint",
+      "different_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 471,
+        "compiled_hash": "0x1c1b7850b505672d9ff0599e9ed38f9d127d56672da5694f5cbe40873bc0396",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "different_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 485,
+        "compiled_hash": "0xe0fc5fdf60987ab8095cf59c02ae295e9ba48718c87b12f681a29729305f1f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "different_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 485,
+        "compiled_hash": "0x15e0e7de3fb946dd2251e5d2d149a2df537ee84de89eabbb65e2a48c41c97e9",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "join_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 466,
+        "compiled_hash": "0x6b88bfcaef25c104224f9fd22718e543d98bd4cc76b0518b2f4e6958d551ebd",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 315,
+        "unsupported": null
+      },
+      "join_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 477,
+        "compiled_hash": "0x4928369e7e482351ffe13b882eea664d0a9aaa97d98038111efdcd056bc79c3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 315,
+        "unsupported": null
+      },
+      "join_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 477,
+        "compiled_hash": "0x24d9765a5a6bbfaacb12127a9288b85565727377830a27f46cef5f06f0c792d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 315,
+        "unsupported": null
+      },
+      "prices_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 534,
+        "compiled_hash": "0x2020a18022594a87902aa5ecc564ba2a0baa493a6d5df04a6d6dfda417192d4",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 336,
+        "unsupported": null
+      },
+      "prices_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 546,
+        "compiled_hash": "0x1e20dee0a8e3caad452f51a6841795400c75bd996deb898f15cb986b082c2bb",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 339,
+        "unsupported": null
+      },
+      "prices_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 546,
+        "compiled_hash": "0x713e56c9715235f7da4b4d4d069a4951a9b8afe64d60889bcc52a1b0101d7fd",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 339,
+        "unsupported": null
+      },
+      "spread_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 415,
+        "compiled_hash": "0x3d5d25c33655c44b6a771aea338dcc31fe2c817947712032ab861f2ed45d41d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 269,
+        "unsupported": null
+      },
+      "spread_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 427,
+        "compiled_hash": "0x4038802c0057b98cc52157ed566ada6093b11809f7546b5d5ae89aa0a0e79a0",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 269,
+        "unsupported": null
+      },
+      "spread_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 427,
+        "compiled_hash": "0x6f3f0cca6347456664baa7d6dc70fdff22a7cf7cfb1943b1b8a35b558d1445d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 269,
+        "unsupported": null
+      },
+      "sum_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 415,
+        "compiled_hash": "0x4e6ddf447575b49ff88125e364f02dc9b5272a8fecf83f5989aa8ec41fdc685",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 269,
+        "unsupported": null
+      },
+      "sum_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 427,
+        "compiled_hash": "0x3eefd3d1e67a65161624f70fac7fc8562bef3403f5db4226f251a89cb630949",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 269,
+        "unsupported": null
+      },
+      "sum_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 427,
+        "compiled_hash": "0x1c934207df3673bbf6632a46d35421cb07dc63b1298620ef7f167ebb03228c8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 269,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "residual",
+      "different_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 471,
+        "compiled_hash": "0x1c1b7850b505672d9ff0599e9ed38f9d127d56672da5694f5cbe40873bc0396",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "different_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 485,
+        "compiled_hash": "0xe0fc5fdf60987ab8095cf59c02ae295e9ba48718c87b12f681a29729305f1f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "different_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 485,
+        "compiled_hash": "0x15e0e7de3fb946dd2251e5d2d149a2df537ee84de89eabbb65e2a48c41c97e9",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "join_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 466,
+        "compiled_hash": "0x6b88bfcaef25c104224f9fd22718e543d98bd4cc76b0518b2f4e6958d551ebd",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 315,
+        "unsupported": null
+      },
+      "join_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 477,
+        "compiled_hash": "0x4928369e7e482351ffe13b882eea664d0a9aaa97d98038111efdcd056bc79c3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 315,
+        "unsupported": null
+      },
+      "join_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 477,
+        "compiled_hash": "0x24d9765a5a6bbfaacb12127a9288b85565727377830a27f46cef5f06f0c792d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 315,
+        "unsupported": null
+      },
+      "prices_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 452,
+        "compiled_hash": "0x4f41d140d42ace986275c89f34130b2e94bfb6f6ce9fcbae8fd9c5ed986e444",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 343,
+        "unsupported": null
+      },
+      "prices_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 461,
+        "compiled_hash": "0x4e9bd26995ca5f6ed4602a1239a226c9f842e8970e3641cbd94b6cfb259e268",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 350,
+        "unsupported": null
+      },
+      "prices_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 461,
+        "compiled_hash": "0x474f51bb78c8ff7c0dab70fa269d134edbffc574570b210fbbd6e2f1328d626",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 350,
+        "unsupported": null
+      },
+      "spread_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 334,
+        "compiled_hash": "0x1c43d61f58e6adabbd0318671df73248b9949cd53fba3d1a9e2ffd34d451aca",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 267,
+        "unsupported": null
+      },
+      "spread_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 343,
+        "compiled_hash": "0x77c6c66cc708ddff40d67645d452761e73d81b0d8ac04a0d4b9cdf3a6793dce",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 268,
+        "unsupported": null
+      },
+      "spread_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 343,
+        "compiled_hash": "0x1dd40c15c93612c52e90c505950d37cca7cabb4783018e78adb644095113e2a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 268,
+        "unsupported": null
+      },
+      "sum_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 344,
+        "compiled_hash": "0x3f9377a14396e27e3392937fe871198d94278bc5e1597252aa7e0e4711393a8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 277,
+        "unsupported": null
+      },
+      "sum_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 353,
+        "compiled_hash": "0x79cee4aa44c62ef2952d2ace25ff577e5e64a4a01c677334313cb213337a5e1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 277,
+        "unsupported": null
+      },
+      "sum_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 353,
+        "compiled_hash": "0x224fb4d41ac7ab92bc3b7c5087863c1cc1a41b046f5f7ee8029fbf471c97091",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 277,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "residual",
+      "different_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 471,
+        "compiled_hash": "0x1c1b7850b505672d9ff0599e9ed38f9d127d56672da5694f5cbe40873bc0396",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "different_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 485,
+        "compiled_hash": "0xe0fc5fdf60987ab8095cf59c02ae295e9ba48718c87b12f681a29729305f1f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "different_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 485,
+        "compiled_hash": "0x15e0e7de3fb946dd2251e5d2d149a2df537ee84de89eabbb65e2a48c41c97e9",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "join_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 466,
+        "compiled_hash": "0x6b88bfcaef25c104224f9fd22718e543d98bd4cc76b0518b2f4e6958d551ebd",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 315,
+        "unsupported": null
+      },
+      "join_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 477,
+        "compiled_hash": "0x4928369e7e482351ffe13b882eea664d0a9aaa97d98038111efdcd056bc79c3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 315,
+        "unsupported": null
+      },
+      "join_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 477,
+        "compiled_hash": "0x24d9765a5a6bbfaacb12127a9288b85565727377830a27f46cef5f06f0c792d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 315,
+        "unsupported": null
+      },
+      "prices_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 452,
+        "compiled_hash": "0x4f41d140d42ace986275c89f34130b2e94bfb6f6ce9fcbae8fd9c5ed986e444",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 343,
+        "unsupported": null
+      },
+      "prices_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 461,
+        "compiled_hash": "0x4e9bd26995ca5f6ed4602a1239a226c9f842e8970e3641cbd94b6cfb259e268",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 350,
+        "unsupported": null
+      },
+      "prices_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 461,
+        "compiled_hash": "0x474f51bb78c8ff7c0dab70fa269d134edbffc574570b210fbbd6e2f1328d626",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 350,
+        "unsupported": null
+      },
+      "spread_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 334,
+        "compiled_hash": "0x1c43d61f58e6adabbd0318671df73248b9949cd53fba3d1a9e2ffd34d451aca",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 267,
+        "unsupported": null
+      },
+      "spread_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 343,
+        "compiled_hash": "0x77c6c66cc708ddff40d67645d452761e73d81b0d8ac04a0d4b9cdf3a6793dce",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 268,
+        "unsupported": null
+      },
+      "spread_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 343,
+        "compiled_hash": "0x1dd40c15c93612c52e90c505950d37cca7cabb4783018e78adb644095113e2a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 268,
+        "unsupported": null
+      },
+      "sum_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 344,
+        "compiled_hash": "0x3f9377a14396e27e3392937fe871198d94278bc5e1597252aa7e0e4711393a8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 277,
+        "unsupported": null
+      },
+      "sum_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 353,
+        "compiled_hash": "0x79cee4aa44c62ef2952d2ace25ff577e5e64a4a01c677334313cb213337a5e1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 277,
+        "unsupported": null
+      },
+      "sum_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 353,
+        "compiled_hash": "0x224fb4d41ac7ab92bc3b7c5087863c1cc1a41b046f5f7ee8029fbf471c97091",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 277,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "endpoint",
+      "different_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 471,
+        "compiled_hash": "0x1c1b7850b505672d9ff0599e9ed38f9d127d56672da5694f5cbe40873bc0396",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "different_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 485,
+        "compiled_hash": "0xe0fc5fdf60987ab8095cf59c02ae295e9ba48718c87b12f681a29729305f1f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "different_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 485,
+        "compiled_hash": "0x15e0e7de3fb946dd2251e5d2d149a2df537ee84de89eabbb65e2a48c41c97e9",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "join_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 466,
+        "compiled_hash": "0x6b88bfcaef25c104224f9fd22718e543d98bd4cc76b0518b2f4e6958d551ebd",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 315,
+        "unsupported": null
+      },
+      "join_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 477,
+        "compiled_hash": "0x4928369e7e482351ffe13b882eea664d0a9aaa97d98038111efdcd056bc79c3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 315,
+        "unsupported": null
+      },
+      "join_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 477,
+        "compiled_hash": "0x24d9765a5a6bbfaacb12127a9288b85565727377830a27f46cef5f06f0c792d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 315,
+        "unsupported": null
+      },
+      "prices_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 534,
+        "compiled_hash": "0x2020a18022594a87902aa5ecc564ba2a0baa493a6d5df04a6d6dfda417192d4",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 336,
+        "unsupported": null
+      },
+      "prices_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 546,
+        "compiled_hash": "0x1e20dee0a8e3caad452f51a6841795400c75bd996deb898f15cb986b082c2bb",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 339,
+        "unsupported": null
+      },
+      "prices_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 546,
+        "compiled_hash": "0x713e56c9715235f7da4b4d4d069a4951a9b8afe64d60889bcc52a1b0101d7fd",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 339,
+        "unsupported": null
+      },
+      "spread_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 415,
+        "compiled_hash": "0x3d5d25c33655c44b6a771aea338dcc31fe2c817947712032ab861f2ed45d41d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 269,
+        "unsupported": null
+      },
+      "spread_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 427,
+        "compiled_hash": "0x4038802c0057b98cc52157ed566ada6093b11809f7546b5d5ae89aa0a0e79a0",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 269,
+        "unsupported": null
+      },
+      "spread_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 427,
+        "compiled_hash": "0x6f3f0cca6347456664baa7d6dc70fdff22a7cf7cfb1943b1b8a35b558d1445d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 269,
+        "unsupported": null
+      },
+      "sum_128": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 415,
+        "compiled_hash": "0x4e6ddf447575b49ff88125e364f02dc9b5272a8fecf83f5989aa8ec41fdc685",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 269,
+        "unsupported": null
+      },
+      "sum_32": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 427,
+        "compiled_hash": "0x3eefd3d1e67a65161624f70fac7fc8562bef3403f5db4226f251a89cb630949",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 269,
+        "unsupported": null
+      },
+      "sum_64": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "snapshots",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Book::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 427,
+        "compiled_hash": "0x1c934207df3673bbf6632a46d35421cb07dc63b1298620ef7f167ebb03228c8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x312881ea4664f08b313821336d39a5ed8aa14018cc45ce0f9d8e7fd5e7037e6"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 269,
+        "unsupported": null
+      }
+    }
+  ],
+  "sources": {
+    "different_128": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i128,a:i64,c:i64,d:i128)->(i128,i128,i128) {\n        let x:i128=a.into();let y:i128=c.into();\n        let u=b+x;\n        let v=d+y;\n        (u,v,u-v)\n    }\n}\n",
+    "different_32": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i32,a:i16,c:i16,d:i32)->(i32,i32,i32) {\n        let x:i32=a.into();let y:i32=c.into();\n        let u=b+x;\n        let v=d+y;\n        (u,v,u-v)\n    }\n}\n",
+    "different_64": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i64,a:i32,c:i32,d:i64)->(i64,i64,i64) {\n        let x:i64=a.into();let y:i64=c.into();\n        let u=b+x;\n        let v=d+y;\n        (u,v,u-v)\n    }\n}\n",
+    "join_128": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i128,a:i64,c:i64,p:bool)->(i128,i128,i128) {\n        let x:i128=a.into();let y:i128=c.into();\n        let u=b+x;\n        let v=if p {b+y} else {y};\n        (u,v,u-v)\n    }\n}\n",
+    "join_32": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i32,a:i16,c:i16,p:bool)->(i32,i32,i32) {\n        let x:i32=a.into();let y:i32=c.into();\n        let u=b+x;\n        let v=if p {b+y} else {y};\n        (u,v,u-v)\n    }\n}\n",
+    "join_64": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i64,a:i32,c:i32,p:bool)->(i64,i64,i64) {\n        let x:i64=a.into();let y:i64=c.into();\n        let u=b+x;\n        let v=if p {b+y} else {y};\n        (u,v,u-v)\n    }\n}\n",
+    "prices_128": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i128,a:i64,c:i64,d:i64,e:i64)->(i128,i128,i128) {\n        let x:i128=a.into();let y:i128=c.into();let z:i128=d.into();let w:i128=e.into();\n        let u=b+x*z;\n        let v=b+y*w;\n        (u,v,u-v)\n    }\n}\n",
+    "prices_32": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i32,a:i16,c:i16,d:i16,e:i16)->(i32,i32,i32) {\n        let x:i32=a.into();let y:i32=c.into();let z:i32=d.into();let w:i32=e.into();\n        let u=b+x*z;\n        let v=b+y*w;\n        (u,v,u-v)\n    }\n}\n",
+    "prices_64": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i64,a:i32,c:i32,d:i32,e:i32)->(i64,i64,i64) {\n        let x:i64=a.into();let y:i64=c.into();let z:i64=d.into();let w:i64=e.into();\n        let u=b+x*z;\n        let v=b+y*w;\n        (u,v,u-v)\n    }\n}\n",
+    "spread_128": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i128,a:i64,c:i64)->(i128,i128,i128) {\n        let x:i128=a.into();let y:i128=c.into();\n        let u=b+x;\n        let v=b+y;\n        (u,v,u-v)\n    }\n}\n",
+    "spread_32": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i32,a:i16,c:i16)->(i32,i32,i32) {\n        let x:i32=a.into();let y:i32=c.into();\n        let u=b+x;\n        let v=b+y;\n        (u,v,u-v)\n    }\n}\n",
+    "spread_64": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i64,a:i32,c:i32)->(i64,i64,i64) {\n        let x:i64=a.into();let y:i64=c.into();\n        let u=b+x;\n        let v=b+y;\n        (u,v,u-v)\n    }\n}\n",
+    "sum_128": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i128,a:i64,c:i64)->(i128,i128,i128) {\n        let x:i128=a.into();let y:i128=c.into();\n        let u=b+x;\n        let v=b-y;\n        (u,v,u-v)\n    }\n}\n",
+    "sum_32": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i32,a:i16,c:i16)->(i32,i32,i32) {\n        let x:i32=a.into();let y:i32=c.into();\n        let u=b+x;\n        let v=b-y;\n        (u,v,u-v)\n    }\n}\n",
+    "sum_64": "#[starknet::contract]\nmod Book {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn snapshots(self:@ContractState,b:i64,a:i32,c:i32)->(i64,i64,i64) {\n        let x:i64=a.into();let y:i64=c.into();\n        let u=b+x;\n        let v=b-y;\n        (u,v,u-v)\n    }\n}\n"
+  }
+}
