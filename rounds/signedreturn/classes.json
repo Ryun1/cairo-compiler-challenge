@@ -1,0 +1,3512 @@
+{
+  "driver": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+  "harness": "c871318cc06ad195342466b87c7e895eb745a783e52ab661a2a83004c218cae6",
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "contextual": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "24b7d3c6cef2881507b0c02efb104be3ad9a4c8a",
+      "driver": "395d729ecedfce210ec8cf873cdf82c3939525223c984c61aeb0d4abe7f616c8",
+      "tree": "97053071c861be3d2c12c2f42d4ffdc2304765fe"
+    },
+    "signedreturn": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "0c9651fc5b59338e9d7e27d596af300d53fe5080",
+      "driver": "4b781fd578b89e03ba8658e6b71fab0f04fc076ae8e8a075edb600dd2db1d8a1",
+      "tree": "a91d93c7a2ae04cb9615df0c41a4f3a42c807e56"
+    }
+  },
+  "runner": "c871318cc06ad195342466b87c7e895eb745a783e52ab661a2a83004c218cae6",
+  "samples": [
+    {
+      "arm": "contextual",
+      "width_128_both": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 649,
+        "compiled_hash": "0x1f63285ff163e7274fdb97f63ff834db0a06e75bfdbc7c4cf1b1a679f601d59",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 349,
+        "unsupported": null
+      },
+      "width_128_echo": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 234,
+        "compiled_hash": "0x33c11831b25022a6f50f512f8d811ee3d9e073eaf77a32aa7ad94bfe52c936",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 212,
+        "unsupported": null
+      },
+      "width_128_product": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 454,
+        "compiled_hash": "0x35e76d540d35904cadf1de0c9442c550f7bed99d9c99c587fc22da3d40ce2ae",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 302,
+        "unsupported": null
+      },
+      "width_128_unbounded": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 450,
+        "compiled_hash": "0x6277eec651ddcc275369e239816d79975056be3e5042a69e87575277cc35e48",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 302,
+        "unsupported": null
+      },
+      "width_32_both": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 525,
+        "compiled_hash": "0x7fcc81957dc068f6acaaf870bf27c1923bb3c5c6c29b50efc23f344a145727d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 305,
+        "unsupported": null
+      },
+      "width_32_echo": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 234,
+        "compiled_hash": "0xa7920cd3c40b8c33b87f2ca3231c13324b666b993570e3b32a920888b05a6d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 212,
+        "unsupported": null
+      },
+      "width_32_product": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 330,
+        "compiled_hash": "0x3e877a77fb12c4e5b7046af01c7cff39b830a6a10f9e3faa0da7e790d764c54",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 258,
+        "unsupported": null
+      },
+      "width_32_unbounded": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 329,
+        "compiled_hash": "0x17d74ba25f035b31d4e28eae5e0380112cd8f6b9e0e730090aae972ce967811",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 259,
+        "unsupported": null
+      },
+      "width_64_both": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 525,
+        "compiled_hash": "0x58051e9d1b22eefc9fb3eaf27d1e3026800133a0face476c8d7e7538e58e529",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 305,
+        "unsupported": null
+      },
+      "width_64_echo": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 234,
+        "compiled_hash": "0x46704f9eda6f6861ff420c510ae70330e8a2bb6b28cf9d97a7e3cc5eb2f2a9c",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 212,
+        "unsupported": null
+      },
+      "width_64_product": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 330,
+        "compiled_hash": "0x3aae228729a7a09eb6fd9a942632288c4ea8e46c1c15e62301ec387b9d651b8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 258,
+        "unsupported": null
+      },
+      "width_64_unbounded": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 329,
+        "compiled_hash": "0x4e6dc467add18c3d4fe511fd20544efe28d35f610f2ec94b444dbc1faac2c5f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 259,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "signedreturn",
+      "width_128_both": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 495,
+        "compiled_hash": "0x27b2e10c0b120d367de739a133fa7883a77a655c0247d7db40524151b3d1c77",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "width_128_echo": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 234,
+        "compiled_hash": "0x33c11831b25022a6f50f512f8d811ee3d9e073eaf77a32aa7ad94bfe52c936",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 212,
+        "unsupported": null
+      },
+      "width_128_product": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 293,
+        "compiled_hash": "0x7bd9a8ee3d6a6985652bef8c960dd847593caf4263df4b5a3b1842c41b51a5a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 255,
+        "unsupported": null
+      },
+      "width_128_unbounded": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 450,
+        "compiled_hash": "0x6277eec651ddcc275369e239816d79975056be3e5042a69e87575277cc35e48",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 302,
+        "unsupported": null
+      },
+      "width_32_both": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 495,
+        "compiled_hash": "0x69718cabc6f26b0106f3314b909c6acabfc545f06421919f0300f4dae643c15",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 312,
+        "unsupported": null
+      },
+      "width_32_echo": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 234,
+        "compiled_hash": "0xa7920cd3c40b8c33b87f2ca3231c13324b666b993570e3b32a920888b05a6d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 212,
+        "unsupported": null
+      },
+      "width_32_product": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 293,
+        "compiled_hash": "0x5ecee61ff89ccf9ebce95594cd7d279e7c084276bf1612774fe3ec48877e3bb",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 259,
+        "unsupported": null
+      },
+      "width_32_unbounded": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 329,
+        "compiled_hash": "0x17d74ba25f035b31d4e28eae5e0380112cd8f6b9e0e730090aae972ce967811",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 259,
+        "unsupported": null
+      },
+      "width_64_both": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 495,
+        "compiled_hash": "0x171f50bcf63ac828e1375a9fc6298d497a0937c529dccc88d27c7cca3c2e2e0",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 312,
+        "unsupported": null
+      },
+      "width_64_echo": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 234,
+        "compiled_hash": "0x46704f9eda6f6861ff420c510ae70330e8a2bb6b28cf9d97a7e3cc5eb2f2a9c",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 212,
+        "unsupported": null
+      },
+      "width_64_product": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 293,
+        "compiled_hash": "0xeebc9bb72a06dfd25e4c9653f1ca2a58054c661a19a5a28454fbc3f64c2455",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 259,
+        "unsupported": null
+      },
+      "width_64_unbounded": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 329,
+        "compiled_hash": "0x4e6dc467add18c3d4fe511fd20544efe28d35f610f2ec94b444dbc1faac2c5f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 259,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "signedreturn",
+      "width_128_both": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 495,
+        "compiled_hash": "0x27b2e10c0b120d367de739a133fa7883a77a655c0247d7db40524151b3d1c77",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "width_128_echo": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 234,
+        "compiled_hash": "0x33c11831b25022a6f50f512f8d811ee3d9e073eaf77a32aa7ad94bfe52c936",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 212,
+        "unsupported": null
+      },
+      "width_128_product": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 293,
+        "compiled_hash": "0x7bd9a8ee3d6a6985652bef8c960dd847593caf4263df4b5a3b1842c41b51a5a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 255,
+        "unsupported": null
+      },
+      "width_128_unbounded": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 450,
+        "compiled_hash": "0x6277eec651ddcc275369e239816d79975056be3e5042a69e87575277cc35e48",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 302,
+        "unsupported": null
+      },
+      "width_32_both": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 495,
+        "compiled_hash": "0x69718cabc6f26b0106f3314b909c6acabfc545f06421919f0300f4dae643c15",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 312,
+        "unsupported": null
+      },
+      "width_32_echo": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 234,
+        "compiled_hash": "0xa7920cd3c40b8c33b87f2ca3231c13324b666b993570e3b32a920888b05a6d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 212,
+        "unsupported": null
+      },
+      "width_32_product": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 293,
+        "compiled_hash": "0x5ecee61ff89ccf9ebce95594cd7d279e7c084276bf1612774fe3ec48877e3bb",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 259,
+        "unsupported": null
+      },
+      "width_32_unbounded": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 329,
+        "compiled_hash": "0x17d74ba25f035b31d4e28eae5e0380112cd8f6b9e0e730090aae972ce967811",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 259,
+        "unsupported": null
+      },
+      "width_64_both": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 495,
+        "compiled_hash": "0x171f50bcf63ac828e1375a9fc6298d497a0937c529dccc88d27c7cca3c2e2e0",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 312,
+        "unsupported": null
+      },
+      "width_64_echo": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 234,
+        "compiled_hash": "0x46704f9eda6f6861ff420c510ae70330e8a2bb6b28cf9d97a7e3cc5eb2f2a9c",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 212,
+        "unsupported": null
+      },
+      "width_64_product": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 293,
+        "compiled_hash": "0xeebc9bb72a06dfd25e4c9653f1ca2a58054c661a19a5a28454fbc3f64c2455",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 259,
+        "unsupported": null
+      },
+      "width_64_unbounded": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 329,
+        "compiled_hash": "0x4e6dc467add18c3d4fe511fd20544efe28d35f610f2ec94b444dbc1faac2c5f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 259,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "contextual",
+      "width_128_both": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 649,
+        "compiled_hash": "0x1f63285ff163e7274fdb97f63ff834db0a06e75bfdbc7c4cf1b1a679f601d59",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 349,
+        "unsupported": null
+      },
+      "width_128_echo": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 234,
+        "compiled_hash": "0x33c11831b25022a6f50f512f8d811ee3d9e073eaf77a32aa7ad94bfe52c936",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 212,
+        "unsupported": null
+      },
+      "width_128_product": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 454,
+        "compiled_hash": "0x35e76d540d35904cadf1de0c9442c550f7bed99d9c99c587fc22da3d40ce2ae",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 302,
+        "unsupported": null
+      },
+      "width_128_unbounded": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 450,
+        "compiled_hash": "0x6277eec651ddcc275369e239816d79975056be3e5042a69e87575277cc35e48",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 302,
+        "unsupported": null
+      },
+      "width_32_both": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 525,
+        "compiled_hash": "0x7fcc81957dc068f6acaaf870bf27c1923bb3c5c6c29b50efc23f344a145727d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 305,
+        "unsupported": null
+      },
+      "width_32_echo": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 234,
+        "compiled_hash": "0xa7920cd3c40b8c33b87f2ca3231c13324b666b993570e3b32a920888b05a6d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 212,
+        "unsupported": null
+      },
+      "width_32_product": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 330,
+        "compiled_hash": "0x3e877a77fb12c4e5b7046af01c7cff39b830a6a10f9e3faa0da7e790d764c54",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 258,
+        "unsupported": null
+      },
+      "width_32_unbounded": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 329,
+        "compiled_hash": "0x17d74ba25f035b31d4e28eae5e0380112cd8f6b9e0e730090aae972ce967811",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 259,
+        "unsupported": null
+      },
+      "width_64_both": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 525,
+        "compiled_hash": "0x58051e9d1b22eefc9fb3eaf27d1e3026800133a0face476c8d7e7538e58e529",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 305,
+        "unsupported": null
+      },
+      "width_64_echo": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "echo",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 234,
+        "compiled_hash": "0x46704f9eda6f6861ff420c510ae70330e8a2bb6b28cf9d97a7e3cc5eb2f2a9c",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xaac30d8e1f24996aaf406e85b7281051192346b2dcbea9be2461c29b1bc590"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 212,
+        "unsupported": null
+      },
+      "width_64_product": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 330,
+        "compiled_hash": "0x3aae228729a7a09eb6fd9a942632288c4ea8e46c1c15e62301ec387b9d651b8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 258,
+        "unsupported": null
+      },
+      "width_64_unbounded": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "x",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "p",
+                "type": "core::bool"
+              }
+            ],
+            "name": "price",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "rates::Rates::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 329,
+        "compiled_hash": "0x4e6dc467add18c3d4fe511fd20544efe28d35f610f2ec94b444dbc1faac2c5f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2bd803c09c6b34a4d86ee95434129ea89232e91fab09f9e5dc6fe984fa9a6f"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 259,
+        "unsupported": null
+      }
+    }
+  ],
+  "sources": {
+    "width_128_both": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\n#[inline(never)]\nfn select(a:i64,b:i64,p:bool)->i128 {\n    if p { return a.into(); } b.into()\n}\n#[external(v0)]\nfn price(self:@ContractState,a:i64,b:i64,x:i64,p:bool)->i128 {\n    let q:i128=x.into();\n    select(a,b,p)*q\n}\n#[external(v0)]\nfn echo(self:@ContractState,a:i64,b:i64,p:bool)->i128 {\n    select(a,b,p)\n}\n}\n",
+    "width_128_echo": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\n#[inline(never)]\nfn select(a:i64,b:i64,p:bool)->i128 {\n    if p { return a.into(); } b.into()\n}\n#[external(v0)]\nfn echo(self:@ContractState,a:i64,b:i64,p:bool)->i128 {\n    select(a,b,p)\n}\n}\n",
+    "width_128_product": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\n#[inline(never)]\nfn select(a:i64,b:i64,p:bool)->i128 {\n    if p { return a.into(); } b.into()\n}\n#[external(v0)]\nfn price(self:@ContractState,a:i64,b:i64,x:i64,p:bool)->i128 {\n    let q:i128=x.into();\n    select(a,b,p)*q\n}\n}\n",
+    "width_128_unbounded": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\n#[inline(never)]\nfn select(a:i64,b:i128,p:bool)->i128 {\n    if p { return a.into(); } b\n}\n#[external(v0)]\nfn price(self:@ContractState,a:i64,b:i128,x:i64,p:bool)->i128 {\n    let q:i128=x.into();\n    select(a,b,p)*q\n}\n}\n",
+    "width_32_both": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\n#[inline(never)]\nfn select(a:i16,b:i16,p:bool)->i32 {\n    if p { return a.into(); } b.into()\n}\n#[external(v0)]\nfn price(self:@ContractState,a:i16,b:i16,x:i16,p:bool)->i32 {\n    let q:i32=x.into();\n    select(a,b,p)*q\n}\n#[external(v0)]\nfn echo(self:@ContractState,a:i16,b:i16,p:bool)->i32 {\n    select(a,b,p)\n}\n}\n",
+    "width_32_echo": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\n#[inline(never)]\nfn select(a:i16,b:i16,p:bool)->i32 {\n    if p { return a.into(); } b.into()\n}\n#[external(v0)]\nfn echo(self:@ContractState,a:i16,b:i16,p:bool)->i32 {\n    select(a,b,p)\n}\n}\n",
+    "width_32_product": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\n#[inline(never)]\nfn select(a:i16,b:i16,p:bool)->i32 {\n    if p { return a.into(); } b.into()\n}\n#[external(v0)]\nfn price(self:@ContractState,a:i16,b:i16,x:i16,p:bool)->i32 {\n    let q:i32=x.into();\n    select(a,b,p)*q\n}\n}\n",
+    "width_32_unbounded": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\n#[inline(never)]\nfn select(a:i16,b:i32,p:bool)->i32 {\n    if p { return a.into(); } b\n}\n#[external(v0)]\nfn price(self:@ContractState,a:i16,b:i32,x:i16,p:bool)->i32 {\n    let q:i32=x.into();\n    select(a,b,p)*q\n}\n}\n",
+    "width_64_both": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\n#[inline(never)]\nfn select(a:i32,b:i32,p:bool)->i64 {\n    if p { return a.into(); } b.into()\n}\n#[external(v0)]\nfn price(self:@ContractState,a:i32,b:i32,x:i32,p:bool)->i64 {\n    let q:i64=x.into();\n    select(a,b,p)*q\n}\n#[external(v0)]\nfn echo(self:@ContractState,a:i32,b:i32,p:bool)->i64 {\n    select(a,b,p)\n}\n}\n",
+    "width_64_echo": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\n#[inline(never)]\nfn select(a:i32,b:i32,p:bool)->i64 {\n    if p { return a.into(); } b.into()\n}\n#[external(v0)]\nfn echo(self:@ContractState,a:i32,b:i32,p:bool)->i64 {\n    select(a,b,p)\n}\n}\n",
+    "width_64_product": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\n#[inline(never)]\nfn select(a:i32,b:i32,p:bool)->i64 {\n    if p { return a.into(); } b.into()\n}\n#[external(v0)]\nfn price(self:@ContractState,a:i32,b:i32,x:i32,p:bool)->i64 {\n    let q:i64=x.into();\n    select(a,b,p)*q\n}\n}\n",
+    "width_64_unbounded": "#[starknet::contract]\nmod Rates {\n#[storage]\nstruct Storage {}\n#[inline(never)]\nfn select(a:i32,b:i64,p:bool)->i64 {\n    if p { return a.into(); } b\n}\n#[external(v0)]\nfn price(self:@ContractState,a:i32,b:i64,x:i32,p:bool)->i64 {\n    let q:i64=x.into();\n    select(a,b,p)*q\n}\n}\n"
+  }
+}
