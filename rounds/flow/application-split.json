@@ -1,0 +1,56 @@
+{
+  "compiler": {
+    "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+    "commit": "9b9d9d6cda0d25634362ae6f16ea47b4f9ad6921",
+    "tools": {
+      "cairo-compile": "cdbca02dbccaa663e25f950fe46c032d08cf4e37fa4fe1dcb5ad2d8dea23609c",
+      "sierra-compile": "1a571330958673fa625c49380b7aaa05c49bd587046a5655bc71fcf0478ca958"
+    },
+    "tree": "6123394e8c3fab616adafa624de5b3b244b1efe4"
+  },
+  "local": {
+    "Split.lean": "a3333586a5e18d217ef126bec6fb8c0065f8d2b296eeef68b3387d809f874b82",
+    "divide.cairo": "f9156e1251a0f16abc5d882392729cfc26a4077a456ff8cce34aedc2f7ab296b",
+    "double.cairo": "666a7cac66fb9d8faaf06e01240c910850d55fc180744106d8a4410146d051a4",
+    "split.py": "88dfee77656ba8aa15cf606edf72730752c70562f866d4f383724b339e684576"
+  },
+  "programs": {
+    "divide": [
+      "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[fp + -3], 4294967296) %}",
+      "[ap + 1] = [[fp + -4] + 0], ap++;",
+      "[ap + 1] = [ap + 0] + 340282366920938463463374607427473244160, ap++;",
+      "[ap + 0] = [[fp + -4] + 1], ap++;",
+      "[ap + -3] = [[fp + -4] + 2], ap++;",
+      "[ap + -1] = [ap + -4] * 4294967296;",
+      "[fp + -3] = [ap + -1] + [ap + -3];",
+      "[ap + 0] = [fp + -4] + 3, ap++;",
+      "[ap + 0] = 0, ap++;",
+      "[ap + 0] = [ap + -6], ap++;",
+      "[ap + 0] = [ap + -6], ap++;",
+      "ret;"
+    ],
+    "double": [
+      "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[fp + -3], 18446744073709551616) %}",
+      "[ap + 1] = [[fp + -4] + 0], ap++;",
+      "[ap + 1] = [ap + 0] + 340282366920938463444927863358058659840, ap++;",
+      "[ap + 0] = [[fp + -4] + 1], ap++;",
+      "[ap + -3] = [[fp + -4] + 2], ap++;",
+      "[ap + -1] = [ap + -4] * 18446744073709551616;",
+      "[fp + -3] = [ap + -1] + [ap + -3];",
+      "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[ap + -4], 4294967296) %}",
+      "[ap + 1] = [[fp + -4] + 3], ap++;",
+      "[ap + 1] = [ap + 0] + 340282366920938463463374607427473244160, ap++;",
+      "[ap + 0] = [[fp + -4] + 4], ap++;",
+      "[ap + -3] = [[fp + -4] + 5], ap++;",
+      "[ap + -1] = [ap + -4] * 4294967296;",
+      "[ap + -8] = [ap + -1] + [ap + -3];",
+      "[ap + 0] = [fp + -4] + 6, ap++;",
+      "[ap + 0] = 0, ap++;",
+      "[ap + 0] = [ap + -6], ap++;",
+      "[ap + 0] = [ap + -6], ap++;",
+      "[ap + 0] = [ap + -11], ap++;",
+      "ret;"
+    ]
+  },
+  "proof": "'Split.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Split.split64' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Split.split128' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

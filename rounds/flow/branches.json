@@ -1,0 +1,34 @@
+{
+  "programs": {
+    "amount": [
+      "jmp rel 8 if [fp + -3] != 0;",
+      "[ap + 0] = 0, ap++;",
+      "[ap + 0] = 0, ap++;",
+      "[ap + 0] = [fp + -4], ap++;",
+      "ret;",
+      "[ap + 0] = 0, ap++;",
+      "[ap + 0] = 0, ap++;",
+      "[ap + 0] = [fp + -5], ap++;",
+      "ret;"
+    ],
+    "quote": [
+      "jmp rel 6 if [fp + -3] != 0;",
+      "[ap + 0] = [fp + -4] * [fp + -5], ap++;",
+      "[ap + 0] = [ap + -1], ap++;",
+      "[ap + 0] = [ap + -2], ap++;",
+      "ret;",
+      "[ap + 0] = [fp + -6] * [fp + -4], ap++;",
+      "[ap + 0] = [ap + -1], ap++;",
+      "[ap + 0] = [ap + -2], ap++;",
+      "ret;"
+    ]
+  },
+  "compiler": {
+    "commit": "385c696310a1845cc8ac29f0e250aba4ccebb247",
+    "tree": "ba667ca513d941a5edb918f350df3b6cf1b809c2",
+    "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a"
+  },
+  "theorem": "5addda9a69aede4a9bd78afd6f0a804a40487dfd0cf9f75ed4141e5cc56b3902",
+  "proof": "'Flow.join_cast' depends on axioms: [propext]\n'Flow.join_reuse' does not depend on any axioms\n'Flow.hoist_correct' depends on axioms: [propext, Quot.sound]\n'emitted_amount' depends on axioms: [propext, Quot.sound]\n'emitted_quote' depends on axioms: [propext]\n",
+  "source": "11df202399ec9b0fde2650460ddba3e09dc59015f63a8fc515565abde9f3bdee"
+}

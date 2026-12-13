@@ -1,0 +1,61 @@
+{
+  "compiler": {
+    "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+    "commit": "0068638b66b764fbbace91b2090c4d75f74df4ce",
+    "tools": {
+      "cairo-compile": "75df8fa6e877e165311804129ddbe6a9583df42fb2ee5bab221d7b955c22cec2",
+      "sierra-compile": "5325e874a25a7cc8ea704f79d3315df3526710595f39d5b9204fbead0d30f3ed"
+    },
+    "tree": "8429e84c38a242e6a4a6c1ca766ad9bef443d044"
+  },
+  "inputs": {
+    "Residue.lean": "06a7ae6f0c935d5f2ce2b406c7d60510092e629b34d25089316753c910536046",
+    "Split.lean": "a3333586a5e18d217ef126bec6fb8c0065f8d2b296eeef68b3387d809f874b82",
+    "residue.py": "f6b1d58e40b778658b65a381182550cb1eb3b45363fe0376f3e28125c3cca3ce"
+  },
+  "programs": {
+    "135": [
+      "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[fp + -3], 135) %}",
+      "[ap + 1] = [[fp + -4] + 0], ap++;",
+      "[ap + 1] = [ap + 0] + 340282366920938463463374607431768211321, ap++;",
+      "[ap + 0] = [[fp + -4] + 1], ap++;",
+      "[ap + -3] = [[fp + -4] + 2], ap++;",
+      "[ap + -1] = [ap + -4] * 135;",
+      "[fp + -3] = [ap + -1] + [ap + -3];",
+      "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[ap + -3], 128) %}",
+      "[ap + 1] = [[fp + -4] + 3], ap++;",
+      "[ap + 1] = [ap + 0] + 340282366920938463463374607431768211328, ap++;",
+      "[ap + 0] = [[fp + -4] + 4], ap++;",
+      "[ap + -3] = [[fp + -4] + 5], ap++;",
+      "[ap + -1] = [ap + -4] * 128;",
+      "[ap + -7] = [ap + -1] + [ap + -3];",
+      "[ap + 0] = [fp + -4] + 6, ap++;",
+      "[ap + 0] = 0, ap++;",
+      "[ap + 0] = [ap + -6], ap++;",
+      "[ap + 0] = [ap + -6], ap++;",
+      "ret;"
+    ],
+    "143": [
+      "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[fp + -3], 143) %}",
+      "[ap + 1] = [[fp + -4] + 0], ap++;",
+      "[ap + 1] = [ap + 0] + 340282366920938463463374607431768211313, ap++;",
+      "[ap + 0] = [[fp + -4] + 1], ap++;",
+      "[ap + -3] = [[fp + -4] + 2], ap++;",
+      "[ap + -1] = [ap + -4] * 143;",
+      "[fp + -3] = [ap + -1] + [ap + -3];",
+      "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[ap + -3], 128) %}",
+      "[ap + 1] = [[fp + -4] + 3], ap++;",
+      "[ap + 1] = [ap + 0] + 340282366920938463463374607431768211328, ap++;",
+      "[ap + 0] = [[fp + -4] + 4], ap++;",
+      "[ap + -3] = [[fp + -4] + 5], ap++;",
+      "[ap + -1] = [ap + -4] * 128;",
+      "[ap + -7] = [ap + -1] + [ap + -3];",
+      "[ap + 0] = [fp + -4] + 6, ap++;",
+      "[ap + 0] = 0, ap++;",
+      "[ap + 0] = [ap + -6], ap++;",
+      "[ap + 0] = [ap + -6], ap++;",
+      "ret;"
+    ]
+  },
+  "proof": "'Split.unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Split.split64' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Split.split128' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Split.residue_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

@@ -1,0 +1,317 @@
+{
+  "inputs": {
+    "Chains.lean": "3b508a0fd9e4bb5b6c5dfcc182b9f2b9aacc4303d27fcffce3920363fe1912c3",
+    "chains.cairo": "242cf036d20f6cabbdb2958b5273d78f41cc2f435cd8b1a843e4ce959830123b",
+    "fees.cairo": "11df202399ec9b0fde2650460ddba3e09dc59015f63a8fc515565abde9f3bdee"
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit",
+    "python": "3.9.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "proof": "'Chain.ordered' depends on axioms: [propext]\n'Chain.no_extra_work' depends on axioms: [propext, Quot.sound]\n",
+  "revisions": {
+    "A": {
+      "binary": "a8b2323f833295502bb597af5e405d648a58d974cce0050707d18efd62dec620",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "385c696310a1845cc8ac29f0e250aba4ccebb247",
+      "tree": "ba667ca513d941a5edb918f350df3b6cf1b809c2"
+    },
+    "B": {
+      "binary": "72049464731218f6fd177819b51d99e69305995e043167e05d65a1955b1c14c0",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "e039bb68a0c9e463ceedaab81e9c608032213681",
+      "tree": "c28a6fdacf1fdaf432e5bc10a1cd569a652e0ba2"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "vm": {
+        "chains::chains::tests::batch_128": {
+          "builtin.range_check_builtin": 130,
+          "gas": 244400,
+          "holes": 1,
+          "steps": 2354
+        },
+        "chains::chains::tests::empty_batch": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4940,
+          "holes": 1,
+          "steps": 49
+        },
+        "chains::chains::tests::field_wrap": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6910,
+          "holes": 1,
+          "steps": 68
+        },
+        "chains::chains::tests::intermediate": {
+          "builtin.range_check_builtin": 10,
+          "gas": 18800,
+          "holes": 1,
+          "steps": 182
+        },
+        "chains::chains::tests::mutable_tail": {
+          "builtin.range_check_builtin": 11,
+          "gas": 25170,
+          "holes": 1,
+          "steps": 245
+        },
+        "fees::fees::tests::amounts": {
+          "builtin.range_check_builtin": 385,
+          "gas": 479690,
+          "holes": 65,
+          "steps": 4522
+        },
+        "fees::fees::tests::early_exit": {
+          "builtin.range_check_builtin": 11,
+          "gas": 24070,
+          "holes": 1,
+          "steps": 234
+        },
+        "fees::fees::tests::empty": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4740,
+          "holes": 1,
+          "steps": 47
+        },
+        "fees::fees::tests::invoice": {
+          "builtin.range_check_builtin": 258,
+          "gas": 444300,
+          "holes": 65,
+          "steps": 4257
+        },
+        "fees::fees::tests::overflow": {
+          "builtin.range_check_builtin": 3,
+          "gas": 7110,
+          "holes": 1,
+          "steps": 67
+        },
+        "fees::fees::tests::recurring": {
+          "builtin.range_check_builtin": 130,
+          "gas": 180100,
+          "holes": 1,
+          "steps": 1711
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "chains::chains::tests::batch_128": {
+          "builtin.range_check_builtin": 130,
+          "gas": 193600,
+          "holes": 1,
+          "steps": 1846
+        },
+        "chains::chains::tests::empty_batch": {
+          "builtin.range_check_builtin": 2,
+          "gas": 5340,
+          "holes": 1,
+          "steps": 53
+        },
+        "chains::chains::tests::field_wrap": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6910,
+          "holes": 1,
+          "steps": 68
+        },
+        "chains::chains::tests::intermediate": {
+          "builtin.range_check_builtin": 10,
+          "gas": 18800,
+          "holes": 1,
+          "steps": 182
+        },
+        "chains::chains::tests::mutable_tail": {
+          "builtin.range_check_builtin": 11,
+          "gas": 25170,
+          "holes": 1,
+          "steps": 245
+        },
+        "fees::fees::tests::amounts": {
+          "builtin.range_check_builtin": 385,
+          "gas": 479690,
+          "holes": 65,
+          "steps": 4522
+        },
+        "fees::fees::tests::early_exit": {
+          "builtin.range_check_builtin": 11,
+          "gas": 24070,
+          "holes": 1,
+          "steps": 234
+        },
+        "fees::fees::tests::empty": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4740,
+          "holes": 1,
+          "steps": 47
+        },
+        "fees::fees::tests::invoice": {
+          "builtin.range_check_builtin": 258,
+          "gas": 444300,
+          "holes": 65,
+          "steps": 4257
+        },
+        "fees::fees::tests::overflow": {
+          "builtin.range_check_builtin": 3,
+          "gas": 7110,
+          "holes": 1,
+          "steps": 67
+        },
+        "fees::fees::tests::recurring": {
+          "builtin.range_check_builtin": 130,
+          "gas": 180100,
+          "holes": 1,
+          "steps": 1711
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "chains::chains::tests::batch_128": {
+          "builtin.range_check_builtin": 130,
+          "gas": 193600,
+          "holes": 1,
+          "steps": 1846
+        },
+        "chains::chains::tests::empty_batch": {
+          "builtin.range_check_builtin": 2,
+          "gas": 5340,
+          "holes": 1,
+          "steps": 53
+        },
+        "chains::chains::tests::field_wrap": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6910,
+          "holes": 1,
+          "steps": 68
+        },
+        "chains::chains::tests::intermediate": {
+          "builtin.range_check_builtin": 10,
+          "gas": 18800,
+          "holes": 1,
+          "steps": 182
+        },
+        "chains::chains::tests::mutable_tail": {
+          "builtin.range_check_builtin": 11,
+          "gas": 25170,
+          "holes": 1,
+          "steps": 245
+        },
+        "fees::fees::tests::amounts": {
+          "builtin.range_check_builtin": 385,
+          "gas": 479690,
+          "holes": 65,
+          "steps": 4522
+        },
+        "fees::fees::tests::early_exit": {
+          "builtin.range_check_builtin": 11,
+          "gas": 24070,
+          "holes": 1,
+          "steps": 234
+        },
+        "fees::fees::tests::empty": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4740,
+          "holes": 1,
+          "steps": 47
+        },
+        "fees::fees::tests::invoice": {
+          "builtin.range_check_builtin": 258,
+          "gas": 444300,
+          "holes": 65,
+          "steps": 4257
+        },
+        "fees::fees::tests::overflow": {
+          "builtin.range_check_builtin": 3,
+          "gas": 7110,
+          "holes": 1,
+          "steps": 67
+        },
+        "fees::fees::tests::recurring": {
+          "builtin.range_check_builtin": 130,
+          "gas": 180100,
+          "holes": 1,
+          "steps": 1711
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "vm": {
+        "chains::chains::tests::batch_128": {
+          "builtin.range_check_builtin": 130,
+          "gas": 244400,
+          "holes": 1,
+          "steps": 2354
+        },
+        "chains::chains::tests::empty_batch": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4940,
+          "holes": 1,
+          "steps": 49
+        },
+        "chains::chains::tests::field_wrap": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6910,
+          "holes": 1,
+          "steps": 68
+        },
+        "chains::chains::tests::intermediate": {
+          "builtin.range_check_builtin": 10,
+          "gas": 18800,
+          "holes": 1,
+          "steps": 182
+        },
+        "chains::chains::tests::mutable_tail": {
+          "builtin.range_check_builtin": 11,
+          "gas": 25170,
+          "holes": 1,
+          "steps": 245
+        },
+        "fees::fees::tests::amounts": {
+          "builtin.range_check_builtin": 385,
+          "gas": 479690,
+          "holes": 65,
+          "steps": 4522
+        },
+        "fees::fees::tests::early_exit": {
+          "builtin.range_check_builtin": 11,
+          "gas": 24070,
+          "holes": 1,
+          "steps": 234
+        },
+        "fees::fees::tests::empty": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4740,
+          "holes": 1,
+          "steps": 47
+        },
+        "fees::fees::tests::invoice": {
+          "builtin.range_check_builtin": 258,
+          "gas": 444300,
+          "holes": 65,
+          "steps": 4257
+        },
+        "fees::fees::tests::overflow": {
+          "builtin.range_check_builtin": 3,
+          "gas": 7110,
+          "holes": 1,
+          "steps": 67
+        },
+        "fees::fees::tests::recurring": {
+          "builtin.range_check_builtin": 130,
+          "gas": 180100,
+          "holes": 1,
+          "steps": 1711
+        }
+      }
+    }
+  ]
+}
