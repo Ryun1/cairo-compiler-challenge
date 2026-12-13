@@ -1,0 +1,1612 @@
+{
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "61fbd44b68fa35d36a1c26b7616daa9540d22e79899bc492a643dc3b17a2f4c7",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "1af0652ceaad9b0ad59b4bb04c89e2b61425200c",
+      "driver": "340dc9a7691f8d98da9e0f3613828280d77eaf43d4851f4107c9c109b38d6ec4",
+      "tree": "7c1dc57cfd659cd124897fee667a12673f770dfb"
+    },
+    "B": {
+      "binary": "a156e5f773af7a6c319c65a9094c1ce1922698d7e1a45de72a0f4ba9b3b2b2ec",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "2019de76937d4b3b846c8c59a844788cde7467ef",
+      "driver": "07580a992054fe7871f85146c0bf00355bcaa102637275151718af44b9e6f690",
+      "tree": "20be7ae1839a223d5c4c7545ab35686380accce0"
+    }
+  },
+  "sources": {
+    "../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../flow/link.py": "766d1408f3382d4f628f1fe90974dd31a3aa0e7063d736335db652bd1a78ac60",
+    "../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "contract.py": "72515091e29894d869faa54196ccee820a6b41e9632940e4b1cfa7377ff36dc6",
+    "invoices/cairo_project.toml": "0ee2a826570d7a436691565748a3ef95da31139304deb62c581076f622b030d4",
+    "invoices/lib.cairo": "5fd6c04f54cb9c263385d2f3d387350bd417bb317ebc89e0fc97f690989b4c03"
+  },
+  "trials": [
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "invoices::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "goods",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "freight",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "duty",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "tax",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "invoices::Invoice",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<invoices::Invoice>"
+                  }
+                ],
+                "name": "core::array::Span::<invoices::Invoice>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "invoices",
+                        "type": "core::array::Span::<invoices::Invoice>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "invoices::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "invoices::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 763,
+            "compiled_hash": "0x647c8335ad9bf9c6be56f868467f699787e2e3bcf41e6071d496105817494ec",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 399,
+            "unsupported": null
+          },
+          "vm": {
+            "invoices::tests::batch": {
+              "builtin.range_check_builtin": 1062,
+              "gas": 1321310,
+              "holes": 331,
+              "steps": 9458,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "invoices::tests::ceiling": {
+              "builtin.range_check_builtin": 28,
+              "gas": 201940,
+              "holes": 9,
+              "steps": 326,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "invoices::tests::one": {
+              "builtin.range_check_builtin": 54,
+              "gas": 326540,
+              "holes": 16,
+              "steps": 638,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "invoices::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "goods",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "freight",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "duty",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "tax",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "invoices::Invoice",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<invoices::Invoice>"
+                  }
+                ],
+                "name": "core::array::Span::<invoices::Invoice>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "invoices",
+                        "type": "core::array::Span::<invoices::Invoice>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "invoices::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "invoices::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 763,
+            "compiled_hash": "0x647c8335ad9bf9c6be56f868467f699787e2e3bcf41e6071d496105817494ec",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 399,
+            "unsupported": null
+          },
+          "vm": {
+            "invoices::tests::batch": {
+              "builtin.range_check_builtin": 1062,
+              "gas": 1321310,
+              "holes": 331,
+              "steps": 9458,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "invoices::tests::ceiling": {
+              "builtin.range_check_builtin": 28,
+              "gas": 201940,
+              "holes": 9,
+              "steps": 326,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "invoices::tests::one": {
+              "builtin.range_check_builtin": 54,
+              "gas": 326540,
+              "holes": 16,
+              "steps": 638,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "invoices::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "goods",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "freight",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "duty",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "tax",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "invoices::Invoice",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<invoices::Invoice>"
+                  }
+                ],
+                "name": "core::array::Span::<invoices::Invoice>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "invoices",
+                        "type": "core::array::Span::<invoices::Invoice>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "invoices::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "invoices::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 763,
+            "compiled_hash": "0x647c8335ad9bf9c6be56f868467f699787e2e3bcf41e6071d496105817494ec",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 399,
+            "unsupported": null
+          },
+          "vm": {
+            "invoices::tests::batch": {
+              "builtin.range_check_builtin": 1062,
+              "gas": 1321310,
+              "holes": 331,
+              "steps": 9458,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "invoices::tests::ceiling": {
+              "builtin.range_check_builtin": 28,
+              "gas": 201940,
+              "holes": 9,
+              "steps": 326,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "invoices::tests::one": {
+              "builtin.range_check_builtin": 54,
+              "gas": 326540,
+              "holes": 16,
+              "steps": 638,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "invoices::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "goods",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "freight",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "duty",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "tax",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "invoices::Invoice",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<invoices::Invoice>"
+                  }
+                ],
+                "name": "core::array::Span::<invoices::Invoice>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "invoices",
+                        "type": "core::array::Span::<invoices::Invoice>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "invoices::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "invoices::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 763,
+            "compiled_hash": "0x647c8335ad9bf9c6be56f868467f699787e2e3bcf41e6071d496105817494ec",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 399,
+            "unsupported": null
+          },
+          "vm": {
+            "invoices::tests::batch": {
+              "builtin.range_check_builtin": 1062,
+              "gas": 1321310,
+              "holes": 331,
+              "steps": 9458,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "invoices::tests::ceiling": {
+              "builtin.range_check_builtin": 28,
+              "gas": 201940,
+              "holes": 9,
+              "steps": 326,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "invoices::tests::one": {
+              "builtin.range_check_builtin": 54,
+              "gas": 326540,
+              "holes": 16,
+              "steps": 638,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        }
+      ],
+      "second": "A"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "invoices::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "goods",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "freight",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "duty",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "tax",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "invoices::Invoice",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<invoices::Invoice>"
+                  }
+                ],
+                "name": "core::array::Span::<invoices::Invoice>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "invoices",
+                        "type": "core::array::Span::<invoices::Invoice>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "invoices::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "invoices::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 763,
+            "compiled_hash": "0x647c8335ad9bf9c6be56f868467f699787e2e3bcf41e6071d496105817494ec",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 399,
+            "unsupported": null
+          },
+          "vm": {
+            "invoices::tests::batch": {
+              "builtin.range_check_builtin": 1062,
+              "gas": 1321310,
+              "holes": 331,
+              "steps": 9458,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "invoices::tests::ceiling": {
+              "builtin.range_check_builtin": 28,
+              "gas": 201940,
+              "holes": 9,
+              "steps": 326,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "invoices::tests::one": {
+              "builtin.range_check_builtin": 54,
+              "gas": 326540,
+              "holes": 16,
+              "steps": 638,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "invoices::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "goods",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "freight",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "duty",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "tax",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "invoices::Invoice",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<invoices::Invoice>"
+                  }
+                ],
+                "name": "core::array::Span::<invoices::Invoice>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "invoices",
+                        "type": "core::array::Span::<invoices::Invoice>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "invoices::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "invoices::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 708,
+            "compiled_hash": "0x380def1169df4f5812a1e15b62e80f36c32570cc505d79898312fcb0256daf6",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 403,
+            "unsupported": null
+          },
+          "vm": {
+            "invoices::tests::batch": {
+              "builtin.range_check_builtin": 867,
+              "gas": 1249160,
+              "holes": 331,
+              "steps": 8873,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "invoices::tests::ceiling": {
+              "builtin.range_check_builtin": 25,
+              "gas": 200830,
+              "holes": 9,
+              "steps": 317,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "invoices::tests::one": {
+              "builtin.range_check_builtin": 48,
+              "gas": 324320,
+              "holes": 16,
+              "steps": 620,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "invoices::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "goods",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "freight",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "duty",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "tax",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "invoices::Invoice",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<invoices::Invoice>"
+                  }
+                ],
+                "name": "core::array::Span::<invoices::Invoice>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "invoices",
+                        "type": "core::array::Span::<invoices::Invoice>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "invoices::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "invoices::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 708,
+            "compiled_hash": "0x380def1169df4f5812a1e15b62e80f36c32570cc505d79898312fcb0256daf6",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 403,
+            "unsupported": null
+          },
+          "vm": {
+            "invoices::tests::batch": {
+              "builtin.range_check_builtin": 867,
+              "gas": 1249160,
+              "holes": 331,
+              "steps": 8873,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "invoices::tests::ceiling": {
+              "builtin.range_check_builtin": 25,
+              "gas": 200830,
+              "holes": 9,
+              "steps": 317,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "invoices::tests::one": {
+              "builtin.range_check_builtin": 48,
+              "gas": 324320,
+              "holes": 16,
+              "steps": 620,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "invoices::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "goods",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "freight",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "duty",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "tax",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "invoices::Invoice",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<invoices::Invoice>"
+                  }
+                ],
+                "name": "core::array::Span::<invoices::Invoice>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "invoices",
+                        "type": "core::array::Span::<invoices::Invoice>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "invoices::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "invoices::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 763,
+            "compiled_hash": "0x647c8335ad9bf9c6be56f868467f699787e2e3bcf41e6071d496105817494ec",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 399,
+            "unsupported": null
+          },
+          "vm": {
+            "invoices::tests::batch": {
+              "builtin.range_check_builtin": 1062,
+              "gas": 1321310,
+              "holes": 331,
+              "steps": 9458,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "invoices::tests::ceiling": {
+              "builtin.range_check_builtin": 28,
+              "gas": 201940,
+              "holes": 9,
+              "steps": 326,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "invoices::tests::one": {
+              "builtin.range_check_builtin": 54,
+              "gas": 326540,
+              "holes": 16,
+              "steps": 638,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        }
+      ],
+      "second": "B"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "invoices::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "goods",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "freight",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "duty",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "tax",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "invoices::Invoice",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<invoices::Invoice>"
+                  }
+                ],
+                "name": "core::array::Span::<invoices::Invoice>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "invoices",
+                        "type": "core::array::Span::<invoices::Invoice>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "invoices::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "invoices::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 763,
+            "compiled_hash": "0x647c8335ad9bf9c6be56f868467f699787e2e3bcf41e6071d496105817494ec",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 399,
+            "unsupported": null
+          },
+          "vm": {
+            "invoices::tests::batch": {
+              "builtin.range_check_builtin": 1062,
+              "gas": 1321310,
+              "holes": 331,
+              "steps": 9458,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "invoices::tests::ceiling": {
+              "builtin.range_check_builtin": 28,
+              "gas": 201940,
+              "holes": 9,
+              "steps": 326,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "invoices::tests::one": {
+              "builtin.range_check_builtin": 54,
+              "gas": 326540,
+              "holes": 16,
+              "steps": 638,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "invoices::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "goods",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "freight",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "duty",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "tax",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "invoices::Invoice",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<invoices::Invoice>"
+                  }
+                ],
+                "name": "core::array::Span::<invoices::Invoice>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "invoices",
+                        "type": "core::array::Span::<invoices::Invoice>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "invoices::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "invoices::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 708,
+            "compiled_hash": "0x380def1169df4f5812a1e15b62e80f36c32570cc505d79898312fcb0256daf6",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 403,
+            "unsupported": null
+          },
+          "vm": {
+            "invoices::tests::batch": {
+              "builtin.range_check_builtin": 867,
+              "gas": 1249160,
+              "holes": 331,
+              "steps": 8873,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "invoices::tests::ceiling": {
+              "builtin.range_check_builtin": 25,
+              "gas": 200830,
+              "holes": 9,
+              "steps": 317,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "invoices::tests::one": {
+              "builtin.range_check_builtin": 48,
+              "gas": 324320,
+              "holes": 16,
+              "steps": 620,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "invoices::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "goods",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "freight",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "duty",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "tax",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "invoices::Invoice",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<invoices::Invoice>"
+                  }
+                ],
+                "name": "core::array::Span::<invoices::Invoice>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "invoices",
+                        "type": "core::array::Span::<invoices::Invoice>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "invoices::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "invoices::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 708,
+            "compiled_hash": "0x380def1169df4f5812a1e15b62e80f36c32570cc505d79898312fcb0256daf6",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 403,
+            "unsupported": null
+          },
+          "vm": {
+            "invoices::tests::batch": {
+              "builtin.range_check_builtin": 867,
+              "gas": 1249160,
+              "holes": 331,
+              "steps": 8873,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "invoices::tests::ceiling": {
+              "builtin.range_check_builtin": 25,
+              "gas": 200830,
+              "holes": 9,
+              "steps": 317,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "invoices::tests::one": {
+              "builtin.range_check_builtin": 48,
+              "gas": 324320,
+              "holes": 16,
+              "steps": 620,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "invoices::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "goods",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "freight",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "duty",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "tax",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "invoices::Invoice",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<invoices::Invoice>"
+                  }
+                ],
+                "name": "core::array::Span::<invoices::Invoice>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "invoices",
+                        "type": "core::array::Span::<invoices::Invoice>"
+                      }
+                    ],
+                    "name": "charge",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u64"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "invoices::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "invoices::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 763,
+            "compiled_hash": "0x647c8335ad9bf9c6be56f868467f699787e2e3bcf41e6071d496105817494ec",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x41e29a5fa861d1ebc1d6a8c96a9f9831e2f7a8e28a2f8150515042a6a44db4"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 399,
+            "unsupported": null
+          },
+          "vm": {
+            "invoices::tests::batch": {
+              "builtin.range_check_builtin": 1062,
+              "gas": 1321310,
+              "holes": 331,
+              "steps": 9458,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "invoices::tests::ceiling": {
+              "builtin.range_check_builtin": 28,
+              "gas": 201940,
+              "holes": 9,
+              "steps": 326,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            },
+            "invoices::tests::one": {
+              "builtin.range_check_builtin": 54,
+              "gas": 326540,
+              "holes": 16,
+              "steps": 638,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            }
+          }
+        }
+      ],
+      "second": "B"
+    }
+  ]
+}
