@@ -37,8 +37,27 @@ theorem exactSub (x y : Form) (a b c v : Int) :
     omega
   rw [e]
 
-inductive Cell where
-  | lin (x : Form)
+-- Concrete scalar domains implement only the operations over their own
+-- symbolic forms. The affine instance deliberately excludes all products.
+class Scalars (α : Type) where
+  constant : Int → α
+  asInt : α → Option Int
+  add : α → α → α
+  sub : α → α → α
+  product : Nat → Nat → Option α
+
+instance : Scalars Form where
+  constant n := ⟨0,0,0,n⟩
+  asInt
+    | ⟨0,0,0,n⟩ => some n
+    | _ => none
+  add := plus
+  sub := minus
+  product _ _ := none
+
+inductive Cell (α : Type) where
+  | lin (x : α)
+  | factor (n : Nat)
   | rc (i : Int)
   | arr (i : Int)
   | msg (i : Int)
@@ -46,67 +65,74 @@ inductive Cell where
   deriving DecidableEq
 
 open Cell
-def num (v : Int) := lin ⟨0,0,0,v⟩
+variable {α : Type}
 
-def add : Cell → Cell → Option Cell
-  | .lin a, .lin b => some (.lin (plus a b))
-  | .rc i, .lin ⟨0,0,0,k⟩ => some (.rc (i+k))
-  | .arr i, .lin ⟨0,0,0,k⟩ => some (.arr (i+k))
-  | .msg i, .lin ⟨0,0,0,k⟩ => some (.msg (i+k))
+def num [Scalars α] (v : Int) : Cell α := lin (Scalars.constant v)
+
+def add [Scalars α] : Cell α → Cell α → Option (Cell α)
+  | .lin a, .lin b => some (.lin (Scalars.add a b))
+  | .rc i, .lin b => do return .rc (i+(← Scalars.asInt b))
+  | .arr i, .lin b => do return .arr (i+(← Scalars.asInt b))
+  | .msg i, .lin b => do return .msg (i+(← Scalars.asInt b))
   | _,_ => none
 
-def sub : Cell → Cell → Option Cell
-  | .lin a, .lin b => some (.lin (minus a b))
+def sub [Scalars α] : Cell α → Cell α → Option (Cell α)
+  | .lin a, .lin b => some (.lin (Scalars.sub a b))
   | .arr 1, .arr 0 => some (num 1)
   | _,_ => none
 
-abbrev Stack := List Cell
-structure State where
-  fp : Stack
+abbrev Stack (α : Type) := List (Cell α)
+structure State (α : Type) where
+  fp : Stack α
   bits : List Bool
-  stk : Stack := []
-  frames : List (Nat × Stack) := []
-  checks : Stack := []
-  probes : List (Nat × Bool × Form) := []
+  stk : Stack α := []
+  frames : List (Nat × Stack α) := []
+  checks : Stack α := []
+  probes : List (Nat × Bool × α) := []
   direction : Bool := false
-  log : Option Cell := none
-  error : Option Cell := none
+  log : Option (Cell α) := none
+  error : Option (Cell α) := none
   logged : Bool := false
   allocated : Bool := false
 
-structure Outcome where
-  frame : Stack
-  checks : Stack
-  probes : List (Nat × Bool × Form)
-  log : Option Cell
-  error : Option Cell
+structure Outcome (α : Type) where
+  frame : Stack α
+  checks : Stack α
+  probes : List (Nat × Bool × α)
+  log : Option (Cell α)
+  error : Option (Cell α)
   deriving DecidableEq
 
-def start (flag : Option Int) (bits : List Bool) : State :=
+def start (flag : Option Int) (bits : List Bool) : State Form :=
   { fp := (if let some f := flag then [num f] else []) ++
       [lin ⟨0,0,1,0⟩,lin ⟨0,1,0,0⟩,lin ⟨1,0,0,0⟩,rc 0], bits:=bits }
 
-def fp (s : State) (n : Int) :=
+def fp (s : State α) (n : Int) :=
   if n ≤ -3 then s.fp[(-3-n).toNat]? else none
 
-def ap (s : State) (n : Int) :=
+def ap (s : State α) (n : Int) :=
   if n < 0 then s.stk[(-1-n).toNat]? else none
 
-def put (s : State) (v : Cell) := {s with stk := v::s.stk}
+def put (s : State α) (v : Cell α) := {s with stk := v::s.stk}
 
 def part (word scale : Int) := word / scale % 65536 - 32768
 
-def store (word : Int) (s : State) : Option State := do
+def store [Scalars α] (word : Int) (s : State α) : Option (State α) := do
   let d := part word 1
   let a := part word 65536
   let b := part word 4294967296
-  if word = instr 18442 0 (-1) b then return put s (← fp s b)
+  if word = instr 18506 0 a b then
+    let .factor x ← fp s a | none
+    let .factor y ← fp s b | none
+    return put s (.lin (← Scalars.product (α:=α) x y))
+  else if word = instr 18442 0 (-1) b then return put s (← fp s b)
   else if word = copy b then return put s (← ap s b)
   else if word = instr 18474 0 a b then return put s (← add (← fp s a) (← fp s b))
   else if word = instr 18472 0 a b then return put s (← add (← ap s a) (← fp s b))
   else if word = instr 18472 d 0 b then return put s (← sub (← ap s d) (← fp s b))
   else if word = instr 18473 d 0 b then return put s (← sub (← fp s d) (← fp s b))
   else if word = instr 18481 d 0 b then return put s (← sub (← fp s d) (← ap s b))
+  else if word = instr 18480 0 a b then return put s (← add (← ap s a) (← ap s b))
   else if word = instr 18480 d 0 b then return put s (← sub (← ap s d) (← ap s b))
   else if word = instr 16386 d a b then
     let .rc base ← fp s a | none
@@ -123,8 +149,8 @@ def store (word : Int) (s : State) : Option State := do
     return {s with log:=some (← ap s d)}
   else none
 
-def run (words : Words) (size logSite payload : Nat) :
-    Nat → Nat → State → Option Outcome
+def run [Scalars α] (words : Words) (size logSite payload : Nat) :
+    Nat → Nat → State α → Option (Outcome α)
   | 0, _, _ => none
   | fuel+1, pc, s => do
     let w::tail := words.drop pc | none
@@ -169,12 +195,14 @@ def run (words : Words) (size logSite payload : Nat) :
       step (pc+t.toNat) s
     else if w = instr 519 d (-1) 1 then
       let t::_ := tail | none
-      let .lin ⟨0,0,0,v⟩ ← fp s d | none
+      let .lin flag ← fp s d | none
+      let v ← Scalars.asInt flag
       guard (2≤t ∧ (v=0 ∨ v=1))
       step (pc+(if v=0 then 2 else t.toNat)) s
     else if w = instr 518 (-1) (-1) 1 then
       let t::_ := tail | none
-      let .lin ⟨0,0,0,1⟩ ← ap s (-1) | none
+      let .lin length ← ap s (-1) | none
+      let 1 ← Scalars.asInt length | none
       guard (2≤t ∧ s.log.isSome=true)
       step (pc+t.toNat) s
     else if w = instr 2566 0 (-1) 1 then
