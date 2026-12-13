@@ -1,0 +1,581 @@
+{
+  "application": false,
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "08004bf4c76d4ad8cd60dd71d007d187c420ab3b03f9c9008f46d9e203858a15",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "674e76b401ae3aafb5fa064624e951f6ff86075e",
+      "tree": "3cf342c198b2df6af85275917f4f0cc67af53687"
+    },
+    "B": {
+      "binary": "7bca37700b2c734f5d9315e450bd0f0c43adb5b2fb680d8e0fb22952fd62dcbb",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "fbf9cda8207660f167c57b81429b8d4ded5a5fe5",
+      "tree": "37191dd522a547548ffbba73c8b6fe2cd1c992e9"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "vm": {
+        "cases::cases::dominance": {
+          "builtin.bitwise_builtin": 6,
+          "gas": 15474,
+          "holes": 2,
+          "steps": 106
+        },
+        "cases::cases::dynamic": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4220,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::mismatches": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 6,
+          "gas": 7086,
+          "holes": 1,
+          "steps": 56
+        },
+        "cases::cases::order": {
+          "builtin.bitwise_builtin": 3,
+          "builtin.range_check_builtin": 4,
+          "gas": 14429,
+          "holes": 1,
+          "steps": 125
+        },
+        "cases::cases::signed_case": {
+          "builtin.range_check_builtin": 10,
+          "gas": 10840,
+          "holes": 29,
+          "steps": 75
+        },
+        "cases::cases::test_bits_u128": {
+          "builtin.bitwise_builtin": 18,
+          "gas": 26504,
+          "holes": 2,
+          "steps": 161
+        },
+        "cases::cases::test_bits_u16": {
+          "builtin.bitwise_builtin": 18,
+          "gas": 26504,
+          "holes": 2,
+          "steps": 161
+        },
+        "cases::cases::test_bits_u32": {
+          "builtin.bitwise_builtin": 18,
+          "gas": 26504,
+          "holes": 2,
+          "steps": 161
+        },
+        "cases::cases::test_bits_u64": {
+          "builtin.bitwise_builtin": 18,
+          "gas": 26504,
+          "holes": 2,
+          "steps": 161
+        },
+        "cases::cases::test_bits_u8": {
+          "builtin.bitwise_builtin": 18,
+          "gas": 26804,
+          "holes": 2,
+          "steps": 164
+        },
+        "cases::cases::test_constant_u128": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19120,
+          "holes": 1,
+          "steps": 167
+        },
+        "cases::cases::test_constant_u16": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19120,
+          "holes": 1,
+          "steps": 167
+        },
+        "cases::cases::test_constant_u32": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19120,
+          "holes": 1,
+          "steps": 167
+        },
+        "cases::cases::test_constant_u64": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19120,
+          "holes": 1,
+          "steps": 167
+        },
+        "cases::cases::test_constant_u8": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19120,
+          "holes": 1,
+          "steps": 167
+        },
+        "cases::cases::test_split_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 24860,
+          "holes": 1,
+          "steps": 210
+        },
+        "cases::cases::test_split_u16": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19520,
+          "holes": 1,
+          "steps": 171
+        },
+        "cases::cases::test_split_u32": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19220,
+          "holes": 1,
+          "steps": 168
+        },
+        "cases::cases::test_split_u64": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19520,
+          "holes": 1,
+          "steps": 171
+        },
+        "cases::cases::test_split_u8": {
+          "builtin.range_check_builtin": 36,
+          "gas": 18920,
+          "holes": 1,
+          "steps": 165
+        },
+        "cases::cases::wide": {
+          "builtin.range_check_builtin": 30,
+          "gas": 15000,
+          "holes": 1,
+          "steps": 127
+        },
+        "cases::cases::zero": {
+          "gas": 3320,
+          "holes": 3,
+          "steps": 26
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::cases::dominance": {
+          "builtin.bitwise_builtin": 5,
+          "gas": 13908,
+          "holes": 2,
+          "steps": 104
+        },
+        "cases::cases::dynamic": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4220,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::mismatches": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 6,
+          "gas": 7086,
+          "holes": 1,
+          "steps": 56
+        },
+        "cases::cases::order": {
+          "builtin.bitwise_builtin": 1,
+          "builtin.range_check_builtin": 4,
+          "gas": 12863,
+          "holes": 1,
+          "steps": 121
+        },
+        "cases::cases::signed_case": {
+          "builtin.range_check_builtin": 10,
+          "gas": 10840,
+          "holes": 29,
+          "steps": 75
+        },
+        "cases::cases::test_bits_u128": {
+          "builtin.bitwise_builtin": 6,
+          "gas": 17108,
+          "holes": 2,
+          "steps": 137
+        },
+        "cases::cases::test_bits_u16": {
+          "builtin.bitwise_builtin": 6,
+          "gas": 17108,
+          "holes": 2,
+          "steps": 137
+        },
+        "cases::cases::test_bits_u32": {
+          "builtin.bitwise_builtin": 6,
+          "gas": 17108,
+          "holes": 2,
+          "steps": 137
+        },
+        "cases::cases::test_bits_u64": {
+          "builtin.bitwise_builtin": 6,
+          "gas": 17108,
+          "holes": 2,
+          "steps": 137
+        },
+        "cases::cases::test_bits_u8": {
+          "builtin.bitwise_builtin": 6,
+          "gas": 17408,
+          "holes": 2,
+          "steps": 140
+        },
+        "cases::cases::test_constant_u128": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14260,
+          "holes": 1,
+          "steps": 131
+        },
+        "cases::cases::test_constant_u16": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14260,
+          "holes": 1,
+          "steps": 131
+        },
+        "cases::cases::test_constant_u32": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14260,
+          "holes": 1,
+          "steps": 131
+        },
+        "cases::cases::test_constant_u64": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14260,
+          "holes": 1,
+          "steps": 131
+        },
+        "cases::cases::test_constant_u8": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14260,
+          "holes": 1,
+          "steps": 131
+        },
+        "cases::cases::test_split_u128": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16580,
+          "holes": 1,
+          "steps": 147
+        },
+        "cases::cases::test_split_u16": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14060,
+          "holes": 1,
+          "steps": 129
+        },
+        "cases::cases::test_split_u32": {
+          "builtin.range_check_builtin": 18,
+          "gas": 13760,
+          "holes": 1,
+          "steps": 126
+        },
+        "cases::cases::test_split_u64": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14060,
+          "holes": 1,
+          "steps": 129
+        },
+        "cases::cases::test_split_u8": {
+          "builtin.range_check_builtin": 18,
+          "gas": 13460,
+          "holes": 1,
+          "steps": 123
+        },
+        "cases::cases::wide": {
+          "builtin.range_check_builtin": 30,
+          "gas": 15000,
+          "holes": 1,
+          "steps": 127
+        },
+        "cases::cases::zero": {
+          "gas": 3320,
+          "holes": 3,
+          "steps": 26
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::cases::dominance": {
+          "builtin.bitwise_builtin": 5,
+          "gas": 13908,
+          "holes": 2,
+          "steps": 104
+        },
+        "cases::cases::dynamic": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4220,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::mismatches": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 6,
+          "gas": 7086,
+          "holes": 1,
+          "steps": 56
+        },
+        "cases::cases::order": {
+          "builtin.bitwise_builtin": 1,
+          "builtin.range_check_builtin": 4,
+          "gas": 12863,
+          "holes": 1,
+          "steps": 121
+        },
+        "cases::cases::signed_case": {
+          "builtin.range_check_builtin": 10,
+          "gas": 10840,
+          "holes": 29,
+          "steps": 75
+        },
+        "cases::cases::test_bits_u128": {
+          "builtin.bitwise_builtin": 6,
+          "gas": 17108,
+          "holes": 2,
+          "steps": 137
+        },
+        "cases::cases::test_bits_u16": {
+          "builtin.bitwise_builtin": 6,
+          "gas": 17108,
+          "holes": 2,
+          "steps": 137
+        },
+        "cases::cases::test_bits_u32": {
+          "builtin.bitwise_builtin": 6,
+          "gas": 17108,
+          "holes": 2,
+          "steps": 137
+        },
+        "cases::cases::test_bits_u64": {
+          "builtin.bitwise_builtin": 6,
+          "gas": 17108,
+          "holes": 2,
+          "steps": 137
+        },
+        "cases::cases::test_bits_u8": {
+          "builtin.bitwise_builtin": 6,
+          "gas": 17408,
+          "holes": 2,
+          "steps": 140
+        },
+        "cases::cases::test_constant_u128": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14260,
+          "holes": 1,
+          "steps": 131
+        },
+        "cases::cases::test_constant_u16": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14260,
+          "holes": 1,
+          "steps": 131
+        },
+        "cases::cases::test_constant_u32": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14260,
+          "holes": 1,
+          "steps": 131
+        },
+        "cases::cases::test_constant_u64": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14260,
+          "holes": 1,
+          "steps": 131
+        },
+        "cases::cases::test_constant_u8": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14260,
+          "holes": 1,
+          "steps": 131
+        },
+        "cases::cases::test_split_u128": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16580,
+          "holes": 1,
+          "steps": 147
+        },
+        "cases::cases::test_split_u16": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14060,
+          "holes": 1,
+          "steps": 129
+        },
+        "cases::cases::test_split_u32": {
+          "builtin.range_check_builtin": 18,
+          "gas": 13760,
+          "holes": 1,
+          "steps": 126
+        },
+        "cases::cases::test_split_u64": {
+          "builtin.range_check_builtin": 18,
+          "gas": 14060,
+          "holes": 1,
+          "steps": 129
+        },
+        "cases::cases::test_split_u8": {
+          "builtin.range_check_builtin": 18,
+          "gas": 13460,
+          "holes": 1,
+          "steps": 123
+        },
+        "cases::cases::wide": {
+          "builtin.range_check_builtin": 30,
+          "gas": 15000,
+          "holes": 1,
+          "steps": 127
+        },
+        "cases::cases::zero": {
+          "gas": 3320,
+          "holes": 3,
+          "steps": 26
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "vm": {
+        "cases::cases::dominance": {
+          "builtin.bitwise_builtin": 6,
+          "gas": 15474,
+          "holes": 2,
+          "steps": 106
+        },
+        "cases::cases::dynamic": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4220,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::mismatches": {
+          "builtin.bitwise_builtin": 2,
+          "builtin.range_check_builtin": 6,
+          "gas": 7086,
+          "holes": 1,
+          "steps": 56
+        },
+        "cases::cases::order": {
+          "builtin.bitwise_builtin": 3,
+          "builtin.range_check_builtin": 4,
+          "gas": 14429,
+          "holes": 1,
+          "steps": 125
+        },
+        "cases::cases::signed_case": {
+          "builtin.range_check_builtin": 10,
+          "gas": 10840,
+          "holes": 29,
+          "steps": 75
+        },
+        "cases::cases::test_bits_u128": {
+          "builtin.bitwise_builtin": 18,
+          "gas": 26504,
+          "holes": 2,
+          "steps": 161
+        },
+        "cases::cases::test_bits_u16": {
+          "builtin.bitwise_builtin": 18,
+          "gas": 26504,
+          "holes": 2,
+          "steps": 161
+        },
+        "cases::cases::test_bits_u32": {
+          "builtin.bitwise_builtin": 18,
+          "gas": 26504,
+          "holes": 2,
+          "steps": 161
+        },
+        "cases::cases::test_bits_u64": {
+          "builtin.bitwise_builtin": 18,
+          "gas": 26504,
+          "holes": 2,
+          "steps": 161
+        },
+        "cases::cases::test_bits_u8": {
+          "builtin.bitwise_builtin": 18,
+          "gas": 26804,
+          "holes": 2,
+          "steps": 164
+        },
+        "cases::cases::test_constant_u128": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19120,
+          "holes": 1,
+          "steps": 167
+        },
+        "cases::cases::test_constant_u16": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19120,
+          "holes": 1,
+          "steps": 167
+        },
+        "cases::cases::test_constant_u32": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19120,
+          "holes": 1,
+          "steps": 167
+        },
+        "cases::cases::test_constant_u64": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19120,
+          "holes": 1,
+          "steps": 167
+        },
+        "cases::cases::test_constant_u8": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19120,
+          "holes": 1,
+          "steps": 167
+        },
+        "cases::cases::test_split_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 24860,
+          "holes": 1,
+          "steps": 210
+        },
+        "cases::cases::test_split_u16": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19520,
+          "holes": 1,
+          "steps": 171
+        },
+        "cases::cases::test_split_u32": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19220,
+          "holes": 1,
+          "steps": 168
+        },
+        "cases::cases::test_split_u64": {
+          "builtin.range_check_builtin": 36,
+          "gas": 19520,
+          "holes": 1,
+          "steps": 171
+        },
+        "cases::cases::test_split_u8": {
+          "builtin.range_check_builtin": 36,
+          "gas": 18920,
+          "holes": 1,
+          "steps": 165
+        },
+        "cases::cases::wide": {
+          "builtin.range_check_builtin": 30,
+          "gas": 15000,
+          "holes": 1,
+          "steps": 127
+        },
+        "cases::cases::zero": {
+          "gas": 3320,
+          "holes": 3,
+          "steps": 26
+        }
+      }
+    }
+  ],
+  "source": "567808fb81a5850982ff39d69dee73be2603dc26080c744627fff55dc667dd64"
+}
