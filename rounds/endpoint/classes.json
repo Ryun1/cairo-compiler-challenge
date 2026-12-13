@@ -1,0 +1,4597 @@
+{
+  "deps": {
+    "endpoint": {
+      "cairo_lang_compiler": "fd22b26aab3d9a73ec80c6cd518f31af1c2a34a815353ac349c48477961ffc4a",
+      "cairo_lang_filesystem": "d919ee8ab2c91d79643e820cd71f1be52448fff1cbe7c3cd09ac0e16436e1dee",
+      "cairo_lang_lowering": "a428a6db3bd96c0ecc217bd78d5fb4090358c5a9a5eb69ff3d9152131f3be05e",
+      "cairo_lang_starknet": "6b3c32b0bc7c8ddd930050e89c26eb3520b81e2a1c40b69b85e82ba14eb18243",
+      "cairo_lang_starknet_classes": "0cf7330cd7f54cd4cbdcc5d70108fad808c75cfe22972d667a69c7295dafbe1b",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    },
+    "linearmul": {
+      "cairo_lang_compiler": "47768717b6e4dddfa125bc971e7c07ea47fbf57ac4bf9f0fe96726033cf053d3",
+      "cairo_lang_filesystem": "191ccfa7a0177c0ba2ac4b972e193d1a92eeeb9f4b2416b6f75157dac80bac41",
+      "cairo_lang_lowering": "bdec10e1f3183a84b6ba0573f1b135ebbe93377fb207ecc5e51d2a6868a2dcbf",
+      "cairo_lang_starknet": "af683c43b2884e0c0f9e029117902111caebc0d4346bf68395bc227bac604cb7",
+      "cairo_lang_starknet_classes": "9ec8f3231a732be954674e2e4fea2ac08f548ec2bd62b6a4870c730c2a43765e",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    }
+  },
+  "driver": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+  "harness": "c871318cc06ad195342466b87c7e895eb745a783e52ab661a2a83004c218cae6",
+  "linker": "3bdf4633e9d5bfc9484368a78b49c58b57a233f94df9e8fff445d2f1d0b15986",
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "endpoint": {
+      "binary": "e077d193d5a12a0581372a8431ad60b88e624152481c1a764ed8557e9693fd73",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "44d78803adb3e088af3e6d811e6ba883bb6bc9ab",
+      "driver": "8e5a30c05098ce137f1c823d3b9886200ccbdd10dd9c224bd9416390e211ed6b",
+      "tree": "a638228318381d6e0e4f9ed62b8db8b853876dfd"
+    },
+    "linearmul": {
+      "binary": "fd50a954ba6446f601ef18a0d8a3bccc3b4c4c8a412921576fa40f114c545813",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "27cd1388fe36bc689ceba77055f3859bc0f631bc",
+      "driver": "fe2b9f289e01326f27c6d80ebc59d2fad576d52be013c840a3a8af75ed522ec2",
+      "tree": "11c55e70e0ed620b9053d2259a7bb2519bb4ecdd"
+    }
+  },
+  "runner": "1d68bad03b9f849b74d16dca04fc2a57a0148d8fd07fd0d6e0989c014c027ad1",
+  "samples": [
+    {
+      "arm": "linearmul",
+      "dec_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 180,
+        "compiled_hash": "0x21199e57f4670b9e2eed43a80f3975d822769c90f17b6ff20b7aef6dde98c1e",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "dec_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x5ca34afc850200ae2567dbbea03ab5305667589f09489d59f39d10b162fb39d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "dec_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x41f99d1fa92b6f850d8ac8f1e6617da42c7e0c97fb9d557b363ea7944655fa5",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "dec_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0xe5706214fa77a8faed467cad453839e481d414c7f873a9f69c8c1f0c302721",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "dot_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 357,
+        "compiled_hash": "0x7345f47fbf24fd66ee2f59d702c7759a1a4e39be62ccf6480be65fb0de6948a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 300,
+        "unsupported": null
+      },
+      "dot_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i8"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 360,
+        "compiled_hash": "0x1445351d50a4d5b78e41bdc9f3b909e1c7db269f283b299a1e756ff81fd2e54",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "dot_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 360,
+        "compiled_hash": "0x5737fdd284499a0b224d107378790991cf82f7f716e810397ca43081fccfa14",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "dot_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 360,
+        "compiled_hash": "0x5cfe9cc74c552b9bad9b9de020a31cab61d16b696ad4e6dd442aee76e63a426",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "inc_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 154,
+        "compiled_hash": "0x6a5cf1255c167b0b0453a2f4c03cba77fa61fe3e0a8f1721b5acceee48b23d8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "inc_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 157,
+        "compiled_hash": "0x612904793688354377e738afe54ea543b8417474b11d31d117a0d742c89d2af",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "inc_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 157,
+        "compiled_hash": "0x20b6638956e0a98da5aca5a7b2a740002d6c91dae02c651ccafb6bb7dc816f1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "inc_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 157,
+        "compiled_hash": "0x7c95d80d6a63140ac296bd1e037449ff01ca2fd3476aa91db2fefe5af6416d1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "outside_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 180,
+        "compiled_hash": "0x55e1425a93b6b4dd2e01d5cec51c9145cd8954a19e23ccc97abdcaa01207c9a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "outside_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x2f41fdf469637a16af92e86fb74d98203e98581b858a805af62a967e0e59a8a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "outside_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x1e02cf7295af7fd5148cb0bbd321b4018b235c31c931d125e0639bf183ef9af",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "outside_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x1f5ba514ac4676b5c72973f78627a5afca575f583ca447d0a3f1401503b7525",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "upper_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 180,
+        "compiled_hash": "0x38ec4acc1322fd7c6a33924e521a8aac903a4acde541c220c546dd1e6461dd1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "upper_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x595a3d006c4ccac043ed21038b62c37255e8071171e50ab7fa4f6cb9df1c75",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "upper_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x53fc1de657f6bdd8afe81f58bf6601c79ba57d38c5dbfc3d7680982644c910f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "upper_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x7e9fbdd7648cd3f557fe2612ff9ce98d85929a2037330aefc783b97d7a882aa",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "endpoint",
+      "dec_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 155,
+        "compiled_hash": "0x500bf8bec29d1d8eea6bb484f01019f72a75564676df32d823b3bbb09387d4c",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 193,
+        "unsupported": null
+      },
+      "dec_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 158,
+        "compiled_hash": "0x4e4baf1d04f71edbb52ed414a97a5e3b2d73e91e33c8336d9555eb127f503b2",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 193,
+        "unsupported": null
+      },
+      "dec_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 158,
+        "compiled_hash": "0x43c7c2e379214593b15fbe674f12a7903673caf12145718a1ee3fd05fb6766",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 193,
+        "unsupported": null
+      },
+      "dec_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 158,
+        "compiled_hash": "0x2173139fab89ae6d6ea7ee8e89cd9220beda6e02482accf1ac66ced6f313541",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 193,
+        "unsupported": null
+      },
+      "dot_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x24f79a67acaa086ef8480e3e728e3dfd264b35c6c435b4e07f8d9fe51e06a7f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 299,
+        "unsupported": null
+      },
+      "dot_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i8"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x150237181dbfb872b10ef0ad94e6c7631b7b51d1f807db66ae776b87360f2af",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "dot_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x583e70734663aab3c6a9ef9024469f82ada7fb03b654b8234512749ba514422",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "dot_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x2f5c932afd8d9bdb1e3c2002a2dd97631d6611ca7d7b8ab2b60d2a842ac9b08",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "inc_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 154,
+        "compiled_hash": "0x6a5cf1255c167b0b0453a2f4c03cba77fa61fe3e0a8f1721b5acceee48b23d8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "inc_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 157,
+        "compiled_hash": "0x612904793688354377e738afe54ea543b8417474b11d31d117a0d742c89d2af",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "inc_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 157,
+        "compiled_hash": "0x20b6638956e0a98da5aca5a7b2a740002d6c91dae02c651ccafb6bb7dc816f1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "inc_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 157,
+        "compiled_hash": "0x7c95d80d6a63140ac296bd1e037449ff01ca2fd3476aa91db2fefe5af6416d1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "outside_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 180,
+        "compiled_hash": "0x55e1425a93b6b4dd2e01d5cec51c9145cd8954a19e23ccc97abdcaa01207c9a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "outside_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x2f41fdf469637a16af92e86fb74d98203e98581b858a805af62a967e0e59a8a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "outside_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x1e02cf7295af7fd5148cb0bbd321b4018b235c31c931d125e0639bf183ef9af",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "outside_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x1f5ba514ac4676b5c72973f78627a5afca575f583ca447d0a3f1401503b7525",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "upper_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 155,
+        "compiled_hash": "0x2c42a1cdf487b7ba99812975aa282ccb557b1314ff5ba35ac54ee951442b676",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "upper_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 158,
+        "compiled_hash": "0x68f1153c2abc3593ef66b41774142d340032eeeff6489c3e7816cb41e1f9572",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "upper_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 158,
+        "compiled_hash": "0x7d706c37159d6d55dbe1cbe3c5ee1cc6c5bb8cbd5e8e32ac594535890f151d1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "upper_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 158,
+        "compiled_hash": "0x43175995e8a4840ca531dd5834899ca5c2cabb12a9d32d3c7dbee136cc702a8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "endpoint",
+      "dec_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 155,
+        "compiled_hash": "0x500bf8bec29d1d8eea6bb484f01019f72a75564676df32d823b3bbb09387d4c",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 193,
+        "unsupported": null
+      },
+      "dec_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 158,
+        "compiled_hash": "0x4e4baf1d04f71edbb52ed414a97a5e3b2d73e91e33c8336d9555eb127f503b2",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 193,
+        "unsupported": null
+      },
+      "dec_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 158,
+        "compiled_hash": "0x43c7c2e379214593b15fbe674f12a7903673caf12145718a1ee3fd05fb6766",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 193,
+        "unsupported": null
+      },
+      "dec_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 158,
+        "compiled_hash": "0x2173139fab89ae6d6ea7ee8e89cd9220beda6e02482accf1ac66ced6f313541",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 193,
+        "unsupported": null
+      },
+      "dot_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x24f79a67acaa086ef8480e3e728e3dfd264b35c6c435b4e07f8d9fe51e06a7f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 299,
+        "unsupported": null
+      },
+      "dot_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i8"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x150237181dbfb872b10ef0ad94e6c7631b7b51d1f807db66ae776b87360f2af",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "dot_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x583e70734663aab3c6a9ef9024469f82ada7fb03b654b8234512749ba514422",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "dot_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x2f5c932afd8d9bdb1e3c2002a2dd97631d6611ca7d7b8ab2b60d2a842ac9b08",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "inc_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 154,
+        "compiled_hash": "0x6a5cf1255c167b0b0453a2f4c03cba77fa61fe3e0a8f1721b5acceee48b23d8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "inc_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 157,
+        "compiled_hash": "0x612904793688354377e738afe54ea543b8417474b11d31d117a0d742c89d2af",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "inc_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 157,
+        "compiled_hash": "0x20b6638956e0a98da5aca5a7b2a740002d6c91dae02c651ccafb6bb7dc816f1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "inc_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 157,
+        "compiled_hash": "0x7c95d80d6a63140ac296bd1e037449ff01ca2fd3476aa91db2fefe5af6416d1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "outside_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 180,
+        "compiled_hash": "0x55e1425a93b6b4dd2e01d5cec51c9145cd8954a19e23ccc97abdcaa01207c9a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "outside_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x2f41fdf469637a16af92e86fb74d98203e98581b858a805af62a967e0e59a8a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "outside_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x1e02cf7295af7fd5148cb0bbd321b4018b235c31c931d125e0639bf183ef9af",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "outside_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x1f5ba514ac4676b5c72973f78627a5afca575f583ca447d0a3f1401503b7525",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "upper_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 155,
+        "compiled_hash": "0x2c42a1cdf487b7ba99812975aa282ccb557b1314ff5ba35ac54ee951442b676",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "upper_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 158,
+        "compiled_hash": "0x68f1153c2abc3593ef66b41774142d340032eeeff6489c3e7816cb41e1f9572",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "upper_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 158,
+        "compiled_hash": "0x7d706c37159d6d55dbe1cbe3c5ee1cc6c5bb8cbd5e8e32ac594535890f151d1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "upper_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 158,
+        "compiled_hash": "0x43175995e8a4840ca531dd5834899ca5c2cabb12a9d32d3c7dbee136cc702a8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "linearmul",
+      "dec_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 180,
+        "compiled_hash": "0x21199e57f4670b9e2eed43a80f3975d822769c90f17b6ff20b7aef6dde98c1e",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "dec_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x5ca34afc850200ae2567dbbea03ab5305667589f09489d59f39d10b162fb39d",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "dec_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x41f99d1fa92b6f850d8ac8f1e6617da42c7e0c97fb9d557b363ea7944655fa5",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "dec_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0xe5706214fa77a8faed467cad453839e481d414c7f873a9f69c8c1f0c302721",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "dot_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 357,
+        "compiled_hash": "0x7345f47fbf24fd66ee2f59d702c7759a1a4e39be62ccf6480be65fb0de6948a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 300,
+        "unsupported": null
+      },
+      "dot_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i8"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 360,
+        "compiled_hash": "0x1445351d50a4d5b78e41bdc9f3b909e1c7db269f283b299a1e756ff81fd2e54",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "dot_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 360,
+        "compiled_hash": "0x5737fdd284499a0b224d107378790991cf82f7f716e810397ca43081fccfa14",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "dot_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 360,
+        "compiled_hash": "0x5cfe9cc74c552b9bad9b9de020a31cab61d16b696ad4e6dd442aee76e63a426",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 307,
+        "unsupported": null
+      },
+      "inc_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 154,
+        "compiled_hash": "0x6a5cf1255c167b0b0453a2f4c03cba77fa61fe3e0a8f1721b5acceee48b23d8",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "inc_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 157,
+        "compiled_hash": "0x612904793688354377e738afe54ea543b8417474b11d31d117a0d742c89d2af",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "inc_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 157,
+        "compiled_hash": "0x20b6638956e0a98da5aca5a7b2a740002d6c91dae02c651ccafb6bb7dc816f1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "inc_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 157,
+        "compiled_hash": "0x7c95d80d6a63140ac296bd1e037449ff01ca2fd3476aa91db2fefe5af6416d1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 191,
+        "unsupported": null
+      },
+      "outside_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 180,
+        "compiled_hash": "0x55e1425a93b6b4dd2e01d5cec51c9145cd8954a19e23ccc97abdcaa01207c9a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "outside_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x2f41fdf469637a16af92e86fb74d98203e98581b858a805af62a967e0e59a8a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "outside_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x1e02cf7295af7fd5148cb0bbd321b4018b235c31c931d125e0639bf183ef9af",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "outside_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x1f5ba514ac4676b5c72973f78627a5afca575f583ca447d0a3f1401503b7525",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "upper_128": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i128"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 180,
+        "compiled_hash": "0x38ec4acc1322fd7c6a33924e521a8aac903a4acde541c220c546dd1e6461dd1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "upper_16": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i16, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x595a3d006c4ccac043ed21038b62c37255e8071171e50ab7fa4f6cb9df1c75",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "upper_32": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x53fc1de657f6bdd8afe81f58bf6601c79ba57d38c5dbfc3d7680982644c910f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      },
+      "upper_64": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "adjust",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::bool)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Limits::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 186,
+        "compiled_hash": "0x7e9fbdd7648cd3f557fe2612ff9ce98d85929a2037330aefc783b97d7a882aa",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 195,
+        "unsupported": null
+      }
+    }
+  ],
+  "sources": {
+    "dec_128": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i128)->(i128,bool) { a.overflowing_add(-1) }\n}\n",
+    "dec_16": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i16)->(i16,bool) { a.overflowing_add(-1) }\n}\n",
+    "dec_32": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i32)->(i32,bool) { a.overflowing_add(-1) }\n}\n",
+    "dec_64": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i64)->(i64,bool) { a.overflowing_add(-1) }\n}\n",
+    "dot_128": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i64,b:i64,c:i64,d:i64)->(i128,bool) { let x:i128=a.into();let y:i128=b.into();let u:i128=c.into();let v:i128=d.into(); (x*y).overflowing_add(u*v) }\n}\n",
+    "dot_16": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i8,b:i8,c:i8,d:i8)->(i16,bool) { let x:i16=a.into();let y:i16=b.into();let u:i16=c.into();let v:i16=d.into(); (x*y).overflowing_add(u*v) }\n}\n",
+    "dot_32": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i16,b:i16,c:i16,d:i16)->(i32,bool) { let x:i32=a.into();let y:i32=b.into();let u:i32=c.into();let v:i32=d.into(); (x*y).overflowing_add(u*v) }\n}\n",
+    "dot_64": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i32,b:i32,c:i32,d:i32)->(i64,bool) { let x:i64=a.into();let y:i64=b.into();let u:i64=c.into();let v:i64=d.into(); (x*y).overflowing_add(u*v) }\n}\n",
+    "inc_128": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i128)->(i128,bool) { a.overflowing_add(1) }\n}\n",
+    "inc_16": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i16)->(i16,bool) { a.overflowing_add(1) }\n}\n",
+    "inc_32": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i32)->(i32,bool) { a.overflowing_add(1) }\n}\n",
+    "inc_64": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i64)->(i64,bool) { a.overflowing_add(1) }\n}\n",
+    "outside_128": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i128)->(i128,bool) { a.overflowing_add(-2) }\n}\n",
+    "outside_16": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i16)->(i16,bool) { a.overflowing_add(-2) }\n}\n",
+    "outside_32": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i32)->(i32,bool) { a.overflowing_add(-2) }\n}\n",
+    "outside_64": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingAdd;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i64)->(i64,bool) { a.overflowing_add(-2) }\n}\n",
+    "upper_128": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingSub;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i128)->(i128,bool) { a.overflowing_sub(-1) }\n}\n",
+    "upper_16": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingSub;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i16)->(i16,bool) { a.overflowing_sub(-1) }\n}\n",
+    "upper_32": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingSub;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i32)->(i32,bool) { a.overflowing_sub(-1) }\n}\n",
+    "upper_64": "#[starknet::contract]\nmod Limits {\n    use core::num::traits::OverflowingSub;\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn adjust(self:@ContractState,a:i64)->(i64,bool) { a.overflowing_sub(-1) }\n}\n"
+  }
+}
