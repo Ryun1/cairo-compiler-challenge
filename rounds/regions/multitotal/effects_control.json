@@ -1,0 +1,385 @@
+{
+  "application": false,
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "88ba1e674b0bf26d001429bed86d3a03847893a9d7f48fed464e16083d498838",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "a31b108a090c4be0e3d923d394f659e15fb7d200",
+      "tree": "777639fe14d489cbf514f1c60a340413e4cd166e"
+    },
+    "B": {
+      "binary": "88ba1e674b0bf26d001429bed86d3a03847893a9d7f48fed464e16083d498838",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "a31b108a090c4be0e3d923d394f659e15fb7d200",
+      "tree": "777639fe14d489cbf514f1c60a340413e4cd166e"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "vm": {
+        "cases::cases::all_fit": {
+          "builtin.range_check_builtin": 41,
+          "gas": 40170,
+          "holes": 1,
+          "steps": 374
+        },
+        "cases::cases::audit_first": {
+          "builtin.range_check_builtin": 10,
+          "gas": 19740,
+          "holes": 1,
+          "steps": 170
+        },
+        "cases::cases::first_failure": {
+          "builtin.range_check_builtin": 15,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 180
+        },
+        "cases::cases::first_underflow": {
+          "builtin.range_check_builtin": 15,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 180
+        },
+        "cases::cases::last_fails": {
+          "builtin.range_check_builtin": 11,
+          "gas": 19740,
+          "holes": 1,
+          "steps": 175
+        },
+        "cases::cases::last_valid": {
+          "builtin.range_check_builtin": 12,
+          "gas": 17940,
+          "holes": 1,
+          "steps": 172
+        },
+        "cases::cases::middle_failure": {
+          "builtin.range_check_builtin": 16,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 183
+        },
+        "cases::cases::missing_failure": {
+          "builtin.range_check_builtin": 16,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 185
+        },
+        "cases::cases::prefix_dependency": {
+          "builtin.range_check_builtin": 39,
+          "gas": 32530,
+          "holes": 1,
+          "steps": 299
+        },
+        "cases::cases::prefix_order": {
+          "builtin.range_check_builtin": 48,
+          "gas": 59260,
+          "holes": 1,
+          "steps": 560
+        },
+        "cases::cases::repeated": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23330,
+          "holes": 1,
+          "steps": 214
+        },
+        "cases::cases::unbounded_overflow": {
+          "builtin.range_check_builtin": 11,
+          "gas": 19680,
+          "holes": 1,
+          "steps": 168
+        },
+        "cases::cases::unbounded_success": {
+          "builtin.range_check_builtin": 20,
+          "gas": 23900,
+          "holes": 1,
+          "steps": 226
+        },
+        "cases::cases::unbounded_underflow": {
+          "builtin.range_check_builtin": 15,
+          "gas": 23060,
+          "holes": 1,
+          "steps": 199
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::cases::all_fit": {
+          "builtin.range_check_builtin": 41,
+          "gas": 40170,
+          "holes": 1,
+          "steps": 374
+        },
+        "cases::cases::audit_first": {
+          "builtin.range_check_builtin": 10,
+          "gas": 19740,
+          "holes": 1,
+          "steps": 170
+        },
+        "cases::cases::first_failure": {
+          "builtin.range_check_builtin": 15,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 180
+        },
+        "cases::cases::first_underflow": {
+          "builtin.range_check_builtin": 15,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 180
+        },
+        "cases::cases::last_fails": {
+          "builtin.range_check_builtin": 11,
+          "gas": 19740,
+          "holes": 1,
+          "steps": 175
+        },
+        "cases::cases::last_valid": {
+          "builtin.range_check_builtin": 12,
+          "gas": 17940,
+          "holes": 1,
+          "steps": 172
+        },
+        "cases::cases::middle_failure": {
+          "builtin.range_check_builtin": 16,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 183
+        },
+        "cases::cases::missing_failure": {
+          "builtin.range_check_builtin": 16,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 185
+        },
+        "cases::cases::prefix_dependency": {
+          "builtin.range_check_builtin": 39,
+          "gas": 32530,
+          "holes": 1,
+          "steps": 299
+        },
+        "cases::cases::prefix_order": {
+          "builtin.range_check_builtin": 48,
+          "gas": 59260,
+          "holes": 1,
+          "steps": 560
+        },
+        "cases::cases::repeated": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23330,
+          "holes": 1,
+          "steps": 214
+        },
+        "cases::cases::unbounded_overflow": {
+          "builtin.range_check_builtin": 11,
+          "gas": 19680,
+          "holes": 1,
+          "steps": 168
+        },
+        "cases::cases::unbounded_success": {
+          "builtin.range_check_builtin": 20,
+          "gas": 23900,
+          "holes": 1,
+          "steps": 226
+        },
+        "cases::cases::unbounded_underflow": {
+          "builtin.range_check_builtin": 15,
+          "gas": 23060,
+          "holes": 1,
+          "steps": 199
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::cases::all_fit": {
+          "builtin.range_check_builtin": 41,
+          "gas": 40170,
+          "holes": 1,
+          "steps": 374
+        },
+        "cases::cases::audit_first": {
+          "builtin.range_check_builtin": 10,
+          "gas": 19740,
+          "holes": 1,
+          "steps": 170
+        },
+        "cases::cases::first_failure": {
+          "builtin.range_check_builtin": 15,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 180
+        },
+        "cases::cases::first_underflow": {
+          "builtin.range_check_builtin": 15,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 180
+        },
+        "cases::cases::last_fails": {
+          "builtin.range_check_builtin": 11,
+          "gas": 19740,
+          "holes": 1,
+          "steps": 175
+        },
+        "cases::cases::last_valid": {
+          "builtin.range_check_builtin": 12,
+          "gas": 17940,
+          "holes": 1,
+          "steps": 172
+        },
+        "cases::cases::middle_failure": {
+          "builtin.range_check_builtin": 16,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 183
+        },
+        "cases::cases::missing_failure": {
+          "builtin.range_check_builtin": 16,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 185
+        },
+        "cases::cases::prefix_dependency": {
+          "builtin.range_check_builtin": 39,
+          "gas": 32530,
+          "holes": 1,
+          "steps": 299
+        },
+        "cases::cases::prefix_order": {
+          "builtin.range_check_builtin": 48,
+          "gas": 59260,
+          "holes": 1,
+          "steps": 560
+        },
+        "cases::cases::repeated": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23330,
+          "holes": 1,
+          "steps": 214
+        },
+        "cases::cases::unbounded_overflow": {
+          "builtin.range_check_builtin": 11,
+          "gas": 19680,
+          "holes": 1,
+          "steps": 168
+        },
+        "cases::cases::unbounded_success": {
+          "builtin.range_check_builtin": 20,
+          "gas": 23900,
+          "holes": 1,
+          "steps": 226
+        },
+        "cases::cases::unbounded_underflow": {
+          "builtin.range_check_builtin": 15,
+          "gas": 23060,
+          "holes": 1,
+          "steps": 199
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "vm": {
+        "cases::cases::all_fit": {
+          "builtin.range_check_builtin": 41,
+          "gas": 40170,
+          "holes": 1,
+          "steps": 374
+        },
+        "cases::cases::audit_first": {
+          "builtin.range_check_builtin": 10,
+          "gas": 19740,
+          "holes": 1,
+          "steps": 170
+        },
+        "cases::cases::first_failure": {
+          "builtin.range_check_builtin": 15,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 180
+        },
+        "cases::cases::first_underflow": {
+          "builtin.range_check_builtin": 15,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 180
+        },
+        "cases::cases::last_fails": {
+          "builtin.range_check_builtin": 11,
+          "gas": 19740,
+          "holes": 1,
+          "steps": 175
+        },
+        "cases::cases::last_valid": {
+          "builtin.range_check_builtin": 12,
+          "gas": 17940,
+          "holes": 1,
+          "steps": 172
+        },
+        "cases::cases::middle_failure": {
+          "builtin.range_check_builtin": 16,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 183
+        },
+        "cases::cases::missing_failure": {
+          "builtin.range_check_builtin": 16,
+          "gas": 22230,
+          "holes": 1,
+          "steps": 185
+        },
+        "cases::cases::prefix_dependency": {
+          "builtin.range_check_builtin": 39,
+          "gas": 32530,
+          "holes": 1,
+          "steps": 299
+        },
+        "cases::cases::prefix_order": {
+          "builtin.range_check_builtin": 48,
+          "gas": 59260,
+          "holes": 1,
+          "steps": 560
+        },
+        "cases::cases::repeated": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23330,
+          "holes": 1,
+          "steps": 214
+        },
+        "cases::cases::unbounded_overflow": {
+          "builtin.range_check_builtin": 11,
+          "gas": 19680,
+          "holes": 1,
+          "steps": 168
+        },
+        "cases::cases::unbounded_success": {
+          "builtin.range_check_builtin": 20,
+          "gas": 23900,
+          "holes": 1,
+          "steps": 226
+        },
+        "cases::cases::unbounded_underflow": {
+          "builtin.range_check_builtin": 15,
+          "gas": 23060,
+          "holes": 1,
+          "steps": 199
+        }
+      }
+    }
+  ],
+  "source": "6a4fade4909139b7abe839b9c9480d4dd2acdcd81ec5f7bb100b28b5ca69b5ef"
+}

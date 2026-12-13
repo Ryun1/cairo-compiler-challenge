@@ -1,0 +1,1780 @@
+{
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "88ba1e674b0bf26d001429bed86d3a03847893a9d7f48fed464e16083d498838",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "a31b108a090c4be0e3d923d394f659e15fb7d200",
+      "driver": "5127488de8e620cca8281fe81ab0544b783e54a3057449d0f7913360968ed630",
+      "tree": "777639fe14d489cbf514f1c60a340413e4cd166e"
+    },
+    "B": {
+      "binary": "b9f1b930c109c012543788803a99dc655608dd046dd923328931c3651649d1ae",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "15db272875cfcd5a05a7ca8dc07de38d5400ef10",
+      "driver": "fe53c83e12627e9f0cccd84d0c2e708fbb3d4d09d71ce2cbc2dc334203be915d",
+      "tree": "3ea794f924fb36229b34b719b2b4ca32960c7f76"
+    }
+  },
+  "sources": {
+    "../../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../../flow/link.py": "766d1408f3382d4f628f1fe90974dd31a3aa0e7063d736335db652bd1a78ac60",
+    "../../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "contract.py": "b3ff0278fc836bb7bdcc764f6bca8424c0cd7f87249da1439a025e621642e331",
+    "inventory/cairo_project.toml": "ff8d32863daeaac3e5ecb91d60aa78694a9c0d9614ebd904bc559e3398a6a88a",
+    "inventory/lib.cairo": "766a7e72c869bc0e09692f0513e6dffbbd509ec217aaf4351429de6952aab0ff"
+  },
+  "trials": [
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "inventory::IInventory",
+                "name": "Inventory",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<(core::integer::u32, core::integer::i32)>"
+                  }
+                ],
+                "name": "core::array::Span::<(core::integer::u32, core::integer::i32)>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "lines",
+                        "type": "core::array::Span::<(core::integer::u32, core::integer::i32)>"
+                      }
+                    ],
+                    "name": "record",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "inventory::IInventory",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "inventory::inventory::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1314,
+            "compiled_hash": "0x7d0406b84bcd80196d099bfdb9793cabbf552a063c75624a0a797a460d1902a",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 699,
+            "unsupported": null
+          },
+          "vm": {
+            "inventory::tests::batch_0": {
+              "builtin.range_check_builtin": 31,
+              "gas": 304290,
+              "holes": 27,
+              "steps": 436,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_1": {
+              "builtin.range_check_builtin": 44,
+              "gas": 315300,
+              "holes": 27,
+              "steps": 537,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_2": {
+              "builtin.range_check_builtin": 58,
+              "gas": 327280,
+              "holes": 27,
+              "steps": 647,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_256": {
+              "builtin.range_check_builtin": 3614,
+              "gas": 3370200,
+              "holes": 27,
+              "steps": 28587,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_32": {
+              "builtin.range_check_builtin": 478,
+              "gas": 686680,
+              "holes": 27,
+              "steps": 3947,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_8": {
+              "builtin.range_check_builtin": 142,
+              "gas": 399160,
+              "holes": 27,
+              "steps": 1307,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_96": {
+              "builtin.range_check_builtin": 1374,
+              "gas": 1453400,
+              "holes": 27,
+              "steps": 10987,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "inventory::IInventory",
+                "name": "Inventory",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<(core::integer::u32, core::integer::i32)>"
+                  }
+                ],
+                "name": "core::array::Span::<(core::integer::u32, core::integer::i32)>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "lines",
+                        "type": "core::array::Span::<(core::integer::u32, core::integer::i32)>"
+                      }
+                    ],
+                    "name": "record",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "inventory::IInventory",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "inventory::inventory::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1314,
+            "compiled_hash": "0x7d0406b84bcd80196d099bfdb9793cabbf552a063c75624a0a797a460d1902a",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 699,
+            "unsupported": null
+          },
+          "vm": {
+            "inventory::tests::batch_0": {
+              "builtin.range_check_builtin": 31,
+              "gas": 304290,
+              "holes": 27,
+              "steps": 436,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_1": {
+              "builtin.range_check_builtin": 44,
+              "gas": 315300,
+              "holes": 27,
+              "steps": 537,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_2": {
+              "builtin.range_check_builtin": 58,
+              "gas": 327280,
+              "holes": 27,
+              "steps": 647,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_256": {
+              "builtin.range_check_builtin": 3614,
+              "gas": 3370200,
+              "holes": 27,
+              "steps": 28587,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_32": {
+              "builtin.range_check_builtin": 478,
+              "gas": 686680,
+              "holes": 27,
+              "steps": 3947,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_8": {
+              "builtin.range_check_builtin": 142,
+              "gas": 399160,
+              "holes": 27,
+              "steps": 1307,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_96": {
+              "builtin.range_check_builtin": 1374,
+              "gas": 1453400,
+              "holes": 27,
+              "steps": 10987,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "inventory::IInventory",
+                "name": "Inventory",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<(core::integer::u32, core::integer::i32)>"
+                  }
+                ],
+                "name": "core::array::Span::<(core::integer::u32, core::integer::i32)>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "lines",
+                        "type": "core::array::Span::<(core::integer::u32, core::integer::i32)>"
+                      }
+                    ],
+                    "name": "record",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "inventory::IInventory",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "inventory::inventory::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1314,
+            "compiled_hash": "0x7d0406b84bcd80196d099bfdb9793cabbf552a063c75624a0a797a460d1902a",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 699,
+            "unsupported": null
+          },
+          "vm": {
+            "inventory::tests::batch_0": {
+              "builtin.range_check_builtin": 31,
+              "gas": 304290,
+              "holes": 27,
+              "steps": 436,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_1": {
+              "builtin.range_check_builtin": 44,
+              "gas": 315300,
+              "holes": 27,
+              "steps": 537,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_2": {
+              "builtin.range_check_builtin": 58,
+              "gas": 327280,
+              "holes": 27,
+              "steps": 647,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_256": {
+              "builtin.range_check_builtin": 3614,
+              "gas": 3370200,
+              "holes": 27,
+              "steps": 28587,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_32": {
+              "builtin.range_check_builtin": 478,
+              "gas": 686680,
+              "holes": 27,
+              "steps": 3947,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_8": {
+              "builtin.range_check_builtin": 142,
+              "gas": 399160,
+              "holes": 27,
+              "steps": 1307,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_96": {
+              "builtin.range_check_builtin": 1374,
+              "gas": 1453400,
+              "holes": 27,
+              "steps": 10987,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "inventory::IInventory",
+                "name": "Inventory",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<(core::integer::u32, core::integer::i32)>"
+                  }
+                ],
+                "name": "core::array::Span::<(core::integer::u32, core::integer::i32)>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "lines",
+                        "type": "core::array::Span::<(core::integer::u32, core::integer::i32)>"
+                      }
+                    ],
+                    "name": "record",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "inventory::IInventory",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "inventory::inventory::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1314,
+            "compiled_hash": "0x7d0406b84bcd80196d099bfdb9793cabbf552a063c75624a0a797a460d1902a",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 699,
+            "unsupported": null
+          },
+          "vm": {
+            "inventory::tests::batch_0": {
+              "builtin.range_check_builtin": 31,
+              "gas": 304290,
+              "holes": 27,
+              "steps": 436,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_1": {
+              "builtin.range_check_builtin": 44,
+              "gas": 315300,
+              "holes": 27,
+              "steps": 537,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_2": {
+              "builtin.range_check_builtin": 58,
+              "gas": 327280,
+              "holes": 27,
+              "steps": 647,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_256": {
+              "builtin.range_check_builtin": 3614,
+              "gas": 3370200,
+              "holes": 27,
+              "steps": 28587,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_32": {
+              "builtin.range_check_builtin": 478,
+              "gas": 686680,
+              "holes": 27,
+              "steps": 3947,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_8": {
+              "builtin.range_check_builtin": 142,
+              "gas": 399160,
+              "holes": 27,
+              "steps": 1307,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_96": {
+              "builtin.range_check_builtin": 1374,
+              "gas": 1453400,
+              "holes": 27,
+              "steps": 10987,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            }
+          }
+        }
+      ],
+      "second": "A"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "inventory::IInventory",
+                "name": "Inventory",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<(core::integer::u32, core::integer::i32)>"
+                  }
+                ],
+                "name": "core::array::Span::<(core::integer::u32, core::integer::i32)>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "lines",
+                        "type": "core::array::Span::<(core::integer::u32, core::integer::i32)>"
+                      }
+                    ],
+                    "name": "record",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "inventory::IInventory",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "inventory::inventory::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1314,
+            "compiled_hash": "0x7d0406b84bcd80196d099bfdb9793cabbf552a063c75624a0a797a460d1902a",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 699,
+            "unsupported": null
+          },
+          "vm": {
+            "inventory::tests::batch_0": {
+              "builtin.range_check_builtin": 31,
+              "gas": 304290,
+              "holes": 27,
+              "steps": 436,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_1": {
+              "builtin.range_check_builtin": 44,
+              "gas": 315300,
+              "holes": 27,
+              "steps": 537,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_2": {
+              "builtin.range_check_builtin": 58,
+              "gas": 327280,
+              "holes": 27,
+              "steps": 647,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_256": {
+              "builtin.range_check_builtin": 3614,
+              "gas": 3370200,
+              "holes": 27,
+              "steps": 28587,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_32": {
+              "builtin.range_check_builtin": 478,
+              "gas": 686680,
+              "holes": 27,
+              "steps": 3947,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_8": {
+              "builtin.range_check_builtin": 142,
+              "gas": 399160,
+              "holes": 27,
+              "steps": 1307,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_96": {
+              "builtin.range_check_builtin": 1374,
+              "gas": 1453400,
+              "holes": 27,
+              "steps": 10987,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "inventory::IInventory",
+                "name": "Inventory",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<(core::integer::u32, core::integer::i32)>"
+                  }
+                ],
+                "name": "core::array::Span::<(core::integer::u32, core::integer::i32)>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "lines",
+                        "type": "core::array::Span::<(core::integer::u32, core::integer::i32)>"
+                      }
+                    ],
+                    "name": "record",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "inventory::IInventory",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "inventory::inventory::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1293,
+            "compiled_hash": "0x4ed34ee96d043a429508b9d98fcbc66a54d33e54bff749767dab2918f918b28",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 687,
+            "unsupported": null
+          },
+          "vm": {
+            "inventory::tests::batch_0": {
+              "builtin.range_check_builtin": 31,
+              "gas": 304290,
+              "holes": 27,
+              "steps": 436,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_1": {
+              "builtin.range_check_builtin": 47,
+              "gas": 316310,
+              "holes": 27,
+              "steps": 545,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_2": {
+              "builtin.range_check_builtin": 58,
+              "gas": 327080,
+              "holes": 27,
+              "steps": 645,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_256": {
+              "builtin.range_check_builtin": 2852,
+              "gas": 3062660,
+              "holes": 27,
+              "steps": 26045,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_32": {
+              "builtin.range_check_builtin": 388,
+              "gas": 650180,
+              "holes": 27,
+              "steps": 3645,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_8": {
+              "builtin.range_check_builtin": 124,
+              "gas": 391700,
+              "holes": 27,
+              "steps": 1245,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_96": {
+              "builtin.range_check_builtin": 1092,
+              "gas": 1339460,
+              "holes": 27,
+              "steps": 10045,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "inventory::IInventory",
+                "name": "Inventory",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<(core::integer::u32, core::integer::i32)>"
+                  }
+                ],
+                "name": "core::array::Span::<(core::integer::u32, core::integer::i32)>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "lines",
+                        "type": "core::array::Span::<(core::integer::u32, core::integer::i32)>"
+                      }
+                    ],
+                    "name": "record",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "inventory::IInventory",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "inventory::inventory::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1293,
+            "compiled_hash": "0x4ed34ee96d043a429508b9d98fcbc66a54d33e54bff749767dab2918f918b28",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 687,
+            "unsupported": null
+          },
+          "vm": {
+            "inventory::tests::batch_0": {
+              "builtin.range_check_builtin": 31,
+              "gas": 304290,
+              "holes": 27,
+              "steps": 436,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_1": {
+              "builtin.range_check_builtin": 47,
+              "gas": 316310,
+              "holes": 27,
+              "steps": 545,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_2": {
+              "builtin.range_check_builtin": 58,
+              "gas": 327080,
+              "holes": 27,
+              "steps": 645,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_256": {
+              "builtin.range_check_builtin": 2852,
+              "gas": 3062660,
+              "holes": 27,
+              "steps": 26045,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_32": {
+              "builtin.range_check_builtin": 388,
+              "gas": 650180,
+              "holes": 27,
+              "steps": 3645,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_8": {
+              "builtin.range_check_builtin": 124,
+              "gas": 391700,
+              "holes": 27,
+              "steps": 1245,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_96": {
+              "builtin.range_check_builtin": 1092,
+              "gas": 1339460,
+              "holes": 27,
+              "steps": 10045,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "inventory::IInventory",
+                "name": "Inventory",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<(core::integer::u32, core::integer::i32)>"
+                  }
+                ],
+                "name": "core::array::Span::<(core::integer::u32, core::integer::i32)>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "lines",
+                        "type": "core::array::Span::<(core::integer::u32, core::integer::i32)>"
+                      }
+                    ],
+                    "name": "record",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "inventory::IInventory",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "inventory::inventory::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1314,
+            "compiled_hash": "0x7d0406b84bcd80196d099bfdb9793cabbf552a063c75624a0a797a460d1902a",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 699,
+            "unsupported": null
+          },
+          "vm": {
+            "inventory::tests::batch_0": {
+              "builtin.range_check_builtin": 31,
+              "gas": 304290,
+              "holes": 27,
+              "steps": 436,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_1": {
+              "builtin.range_check_builtin": 44,
+              "gas": 315300,
+              "holes": 27,
+              "steps": 537,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_2": {
+              "builtin.range_check_builtin": 58,
+              "gas": 327280,
+              "holes": 27,
+              "steps": 647,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_256": {
+              "builtin.range_check_builtin": 3614,
+              "gas": 3370200,
+              "holes": 27,
+              "steps": 28587,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_32": {
+              "builtin.range_check_builtin": 478,
+              "gas": 686680,
+              "holes": 27,
+              "steps": 3947,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_8": {
+              "builtin.range_check_builtin": 142,
+              "gas": 399160,
+              "holes": 27,
+              "steps": 1307,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_96": {
+              "builtin.range_check_builtin": 1374,
+              "gas": 1453400,
+              "holes": 27,
+              "steps": 10987,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            }
+          }
+        }
+      ],
+      "second": "B"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "inventory::IInventory",
+                "name": "Inventory",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<(core::integer::u32, core::integer::i32)>"
+                  }
+                ],
+                "name": "core::array::Span::<(core::integer::u32, core::integer::i32)>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "lines",
+                        "type": "core::array::Span::<(core::integer::u32, core::integer::i32)>"
+                      }
+                    ],
+                    "name": "record",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "inventory::IInventory",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "inventory::inventory::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1314,
+            "compiled_hash": "0x7d0406b84bcd80196d099bfdb9793cabbf552a063c75624a0a797a460d1902a",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 699,
+            "unsupported": null
+          },
+          "vm": {
+            "inventory::tests::batch_0": {
+              "builtin.range_check_builtin": 31,
+              "gas": 304290,
+              "holes": 27,
+              "steps": 436,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_1": {
+              "builtin.range_check_builtin": 44,
+              "gas": 315300,
+              "holes": 27,
+              "steps": 537,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_2": {
+              "builtin.range_check_builtin": 58,
+              "gas": 327280,
+              "holes": 27,
+              "steps": 647,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_256": {
+              "builtin.range_check_builtin": 3614,
+              "gas": 3370200,
+              "holes": 27,
+              "steps": 28587,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_32": {
+              "builtin.range_check_builtin": 478,
+              "gas": 686680,
+              "holes": 27,
+              "steps": 3947,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_8": {
+              "builtin.range_check_builtin": 142,
+              "gas": 399160,
+              "holes": 27,
+              "steps": 1307,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_96": {
+              "builtin.range_check_builtin": 1374,
+              "gas": 1453400,
+              "holes": 27,
+              "steps": 10987,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "inventory::IInventory",
+                "name": "Inventory",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<(core::integer::u32, core::integer::i32)>"
+                  }
+                ],
+                "name": "core::array::Span::<(core::integer::u32, core::integer::i32)>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "lines",
+                        "type": "core::array::Span::<(core::integer::u32, core::integer::i32)>"
+                      }
+                    ],
+                    "name": "record",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "inventory::IInventory",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "inventory::inventory::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1293,
+            "compiled_hash": "0x4ed34ee96d043a429508b9d98fcbc66a54d33e54bff749767dab2918f918b28",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 687,
+            "unsupported": null
+          },
+          "vm": {
+            "inventory::tests::batch_0": {
+              "builtin.range_check_builtin": 31,
+              "gas": 304290,
+              "holes": 27,
+              "steps": 436,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_1": {
+              "builtin.range_check_builtin": 47,
+              "gas": 316310,
+              "holes": 27,
+              "steps": 545,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_2": {
+              "builtin.range_check_builtin": 58,
+              "gas": 327080,
+              "holes": 27,
+              "steps": 645,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_256": {
+              "builtin.range_check_builtin": 2852,
+              "gas": 3062660,
+              "holes": 27,
+              "steps": 26045,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_32": {
+              "builtin.range_check_builtin": 388,
+              "gas": 650180,
+              "holes": 27,
+              "steps": 3645,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_8": {
+              "builtin.range_check_builtin": 124,
+              "gas": 391700,
+              "holes": 27,
+              "steps": 1245,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_96": {
+              "builtin.range_check_builtin": 1092,
+              "gas": 1339460,
+              "holes": 27,
+              "steps": 10045,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "inventory::IInventory",
+                "name": "Inventory",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<(core::integer::u32, core::integer::i32)>"
+                  }
+                ],
+                "name": "core::array::Span::<(core::integer::u32, core::integer::i32)>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "lines",
+                        "type": "core::array::Span::<(core::integer::u32, core::integer::i32)>"
+                      }
+                    ],
+                    "name": "record",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "inventory::IInventory",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "inventory::inventory::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1293,
+            "compiled_hash": "0x4ed34ee96d043a429508b9d98fcbc66a54d33e54bff749767dab2918f918b28",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 687,
+            "unsupported": null
+          },
+          "vm": {
+            "inventory::tests::batch_0": {
+              "builtin.range_check_builtin": 31,
+              "gas": 304290,
+              "holes": 27,
+              "steps": 436,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_1": {
+              "builtin.range_check_builtin": 47,
+              "gas": 316310,
+              "holes": 27,
+              "steps": 545,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_2": {
+              "builtin.range_check_builtin": 58,
+              "gas": 327080,
+              "holes": 27,
+              "steps": 645,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_256": {
+              "builtin.range_check_builtin": 2852,
+              "gas": 3062660,
+              "holes": 27,
+              "steps": 26045,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_32": {
+              "builtin.range_check_builtin": 388,
+              "gas": 650180,
+              "holes": 27,
+              "steps": 3645,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_8": {
+              "builtin.range_check_builtin": 124,
+              "gas": 391700,
+              "holes": 27,
+              "steps": 1245,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_96": {
+              "builtin.range_check_builtin": 1092,
+              "gas": 1339460,
+              "holes": 27,
+              "steps": 10045,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "inventory::IInventory",
+                "name": "Inventory",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<(core::integer::u32, core::integer::i32)>"
+                  }
+                ],
+                "name": "core::array::Span::<(core::integer::u32, core::integer::i32)>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "lines",
+                        "type": "core::array::Span::<(core::integer::u32, core::integer::i32)>"
+                      }
+                    ],
+                    "name": "record",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::u64, core::integer::i64, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "inventory::IInventory",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "inventory::inventory::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1314,
+            "compiled_hash": "0x7d0406b84bcd80196d099bfdb9793cabbf552a063c75624a0a797a460d1902a",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x295dc3dc464c3e16e47c379993b869b853c777a241ee7fb9755e2a09f32dadb"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 699,
+            "unsupported": null
+          },
+          "vm": {
+            "inventory::tests::batch_0": {
+              "builtin.range_check_builtin": 31,
+              "gas": 304290,
+              "holes": 27,
+              "steps": 436,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_1": {
+              "builtin.range_check_builtin": 44,
+              "gas": 315300,
+              "holes": 27,
+              "steps": 537,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_2": {
+              "builtin.range_check_builtin": 58,
+              "gas": 327280,
+              "holes": 27,
+              "steps": 647,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_256": {
+              "builtin.range_check_builtin": 3614,
+              "gas": 3370200,
+              "holes": 27,
+              "steps": 28587,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_32": {
+              "builtin.range_check_builtin": 478,
+              "gas": 686680,
+              "holes": 27,
+              "steps": 3947,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_8": {
+              "builtin.range_check_builtin": 142,
+              "gas": 399160,
+              "holes": 27,
+              "steps": 1307,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            },
+            "inventory::tests::batch_96": {
+              "builtin.range_check_builtin": 1374,
+              "gas": 1453400,
+              "holes": 27,
+              "steps": 10987,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 3
+            }
+          }
+        }
+      ],
+      "second": "B"
+    }
+  ]
+}
