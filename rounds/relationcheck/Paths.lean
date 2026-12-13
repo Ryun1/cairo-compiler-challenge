@@ -215,11 +215,12 @@ def run [Scalars α] [DecidableEq α] (words : Words) (size logSite payload : Na
       let v ← Scalars.asInt flag
       guard (2≤t ∧ (v=0 ∨ v=1))
       step (pc+(if v=0 then 2 else t.toNat)) s
-    else if w = instr 518 (-1) (-1) 1 then
+    else if w = instr 518 d (-1) 1 then
       let t::_ := tail | none
-      let .lin operand ← ap s (-1) | none
+      let .lin operand ← ap s d | none
       guard (2≤t)
       if s.log.isSome then
+        guard (d = -1)
         let 1 ← Scalars.asInt operand | none
         step (pc+t.toNat) s
       else
