@@ -52,15 +52,57 @@ and static statement counts only.
 
 ## Replay
 
-Use the two clean release checkouts at `workspace/batching` and
-`workspace/cursor` and the same [driver](../../batching/execute.rs)
+Use c4c01eb97 at `workspace/batching` and d04323296 at
+`workspace/cursor` with the same [driver](../../batching/execute.rs)
 linked against each. The first command reviews the existing data.
-Run from the challenge root.
+Run from the challenge root. To reproduce the initial result separately,
+use a564b1231 as the cursor checkout, relink the driver and pass `initial`
+to `identity.py`.
 
 ```sh
 python3 rounds/groupcheck/cursor/audit.py
+mkdir -p workspace/batchrun workspace/cursorrun
 python3 rounds/flow/link.py workspace/batching workspace/batchrun/driver ../batching/execute.rs
 python3 rounds/flow/link.py workspace/cursor workspace/cursorrun/driver ../batching/execute.rs
 python3 rounds/groupcheck/cursor/run.py workspace/cursorrun/fresh.json
 python3 rounds/groupcheck/cursor/identity.py
 ```
+
+## Follow-up hypothesis
+
+Allow a loop headed by `!xs.is_empty()` when the true arm starts
+with the core Serde trait deserializing that same span by reference.
+Require the match to consume that condition and reject mismatched
+span receivers. This should restore the seven deserialization cases
+without affecting any original collection example relative to c4c01eb97.
+Retain the byte-loop fallback and its resource tradeoff. Repeat the
+same tests, release comparison and standalone artifact checks.
+
+## Final result at d04323296
+
+The final revision uses the semantic identity of the core Serde trait
+so derived implementations work, while requiring the guarded span
+itself as the input. This is an eligibility test. It does not establish
+progress or the gas independence of an arbitrary user-defined Serde
+implementation.
+
+[The second A/B/B/A capture](parser.json) compares c4c01eb97 directly
+with d04323296 on the same machine. The mixed byte cases match the
+first guard, including its step and gas increases. All 108 original
+collection examples now match the original c4c01eb97 counters at every
+policy, including the seven affected deserialization examples.
+For records at 96 elements under Quad the 5976-step intermediate result
+returns to 5253. Quad's original 53525 statements are also restored.
+
+| Policy | Original suite statements in both arms | Mixed statements before | Mixed statements after |
+|---|---:|---:|---:|
+| Single | 51024 | 3210 | 3210 |
+| Pair | 52115 | 3473 | 3210 |
+| Quad | 53525 | 3997 | 3210 |
+
+All ten standalone artifacts in each of three policies reproduced
+the earlier groupcheck receipt byte for byte on d04323296. Both cursor
+revisions passed the compiler and lowering library suites (14 and 95
+tests), formatting and Clippy for those two crates. The final compiler
+test covers five recognized headers and five exclusions per policy.
+No claim is made about preservation of counters outside these captures.

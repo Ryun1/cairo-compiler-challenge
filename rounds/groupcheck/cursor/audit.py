@@ -6,10 +6,10 @@ import json
 from run import HERE, digest, fingerprint, programs, report
 
 
-def check(data):
+def check(data, candidate):
     expected = {
         "A": "c4c01eb97f153816e31eaa8d4cbc4b36dc5f440a",
-        "B": "a564b1231c59d6523057c95a3920a8665475917f",
+        "B": candidate,
     }
     if any(data["revisions"][key]["commit"] != rev for key, rev in expected.items()):
         raise ValueError("revision drift")
@@ -38,5 +38,25 @@ def check(data):
     report(data)
 
 
+def verify():
+    old = json.loads((HERE / "result.json").read_text())
+    guard = json.loads((HERE / "parser.json").read_text())
+    check(old, "a564b1231c59d6523057c95a3920a8665475917f")
+    check(guard, "d04323296e7eb7bf4abdd87df436d45926ddef2b")
+    for k in "124":
+        original = old["programs"][k]
+        revised = guard["programs"][k]
+        if original["A"] != revised["A"]:
+            raise ValueError("control drift")
+        if original["A"]["sizes"]["broad"] != revised["B"]["sizes"]["broad"]:
+            raise ValueError("changed broad statements")
+        if original["B"]["sizes"]["mixed"] != revised["B"]["sizes"]["mixed"]:
+            raise ValueError("changed mixed statements")
+        for name, metrics in revised["B"]["vm"].items():
+            reference = "B" if "adjacent_" in name else "A"
+            if metrics != original[reference]["vm"][name]:
+                raise ValueError("unintended change to " + name)
+
+
 if __name__ == "__main__":
-    check(json.loads((HERE / "result.json").read_text()))
+    verify()

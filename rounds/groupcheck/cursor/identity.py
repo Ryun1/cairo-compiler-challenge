@@ -1,5 +1,6 @@
 """Replay the exact parent lowering and metering receipt on the cursor revision."""
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -10,10 +11,13 @@ sys.path.insert(0, str(HERE.parent))
 import linker
 import receipt
 
-CANDIDATE = "a564b1231c59d6523057c95a3920a8665475917f"
+CANDIDATES = {
+    "initial": "a564b1231c59d6523057c95a3920a8665475917f",
+    "final": "d04323296e7eb7bf4abdd87df436d45926ddef2b",
+}
 
 
-def replay():
+def replay(candidate):
     tree = linker.WORK / "cursor"
     release = tree / "target/release"
     expected = json.loads((HERE.parent / "programs.json").read_text())
@@ -23,7 +27,7 @@ def replay():
             receipt,
             TREE=tree,
             RELEASE=release,
-            COMMIT=CANDIDATE,
+            COMMIT=candidate,
             TEMP=linker.WORK / "cursorrun",
         ),
     ):
@@ -35,4 +39,6 @@ def replay():
 
 
 if __name__ == "__main__":
-    replay()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("stage", choices=CANDIDATES, nargs="?", default="final")
+    replay(CANDIDATES[parser.parse_args().stage])
