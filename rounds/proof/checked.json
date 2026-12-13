@@ -1,0 +1,44 @@
+{
+  "compiler": {
+    "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+    "commit": "b8927d6d0a690990b2603bf36985d92e7f6e9253",
+    "tools": {
+      "cairo-compile": "5a04853cbf615bedfd141af9db33fd6fa87a6d6970438f42485f07f3636b5d19",
+      "sierra-compile": "ade3e0220a3f02c250509bf28afb2bca51bc9e981c7524c19b0d9369b8fe892f"
+    },
+    "tree": "5cd54ed3b6dd988c0f1931643c763d97394edafd"
+  },
+  "inputs": {
+    "Arithmetic.lean": "eb46ceef62cc7a15ec8a755e80c3466a47bc816c9675636fe39a0fa6c9779b2f",
+    "chain.cairo": "267b3a9973a34d0c1efd78176b95ce8e6c73cc96425325afc71a9b148d11f2aa",
+    "sub.cairo": "083e74f74aeeafbb8325d81238992d46980bc457c2d663a34dde1be802c7c1e1",
+    "sum.cairo": "2ff223c5ea15361a744f134327fb003b375edb2d2f95f77d392a27f5675267af",
+    "translate.py": "a4a3955282cc0c20b9f21fb7989faf4f241d36c72cc2e8c504eba5e184cad461"
+  },
+  "programs": {
+    "chain": [
+      "[ap + 0] = [fp + -5] + [fp + -4], ap++;",
+      "[ap + 0] = [ap + -1] + [fp + -3], ap++;",
+      "[ap + 0] = [ap + -1] + 70000, ap++;",
+      "[ap + -1] = [ap + 0] + 50000, ap++;",
+      "[ap + 0] = 0, ap++;",
+      "[ap + 0] = 0, ap++;",
+      "[ap + 0] = [ap + -3], ap++;",
+      "ret;"
+    ],
+    "sub": [
+      "[ap + 0] = 65535, ap++;",
+      "[ap + 0] = 0, ap++;",
+      "[ap + 0] = 0, ap++;",
+      "[ap + -3] = [ap + 0] + [fp + -3], ap++;",
+      "ret;"
+    ],
+    "sum": [
+      "[ap + 0] = 0, ap++;",
+      "[ap + 0] = 0, ap++;",
+      "[ap + 0] = [fp + -4] + [fp + -3], ap++;",
+      "ret;"
+    ]
+  },
+  "proof": "'Checked.sound_complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.total' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Checked.sub_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n'emitted_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n'emitted_sub' depends on axioms: [propext, Classical.choice, Quot.sound]\n'emitted_chain' depends on axioms: [propext, Quot.sound]\n"
+}
