@@ -1,0 +1,804 @@
+{
+  "deps": {
+    "A": {
+      "cairo_lang_compiler": "9dd02341e32cc79f65a603a7b559e5007a242c36b1b62fd005760166b1fa1240",
+      "cairo_lang_filesystem": "fa9fc143a692c93d621a8cdc9881aa118afc8e2d1bc7a90f5f7e0cf33d999bfb",
+      "cairo_lang_lowering": "bd06216f3386e321da4b6c96d9272c3c91ce50ae294d5a1de4b67edcc87f3de6",
+      "cairo_lang_sierra_generator": "41a4d8c6a1b82206bf55164a64474a5867868bc6337e2287aff642b708023e0a"
+    },
+    "B": {
+      "cairo_lang_compiler": "01c42ecaa027e36d42077ea07567841ff8627dfd67be6b82d1ebe4d9043485cc",
+      "cairo_lang_filesystem": "45f08708b7fc7782146dbf3d5827a10b29954248e06445145d997045fe985452",
+      "cairo_lang_lowering": "a471bcc593667a27790666501a505365b289df5e335518e8a080c5d810f62cbf",
+      "cairo_lang_sierra_generator": "9be099ff29f81b4e0d305164f943dd2e4c419c3984e9fb6a03cfd417dba4a935"
+    }
+  },
+  "driver": "99193cf7faec79346220758487341ee107b446a6208d861aeb95845b5c42a6f2",
+  "harness": "57cf5433e7dbb37e74f17b33db5a80dd4105c4d9ba34ec6f3c3d6c2f4f79d47e",
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "cli": "4cbc4d8ff4f240417e028a087799b246c7a137beaf2c84718dfc3426311469a3",
+      "commit": "3bbc7bd241b0b0c60021b5b4139ba4558a79503f",
+      "tree": "2e43ea2431c0a2af8677f6bc506b4f0627e1c4da"
+    },
+    "B": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "cli": "dceddc71031dd77ed471db215bc1d6bbd434236fb2e402b32ab3815c684e0783",
+      "commit": "ac11533ffa2bb8a2b53db3f7b38b631dd7c11f2b",
+      "tree": "f0e453d3d0810c95d9ded7ea5b9e0d4e7cfc4241"
+    }
+  },
+  "samples": [
+    {
+      "accrue_16": {
+        "blocks": 97,
+        "entries": 1681,
+        "matrix": "853ff121adede2cc874fe32153db9bf24679bba567d9de29af873da99fe6ec1b",
+        "ns": [
+          164208,
+          162000,
+          162000,
+          160916,
+          160209
+        ],
+        "reps": 12
+      },
+      "accrue_256": {
+        "blocks": 1537,
+        "entries": 395521,
+        "matrix": "413b1d5bfb141832fa063b68d9bfac1b7db74ba19125f9fdbc6227d59fd5291a",
+        "ns": [
+          4173834,
+          3434584,
+          3155916,
+          14245375,
+          6329958
+        ],
+        "reps": 3
+      },
+      "accrue_64": {
+        "blocks": 385,
+        "entries": 25153,
+        "matrix": "1a8e2c60289c054142bfa489f10b7f7a6d0b1e9a0747f21732e07d0df57d7cc5",
+        "ns": [
+          282041,
+          232416,
+          233709,
+          231125,
+          234750
+        ],
+        "reps": 3
+      },
+      "arm": "A",
+      "decode_16": {
+        "blocks": 65,
+        "entries": 1121,
+        "matrix": "0045b17c39d4412b5ddd29e34004e11ab78abc67166570452fbce28963f9b6b9",
+        "ns": [
+          274833,
+          267167,
+          270833,
+          268542,
+          264875
+        ],
+        "reps": 28
+      },
+      "decode_256": {
+        "blocks": 1025,
+        "entries": 263681,
+        "matrix": "e1ecb6d52ddcdf8c8705bf36e83ceba2df52e9f7c64e58030cfbe252f78b1cff",
+        "ns": [
+          5898125,
+          4280708,
+          4426792,
+          4368250,
+          4101208
+        ],
+        "reps": 3
+      },
+      "decode_64": {
+        "blocks": 257,
+        "entries": 16769,
+        "matrix": "730bd5f81e3c4ac0d4dadc5cbfefdf958927de23f2144a2130c39b3c4d445fce",
+        "ns": [
+          683708,
+          502042,
+          459000,
+          426541,
+          451625
+        ],
+        "reps": 3
+      },
+      "language": {
+        "blocks": 19,
+        "entries": 101,
+        "matrix": "6ea6671631d93a76f6d5162ab18a162c9ed62fcce9e363befdf8558fbca8fe59",
+        "ns": [
+          678833,
+          671875,
+          670709,
+          676375,
+          671667
+        ],
+        "reps": 332
+      }
+    },
+    {
+      "accrue_16": {
+        "blocks": 97,
+        "entries": 1681,
+        "matrix": "853ff121adede2cc874fe32153db9bf24679bba567d9de29af873da99fe6ec1b",
+        "ns": [
+          19834,
+          18417,
+          18208,
+          18541,
+          18417
+        ],
+        "reps": 12
+      },
+      "accrue_256": {
+        "blocks": 1537,
+        "entries": 395521,
+        "matrix": "413b1d5bfb141832fa063b68d9bfac1b7db74ba19125f9fdbc6227d59fd5291a",
+        "ns": [
+          194375,
+          205417,
+          170375,
+          186042,
+          171250
+        ],
+        "reps": 3
+      },
+      "accrue_64": {
+        "blocks": 385,
+        "entries": 25153,
+        "matrix": "1a8e2c60289c054142bfa489f10b7f7a6d0b1e9a0747f21732e07d0df57d7cc5",
+        "ns": [
+          158542,
+          43125,
+          44542,
+          44542,
+          44125
+        ],
+        "reps": 3
+      },
+      "arm": "B",
+      "decode_16": {
+        "blocks": 65,
+        "entries": 1121,
+        "matrix": "0045b17c39d4412b5ddd29e34004e11ab78abc67166570452fbce28963f9b6b9",
+        "ns": [
+          36791,
+          34875,
+          35083,
+          34958,
+          34833
+        ],
+        "reps": 28
+      },
+      "decode_256": {
+        "blocks": 1025,
+        "entries": 263681,
+        "matrix": "e1ecb6d52ddcdf8c8705bf36e83ceba2df52e9f7c64e58030cfbe252f78b1cff",
+        "ns": [
+          101209,
+          49958,
+          50333,
+          50084,
+          50084
+        ],
+        "reps": 3
+      },
+      "decode_64": {
+        "blocks": 257,
+        "entries": 16769,
+        "matrix": "730bd5f81e3c4ac0d4dadc5cbfefdf958927de23f2144a2130c39b3c4d445fce",
+        "ns": [
+          14000,
+          11667,
+          11500,
+          11500,
+          11667
+        ],
+        "reps": 3
+      },
+      "language": {
+        "blocks": 19,
+        "entries": 101,
+        "matrix": "6ea6671631d93a76f6d5162ab18a162c9ed62fcce9e363befdf8558fbca8fe59",
+        "ns": [
+          158375,
+          155833,
+          155458,
+          153083,
+          154083
+        ],
+        "reps": 332
+      }
+    },
+    {
+      "accrue_16": {
+        "blocks": 97,
+        "entries": 1681,
+        "matrix": "853ff121adede2cc874fe32153db9bf24679bba567d9de29af873da99fe6ec1b",
+        "ns": [
+          21125,
+          19625,
+          19542,
+          19625,
+          19375
+        ],
+        "reps": 12
+      },
+      "accrue_256": {
+        "blocks": 1537,
+        "entries": 395521,
+        "matrix": "413b1d5bfb141832fa063b68d9bfac1b7db74ba19125f9fdbc6227d59fd5291a",
+        "ns": [
+          78958,
+          66167,
+          66125,
+          65834,
+          66292
+        ],
+        "reps": 3
+      },
+      "accrue_64": {
+        "blocks": 385,
+        "entries": 25153,
+        "matrix": "1a8e2c60289c054142bfa489f10b7f7a6d0b1e9a0747f21732e07d0df57d7cc5",
+        "ns": [
+          18834,
+          15459,
+          15459,
+          15375,
+          15292
+        ],
+        "reps": 3
+      },
+      "arm": "B",
+      "decode_16": {
+        "blocks": 65,
+        "entries": 1121,
+        "matrix": "0045b17c39d4412b5ddd29e34004e11ab78abc67166570452fbce28963f9b6b9",
+        "ns": [
+          37125,
+          35042,
+          35167,
+          34959,
+          34917
+        ],
+        "reps": 28
+      },
+      "decode_256": {
+        "blocks": 1025,
+        "entries": 263681,
+        "matrix": "e1ecb6d52ddcdf8c8705bf36e83ceba2df52e9f7c64e58030cfbe252f78b1cff",
+        "ns": [
+          53542,
+          46334,
+          46083,
+          46583,
+          47792
+        ],
+        "reps": 3
+      },
+      "decode_64": {
+        "blocks": 257,
+        "entries": 16769,
+        "matrix": "730bd5f81e3c4ac0d4dadc5cbfefdf958927de23f2144a2130c39b3c4d445fce",
+        "ns": [
+          33667,
+          49750,
+          28250,
+          28292,
+          27958
+        ],
+        "reps": 3
+      },
+      "language": {
+        "blocks": 19,
+        "entries": 101,
+        "matrix": "6ea6671631d93a76f6d5162ab18a162c9ed62fcce9e363befdf8558fbca8fe59",
+        "ns": [
+          158292,
+          155208,
+          155250,
+          155375,
+          155459
+        ],
+        "reps": 332
+      }
+    },
+    {
+      "accrue_16": {
+        "blocks": 97,
+        "entries": 1681,
+        "matrix": "853ff121adede2cc874fe32153db9bf24679bba567d9de29af873da99fe6ec1b",
+        "ns": [
+          164917,
+          160333,
+          160042,
+          157292,
+          158750
+        ],
+        "reps": 12
+      },
+      "accrue_256": {
+        "blocks": 1537,
+        "entries": 395521,
+        "matrix": "413b1d5bfb141832fa063b68d9bfac1b7db74ba19125f9fdbc6227d59fd5291a",
+        "ns": [
+          6097542,
+          6281417,
+          6610167,
+          6139333,
+          7841292
+        ],
+        "reps": 3
+      },
+      "accrue_64": {
+        "blocks": 385,
+        "entries": 25153,
+        "matrix": "1a8e2c60289c054142bfa489f10b7f7a6d0b1e9a0747f21732e07d0df57d7cc5",
+        "ns": [
+          259583,
+          244791,
+          242125,
+          242125,
+          245708
+        ],
+        "reps": 3
+      },
+      "arm": "A",
+      "decode_16": {
+        "blocks": 65,
+        "entries": 1121,
+        "matrix": "0045b17c39d4412b5ddd29e34004e11ab78abc67166570452fbce28963f9b6b9",
+        "ns": [
+          273333,
+          264625,
+          264458,
+          262250,
+          257959
+        ],
+        "reps": 28
+      },
+      "decode_256": {
+        "blocks": 1025,
+        "entries": 263681,
+        "matrix": "e1ecb6d52ddcdf8c8705bf36e83ceba2df52e9f7c64e58030cfbe252f78b1cff",
+        "ns": [
+          4396167,
+          3788459,
+          3181500,
+          2757792,
+          2378709
+        ],
+        "reps": 3
+      },
+      "decode_64": {
+        "blocks": 257,
+        "entries": 16769,
+        "matrix": "730bd5f81e3c4ac0d4dadc5cbfefdf958927de23f2144a2130c39b3c4d445fce",
+        "ns": [
+          206333,
+          175209,
+          176459,
+          173125,
+          173625
+        ],
+        "reps": 3
+      },
+      "language": {
+        "blocks": 19,
+        "entries": 101,
+        "matrix": "6ea6671631d93a76f6d5162ab18a162c9ed62fcce9e363befdf8558fbca8fe59",
+        "ns": [
+          668250,
+          676458,
+          673541,
+          666625,
+          665958
+        ],
+        "reps": 332
+      }
+    },
+    {
+      "accrue_16": {
+        "blocks": 97,
+        "entries": 1681,
+        "matrix": "853ff121adede2cc874fe32153db9bf24679bba567d9de29af873da99fe6ec1b",
+        "ns": [
+          159834,
+          155333,
+          155500,
+          155291,
+          156875
+        ],
+        "reps": 12
+      },
+      "accrue_256": {
+        "blocks": 1537,
+        "entries": 395521,
+        "matrix": "413b1d5bfb141832fa063b68d9bfac1b7db74ba19125f9fdbc6227d59fd5291a",
+        "ns": [
+          11016167,
+          3841167,
+          3342958,
+          3700292,
+          6738667
+        ],
+        "reps": 3
+      },
+      "accrue_64": {
+        "blocks": 385,
+        "entries": 25153,
+        "matrix": "1a8e2c60289c054142bfa489f10b7f7a6d0b1e9a0747f21732e07d0df57d7cc5",
+        "ns": [
+          233084,
+          234084,
+          231041,
+          233333,
+          234625
+        ],
+        "reps": 3
+      },
+      "arm": "A",
+      "decode_16": {
+        "blocks": 65,
+        "entries": 1121,
+        "matrix": "0045b17c39d4412b5ddd29e34004e11ab78abc67166570452fbce28963f9b6b9",
+        "ns": [
+          601500,
+          544083,
+          540167,
+          545500,
+          609209
+        ],
+        "reps": 28
+      },
+      "decode_256": {
+        "blocks": 1025,
+        "entries": 263681,
+        "matrix": "e1ecb6d52ddcdf8c8705bf36e83ceba2df52e9f7c64e58030cfbe252f78b1cff",
+        "ns": [
+          1403667,
+          1278541,
+          1252000,
+          1218375,
+          1215625
+        ],
+        "reps": 3
+      },
+      "decode_64": {
+        "blocks": 257,
+        "entries": 16769,
+        "matrix": "730bd5f81e3c4ac0d4dadc5cbfefdf958927de23f2144a2130c39b3c4d445fce",
+        "ns": [
+          407792,
+          348125,
+          166250,
+          167375,
+          168459
+        ],
+        "reps": 3
+      },
+      "language": {
+        "blocks": 19,
+        "entries": 101,
+        "matrix": "6ea6671631d93a76f6d5162ab18a162c9ed62fcce9e363befdf8558fbca8fe59",
+        "ns": [
+          686833,
+          683583,
+          677750,
+          681416,
+          687542
+        ],
+        "reps": 332
+      }
+    },
+    {
+      "accrue_16": {
+        "blocks": 97,
+        "entries": 1681,
+        "matrix": "853ff121adede2cc874fe32153db9bf24679bba567d9de29af873da99fe6ec1b",
+        "ns": [
+          48417,
+          44333,
+          43625,
+          43708,
+          43791
+        ],
+        "reps": 12
+      },
+      "accrue_256": {
+        "blocks": 1537,
+        "entries": 395521,
+        "matrix": "413b1d5bfb141832fa063b68d9bfac1b7db74ba19125f9fdbc6227d59fd5291a",
+        "ns": [
+          78208,
+          70167,
+          70458,
+          70417,
+          70625
+        ],
+        "reps": 3
+      },
+      "accrue_64": {
+        "blocks": 385,
+        "entries": 25153,
+        "matrix": "1a8e2c60289c054142bfa489f10b7f7a6d0b1e9a0747f21732e07d0df57d7cc5",
+        "ns": [
+          19458,
+          15875,
+          15959,
+          15875,
+          15584
+        ],
+        "reps": 3
+      },
+      "arm": "B",
+      "decode_16": {
+        "blocks": 65,
+        "entries": 1121,
+        "matrix": "0045b17c39d4412b5ddd29e34004e11ab78abc67166570452fbce28963f9b6b9",
+        "ns": [
+          81875,
+          79625,
+          79459,
+          79375,
+          78083
+        ],
+        "reps": 28
+      },
+      "decode_256": {
+        "blocks": 1025,
+        "entries": 263681,
+        "matrix": "e1ecb6d52ddcdf8c8705bf36e83ceba2df52e9f7c64e58030cfbe252f78b1cff",
+        "ns": [
+          54042,
+          47625,
+          47250,
+          47875,
+          48667
+        ],
+        "reps": 3
+      },
+      "decode_64": {
+        "blocks": 257,
+        "entries": 16769,
+        "matrix": "730bd5f81e3c4ac0d4dadc5cbfefdf958927de23f2144a2130c39b3c4d445fce",
+        "ns": [
+          15125,
+          11834,
+          11584,
+          11417,
+          11708
+        ],
+        "reps": 3
+      },
+      "language": {
+        "blocks": 19,
+        "entries": 101,
+        "matrix": "6ea6671631d93a76f6d5162ab18a162c9ed62fcce9e363befdf8558fbca8fe59",
+        "ns": [
+          152792,
+          150292,
+          150958,
+          151167,
+          149667
+        ],
+        "reps": 332
+      }
+    },
+    {
+      "accrue_16": {
+        "blocks": 97,
+        "entries": 1681,
+        "matrix": "853ff121adede2cc874fe32153db9bf24679bba567d9de29af873da99fe6ec1b",
+        "ns": [
+          20125,
+          18667,
+          18667,
+          18666,
+          18750
+        ],
+        "reps": 12
+      },
+      "accrue_256": {
+        "blocks": 1537,
+        "entries": 395521,
+        "matrix": "413b1d5bfb141832fa063b68d9bfac1b7db74ba19125f9fdbc6227d59fd5291a",
+        "ns": [
+          87042,
+          65750,
+          66208,
+          67250,
+          66792
+        ],
+        "reps": 3
+      },
+      "accrue_64": {
+        "blocks": 385,
+        "entries": 25153,
+        "matrix": "1a8e2c60289c054142bfa489f10b7f7a6d0b1e9a0747f21732e07d0df57d7cc5",
+        "ns": [
+          133000,
+          42792,
+          41709,
+          42042,
+          41833
+        ],
+        "reps": 3
+      },
+      "arm": "B",
+      "decode_16": {
+        "blocks": 65,
+        "entries": 1121,
+        "matrix": "0045b17c39d4412b5ddd29e34004e11ab78abc67166570452fbce28963f9b6b9",
+        "ns": [
+          35875,
+          34000,
+          33750,
+          34375,
+          34458
+        ],
+        "reps": 28
+      },
+      "decode_256": {
+        "blocks": 1025,
+        "entries": 263681,
+        "matrix": "e1ecb6d52ddcdf8c8705bf36e83ceba2df52e9f7c64e58030cfbe252f78b1cff",
+        "ns": [
+          133333,
+          109333,
+          108625,
+          114958,
+          108417
+        ],
+        "reps": 3
+      },
+      "decode_64": {
+        "blocks": 257,
+        "entries": 16769,
+        "matrix": "730bd5f81e3c4ac0d4dadc5cbfefdf958927de23f2144a2130c39b3c4d445fce",
+        "ns": [
+          14416,
+          11833,
+          11791,
+          11625,
+          11625
+        ],
+        "reps": 3
+      },
+      "language": {
+        "blocks": 19,
+        "entries": 101,
+        "matrix": "6ea6671631d93a76f6d5162ab18a162c9ed62fcce9e363befdf8558fbca8fe59",
+        "ns": [
+          159583,
+          157625,
+          158541,
+          157750,
+          156833
+        ],
+        "reps": 332
+      }
+    },
+    {
+      "accrue_16": {
+        "blocks": 97,
+        "entries": 1681,
+        "matrix": "853ff121adede2cc874fe32153db9bf24679bba567d9de29af873da99fe6ec1b",
+        "ns": [
+          179834,
+          173958,
+          175083,
+          169666,
+          168583
+        ],
+        "reps": 12
+      },
+      "accrue_256": {
+        "blocks": 1537,
+        "entries": 395521,
+        "matrix": "413b1d5bfb141832fa063b68d9bfac1b7db74ba19125f9fdbc6227d59fd5291a",
+        "ns": [
+          11246166,
+          4758375,
+          4411708,
+          6377292,
+          10028958
+        ],
+        "reps": 3
+      },
+      "accrue_64": {
+        "blocks": 385,
+        "entries": 25153,
+        "matrix": "1a8e2c60289c054142bfa489f10b7f7a6d0b1e9a0747f21732e07d0df57d7cc5",
+        "ns": [
+          242250,
+          237000,
+          233333,
+          236333,
+          237917
+        ],
+        "reps": 3
+      },
+      "arm": "A",
+      "decode_16": {
+        "blocks": 65,
+        "entries": 1121,
+        "matrix": "0045b17c39d4412b5ddd29e34004e11ab78abc67166570452fbce28963f9b6b9",
+        "ns": [
+          280916,
+          247750,
+          244125,
+          241916,
+          242458
+        ],
+        "reps": 28
+      },
+      "decode_256": {
+        "blocks": 1025,
+        "entries": 263681,
+        "matrix": "e1ecb6d52ddcdf8c8705bf36e83ceba2df52e9f7c64e58030cfbe252f78b1cff",
+        "ns": [
+          4922542,
+          2235833,
+          1706042,
+          4776750,
+          3301667
+        ],
+        "reps": 3
+      },
+      "decode_64": {
+        "blocks": 257,
+        "entries": 16769,
+        "matrix": "730bd5f81e3c4ac0d4dadc5cbfefdf958927de23f2144a2130c39b3c4d445fce",
+        "ns": [
+          171125,
+          167250,
+          163042,
+          162292,
+          161834
+        ],
+        "reps": 3
+      },
+      "language": {
+        "blocks": 19,
+        "entries": 101,
+        "matrix": "6ea6671631d93a76f6d5162ab18a162c9ed62fcce9e363befdf8558fbca8fe59",
+        "ns": [
+          2835750,
+          1446625,
+          1881125,
+          1519041,
+          754625
+        ],
+        "reps": 332
+      }
+    }
+  ],
+  "sources": {
+    "accrue_16": "c64782e9a44aaabb2650d14c97c6ee70d7e5bedd25d866bb74ab3cbd8e6480fb",
+    "accrue_256": "c1a0196fe14d1f9e5e51604f5b82d6b0db4d2c9824731d5c3056eb96df1476a3",
+    "accrue_64": "ca2f3c73dddb77acddc5710f35749288954de96b04b44bc516ecde55f17837fe",
+    "decode_16": "4ae3ce065c71bf3eab0db521b4877f237e53466d9662772dc4a7a841f9b5c9e2",
+    "decode_256": "d86df31991db7dc89ce2109c2a28e886ef261189e8c01175397c0d3f66e5c985",
+    "decode_64": "b589539769bcc3ed30b8faf1802ee9b63e60d05d38f8bc07c6a136e875d4395c",
+    "language": "7abd850739e2516a1a416202e17ffe31d57f11160e657b15366118ee2342b837"
+  }
+}
