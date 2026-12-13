@@ -1,0 +1,4070 @@
+{
+  "classes": {
+    "A": {
+      "abi": [
+        {
+          "members": [
+            {
+              "name": "data",
+              "type": "core::array::Array::<core::bytes_31::bytes31>"
+            },
+            {
+              "name": "pending_word",
+              "type": "core::felt252"
+            },
+            {
+              "name": "pending_word_len",
+              "type": "core::internal::bounded_int::BoundedInt::<0, 30>"
+            }
+          ],
+          "name": "core::byte_array::ByteArray",
+          "type": "struct"
+        },
+        {
+          "name": "core::bool",
+          "type": "enum",
+          "variants": [
+            {
+              "name": "False",
+              "type": "()"
+            },
+            {
+              "name": "True",
+              "type": "()"
+            }
+          ]
+        },
+        {
+          "name": "core::option::Option::<core::bool>",
+          "type": "enum",
+          "variants": [
+            {
+              "name": "Some",
+              "type": "core::bool"
+            },
+            {
+              "name": "None",
+              "type": "()"
+            }
+          ]
+        },
+        {
+          "inputs": [
+            {
+              "name": "left",
+              "type": "core::byte_array::ByteArray"
+            },
+            {
+              "name": "right",
+              "type": "core::byte_array::ByteArray"
+            },
+            {
+              "name": "start",
+              "type": "core::integer::u32"
+            },
+            {
+              "name": "stop",
+              "type": "core::integer::u32"
+            },
+            {
+              "name": "other_start",
+              "type": "core::integer::u32"
+            },
+            {
+              "name": "other_stop",
+              "type": "core::integer::u32"
+            }
+          ],
+          "name": "equal",
+          "outputs": [
+            {
+              "type": "core::option::Option::<core::bool>"
+            }
+          ],
+          "state_mutability": "view",
+          "type": "function"
+        },
+        {
+          "kind": "enum",
+          "name": "window::window::Window::Event",
+          "type": "event",
+          "variants": []
+        }
+      ],
+      "digest": "b29721af39c7b99dc0f9ae5d71d1719a71cdaabc7a18ccaa2361eaf256d6488f",
+      "selectors": {
+        "CONSTRUCTOR": [],
+        "EXTERNAL": [
+          "0x202ee1ebf372b25bffbd066c8358edb7f611f67d29a83d531f51d21a4ab2e89"
+        ],
+        "L1_HANDLER": []
+      },
+      "tool": "8708b708c38976908ff83813136f55ce7cba3853cddb9db916983c5b2f0ef26c",
+      "words": 1876
+    },
+    "B": {
+      "abi": [
+        {
+          "members": [
+            {
+              "name": "data",
+              "type": "core::array::Array::<core::bytes_31::bytes31>"
+            },
+            {
+              "name": "pending_word",
+              "type": "core::felt252"
+            },
+            {
+              "name": "pending_word_len",
+              "type": "core::internal::bounded_int::BoundedInt::<0, 30>"
+            }
+          ],
+          "name": "core::byte_array::ByteArray",
+          "type": "struct"
+        },
+        {
+          "name": "core::bool",
+          "type": "enum",
+          "variants": [
+            {
+              "name": "False",
+              "type": "()"
+            },
+            {
+              "name": "True",
+              "type": "()"
+            }
+          ]
+        },
+        {
+          "name": "core::option::Option::<core::bool>",
+          "type": "enum",
+          "variants": [
+            {
+              "name": "Some",
+              "type": "core::bool"
+            },
+            {
+              "name": "None",
+              "type": "()"
+            }
+          ]
+        },
+        {
+          "inputs": [
+            {
+              "name": "left",
+              "type": "core::byte_array::ByteArray"
+            },
+            {
+              "name": "right",
+              "type": "core::byte_array::ByteArray"
+            },
+            {
+              "name": "start",
+              "type": "core::integer::u32"
+            },
+            {
+              "name": "stop",
+              "type": "core::integer::u32"
+            },
+            {
+              "name": "other_start",
+              "type": "core::integer::u32"
+            },
+            {
+              "name": "other_stop",
+              "type": "core::integer::u32"
+            }
+          ],
+          "name": "equal",
+          "outputs": [
+            {
+              "type": "core::option::Option::<core::bool>"
+            }
+          ],
+          "state_mutability": "view",
+          "type": "function"
+        },
+        {
+          "kind": "enum",
+          "name": "window::window::Window::Event",
+          "type": "event",
+          "variants": []
+        }
+      ],
+      "digest": "b29721af39c7b99dc0f9ae5d71d1719a71cdaabc7a18ccaa2361eaf256d6488f",
+      "selectors": {
+        "CONSTRUCTOR": [],
+        "EXTERNAL": [
+          "0x202ee1ebf372b25bffbd066c8358edb7f611f67d29a83d531f51d21a4ab2e89"
+        ],
+        "L1_HANDLER": []
+      },
+      "tool": "8708b708c38976908ff83813136f55ce7cba3853cddb9db916983c5b2f0ef26c",
+      "words": 1876
+    }
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "529542f9e48bba324a25391dc673839f843edcd6efe4374a53b6eae86b8a6089",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "001dfaede8d50f06f3d42766cc6b57bc9a507157",
+      "tree": "ef75a8882ae31422739751de02bcebba5d5fdf70"
+    },
+    "B": {
+      "binary": "529542f9e48bba324a25391dc673839f843edcd6efe4374a53b6eae86b8a6089",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "001dfaede8d50f06f3d42766cc6b57bc9a507157",
+      "tree": "ef75a8882ae31422739751de02bcebba5d5fdf70"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "vm": {
+        "window::window::aligned_0": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76110,
+          "holes": 153,
+          "steps": 515
+        },
+        "window::window::aligned_1": {
+          "builtin.range_check_builtin": 71,
+          "gas": 91550,
+          "holes": 65,
+          "steps": 784
+        },
+        "window::window::aligned_1024": {
+          "builtin.range_check_builtin": 371,
+          "gas": 345370,
+          "holes": 53,
+          "steps": 3127
+        },
+        "window::window::aligned_15": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91550,
+          "holes": 41,
+          "steps": 810
+        },
+        "window::window::aligned_16": {
+          "builtin.range_check_builtin": 77,
+          "gas": 91550,
+          "holes": 51,
+          "steps": 796
+        },
+        "window::window::aligned_17": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91550,
+          "holes": 39,
+          "steps": 810
+        },
+        "window::window::aligned_30": {
+          "builtin.range_check_builtin": 83,
+          "gas": 100410,
+          "holes": 53,
+          "steps": 879
+        },
+        "window::window::aligned_31": {
+          "builtin.range_check_builtin": 83,
+          "gas": 100510,
+          "holes": 53,
+          "steps": 880
+        },
+        "window::window::aligned_310": {
+          "builtin.range_check_builtin": 164,
+          "gas": 169080,
+          "holes": 53,
+          "steps": 1509
+        },
+        "window::window::aligned_3100": {
+          "builtin.range_check_builtin": 974,
+          "gas": 865880,
+          "holes": 53,
+          "steps": 7910
+        },
+        "window::window::aligned_32": {
+          "builtin.range_check_builtin": 83,
+          "gas": 100510,
+          "holes": 53,
+          "steps": 880
+        },
+        "window::window::aligned_96": {
+          "builtin.range_check_builtin": 101,
+          "gas": 115670,
+          "holes": 53,
+          "steps": 1019
+        },
+        "window::window::different_0": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76210,
+          "holes": 153,
+          "steps": 516
+        },
+        "window::window::different_1": {
+          "builtin.range_check_builtin": 81,
+          "gas": 105110,
+          "holes": 150,
+          "steps": 903
+        },
+        "window::window::different_1024": {
+          "builtin.range_check_builtin": 355,
+          "gas": 307440,
+          "holes": 109,
+          "steps": 2719
+        },
+        "window::window::different_15": {
+          "builtin.range_check_builtin": 91,
+          "gas": 105210,
+          "holes": 126,
+          "steps": 930
+        },
+        "window::window::different_16": {
+          "builtin.range_check_builtin": 87,
+          "gas": 105210,
+          "holes": 136,
+          "steps": 916
+        },
+        "window::window::different_17": {
+          "builtin.range_check_builtin": 91,
+          "gas": 105210,
+          "holes": 124,
+          "steps": 930
+        },
+        "window::window::different_30": {
+          "builtin.range_check_builtin": 99,
+          "gas": 125420,
+          "holes": 109,
+          "steps": 1078
+        },
+        "window::window::different_31": {
+          "builtin.range_check_builtin": 99,
+          "gas": 125520,
+          "holes": 109,
+          "steps": 1079
+        },
+        "window::window::different_310": {
+          "builtin.range_check_builtin": 171,
+          "gas": 176460,
+          "holes": 109,
+          "steps": 1538
+        },
+        "window::window::different_3100": {
+          "builtin.range_check_builtin": 891,
+          "gas": 695960,
+          "holes": 109,
+          "steps": 6229
+        },
+        "window::window::different_32": {
+          "builtin.range_check_builtin": 99,
+          "gas": 125520,
+          "holes": 109,
+          "steps": 1079
+        },
+        "window::window::different_96": {
+          "builtin.range_check_builtin": 115,
+          "gas": 136740,
+          "holes": 109,
+          "steps": 1180
+        },
+        "window::window::invalid_0": {
+          "builtin.range_check_builtin": 24,
+          "gas": 51810,
+          "holes": 90,
+          "steps": 373
+        },
+        "window::window::invalid_1": {
+          "builtin.range_check_builtin": 32,
+          "gas": 51810,
+          "holes": 74,
+          "steps": 397
+        },
+        "window::window::invalid_2": {
+          "builtin.range_check_builtin": 42,
+          "gas": 66110,
+          "holes": 130,
+          "steps": 460
+        },
+        "window::window::invalid_3": {
+          "builtin.range_check_builtin": 29,
+          "gas": 66010,
+          "holes": 155,
+          "steps": 419
+        },
+        "window::window::invalid_4": {
+          "builtin.range_check_builtin": 34,
+          "gas": 66110,
+          "holes": 146,
+          "steps": 436
+        },
+        "window::window::invalid_5": {
+          "builtin.range_check_builtin": 42,
+          "gas": 66110,
+          "holes": 130,
+          "steps": 459
+        },
+        "window::window::invalid_6": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76510,
+          "holes": 153,
+          "steps": 519
+        },
+        "window::window::longer_0": {
+          "builtin.range_check_builtin": 41,
+          "gas": 72990,
+          "holes": 143,
+          "steps": 509
+        },
+        "window::window::longer_1": {
+          "builtin.range_check_builtin": 53,
+          "gas": 73090,
+          "holes": 91,
+          "steps": 582
+        },
+        "window::window::longer_1024": {
+          "builtin.range_check_builtin": 317,
+          "gas": 260770,
+          "holes": 91,
+          "steps": 2274
+        },
+        "window::window::longer_15": {
+          "builtin.range_check_builtin": 57,
+          "gas": 73090,
+          "holes": 82,
+          "steps": 589
+        },
+        "window::window::longer_16": {
+          "builtin.range_check_builtin": 57,
+          "gas": 73090,
+          "holes": 82,
+          "steps": 589
+        },
+        "window::window::longer_17": {
+          "builtin.range_check_builtin": 57,
+          "gas": 73090,
+          "holes": 82,
+          "steps": 589
+        },
+        "window::window::longer_30": {
+          "builtin.range_check_builtin": 61,
+          "gas": 78750,
+          "holes": 91,
+          "steps": 633
+        },
+        "window::window::longer_31": {
+          "builtin.range_check_builtin": 61,
+          "gas": 78850,
+          "holes": 91,
+          "steps": 634
+        },
+        "window::window::longer_310": {
+          "builtin.range_check_builtin": 133,
+          "gas": 129790,
+          "holes": 91,
+          "steps": 1093
+        },
+        "window::window::longer_3100": {
+          "builtin.range_check_builtin": 853,
+          "gas": 649290,
+          "holes": 91,
+          "steps": 5784
+        },
+        "window::window::longer_32": {
+          "builtin.range_check_builtin": 61,
+          "gas": 78850,
+          "holes": 91,
+          "steps": 634
+        },
+        "window::window::longer_96": {
+          "builtin.range_check_builtin": 77,
+          "gas": 90170,
+          "holes": 91,
+          "steps": 736
+        },
+        "window::window::mismatch_0": {
+          "builtin.range_check_builtin": 73,
+          "gas": 93790,
+          "holes": 119,
+          "steps": 725
+        },
+        "window::window::mismatch_1": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 38,
+          "steps": 999
+        },
+        "window::window::mismatch_10": {
+          "builtin.range_check_builtin": 95,
+          "gas": 112330,
+          "holes": 54,
+          "steps": 975
+        },
+        "window::window::mismatch_11": {
+          "builtin.range_check_builtin": 110,
+          "gas": 126240,
+          "holes": 64,
+          "steps": 1097
+        },
+        "window::window::mismatch_12": {
+          "builtin.range_check_builtin": 102,
+          "gas": 108560,
+          "holes": 34,
+          "steps": 962
+        },
+        "window::window::mismatch_13": {
+          "builtin.range_check_builtin": 103,
+          "gas": 112330,
+          "holes": 34,
+          "steps": 999
+        },
+        "window::window::mismatch_14": {
+          "builtin.range_check_builtin": 114,
+          "gas": 126530,
+          "holes": 51,
+          "steps": 1112
+        },
+        "window::window::mismatch_15": {
+          "builtin.range_check_builtin": 98,
+          "gas": 108560,
+          "holes": 46,
+          "steps": 948
+        },
+        "window::window::mismatch_16": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 41,
+          "steps": 995
+        },
+        "window::window::mismatch_17": {
+          "builtin.range_check_builtin": 108,
+          "gas": 126240,
+          "holes": 71,
+          "steps": 1093
+        },
+        "window::window::mismatch_18": {
+          "builtin.range_check_builtin": 100,
+          "gas": 108560,
+          "holes": 41,
+          "steps": 958
+        },
+        "window::window::mismatch_19": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 41,
+          "steps": 995
+        },
+        "window::window::mismatch_2": {
+          "builtin.range_check_builtin": 108,
+          "gas": 126240,
+          "holes": 68,
+          "steps": 1097
+        },
+        "window::window::mismatch_20": {
+          "builtin.range_check_builtin": 112,
+          "gas": 126530,
+          "holes": 60,
+          "steps": 1104
+        },
+        "window::window::mismatch_21": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114420,
+          "holes": 47,
+          "steps": 1007
+        },
+        "window::window::mismatch_22": {
+          "builtin.range_check_builtin": 107,
+          "gas": 118090,
+          "holes": 45,
+          "steps": 1045
+        },
+        "window::window::mismatch_23": {
+          "builtin.range_check_builtin": 118,
+          "gas": 132290,
+          "holes": 62,
+          "steps": 1158
+        },
+        "window::window::mismatch_24": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114220,
+          "holes": 45,
+          "steps": 1007
+        },
+        "window::window::mismatch_25": {
+          "builtin.range_check_builtin": 107,
+          "gas": 117890,
+          "holes": 45,
+          "steps": 1043
+        },
+        "window::window::mismatch_26": {
+          "builtin.range_check_builtin": 114,
+          "gas": 131900,
+          "holes": 75,
+          "steps": 1142
+        },
+        "window::window::mismatch_27": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114220,
+          "holes": 45,
+          "steps": 1009
+        },
+        "window::window::mismatch_28": {
+          "builtin.range_check_builtin": 107,
+          "gas": 117990,
+          "holes": 45,
+          "steps": 1046
+        },
+        "window::window::mismatch_29": {
+          "builtin.range_check_builtin": 118,
+          "gas": 132190,
+          "holes": 62,
+          "steps": 1159
+        },
+        "window::window::mismatch_3": {
+          "builtin.range_check_builtin": 100,
+          "gas": 108460,
+          "holes": 38,
+          "steps": 961
+        },
+        "window::window::mismatch_30": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114120,
+          "holes": 45,
+          "steps": 1008
+        },
+        "window::window::mismatch_4": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 38,
+          "steps": 999
+        },
+        "window::window::mismatch_5": {
+          "builtin.range_check_builtin": 112,
+          "gas": 126530,
+          "holes": 55,
+          "steps": 1112
+        },
+        "window::window::mismatch_6": {
+          "builtin.range_check_builtin": 98,
+          "gas": 108560,
+          "holes": 44,
+          "steps": 952
+        },
+        "window::window::mismatch_7": {
+          "builtin.range_check_builtin": 103,
+          "gas": 112330,
+          "holes": 34,
+          "steps": 1001
+        },
+        "window::window::mismatch_8": {
+          "builtin.range_check_builtin": 110,
+          "gas": 126240,
+          "holes": 64,
+          "steps": 1099
+        },
+        "window::window::mismatch_9": {
+          "builtin.range_check_builtin": 102,
+          "gas": 108560,
+          "holes": 34,
+          "steps": 964
+        },
+        "window::window::offset_0": {
+          "builtin.range_check_builtin": 75,
+          "gas": 97130,
+          "holes": 119,
+          "steps": 757
+        },
+        "window::window::offset_1": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113800,
+          "holes": 38,
+          "steps": 1013
+        },
+        "window::window::offset_10": {
+          "builtin.range_check_builtin": 96,
+          "gas": 113700,
+          "holes": 54,
+          "steps": 988
+        },
+        "window::window::offset_11": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_12": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_13": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_14": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_15": {
+          "builtin.range_check_builtin": 100,
+          "gas": 113700,
+          "holes": 46,
+          "steps": 998
+        },
+        "window::window::offset_16": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_17": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_18": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_19": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_2": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 38,
+          "steps": 1012
+        },
+        "window::window::offset_20": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 43,
+          "steps": 1004
+        },
+        "window::window::offset_21": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119560,
+          "holes": 47,
+          "steps": 1057
+        },
+        "window::window::offset_22": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119560,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_23": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119460,
+          "holes": 45,
+          "steps": 1058
+        },
+        "window::window::offset_24": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1057
+        },
+        "window::window::offset_25": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119260,
+          "holes": 45,
+          "steps": 1056
+        },
+        "window::window::offset_26": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1057
+        },
+        "window::window::offset_27": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_28": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_29": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_3": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113600,
+          "holes": 38,
+          "steps": 1011
+        },
+        "window::window::offset_30": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119260,
+          "holes": 45,
+          "steps": 1058
+        },
+        "window::window::offset_4": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 38,
+          "steps": 1012
+        },
+        "window::window::offset_5": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 38,
+          "steps": 1012
+        },
+        "window::window::offset_6": {
+          "builtin.range_check_builtin": 100,
+          "gas": 113700,
+          "holes": 44,
+          "steps": 1002
+        },
+        "window::window::offset_7": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1014
+        },
+        "window::window::offset_8": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1014
+        },
+        "window::window::offset_9": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1014
+        },
+        "window::window::partial_0": {
+          "builtin.range_check_builtin": 87,
+          "gas": 93190,
+          "holes": 31,
+          "steps": 831
+        },
+        "window::window::partial_1": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108630,
+          "holes": 40,
+          "steps": 962
+        },
+        "window::window::partial_10": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_11": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_12": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_13": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_14": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 947
+        },
+        "window::window::partial_15": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_16": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_17": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_18": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_19": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_2": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108530,
+          "holes": 40,
+          "steps": 961
+        },
+        "window::window::partial_20": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108430,
+          "holes": 48,
+          "steps": 946
+        },
+        "window::window::partial_21": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114390,
+          "holes": 54,
+          "steps": 1000
+        },
+        "window::window::partial_22": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114390,
+          "holes": 52,
+          "steps": 1001
+        },
+        "window::window::partial_23": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114290,
+          "holes": 52,
+          "steps": 1000
+        },
+        "window::window::partial_24": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_25": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114090,
+          "holes": 52,
+          "steps": 998
+        },
+        "window::window::partial_26": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_27": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_28": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_29": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_3": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108430,
+          "holes": 40,
+          "steps": 960
+        },
+        "window::window::partial_30": {
+          "builtin.range_check_builtin": 67,
+          "gas": 98650,
+          "holes": 153,
+          "steps": 718
+        },
+        "window::window::partial_4": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108530,
+          "holes": 40,
+          "steps": 961
+        },
+        "window::window::partial_5": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108530,
+          "holes": 40,
+          "steps": 961
+        },
+        "window::window::partial_6": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 46,
+          "steps": 949
+        },
+        "window::window::partial_7": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_8": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_9": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::shift_0": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76210,
+          "holes": 153,
+          "steps": 516
+        },
+        "window::window::shift_1": {
+          "builtin.range_check_builtin": 82,
+          "gas": 108480,
+          "holes": 151,
+          "steps": 935
+        },
+        "window::window::shift_1024": {
+          "builtin.range_check_builtin": 9739,
+          "gas": 10775030,
+          "holes": 30841,
+          "steps": 95650
+        },
+        "window::window::shift_15": {
+          "builtin.range_check_builtin": 218,
+          "gas": 247740,
+          "holes": 561,
+          "steps": 2194
+        },
+        "window::window::shift_16": {
+          "builtin.range_check_builtin": 223,
+          "gas": 257680,
+          "holes": 602,
+          "steps": 2268
+        },
+        "window::window::shift_17": {
+          "builtin.range_check_builtin": 236,
+          "gas": 268210,
+          "holes": 620,
+          "steps": 2376
+        },
+        "window::window::shift_30": {
+          "builtin.range_check_builtin": 361,
+          "gas": 422070,
+          "holes": 1011,
+          "steps": 3712
+        },
+        "window::window::shift_31": {
+          "builtin.range_check_builtin": 370,
+          "gas": 432110,
+          "holes": 1042,
+          "steps": 3801
+        },
+        "window::window::shift_310": {
+          "builtin.range_check_builtin": 3003,
+          "gas": 3338330,
+          "holes": 9413,
+          "steps": 29609
+        },
+        "window::window::shift_3100": {
+          "builtin.range_check_builtin": 29329,
+          "gas": 32400050,
+          "holes": 93133,
+          "steps": 287688
+        },
+        "window::window::shift_32": {
+          "builtin.range_check_builtin": 379,
+          "gas": 442150,
+          "holes": 1073,
+          "steps": 3890
+        },
+        "window::window::shift_96": {
+          "builtin.range_check_builtin": 979,
+          "gas": 1106450,
+          "holes": 3003,
+          "steps": 9790
+        },
+        "window::window::tail_1": {
+          "builtin.range_check_builtin": 71,
+          "gas": 91350,
+          "holes": 65,
+          "steps": 782
+        },
+        "window::window::tail_1024": {
+          "builtin.range_check_builtin": 346,
+          "gas": 296740,
+          "holes": 83,
+          "steps": 2622
+        },
+        "window::window::tail_15": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91350,
+          "holes": 41,
+          "steps": 808
+        },
+        "window::window::tail_16": {
+          "builtin.range_check_builtin": 77,
+          "gas": 91350,
+          "holes": 51,
+          "steps": 794
+        },
+        "window::window::tail_17": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91650,
+          "holes": 39,
+          "steps": 811
+        },
+        "window::window::tail_30": {
+          "builtin.range_check_builtin": 90,
+          "gas": 114720,
+          "holes": 83,
+          "steps": 981
+        },
+        "window::window::tail_31": {
+          "builtin.range_check_builtin": 90,
+          "gas": 114820,
+          "holes": 83,
+          "steps": 982
+        },
+        "window::window::tail_310": {
+          "builtin.range_check_builtin": 162,
+          "gas": 165760,
+          "holes": 83,
+          "steps": 1441
+        },
+        "window::window::tail_3100": {
+          "builtin.range_check_builtin": 882,
+          "gas": 685260,
+          "holes": 83,
+          "steps": 6132
+        },
+        "window::window::tail_32": {
+          "builtin.range_check_builtin": 90,
+          "gas": 114820,
+          "holes": 83,
+          "steps": 982
+        },
+        "window::window::tail_96": {
+          "builtin.range_check_builtin": 106,
+          "gas": 126140,
+          "holes": 83,
+          "steps": 1084
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "window::window::aligned_0": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76110,
+          "holes": 153,
+          "steps": 515
+        },
+        "window::window::aligned_1": {
+          "builtin.range_check_builtin": 71,
+          "gas": 91550,
+          "holes": 65,
+          "steps": 784
+        },
+        "window::window::aligned_1024": {
+          "builtin.range_check_builtin": 371,
+          "gas": 345370,
+          "holes": 53,
+          "steps": 3127
+        },
+        "window::window::aligned_15": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91550,
+          "holes": 41,
+          "steps": 810
+        },
+        "window::window::aligned_16": {
+          "builtin.range_check_builtin": 77,
+          "gas": 91550,
+          "holes": 51,
+          "steps": 796
+        },
+        "window::window::aligned_17": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91550,
+          "holes": 39,
+          "steps": 810
+        },
+        "window::window::aligned_30": {
+          "builtin.range_check_builtin": 83,
+          "gas": 100410,
+          "holes": 53,
+          "steps": 879
+        },
+        "window::window::aligned_31": {
+          "builtin.range_check_builtin": 83,
+          "gas": 100510,
+          "holes": 53,
+          "steps": 880
+        },
+        "window::window::aligned_310": {
+          "builtin.range_check_builtin": 164,
+          "gas": 169080,
+          "holes": 53,
+          "steps": 1509
+        },
+        "window::window::aligned_3100": {
+          "builtin.range_check_builtin": 974,
+          "gas": 865880,
+          "holes": 53,
+          "steps": 7910
+        },
+        "window::window::aligned_32": {
+          "builtin.range_check_builtin": 83,
+          "gas": 100510,
+          "holes": 53,
+          "steps": 880
+        },
+        "window::window::aligned_96": {
+          "builtin.range_check_builtin": 101,
+          "gas": 115670,
+          "holes": 53,
+          "steps": 1019
+        },
+        "window::window::different_0": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76210,
+          "holes": 153,
+          "steps": 516
+        },
+        "window::window::different_1": {
+          "builtin.range_check_builtin": 81,
+          "gas": 105110,
+          "holes": 150,
+          "steps": 903
+        },
+        "window::window::different_1024": {
+          "builtin.range_check_builtin": 355,
+          "gas": 307440,
+          "holes": 109,
+          "steps": 2719
+        },
+        "window::window::different_15": {
+          "builtin.range_check_builtin": 91,
+          "gas": 105210,
+          "holes": 126,
+          "steps": 930
+        },
+        "window::window::different_16": {
+          "builtin.range_check_builtin": 87,
+          "gas": 105210,
+          "holes": 136,
+          "steps": 916
+        },
+        "window::window::different_17": {
+          "builtin.range_check_builtin": 91,
+          "gas": 105210,
+          "holes": 124,
+          "steps": 930
+        },
+        "window::window::different_30": {
+          "builtin.range_check_builtin": 99,
+          "gas": 125420,
+          "holes": 109,
+          "steps": 1078
+        },
+        "window::window::different_31": {
+          "builtin.range_check_builtin": 99,
+          "gas": 125520,
+          "holes": 109,
+          "steps": 1079
+        },
+        "window::window::different_310": {
+          "builtin.range_check_builtin": 171,
+          "gas": 176460,
+          "holes": 109,
+          "steps": 1538
+        },
+        "window::window::different_3100": {
+          "builtin.range_check_builtin": 891,
+          "gas": 695960,
+          "holes": 109,
+          "steps": 6229
+        },
+        "window::window::different_32": {
+          "builtin.range_check_builtin": 99,
+          "gas": 125520,
+          "holes": 109,
+          "steps": 1079
+        },
+        "window::window::different_96": {
+          "builtin.range_check_builtin": 115,
+          "gas": 136740,
+          "holes": 109,
+          "steps": 1180
+        },
+        "window::window::invalid_0": {
+          "builtin.range_check_builtin": 24,
+          "gas": 51810,
+          "holes": 90,
+          "steps": 373
+        },
+        "window::window::invalid_1": {
+          "builtin.range_check_builtin": 32,
+          "gas": 51810,
+          "holes": 74,
+          "steps": 397
+        },
+        "window::window::invalid_2": {
+          "builtin.range_check_builtin": 42,
+          "gas": 66110,
+          "holes": 130,
+          "steps": 460
+        },
+        "window::window::invalid_3": {
+          "builtin.range_check_builtin": 29,
+          "gas": 66010,
+          "holes": 155,
+          "steps": 419
+        },
+        "window::window::invalid_4": {
+          "builtin.range_check_builtin": 34,
+          "gas": 66110,
+          "holes": 146,
+          "steps": 436
+        },
+        "window::window::invalid_5": {
+          "builtin.range_check_builtin": 42,
+          "gas": 66110,
+          "holes": 130,
+          "steps": 459
+        },
+        "window::window::invalid_6": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76510,
+          "holes": 153,
+          "steps": 519
+        },
+        "window::window::longer_0": {
+          "builtin.range_check_builtin": 41,
+          "gas": 72990,
+          "holes": 143,
+          "steps": 509
+        },
+        "window::window::longer_1": {
+          "builtin.range_check_builtin": 53,
+          "gas": 73090,
+          "holes": 91,
+          "steps": 582
+        },
+        "window::window::longer_1024": {
+          "builtin.range_check_builtin": 317,
+          "gas": 260770,
+          "holes": 91,
+          "steps": 2274
+        },
+        "window::window::longer_15": {
+          "builtin.range_check_builtin": 57,
+          "gas": 73090,
+          "holes": 82,
+          "steps": 589
+        },
+        "window::window::longer_16": {
+          "builtin.range_check_builtin": 57,
+          "gas": 73090,
+          "holes": 82,
+          "steps": 589
+        },
+        "window::window::longer_17": {
+          "builtin.range_check_builtin": 57,
+          "gas": 73090,
+          "holes": 82,
+          "steps": 589
+        },
+        "window::window::longer_30": {
+          "builtin.range_check_builtin": 61,
+          "gas": 78750,
+          "holes": 91,
+          "steps": 633
+        },
+        "window::window::longer_31": {
+          "builtin.range_check_builtin": 61,
+          "gas": 78850,
+          "holes": 91,
+          "steps": 634
+        },
+        "window::window::longer_310": {
+          "builtin.range_check_builtin": 133,
+          "gas": 129790,
+          "holes": 91,
+          "steps": 1093
+        },
+        "window::window::longer_3100": {
+          "builtin.range_check_builtin": 853,
+          "gas": 649290,
+          "holes": 91,
+          "steps": 5784
+        },
+        "window::window::longer_32": {
+          "builtin.range_check_builtin": 61,
+          "gas": 78850,
+          "holes": 91,
+          "steps": 634
+        },
+        "window::window::longer_96": {
+          "builtin.range_check_builtin": 77,
+          "gas": 90170,
+          "holes": 91,
+          "steps": 736
+        },
+        "window::window::mismatch_0": {
+          "builtin.range_check_builtin": 73,
+          "gas": 93790,
+          "holes": 119,
+          "steps": 725
+        },
+        "window::window::mismatch_1": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 38,
+          "steps": 999
+        },
+        "window::window::mismatch_10": {
+          "builtin.range_check_builtin": 95,
+          "gas": 112330,
+          "holes": 54,
+          "steps": 975
+        },
+        "window::window::mismatch_11": {
+          "builtin.range_check_builtin": 110,
+          "gas": 126240,
+          "holes": 64,
+          "steps": 1097
+        },
+        "window::window::mismatch_12": {
+          "builtin.range_check_builtin": 102,
+          "gas": 108560,
+          "holes": 34,
+          "steps": 962
+        },
+        "window::window::mismatch_13": {
+          "builtin.range_check_builtin": 103,
+          "gas": 112330,
+          "holes": 34,
+          "steps": 999
+        },
+        "window::window::mismatch_14": {
+          "builtin.range_check_builtin": 114,
+          "gas": 126530,
+          "holes": 51,
+          "steps": 1112
+        },
+        "window::window::mismatch_15": {
+          "builtin.range_check_builtin": 98,
+          "gas": 108560,
+          "holes": 46,
+          "steps": 948
+        },
+        "window::window::mismatch_16": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 41,
+          "steps": 995
+        },
+        "window::window::mismatch_17": {
+          "builtin.range_check_builtin": 108,
+          "gas": 126240,
+          "holes": 71,
+          "steps": 1093
+        },
+        "window::window::mismatch_18": {
+          "builtin.range_check_builtin": 100,
+          "gas": 108560,
+          "holes": 41,
+          "steps": 958
+        },
+        "window::window::mismatch_19": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 41,
+          "steps": 995
+        },
+        "window::window::mismatch_2": {
+          "builtin.range_check_builtin": 108,
+          "gas": 126240,
+          "holes": 68,
+          "steps": 1097
+        },
+        "window::window::mismatch_20": {
+          "builtin.range_check_builtin": 112,
+          "gas": 126530,
+          "holes": 60,
+          "steps": 1104
+        },
+        "window::window::mismatch_21": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114420,
+          "holes": 47,
+          "steps": 1007
+        },
+        "window::window::mismatch_22": {
+          "builtin.range_check_builtin": 107,
+          "gas": 118090,
+          "holes": 45,
+          "steps": 1045
+        },
+        "window::window::mismatch_23": {
+          "builtin.range_check_builtin": 118,
+          "gas": 132290,
+          "holes": 62,
+          "steps": 1158
+        },
+        "window::window::mismatch_24": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114220,
+          "holes": 45,
+          "steps": 1007
+        },
+        "window::window::mismatch_25": {
+          "builtin.range_check_builtin": 107,
+          "gas": 117890,
+          "holes": 45,
+          "steps": 1043
+        },
+        "window::window::mismatch_26": {
+          "builtin.range_check_builtin": 114,
+          "gas": 131900,
+          "holes": 75,
+          "steps": 1142
+        },
+        "window::window::mismatch_27": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114220,
+          "holes": 45,
+          "steps": 1009
+        },
+        "window::window::mismatch_28": {
+          "builtin.range_check_builtin": 107,
+          "gas": 117990,
+          "holes": 45,
+          "steps": 1046
+        },
+        "window::window::mismatch_29": {
+          "builtin.range_check_builtin": 118,
+          "gas": 132190,
+          "holes": 62,
+          "steps": 1159
+        },
+        "window::window::mismatch_3": {
+          "builtin.range_check_builtin": 100,
+          "gas": 108460,
+          "holes": 38,
+          "steps": 961
+        },
+        "window::window::mismatch_30": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114120,
+          "holes": 45,
+          "steps": 1008
+        },
+        "window::window::mismatch_4": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 38,
+          "steps": 999
+        },
+        "window::window::mismatch_5": {
+          "builtin.range_check_builtin": 112,
+          "gas": 126530,
+          "holes": 55,
+          "steps": 1112
+        },
+        "window::window::mismatch_6": {
+          "builtin.range_check_builtin": 98,
+          "gas": 108560,
+          "holes": 44,
+          "steps": 952
+        },
+        "window::window::mismatch_7": {
+          "builtin.range_check_builtin": 103,
+          "gas": 112330,
+          "holes": 34,
+          "steps": 1001
+        },
+        "window::window::mismatch_8": {
+          "builtin.range_check_builtin": 110,
+          "gas": 126240,
+          "holes": 64,
+          "steps": 1099
+        },
+        "window::window::mismatch_9": {
+          "builtin.range_check_builtin": 102,
+          "gas": 108560,
+          "holes": 34,
+          "steps": 964
+        },
+        "window::window::offset_0": {
+          "builtin.range_check_builtin": 75,
+          "gas": 97130,
+          "holes": 119,
+          "steps": 757
+        },
+        "window::window::offset_1": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113800,
+          "holes": 38,
+          "steps": 1013
+        },
+        "window::window::offset_10": {
+          "builtin.range_check_builtin": 96,
+          "gas": 113700,
+          "holes": 54,
+          "steps": 988
+        },
+        "window::window::offset_11": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_12": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_13": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_14": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_15": {
+          "builtin.range_check_builtin": 100,
+          "gas": 113700,
+          "holes": 46,
+          "steps": 998
+        },
+        "window::window::offset_16": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_17": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_18": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_19": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_2": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 38,
+          "steps": 1012
+        },
+        "window::window::offset_20": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 43,
+          "steps": 1004
+        },
+        "window::window::offset_21": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119560,
+          "holes": 47,
+          "steps": 1057
+        },
+        "window::window::offset_22": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119560,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_23": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119460,
+          "holes": 45,
+          "steps": 1058
+        },
+        "window::window::offset_24": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1057
+        },
+        "window::window::offset_25": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119260,
+          "holes": 45,
+          "steps": 1056
+        },
+        "window::window::offset_26": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1057
+        },
+        "window::window::offset_27": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_28": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_29": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_3": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113600,
+          "holes": 38,
+          "steps": 1011
+        },
+        "window::window::offset_30": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119260,
+          "holes": 45,
+          "steps": 1058
+        },
+        "window::window::offset_4": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 38,
+          "steps": 1012
+        },
+        "window::window::offset_5": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 38,
+          "steps": 1012
+        },
+        "window::window::offset_6": {
+          "builtin.range_check_builtin": 100,
+          "gas": 113700,
+          "holes": 44,
+          "steps": 1002
+        },
+        "window::window::offset_7": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1014
+        },
+        "window::window::offset_8": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1014
+        },
+        "window::window::offset_9": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1014
+        },
+        "window::window::partial_0": {
+          "builtin.range_check_builtin": 87,
+          "gas": 93190,
+          "holes": 31,
+          "steps": 831
+        },
+        "window::window::partial_1": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108630,
+          "holes": 40,
+          "steps": 962
+        },
+        "window::window::partial_10": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_11": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_12": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_13": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_14": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 947
+        },
+        "window::window::partial_15": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_16": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_17": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_18": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_19": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_2": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108530,
+          "holes": 40,
+          "steps": 961
+        },
+        "window::window::partial_20": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108430,
+          "holes": 48,
+          "steps": 946
+        },
+        "window::window::partial_21": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114390,
+          "holes": 54,
+          "steps": 1000
+        },
+        "window::window::partial_22": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114390,
+          "holes": 52,
+          "steps": 1001
+        },
+        "window::window::partial_23": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114290,
+          "holes": 52,
+          "steps": 1000
+        },
+        "window::window::partial_24": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_25": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114090,
+          "holes": 52,
+          "steps": 998
+        },
+        "window::window::partial_26": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_27": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_28": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_29": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_3": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108430,
+          "holes": 40,
+          "steps": 960
+        },
+        "window::window::partial_30": {
+          "builtin.range_check_builtin": 67,
+          "gas": 98650,
+          "holes": 153,
+          "steps": 718
+        },
+        "window::window::partial_4": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108530,
+          "holes": 40,
+          "steps": 961
+        },
+        "window::window::partial_5": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108530,
+          "holes": 40,
+          "steps": 961
+        },
+        "window::window::partial_6": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 46,
+          "steps": 949
+        },
+        "window::window::partial_7": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_8": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_9": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::shift_0": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76210,
+          "holes": 153,
+          "steps": 516
+        },
+        "window::window::shift_1": {
+          "builtin.range_check_builtin": 82,
+          "gas": 108480,
+          "holes": 151,
+          "steps": 935
+        },
+        "window::window::shift_1024": {
+          "builtin.range_check_builtin": 9739,
+          "gas": 10775030,
+          "holes": 30841,
+          "steps": 95650
+        },
+        "window::window::shift_15": {
+          "builtin.range_check_builtin": 218,
+          "gas": 247740,
+          "holes": 561,
+          "steps": 2194
+        },
+        "window::window::shift_16": {
+          "builtin.range_check_builtin": 223,
+          "gas": 257680,
+          "holes": 602,
+          "steps": 2268
+        },
+        "window::window::shift_17": {
+          "builtin.range_check_builtin": 236,
+          "gas": 268210,
+          "holes": 620,
+          "steps": 2376
+        },
+        "window::window::shift_30": {
+          "builtin.range_check_builtin": 361,
+          "gas": 422070,
+          "holes": 1011,
+          "steps": 3712
+        },
+        "window::window::shift_31": {
+          "builtin.range_check_builtin": 370,
+          "gas": 432110,
+          "holes": 1042,
+          "steps": 3801
+        },
+        "window::window::shift_310": {
+          "builtin.range_check_builtin": 3003,
+          "gas": 3338330,
+          "holes": 9413,
+          "steps": 29609
+        },
+        "window::window::shift_3100": {
+          "builtin.range_check_builtin": 29329,
+          "gas": 32400050,
+          "holes": 93133,
+          "steps": 287688
+        },
+        "window::window::shift_32": {
+          "builtin.range_check_builtin": 379,
+          "gas": 442150,
+          "holes": 1073,
+          "steps": 3890
+        },
+        "window::window::shift_96": {
+          "builtin.range_check_builtin": 979,
+          "gas": 1106450,
+          "holes": 3003,
+          "steps": 9790
+        },
+        "window::window::tail_1": {
+          "builtin.range_check_builtin": 71,
+          "gas": 91350,
+          "holes": 65,
+          "steps": 782
+        },
+        "window::window::tail_1024": {
+          "builtin.range_check_builtin": 346,
+          "gas": 296740,
+          "holes": 83,
+          "steps": 2622
+        },
+        "window::window::tail_15": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91350,
+          "holes": 41,
+          "steps": 808
+        },
+        "window::window::tail_16": {
+          "builtin.range_check_builtin": 77,
+          "gas": 91350,
+          "holes": 51,
+          "steps": 794
+        },
+        "window::window::tail_17": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91650,
+          "holes": 39,
+          "steps": 811
+        },
+        "window::window::tail_30": {
+          "builtin.range_check_builtin": 90,
+          "gas": 114720,
+          "holes": 83,
+          "steps": 981
+        },
+        "window::window::tail_31": {
+          "builtin.range_check_builtin": 90,
+          "gas": 114820,
+          "holes": 83,
+          "steps": 982
+        },
+        "window::window::tail_310": {
+          "builtin.range_check_builtin": 162,
+          "gas": 165760,
+          "holes": 83,
+          "steps": 1441
+        },
+        "window::window::tail_3100": {
+          "builtin.range_check_builtin": 882,
+          "gas": 685260,
+          "holes": 83,
+          "steps": 6132
+        },
+        "window::window::tail_32": {
+          "builtin.range_check_builtin": 90,
+          "gas": 114820,
+          "holes": 83,
+          "steps": 982
+        },
+        "window::window::tail_96": {
+          "builtin.range_check_builtin": 106,
+          "gas": 126140,
+          "holes": 83,
+          "steps": 1084
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "window::window::aligned_0": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76110,
+          "holes": 153,
+          "steps": 515
+        },
+        "window::window::aligned_1": {
+          "builtin.range_check_builtin": 71,
+          "gas": 91550,
+          "holes": 65,
+          "steps": 784
+        },
+        "window::window::aligned_1024": {
+          "builtin.range_check_builtin": 371,
+          "gas": 345370,
+          "holes": 53,
+          "steps": 3127
+        },
+        "window::window::aligned_15": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91550,
+          "holes": 41,
+          "steps": 810
+        },
+        "window::window::aligned_16": {
+          "builtin.range_check_builtin": 77,
+          "gas": 91550,
+          "holes": 51,
+          "steps": 796
+        },
+        "window::window::aligned_17": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91550,
+          "holes": 39,
+          "steps": 810
+        },
+        "window::window::aligned_30": {
+          "builtin.range_check_builtin": 83,
+          "gas": 100410,
+          "holes": 53,
+          "steps": 879
+        },
+        "window::window::aligned_31": {
+          "builtin.range_check_builtin": 83,
+          "gas": 100510,
+          "holes": 53,
+          "steps": 880
+        },
+        "window::window::aligned_310": {
+          "builtin.range_check_builtin": 164,
+          "gas": 169080,
+          "holes": 53,
+          "steps": 1509
+        },
+        "window::window::aligned_3100": {
+          "builtin.range_check_builtin": 974,
+          "gas": 865880,
+          "holes": 53,
+          "steps": 7910
+        },
+        "window::window::aligned_32": {
+          "builtin.range_check_builtin": 83,
+          "gas": 100510,
+          "holes": 53,
+          "steps": 880
+        },
+        "window::window::aligned_96": {
+          "builtin.range_check_builtin": 101,
+          "gas": 115670,
+          "holes": 53,
+          "steps": 1019
+        },
+        "window::window::different_0": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76210,
+          "holes": 153,
+          "steps": 516
+        },
+        "window::window::different_1": {
+          "builtin.range_check_builtin": 81,
+          "gas": 105110,
+          "holes": 150,
+          "steps": 903
+        },
+        "window::window::different_1024": {
+          "builtin.range_check_builtin": 355,
+          "gas": 307440,
+          "holes": 109,
+          "steps": 2719
+        },
+        "window::window::different_15": {
+          "builtin.range_check_builtin": 91,
+          "gas": 105210,
+          "holes": 126,
+          "steps": 930
+        },
+        "window::window::different_16": {
+          "builtin.range_check_builtin": 87,
+          "gas": 105210,
+          "holes": 136,
+          "steps": 916
+        },
+        "window::window::different_17": {
+          "builtin.range_check_builtin": 91,
+          "gas": 105210,
+          "holes": 124,
+          "steps": 930
+        },
+        "window::window::different_30": {
+          "builtin.range_check_builtin": 99,
+          "gas": 125420,
+          "holes": 109,
+          "steps": 1078
+        },
+        "window::window::different_31": {
+          "builtin.range_check_builtin": 99,
+          "gas": 125520,
+          "holes": 109,
+          "steps": 1079
+        },
+        "window::window::different_310": {
+          "builtin.range_check_builtin": 171,
+          "gas": 176460,
+          "holes": 109,
+          "steps": 1538
+        },
+        "window::window::different_3100": {
+          "builtin.range_check_builtin": 891,
+          "gas": 695960,
+          "holes": 109,
+          "steps": 6229
+        },
+        "window::window::different_32": {
+          "builtin.range_check_builtin": 99,
+          "gas": 125520,
+          "holes": 109,
+          "steps": 1079
+        },
+        "window::window::different_96": {
+          "builtin.range_check_builtin": 115,
+          "gas": 136740,
+          "holes": 109,
+          "steps": 1180
+        },
+        "window::window::invalid_0": {
+          "builtin.range_check_builtin": 24,
+          "gas": 51810,
+          "holes": 90,
+          "steps": 373
+        },
+        "window::window::invalid_1": {
+          "builtin.range_check_builtin": 32,
+          "gas": 51810,
+          "holes": 74,
+          "steps": 397
+        },
+        "window::window::invalid_2": {
+          "builtin.range_check_builtin": 42,
+          "gas": 66110,
+          "holes": 130,
+          "steps": 460
+        },
+        "window::window::invalid_3": {
+          "builtin.range_check_builtin": 29,
+          "gas": 66010,
+          "holes": 155,
+          "steps": 419
+        },
+        "window::window::invalid_4": {
+          "builtin.range_check_builtin": 34,
+          "gas": 66110,
+          "holes": 146,
+          "steps": 436
+        },
+        "window::window::invalid_5": {
+          "builtin.range_check_builtin": 42,
+          "gas": 66110,
+          "holes": 130,
+          "steps": 459
+        },
+        "window::window::invalid_6": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76510,
+          "holes": 153,
+          "steps": 519
+        },
+        "window::window::longer_0": {
+          "builtin.range_check_builtin": 41,
+          "gas": 72990,
+          "holes": 143,
+          "steps": 509
+        },
+        "window::window::longer_1": {
+          "builtin.range_check_builtin": 53,
+          "gas": 73090,
+          "holes": 91,
+          "steps": 582
+        },
+        "window::window::longer_1024": {
+          "builtin.range_check_builtin": 317,
+          "gas": 260770,
+          "holes": 91,
+          "steps": 2274
+        },
+        "window::window::longer_15": {
+          "builtin.range_check_builtin": 57,
+          "gas": 73090,
+          "holes": 82,
+          "steps": 589
+        },
+        "window::window::longer_16": {
+          "builtin.range_check_builtin": 57,
+          "gas": 73090,
+          "holes": 82,
+          "steps": 589
+        },
+        "window::window::longer_17": {
+          "builtin.range_check_builtin": 57,
+          "gas": 73090,
+          "holes": 82,
+          "steps": 589
+        },
+        "window::window::longer_30": {
+          "builtin.range_check_builtin": 61,
+          "gas": 78750,
+          "holes": 91,
+          "steps": 633
+        },
+        "window::window::longer_31": {
+          "builtin.range_check_builtin": 61,
+          "gas": 78850,
+          "holes": 91,
+          "steps": 634
+        },
+        "window::window::longer_310": {
+          "builtin.range_check_builtin": 133,
+          "gas": 129790,
+          "holes": 91,
+          "steps": 1093
+        },
+        "window::window::longer_3100": {
+          "builtin.range_check_builtin": 853,
+          "gas": 649290,
+          "holes": 91,
+          "steps": 5784
+        },
+        "window::window::longer_32": {
+          "builtin.range_check_builtin": 61,
+          "gas": 78850,
+          "holes": 91,
+          "steps": 634
+        },
+        "window::window::longer_96": {
+          "builtin.range_check_builtin": 77,
+          "gas": 90170,
+          "holes": 91,
+          "steps": 736
+        },
+        "window::window::mismatch_0": {
+          "builtin.range_check_builtin": 73,
+          "gas": 93790,
+          "holes": 119,
+          "steps": 725
+        },
+        "window::window::mismatch_1": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 38,
+          "steps": 999
+        },
+        "window::window::mismatch_10": {
+          "builtin.range_check_builtin": 95,
+          "gas": 112330,
+          "holes": 54,
+          "steps": 975
+        },
+        "window::window::mismatch_11": {
+          "builtin.range_check_builtin": 110,
+          "gas": 126240,
+          "holes": 64,
+          "steps": 1097
+        },
+        "window::window::mismatch_12": {
+          "builtin.range_check_builtin": 102,
+          "gas": 108560,
+          "holes": 34,
+          "steps": 962
+        },
+        "window::window::mismatch_13": {
+          "builtin.range_check_builtin": 103,
+          "gas": 112330,
+          "holes": 34,
+          "steps": 999
+        },
+        "window::window::mismatch_14": {
+          "builtin.range_check_builtin": 114,
+          "gas": 126530,
+          "holes": 51,
+          "steps": 1112
+        },
+        "window::window::mismatch_15": {
+          "builtin.range_check_builtin": 98,
+          "gas": 108560,
+          "holes": 46,
+          "steps": 948
+        },
+        "window::window::mismatch_16": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 41,
+          "steps": 995
+        },
+        "window::window::mismatch_17": {
+          "builtin.range_check_builtin": 108,
+          "gas": 126240,
+          "holes": 71,
+          "steps": 1093
+        },
+        "window::window::mismatch_18": {
+          "builtin.range_check_builtin": 100,
+          "gas": 108560,
+          "holes": 41,
+          "steps": 958
+        },
+        "window::window::mismatch_19": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 41,
+          "steps": 995
+        },
+        "window::window::mismatch_2": {
+          "builtin.range_check_builtin": 108,
+          "gas": 126240,
+          "holes": 68,
+          "steps": 1097
+        },
+        "window::window::mismatch_20": {
+          "builtin.range_check_builtin": 112,
+          "gas": 126530,
+          "holes": 60,
+          "steps": 1104
+        },
+        "window::window::mismatch_21": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114420,
+          "holes": 47,
+          "steps": 1007
+        },
+        "window::window::mismatch_22": {
+          "builtin.range_check_builtin": 107,
+          "gas": 118090,
+          "holes": 45,
+          "steps": 1045
+        },
+        "window::window::mismatch_23": {
+          "builtin.range_check_builtin": 118,
+          "gas": 132290,
+          "holes": 62,
+          "steps": 1158
+        },
+        "window::window::mismatch_24": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114220,
+          "holes": 45,
+          "steps": 1007
+        },
+        "window::window::mismatch_25": {
+          "builtin.range_check_builtin": 107,
+          "gas": 117890,
+          "holes": 45,
+          "steps": 1043
+        },
+        "window::window::mismatch_26": {
+          "builtin.range_check_builtin": 114,
+          "gas": 131900,
+          "holes": 75,
+          "steps": 1142
+        },
+        "window::window::mismatch_27": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114220,
+          "holes": 45,
+          "steps": 1009
+        },
+        "window::window::mismatch_28": {
+          "builtin.range_check_builtin": 107,
+          "gas": 117990,
+          "holes": 45,
+          "steps": 1046
+        },
+        "window::window::mismatch_29": {
+          "builtin.range_check_builtin": 118,
+          "gas": 132190,
+          "holes": 62,
+          "steps": 1159
+        },
+        "window::window::mismatch_3": {
+          "builtin.range_check_builtin": 100,
+          "gas": 108460,
+          "holes": 38,
+          "steps": 961
+        },
+        "window::window::mismatch_30": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114120,
+          "holes": 45,
+          "steps": 1008
+        },
+        "window::window::mismatch_4": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 38,
+          "steps": 999
+        },
+        "window::window::mismatch_5": {
+          "builtin.range_check_builtin": 112,
+          "gas": 126530,
+          "holes": 55,
+          "steps": 1112
+        },
+        "window::window::mismatch_6": {
+          "builtin.range_check_builtin": 98,
+          "gas": 108560,
+          "holes": 44,
+          "steps": 952
+        },
+        "window::window::mismatch_7": {
+          "builtin.range_check_builtin": 103,
+          "gas": 112330,
+          "holes": 34,
+          "steps": 1001
+        },
+        "window::window::mismatch_8": {
+          "builtin.range_check_builtin": 110,
+          "gas": 126240,
+          "holes": 64,
+          "steps": 1099
+        },
+        "window::window::mismatch_9": {
+          "builtin.range_check_builtin": 102,
+          "gas": 108560,
+          "holes": 34,
+          "steps": 964
+        },
+        "window::window::offset_0": {
+          "builtin.range_check_builtin": 75,
+          "gas": 97130,
+          "holes": 119,
+          "steps": 757
+        },
+        "window::window::offset_1": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113800,
+          "holes": 38,
+          "steps": 1013
+        },
+        "window::window::offset_10": {
+          "builtin.range_check_builtin": 96,
+          "gas": 113700,
+          "holes": 54,
+          "steps": 988
+        },
+        "window::window::offset_11": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_12": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_13": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_14": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_15": {
+          "builtin.range_check_builtin": 100,
+          "gas": 113700,
+          "holes": 46,
+          "steps": 998
+        },
+        "window::window::offset_16": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_17": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_18": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_19": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_2": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 38,
+          "steps": 1012
+        },
+        "window::window::offset_20": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 43,
+          "steps": 1004
+        },
+        "window::window::offset_21": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119560,
+          "holes": 47,
+          "steps": 1057
+        },
+        "window::window::offset_22": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119560,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_23": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119460,
+          "holes": 45,
+          "steps": 1058
+        },
+        "window::window::offset_24": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1057
+        },
+        "window::window::offset_25": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119260,
+          "holes": 45,
+          "steps": 1056
+        },
+        "window::window::offset_26": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1057
+        },
+        "window::window::offset_27": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_28": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_29": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_3": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113600,
+          "holes": 38,
+          "steps": 1011
+        },
+        "window::window::offset_30": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119260,
+          "holes": 45,
+          "steps": 1058
+        },
+        "window::window::offset_4": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 38,
+          "steps": 1012
+        },
+        "window::window::offset_5": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 38,
+          "steps": 1012
+        },
+        "window::window::offset_6": {
+          "builtin.range_check_builtin": 100,
+          "gas": 113700,
+          "holes": 44,
+          "steps": 1002
+        },
+        "window::window::offset_7": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1014
+        },
+        "window::window::offset_8": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1014
+        },
+        "window::window::offset_9": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1014
+        },
+        "window::window::partial_0": {
+          "builtin.range_check_builtin": 87,
+          "gas": 93190,
+          "holes": 31,
+          "steps": 831
+        },
+        "window::window::partial_1": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108630,
+          "holes": 40,
+          "steps": 962
+        },
+        "window::window::partial_10": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_11": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_12": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_13": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_14": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 947
+        },
+        "window::window::partial_15": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_16": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_17": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_18": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_19": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_2": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108530,
+          "holes": 40,
+          "steps": 961
+        },
+        "window::window::partial_20": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108430,
+          "holes": 48,
+          "steps": 946
+        },
+        "window::window::partial_21": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114390,
+          "holes": 54,
+          "steps": 1000
+        },
+        "window::window::partial_22": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114390,
+          "holes": 52,
+          "steps": 1001
+        },
+        "window::window::partial_23": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114290,
+          "holes": 52,
+          "steps": 1000
+        },
+        "window::window::partial_24": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_25": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114090,
+          "holes": 52,
+          "steps": 998
+        },
+        "window::window::partial_26": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_27": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_28": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_29": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_3": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108430,
+          "holes": 40,
+          "steps": 960
+        },
+        "window::window::partial_30": {
+          "builtin.range_check_builtin": 67,
+          "gas": 98650,
+          "holes": 153,
+          "steps": 718
+        },
+        "window::window::partial_4": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108530,
+          "holes": 40,
+          "steps": 961
+        },
+        "window::window::partial_5": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108530,
+          "holes": 40,
+          "steps": 961
+        },
+        "window::window::partial_6": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 46,
+          "steps": 949
+        },
+        "window::window::partial_7": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_8": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_9": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::shift_0": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76210,
+          "holes": 153,
+          "steps": 516
+        },
+        "window::window::shift_1": {
+          "builtin.range_check_builtin": 82,
+          "gas": 108480,
+          "holes": 151,
+          "steps": 935
+        },
+        "window::window::shift_1024": {
+          "builtin.range_check_builtin": 9739,
+          "gas": 10775030,
+          "holes": 30841,
+          "steps": 95650
+        },
+        "window::window::shift_15": {
+          "builtin.range_check_builtin": 218,
+          "gas": 247740,
+          "holes": 561,
+          "steps": 2194
+        },
+        "window::window::shift_16": {
+          "builtin.range_check_builtin": 223,
+          "gas": 257680,
+          "holes": 602,
+          "steps": 2268
+        },
+        "window::window::shift_17": {
+          "builtin.range_check_builtin": 236,
+          "gas": 268210,
+          "holes": 620,
+          "steps": 2376
+        },
+        "window::window::shift_30": {
+          "builtin.range_check_builtin": 361,
+          "gas": 422070,
+          "holes": 1011,
+          "steps": 3712
+        },
+        "window::window::shift_31": {
+          "builtin.range_check_builtin": 370,
+          "gas": 432110,
+          "holes": 1042,
+          "steps": 3801
+        },
+        "window::window::shift_310": {
+          "builtin.range_check_builtin": 3003,
+          "gas": 3338330,
+          "holes": 9413,
+          "steps": 29609
+        },
+        "window::window::shift_3100": {
+          "builtin.range_check_builtin": 29329,
+          "gas": 32400050,
+          "holes": 93133,
+          "steps": 287688
+        },
+        "window::window::shift_32": {
+          "builtin.range_check_builtin": 379,
+          "gas": 442150,
+          "holes": 1073,
+          "steps": 3890
+        },
+        "window::window::shift_96": {
+          "builtin.range_check_builtin": 979,
+          "gas": 1106450,
+          "holes": 3003,
+          "steps": 9790
+        },
+        "window::window::tail_1": {
+          "builtin.range_check_builtin": 71,
+          "gas": 91350,
+          "holes": 65,
+          "steps": 782
+        },
+        "window::window::tail_1024": {
+          "builtin.range_check_builtin": 346,
+          "gas": 296740,
+          "holes": 83,
+          "steps": 2622
+        },
+        "window::window::tail_15": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91350,
+          "holes": 41,
+          "steps": 808
+        },
+        "window::window::tail_16": {
+          "builtin.range_check_builtin": 77,
+          "gas": 91350,
+          "holes": 51,
+          "steps": 794
+        },
+        "window::window::tail_17": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91650,
+          "holes": 39,
+          "steps": 811
+        },
+        "window::window::tail_30": {
+          "builtin.range_check_builtin": 90,
+          "gas": 114720,
+          "holes": 83,
+          "steps": 981
+        },
+        "window::window::tail_31": {
+          "builtin.range_check_builtin": 90,
+          "gas": 114820,
+          "holes": 83,
+          "steps": 982
+        },
+        "window::window::tail_310": {
+          "builtin.range_check_builtin": 162,
+          "gas": 165760,
+          "holes": 83,
+          "steps": 1441
+        },
+        "window::window::tail_3100": {
+          "builtin.range_check_builtin": 882,
+          "gas": 685260,
+          "holes": 83,
+          "steps": 6132
+        },
+        "window::window::tail_32": {
+          "builtin.range_check_builtin": 90,
+          "gas": 114820,
+          "holes": 83,
+          "steps": 982
+        },
+        "window::window::tail_96": {
+          "builtin.range_check_builtin": 106,
+          "gas": 126140,
+          "holes": 83,
+          "steps": 1084
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "vm": {
+        "window::window::aligned_0": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76110,
+          "holes": 153,
+          "steps": 515
+        },
+        "window::window::aligned_1": {
+          "builtin.range_check_builtin": 71,
+          "gas": 91550,
+          "holes": 65,
+          "steps": 784
+        },
+        "window::window::aligned_1024": {
+          "builtin.range_check_builtin": 371,
+          "gas": 345370,
+          "holes": 53,
+          "steps": 3127
+        },
+        "window::window::aligned_15": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91550,
+          "holes": 41,
+          "steps": 810
+        },
+        "window::window::aligned_16": {
+          "builtin.range_check_builtin": 77,
+          "gas": 91550,
+          "holes": 51,
+          "steps": 796
+        },
+        "window::window::aligned_17": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91550,
+          "holes": 39,
+          "steps": 810
+        },
+        "window::window::aligned_30": {
+          "builtin.range_check_builtin": 83,
+          "gas": 100410,
+          "holes": 53,
+          "steps": 879
+        },
+        "window::window::aligned_31": {
+          "builtin.range_check_builtin": 83,
+          "gas": 100510,
+          "holes": 53,
+          "steps": 880
+        },
+        "window::window::aligned_310": {
+          "builtin.range_check_builtin": 164,
+          "gas": 169080,
+          "holes": 53,
+          "steps": 1509
+        },
+        "window::window::aligned_3100": {
+          "builtin.range_check_builtin": 974,
+          "gas": 865880,
+          "holes": 53,
+          "steps": 7910
+        },
+        "window::window::aligned_32": {
+          "builtin.range_check_builtin": 83,
+          "gas": 100510,
+          "holes": 53,
+          "steps": 880
+        },
+        "window::window::aligned_96": {
+          "builtin.range_check_builtin": 101,
+          "gas": 115670,
+          "holes": 53,
+          "steps": 1019
+        },
+        "window::window::different_0": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76210,
+          "holes": 153,
+          "steps": 516
+        },
+        "window::window::different_1": {
+          "builtin.range_check_builtin": 81,
+          "gas": 105110,
+          "holes": 150,
+          "steps": 903
+        },
+        "window::window::different_1024": {
+          "builtin.range_check_builtin": 355,
+          "gas": 307440,
+          "holes": 109,
+          "steps": 2719
+        },
+        "window::window::different_15": {
+          "builtin.range_check_builtin": 91,
+          "gas": 105210,
+          "holes": 126,
+          "steps": 930
+        },
+        "window::window::different_16": {
+          "builtin.range_check_builtin": 87,
+          "gas": 105210,
+          "holes": 136,
+          "steps": 916
+        },
+        "window::window::different_17": {
+          "builtin.range_check_builtin": 91,
+          "gas": 105210,
+          "holes": 124,
+          "steps": 930
+        },
+        "window::window::different_30": {
+          "builtin.range_check_builtin": 99,
+          "gas": 125420,
+          "holes": 109,
+          "steps": 1078
+        },
+        "window::window::different_31": {
+          "builtin.range_check_builtin": 99,
+          "gas": 125520,
+          "holes": 109,
+          "steps": 1079
+        },
+        "window::window::different_310": {
+          "builtin.range_check_builtin": 171,
+          "gas": 176460,
+          "holes": 109,
+          "steps": 1538
+        },
+        "window::window::different_3100": {
+          "builtin.range_check_builtin": 891,
+          "gas": 695960,
+          "holes": 109,
+          "steps": 6229
+        },
+        "window::window::different_32": {
+          "builtin.range_check_builtin": 99,
+          "gas": 125520,
+          "holes": 109,
+          "steps": 1079
+        },
+        "window::window::different_96": {
+          "builtin.range_check_builtin": 115,
+          "gas": 136740,
+          "holes": 109,
+          "steps": 1180
+        },
+        "window::window::invalid_0": {
+          "builtin.range_check_builtin": 24,
+          "gas": 51810,
+          "holes": 90,
+          "steps": 373
+        },
+        "window::window::invalid_1": {
+          "builtin.range_check_builtin": 32,
+          "gas": 51810,
+          "holes": 74,
+          "steps": 397
+        },
+        "window::window::invalid_2": {
+          "builtin.range_check_builtin": 42,
+          "gas": 66110,
+          "holes": 130,
+          "steps": 460
+        },
+        "window::window::invalid_3": {
+          "builtin.range_check_builtin": 29,
+          "gas": 66010,
+          "holes": 155,
+          "steps": 419
+        },
+        "window::window::invalid_4": {
+          "builtin.range_check_builtin": 34,
+          "gas": 66110,
+          "holes": 146,
+          "steps": 436
+        },
+        "window::window::invalid_5": {
+          "builtin.range_check_builtin": 42,
+          "gas": 66110,
+          "holes": 130,
+          "steps": 459
+        },
+        "window::window::invalid_6": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76510,
+          "holes": 153,
+          "steps": 519
+        },
+        "window::window::longer_0": {
+          "builtin.range_check_builtin": 41,
+          "gas": 72990,
+          "holes": 143,
+          "steps": 509
+        },
+        "window::window::longer_1": {
+          "builtin.range_check_builtin": 53,
+          "gas": 73090,
+          "holes": 91,
+          "steps": 582
+        },
+        "window::window::longer_1024": {
+          "builtin.range_check_builtin": 317,
+          "gas": 260770,
+          "holes": 91,
+          "steps": 2274
+        },
+        "window::window::longer_15": {
+          "builtin.range_check_builtin": 57,
+          "gas": 73090,
+          "holes": 82,
+          "steps": 589
+        },
+        "window::window::longer_16": {
+          "builtin.range_check_builtin": 57,
+          "gas": 73090,
+          "holes": 82,
+          "steps": 589
+        },
+        "window::window::longer_17": {
+          "builtin.range_check_builtin": 57,
+          "gas": 73090,
+          "holes": 82,
+          "steps": 589
+        },
+        "window::window::longer_30": {
+          "builtin.range_check_builtin": 61,
+          "gas": 78750,
+          "holes": 91,
+          "steps": 633
+        },
+        "window::window::longer_31": {
+          "builtin.range_check_builtin": 61,
+          "gas": 78850,
+          "holes": 91,
+          "steps": 634
+        },
+        "window::window::longer_310": {
+          "builtin.range_check_builtin": 133,
+          "gas": 129790,
+          "holes": 91,
+          "steps": 1093
+        },
+        "window::window::longer_3100": {
+          "builtin.range_check_builtin": 853,
+          "gas": 649290,
+          "holes": 91,
+          "steps": 5784
+        },
+        "window::window::longer_32": {
+          "builtin.range_check_builtin": 61,
+          "gas": 78850,
+          "holes": 91,
+          "steps": 634
+        },
+        "window::window::longer_96": {
+          "builtin.range_check_builtin": 77,
+          "gas": 90170,
+          "holes": 91,
+          "steps": 736
+        },
+        "window::window::mismatch_0": {
+          "builtin.range_check_builtin": 73,
+          "gas": 93790,
+          "holes": 119,
+          "steps": 725
+        },
+        "window::window::mismatch_1": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 38,
+          "steps": 999
+        },
+        "window::window::mismatch_10": {
+          "builtin.range_check_builtin": 95,
+          "gas": 112330,
+          "holes": 54,
+          "steps": 975
+        },
+        "window::window::mismatch_11": {
+          "builtin.range_check_builtin": 110,
+          "gas": 126240,
+          "holes": 64,
+          "steps": 1097
+        },
+        "window::window::mismatch_12": {
+          "builtin.range_check_builtin": 102,
+          "gas": 108560,
+          "holes": 34,
+          "steps": 962
+        },
+        "window::window::mismatch_13": {
+          "builtin.range_check_builtin": 103,
+          "gas": 112330,
+          "holes": 34,
+          "steps": 999
+        },
+        "window::window::mismatch_14": {
+          "builtin.range_check_builtin": 114,
+          "gas": 126530,
+          "holes": 51,
+          "steps": 1112
+        },
+        "window::window::mismatch_15": {
+          "builtin.range_check_builtin": 98,
+          "gas": 108560,
+          "holes": 46,
+          "steps": 948
+        },
+        "window::window::mismatch_16": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 41,
+          "steps": 995
+        },
+        "window::window::mismatch_17": {
+          "builtin.range_check_builtin": 108,
+          "gas": 126240,
+          "holes": 71,
+          "steps": 1093
+        },
+        "window::window::mismatch_18": {
+          "builtin.range_check_builtin": 100,
+          "gas": 108560,
+          "holes": 41,
+          "steps": 958
+        },
+        "window::window::mismatch_19": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 41,
+          "steps": 995
+        },
+        "window::window::mismatch_2": {
+          "builtin.range_check_builtin": 108,
+          "gas": 126240,
+          "holes": 68,
+          "steps": 1097
+        },
+        "window::window::mismatch_20": {
+          "builtin.range_check_builtin": 112,
+          "gas": 126530,
+          "holes": 60,
+          "steps": 1104
+        },
+        "window::window::mismatch_21": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114420,
+          "holes": 47,
+          "steps": 1007
+        },
+        "window::window::mismatch_22": {
+          "builtin.range_check_builtin": 107,
+          "gas": 118090,
+          "holes": 45,
+          "steps": 1045
+        },
+        "window::window::mismatch_23": {
+          "builtin.range_check_builtin": 118,
+          "gas": 132290,
+          "holes": 62,
+          "steps": 1158
+        },
+        "window::window::mismatch_24": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114220,
+          "holes": 45,
+          "steps": 1007
+        },
+        "window::window::mismatch_25": {
+          "builtin.range_check_builtin": 107,
+          "gas": 117890,
+          "holes": 45,
+          "steps": 1043
+        },
+        "window::window::mismatch_26": {
+          "builtin.range_check_builtin": 114,
+          "gas": 131900,
+          "holes": 75,
+          "steps": 1142
+        },
+        "window::window::mismatch_27": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114220,
+          "holes": 45,
+          "steps": 1009
+        },
+        "window::window::mismatch_28": {
+          "builtin.range_check_builtin": 107,
+          "gas": 117990,
+          "holes": 45,
+          "steps": 1046
+        },
+        "window::window::mismatch_29": {
+          "builtin.range_check_builtin": 118,
+          "gas": 132190,
+          "holes": 62,
+          "steps": 1159
+        },
+        "window::window::mismatch_3": {
+          "builtin.range_check_builtin": 100,
+          "gas": 108460,
+          "holes": 38,
+          "steps": 961
+        },
+        "window::window::mismatch_30": {
+          "builtin.range_check_builtin": 106,
+          "gas": 114120,
+          "holes": 45,
+          "steps": 1008
+        },
+        "window::window::mismatch_4": {
+          "builtin.range_check_builtin": 101,
+          "gas": 112330,
+          "holes": 38,
+          "steps": 999
+        },
+        "window::window::mismatch_5": {
+          "builtin.range_check_builtin": 112,
+          "gas": 126530,
+          "holes": 55,
+          "steps": 1112
+        },
+        "window::window::mismatch_6": {
+          "builtin.range_check_builtin": 98,
+          "gas": 108560,
+          "holes": 44,
+          "steps": 952
+        },
+        "window::window::mismatch_7": {
+          "builtin.range_check_builtin": 103,
+          "gas": 112330,
+          "holes": 34,
+          "steps": 1001
+        },
+        "window::window::mismatch_8": {
+          "builtin.range_check_builtin": 110,
+          "gas": 126240,
+          "holes": 64,
+          "steps": 1099
+        },
+        "window::window::mismatch_9": {
+          "builtin.range_check_builtin": 102,
+          "gas": 108560,
+          "holes": 34,
+          "steps": 964
+        },
+        "window::window::offset_0": {
+          "builtin.range_check_builtin": 75,
+          "gas": 97130,
+          "holes": 119,
+          "steps": 757
+        },
+        "window::window::offset_1": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113800,
+          "holes": 38,
+          "steps": 1013
+        },
+        "window::window::offset_10": {
+          "builtin.range_check_builtin": 96,
+          "gas": 113700,
+          "holes": 54,
+          "steps": 988
+        },
+        "window::window::offset_11": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_12": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_13": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_14": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1012
+        },
+        "window::window::offset_15": {
+          "builtin.range_check_builtin": 100,
+          "gas": 113700,
+          "holes": 46,
+          "steps": 998
+        },
+        "window::window::offset_16": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_17": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_18": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_19": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 41,
+          "steps": 1008
+        },
+        "window::window::offset_2": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 38,
+          "steps": 1012
+        },
+        "window::window::offset_20": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 43,
+          "steps": 1004
+        },
+        "window::window::offset_21": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119560,
+          "holes": 47,
+          "steps": 1057
+        },
+        "window::window::offset_22": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119560,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_23": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119460,
+          "holes": 45,
+          "steps": 1058
+        },
+        "window::window::offset_24": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1057
+        },
+        "window::window::offset_25": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119260,
+          "holes": 45,
+          "steps": 1056
+        },
+        "window::window::offset_26": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1057
+        },
+        "window::window::offset_27": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_28": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_29": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119360,
+          "holes": 45,
+          "steps": 1059
+        },
+        "window::window::offset_3": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113600,
+          "holes": 38,
+          "steps": 1011
+        },
+        "window::window::offset_30": {
+          "builtin.range_check_builtin": 108,
+          "gas": 119260,
+          "holes": 45,
+          "steps": 1058
+        },
+        "window::window::offset_4": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 38,
+          "steps": 1012
+        },
+        "window::window::offset_5": {
+          "builtin.range_check_builtin": 102,
+          "gas": 113700,
+          "holes": 38,
+          "steps": 1012
+        },
+        "window::window::offset_6": {
+          "builtin.range_check_builtin": 100,
+          "gas": 113700,
+          "holes": 44,
+          "steps": 1002
+        },
+        "window::window::offset_7": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1014
+        },
+        "window::window::offset_8": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1014
+        },
+        "window::window::offset_9": {
+          "builtin.range_check_builtin": 104,
+          "gas": 113700,
+          "holes": 34,
+          "steps": 1014
+        },
+        "window::window::partial_0": {
+          "builtin.range_check_builtin": 87,
+          "gas": 93190,
+          "holes": 31,
+          "steps": 831
+        },
+        "window::window::partial_1": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108630,
+          "holes": 40,
+          "steps": 962
+        },
+        "window::window::partial_10": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_11": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_12": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_13": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_14": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 947
+        },
+        "window::window::partial_15": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_16": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_17": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_18": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_19": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 48,
+          "steps": 949
+        },
+        "window::window::partial_2": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108530,
+          "holes": 40,
+          "steps": 961
+        },
+        "window::window::partial_20": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108430,
+          "holes": 48,
+          "steps": 946
+        },
+        "window::window::partial_21": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114390,
+          "holes": 54,
+          "steps": 1000
+        },
+        "window::window::partial_22": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114390,
+          "holes": 52,
+          "steps": 1001
+        },
+        "window::window::partial_23": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114290,
+          "holes": 52,
+          "steps": 1000
+        },
+        "window::window::partial_24": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_25": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114090,
+          "holes": 52,
+          "steps": 998
+        },
+        "window::window::partial_26": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_27": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_28": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_29": {
+          "builtin.range_check_builtin": 105,
+          "gas": 114190,
+          "holes": 52,
+          "steps": 999
+        },
+        "window::window::partial_3": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108430,
+          "holes": 40,
+          "steps": 960
+        },
+        "window::window::partial_30": {
+          "builtin.range_check_builtin": 67,
+          "gas": 98650,
+          "holes": 153,
+          "steps": 718
+        },
+        "window::window::partial_4": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108530,
+          "holes": 40,
+          "steps": 961
+        },
+        "window::window::partial_5": {
+          "builtin.range_check_builtin": 101,
+          "gas": 108530,
+          "holes": 40,
+          "steps": 961
+        },
+        "window::window::partial_6": {
+          "builtin.range_check_builtin": 99,
+          "gas": 108530,
+          "holes": 46,
+          "steps": 949
+        },
+        "window::window::partial_7": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_8": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::partial_9": {
+          "builtin.range_check_builtin": 103,
+          "gas": 108530,
+          "holes": 36,
+          "steps": 961
+        },
+        "window::window::shift_0": {
+          "builtin.range_check_builtin": 35,
+          "gas": 76210,
+          "holes": 153,
+          "steps": 516
+        },
+        "window::window::shift_1": {
+          "builtin.range_check_builtin": 82,
+          "gas": 108480,
+          "holes": 151,
+          "steps": 935
+        },
+        "window::window::shift_1024": {
+          "builtin.range_check_builtin": 9739,
+          "gas": 10775030,
+          "holes": 30841,
+          "steps": 95650
+        },
+        "window::window::shift_15": {
+          "builtin.range_check_builtin": 218,
+          "gas": 247740,
+          "holes": 561,
+          "steps": 2194
+        },
+        "window::window::shift_16": {
+          "builtin.range_check_builtin": 223,
+          "gas": 257680,
+          "holes": 602,
+          "steps": 2268
+        },
+        "window::window::shift_17": {
+          "builtin.range_check_builtin": 236,
+          "gas": 268210,
+          "holes": 620,
+          "steps": 2376
+        },
+        "window::window::shift_30": {
+          "builtin.range_check_builtin": 361,
+          "gas": 422070,
+          "holes": 1011,
+          "steps": 3712
+        },
+        "window::window::shift_31": {
+          "builtin.range_check_builtin": 370,
+          "gas": 432110,
+          "holes": 1042,
+          "steps": 3801
+        },
+        "window::window::shift_310": {
+          "builtin.range_check_builtin": 3003,
+          "gas": 3338330,
+          "holes": 9413,
+          "steps": 29609
+        },
+        "window::window::shift_3100": {
+          "builtin.range_check_builtin": 29329,
+          "gas": 32400050,
+          "holes": 93133,
+          "steps": 287688
+        },
+        "window::window::shift_32": {
+          "builtin.range_check_builtin": 379,
+          "gas": 442150,
+          "holes": 1073,
+          "steps": 3890
+        },
+        "window::window::shift_96": {
+          "builtin.range_check_builtin": 979,
+          "gas": 1106450,
+          "holes": 3003,
+          "steps": 9790
+        },
+        "window::window::tail_1": {
+          "builtin.range_check_builtin": 71,
+          "gas": 91350,
+          "holes": 65,
+          "steps": 782
+        },
+        "window::window::tail_1024": {
+          "builtin.range_check_builtin": 346,
+          "gas": 296740,
+          "holes": 83,
+          "steps": 2622
+        },
+        "window::window::tail_15": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91350,
+          "holes": 41,
+          "steps": 808
+        },
+        "window::window::tail_16": {
+          "builtin.range_check_builtin": 77,
+          "gas": 91350,
+          "holes": 51,
+          "steps": 794
+        },
+        "window::window::tail_17": {
+          "builtin.range_check_builtin": 81,
+          "gas": 91650,
+          "holes": 39,
+          "steps": 811
+        },
+        "window::window::tail_30": {
+          "builtin.range_check_builtin": 90,
+          "gas": 114720,
+          "holes": 83,
+          "steps": 981
+        },
+        "window::window::tail_31": {
+          "builtin.range_check_builtin": 90,
+          "gas": 114820,
+          "holes": 83,
+          "steps": 982
+        },
+        "window::window::tail_310": {
+          "builtin.range_check_builtin": 162,
+          "gas": 165760,
+          "holes": 83,
+          "steps": 1441
+        },
+        "window::window::tail_3100": {
+          "builtin.range_check_builtin": 882,
+          "gas": 685260,
+          "holes": 83,
+          "steps": 6132
+        },
+        "window::window::tail_32": {
+          "builtin.range_check_builtin": 90,
+          "gas": 114820,
+          "holes": 83,
+          "steps": 982
+        },
+        "window::window::tail_96": {
+          "builtin.range_check_builtin": 106,
+          "gas": 126140,
+          "holes": 83,
+          "steps": 1084
+        }
+      }
+    }
+  ],
+  "source": "f861cf7d125ba999922d78df8c171895d2c3170fd9c691c2d6bdbb4196e88ae1"
+}
