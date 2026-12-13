@@ -1,0 +1,737 @@
+{
+  "binaries": {
+    "A": "6e91410f130b0c48e26a24420cbc54675e0d556f160bef7f3c0c0a16c9a4826d",
+    "B": "e82cae20058edfaa5037f5d3303c8af0d6621e5e1b2fc5918abfd49d55347845"
+  },
+  "harness": "94d4805c201bf9f83ca560c5d0b0715fc9d48be46ff5bf96ffd19670dde5f417",
+  "libs": {
+    "A": {
+      "cairo_lang_compiler": "780eeb021da54ac57c52b84a662c2f2bc7d1bab7e8e5e57e7698a197dd4e56fe",
+      "cairo_lang_debug": "c50d38e096b5ed5b6e81d563158ccb2196b7fc54c8834a690183e621d8c3b9f1",
+      "cairo_lang_diagnostics": "2ba40fc1ec7434b474c897c70335c97cdfd0e256e3371bfa7a2918839203f846",
+      "cairo_lang_filesystem": "151063101040e8964f34e0678bac72723d86e8c57cfecf4148502f9848206654",
+      "cairo_lang_lowering": "2464d7dcb1f43875722bac5fb0f1d43cc5d1893bfbcd7b9284d570fe3f42bfc5",
+      "cairo_lang_runnable_utils": "9722be82b7dcd6a364669f7edbc57bf7839c42ba6a5d31b4fae5d8ee52c95553",
+      "cairo_lang_sierra": "1d5a7f8558db685824be80ccd3408b326565e2f7bced0dca561afb528d156e81",
+      "cairo_lang_sierra_generator": "c007da9ec3966bc298e9ba40a2586662d54aad0171346fd24bea97387f2afe04",
+      "cairo_lang_sierra_to_casm": "6d20d4f2a260a762f92be548285a8d60eda2b3b8a577f56f0f618c102c5f1be3",
+      "cairo_lang_sierra_type_size": "9fd2c63ea16e356d10127c6685ad6282e6c47dff81de14c9ce6e27eb47985769",
+      "cairo_lang_starknet": "bb5e056e566eff91e31a3b079cfd678ebe6b6723901cb28eb11a6b4bf0d763e6",
+      "cairo_lang_starknet_classes": "e15652bea32718439f0da9b287a62b380631e8d9cd9afff05e1e7ffd1c59591d",
+      "cairo_lang_test_plugin": "9d2ed694d838a9ce051e740c70924d719dd9c980f697d4e95c4d2ed0fa932d08",
+      "cairo_lang_test_runner": "904fad8a27f11f30ab6a34c7a685b4067b6ed2dedabcec40c3f0ba3dd34f419a",
+      "cairo_lang_utils": "fe6fe93bb22030e99655109a614c37318db7ec3d91e2e16f6d747d6f9e683e72",
+      "salsa": "9f193d8912cb03ae52e6a5f302349696435c74dd374b7fed3a2c88db7aa28bff",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    },
+    "B": {
+      "cairo_lang_compiler": "679d3595a1d4d2293df74f89248d8f8ce0cf7b7fb60fd9426bef297156e7b06b",
+      "cairo_lang_debug": "226681b29fc9a3287ed1b127dca1399a49bd2711c93a3e6d44e32a6b6f5d1e48",
+      "cairo_lang_diagnostics": "7129c80b9096e7367c22f6cd3f8ea9ab6ff4b53636a4847865d8db0bc88f251b",
+      "cairo_lang_filesystem": "cd556ecaf5199eacee396d039b7a581799e5e8549deddbb999eb0879f398e7ba",
+      "cairo_lang_lowering": "bed26ad2c03f331faa636af6e48088272fd659cbdac319d4900c56090d17308d",
+      "cairo_lang_runnable_utils": "045d159907e5ca3e39cfe7c2c38c93df1aad0e3b2b7a9f43be611e408c5cc521",
+      "cairo_lang_sierra": "e639c03c98235cb6978ce044c88dd91022ff80728e3aeca09f0ceb51e6295844",
+      "cairo_lang_sierra_generator": "c7c0ffcad9b6d0cb33d320ddc0b069f4c788c4cd2bed793cb2c5010f595e9fdb",
+      "cairo_lang_sierra_to_casm": "22d74f6a18e766effa380dc9cd2cd2710ff9a595d72b951806b712ea34ef4829",
+      "cairo_lang_sierra_type_size": "53c208ae6f554e56f4f5a06aada6e56fdd016f561f1a9cf08a307153eb20affc",
+      "cairo_lang_starknet": "c5880678f4cf7fc50b028077cf783e71bdc45a58c4a299dc3a6ecb7baeb35a6d",
+      "cairo_lang_starknet_classes": "6d6229e4b66cd6befc882cc51a09674d68539d0e50696522a85c0a210ef5eedd",
+      "cairo_lang_test_plugin": "444639fd29c1b32e6799b92969e2d35bdbbf60c6c875667591076d8ab3439d63",
+      "cairo_lang_test_runner": "da8f0b6e7b9968d4c6b3fba528b9c08e4c4edb926e58dbc70622c3a620a2a578",
+      "cairo_lang_utils": "5d81d6e12c1e26259be06f3cd34a5cf1cca5a54dfa682afb44e1448d4f9470a4",
+      "salsa": "9f193d8912cb03ae52e6a5f302349696435c74dd374b7fed3a2c88db7aa28bff",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    }
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "project": {
+    "pins": {
+      "openzeppelin": [
+        "https://github.com/OpenZeppelin/cairo-contracts",
+        "f1c15a30a44311166e0368081c5f79ab5a02c1d3"
+      ],
+      "staking": [
+        "https://github.com/starkware-libs/starknet-staking",
+        "6467407bb81862b30ad44d6028351032a5c369b8"
+      ],
+      "starkware_utils": [
+        "https://github.com/starkware-libs/starkware-starknet-utils",
+        "c19a9487eb7377a147a63189bc8dd4c126b61522"
+      ]
+    },
+    "source": "5d4b28540221f2799cc7e70adc1c15689fe258243d9b7cb20f8263d7fa57800a",
+    "template": "461407c07208df16685d44e42aa963e80470484df4365daa80b0ae1a7e7cce61"
+  },
+  "revisions": {
+    "A": {
+      "binary": "b31dab686b16c5b2df08597ddb428ee8f5dafa3cd731366b4314a7f5a9095ae2",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "cli": "9cd0ba02c9c7b66041df05d2ba3a2078bf9030a80a9a5d710f099d4f4c35094c",
+      "commit": "c840735f2b1d6b4fae4e3cc8208b0465ed76a32e",
+      "tree": "e2f01057444dba331d51539dc98ec95e8446ecc5"
+    },
+    "B": {
+      "binary": "f1a8481f4c3c785094ed32bb387946a20cbbd3b06da94cdf29f6b9d90c48bf09",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "cli": "8d750defb69ae77c4fb4fe9a8018e42964415e63a3b654a4dfdb78544e3eb058",
+      "commit": "fcc7965b7163ce979ccc4dff19a75a5792c0f6f6",
+      "tree": "5ae1b4c650c7a1be7fd55f129c31db6d2bf3eecf"
+    }
+  },
+  "samples": {
+    "app": [
+      {
+        "arm": "B",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 9403682542,
+        "functions": 860,
+        "load": [
+          34.64599609375,
+          31.10595703125,
+          31.9169921875
+        ],
+        "rss_bytes": 1328807936,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5081627,
+        "wall": 9934449
+      },
+      {
+        "arm": "A",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 12227826292,
+        "functions": 860,
+        "load": [
+          36.2890625,
+          31.5654296875,
+          32.0693359375
+        ],
+        "rss_bytes": 1262108672,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 6055998,
+        "wall": 12823709
+      },
+      {
+        "arm": "A",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 14414709875,
+        "functions": 860,
+        "load": [
+          35.5556640625,
+          31.56298828125,
+          32.0625
+        ],
+        "rss_bytes": 1326579712,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5296805,
+        "wall": 14655651
+      },
+      {
+        "arm": "B",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 10251338709,
+        "functions": 860,
+        "load": [
+          36.9462890625,
+          32.05859375,
+          32.22998046875
+        ],
+        "rss_bytes": 1333657600,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5179987,
+        "wall": 10518728
+      },
+      {
+        "arm": "B",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 10959966167,
+        "functions": 860,
+        "load": [
+          36.8515625,
+          32.30859375,
+          32.3173828125
+        ],
+        "rss_bytes": 1327087616,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5488647,
+        "wall": 11221238
+      },
+      {
+        "arm": "A",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 11044172541,
+        "functions": 860,
+        "load": [
+          35.67919921875,
+          32.2138671875,
+          32.28369140625
+        ],
+        "rss_bytes": 1264336896,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5776606,
+        "wall": 11371890
+      },
+      {
+        "arm": "A",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 10339510750,
+        "functions": 860,
+        "load": [
+          34.41796875,
+          32.05810546875,
+          32.22705078125
+        ],
+        "rss_bytes": 1321598976,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5405615,
+        "wall": 10600210
+      },
+      {
+        "arm": "B",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 10164021750,
+        "functions": 860,
+        "load": [
+          34.3466796875,
+          32.12158203125,
+          32.24755859375
+        ],
+        "rss_bytes": 1274003456,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5624774,
+        "wall": 10372375
+      },
+      {
+        "arm": "B",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 8362860125,
+        "functions": 860,
+        "load": [
+          34.18408203125,
+          32.15185546875,
+          32.25634765625
+        ],
+        "rss_bytes": 1320173568,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5012435,
+        "wall": 8605863
+      },
+      {
+        "arm": "A",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 10522290417,
+        "functions": 860,
+        "load": [
+          34.638671875,
+          32.3251953125,
+          32.31640625
+        ],
+        "rss_bytes": 1323106304,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5530652,
+        "wall": 10813611
+      },
+      {
+        "arm": "A",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 11481551916,
+        "functions": 860,
+        "load": [
+          34.8125,
+          32.4306640625,
+          32.353515625
+        ],
+        "rss_bytes": 1334870016,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5711516,
+        "wall": 11855034
+      },
+      {
+        "arm": "B",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 12393258334,
+        "functions": 860,
+        "load": [
+          34.28662109375,
+          32.39892578125,
+          32.3427734375
+        ],
+        "rss_bytes": 1307983872,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5759324,
+        "wall": 12601150
+      },
+      {
+        "arm": "B",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 11934911542,
+        "functions": 860,
+        "load": [
+          35.0517578125,
+          32.6572265625,
+          32.43505859375
+        ],
+        "rss_bytes": 1283309568,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5164010,
+        "wall": 12191971
+      },
+      {
+        "arm": "A",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 13827506625,
+        "functions": 860,
+        "load": [
+          34.8701171875,
+          32.7001953125,
+          32.45263671875
+        ],
+        "rss_bytes": 1327398912,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5252842,
+        "wall": 14217568
+      },
+      {
+        "arm": "A",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 12842642083,
+        "functions": 860,
+        "load": [
+          36.4248046875,
+          33.14111328125,
+          32.61328125
+        ],
+        "rss_bytes": 1331642368,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5246867,
+        "wall": 13151052
+      },
+      {
+        "arm": "B",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 13074917125,
+        "functions": 860,
+        "load": [
+          35.08837890625,
+          33.00341796875,
+          32.57275390625
+        ],
+        "rss_bytes": 1318567936,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5079638,
+        "wall": 13353372
+      },
+      {
+        "arm": "B",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 12184162834,
+        "functions": 860,
+        "load": [
+          35.7451171875,
+          33.24755859375,
+          32.6669921875
+        ],
+        "rss_bytes": 1320943616,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 4972695,
+        "wall": 12530208
+      },
+      {
+        "arm": "A",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 11662294167,
+        "functions": 860,
+        "load": [
+          37.00732421875,
+          33.6005859375,
+          32.798828125
+        ],
+        "rss_bytes": 1314455552,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5280913,
+        "wall": 11937417
+      },
+      {
+        "arm": "A",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 9616191167,
+        "functions": 860,
+        "load": [
+          37.6748046875,
+          33.859375,
+          32.89990234375
+        ],
+        "rss_bytes": 1321893888,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5270118,
+        "wall": 9832578
+      },
+      {
+        "arm": "B",
+        "canonical": "89dba74b1d2b8a84e0a3cd79c5a1eaa4369413bf2717ba7eaadbebbd6f881d6a",
+        "compiler": 9650652792,
+        "functions": 860,
+        "load": [
+          37.25048828125,
+          33.89599609375,
+          32.923828125
+        ],
+        "rss_bytes": 1323171840,
+        "sierra": "ef21bbd77a1fc0d174fdf09a28ad95c2e736047a731e8de96eee754ff4b185ca",
+        "statements": 128723,
+        "us": 5374093,
+        "wall": 9809583
+      }
+    ],
+    "stake": [
+      {
+        "arm": "B",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 8613813000,
+        "functions": 535,
+        "load": [
+          37.525390625,
+          34.06396484375,
+          32.994140625
+        ],
+        "rss_bytes": 1252196352,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4642837,
+        "wall": 9012008
+      },
+      {
+        "arm": "A",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 12306744292,
+        "functions": 535,
+        "load": [
+          36.9892578125,
+          34.0615234375,
+          33.005859375
+        ],
+        "rss_bytes": 1255702528,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4558297,
+        "wall": 12473869
+      },
+      {
+        "arm": "A",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 12045164375,
+        "functions": 535,
+        "load": [
+          38.27880859375,
+          34.509765625,
+          33.18505859375
+        ],
+        "rss_bytes": 1253457920,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4623200,
+        "wall": 12266681
+      },
+      {
+        "arm": "B",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 9428567708,
+        "functions": 535,
+        "load": [
+          38.16845703125,
+          34.60791015625,
+          33.23486328125
+        ],
+        "rss_bytes": 1249394688,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4502863,
+        "wall": 9541107
+      },
+      {
+        "arm": "B",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 9676485833,
+        "functions": 535,
+        "load": [
+          38.62890625,
+          34.81884765625,
+          33.3251953125
+        ],
+        "rss_bytes": 1255456768,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4616644,
+        "wall": 9881424
+      },
+      {
+        "arm": "A",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 9259360000,
+        "functions": 535,
+        "load": [
+          39.9921875,
+          35.22314453125,
+          33.48486328125
+        ],
+        "rss_bytes": 1253638144,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4401353,
+        "wall": 9404942
+      },
+      {
+        "arm": "A",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 10412272667,
+        "functions": 535,
+        "load": [
+          39.34619140625,
+          35.2470703125,
+          33.513671875
+        ],
+        "rss_bytes": 1250574336,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4667353,
+        "wall": 10740631
+      },
+      {
+        "arm": "B",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 9925782083,
+        "functions": 535,
+        "load": [
+          39.42724609375,
+          35.40234375,
+          33.5888671875
+        ],
+        "rss_bytes": 1255702528,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4671174,
+        "wall": 10197476
+      },
+      {
+        "arm": "B",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 8827151542,
+        "functions": 535,
+        "load": [
+          38.68505859375,
+          35.373046875,
+          33.59912109375
+        ],
+        "rss_bytes": 1251573760,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4388449,
+        "wall": 9005820
+      },
+      {
+        "arm": "A",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 9792253042,
+        "functions": 535,
+        "load": [
+          39.79296875,
+          35.73486328125,
+          33.74853515625
+        ],
+        "rss_bytes": 1254834176,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4547275,
+        "wall": 9958284
+      },
+      {
+        "arm": "A",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 9322164291,
+        "functions": 535,
+        "load": [
+          38.81494140625,
+          35.66064453125,
+          33.7451171875
+        ],
+        "rss_bytes": 1252081664,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4626544,
+        "wall": 9498511
+      },
+      {
+        "arm": "B",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 8863382167,
+        "functions": 535,
+        "load": [
+          37.80859375,
+          35.5546875,
+          33.72998046875
+        ],
+        "rss_bytes": 1243824128,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4320732,
+        "wall": 9059128
+      },
+      {
+        "arm": "B",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 8763017459,
+        "functions": 535,
+        "load": [
+          38.7119140625,
+          35.8173828125,
+          33.84375
+        ],
+        "rss_bytes": 1254850560,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4372890,
+        "wall": 8995233
+      },
+      {
+        "arm": "A",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 9874376125,
+        "functions": 535,
+        "load": [
+          39.05517578125,
+          35.9365234375,
+          33.89697265625
+        ],
+        "rss_bytes": 1251065856,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4530361,
+        "wall": 9980301
+      },
+      {
+        "arm": "A",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 10009034500,
+        "functions": 535,
+        "load": [
+          38.3125,
+          35.88720703125,
+          33.9033203125
+        ],
+        "rss_bytes": 1249132544,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4469894,
+        "wall": 10228421
+      },
+      {
+        "arm": "B",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 9583539500,
+        "functions": 535,
+        "load": [
+          37.21337890625,
+          35.7265625,
+          33.869140625
+        ],
+        "rss_bytes": 1252737024,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4418623,
+        "wall": 9839992
+      },
+      {
+        "arm": "B",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 9264820167,
+        "functions": 535,
+        "load": [
+          37.32763671875,
+          35.80078125,
+          33.9169921875
+        ],
+        "rss_bytes": 1254621184,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4389353,
+        "wall": 9453424
+      },
+      {
+        "arm": "A",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 9261219750,
+        "functions": 535,
+        "load": [
+          37.19677734375,
+          35.8232421875,
+          33.9462890625
+        ],
+        "rss_bytes": 1251868672,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4754889,
+        "wall": 9401446
+      },
+      {
+        "arm": "A",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 9702602333,
+        "functions": 535,
+        "load": [
+          37.33251953125,
+          35.89501953125,
+          33.9931640625
+        ],
+        "rss_bytes": 1256144896,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4535445,
+        "wall": 9878941
+      },
+      {
+        "arm": "B",
+        "canonical": "d3301f6308ede35908f250520a4eac1ca58ba9328d2e09da93e6669ad293aadc",
+        "compiler": 9247391083,
+        "functions": 535,
+        "load": [
+          37.7744140625,
+          36.03125,
+          34.0634765625
+        ],
+        "rss_bytes": 1253179392,
+        "sierra": "8bd947c2f114297636ca2cb63872067aec4dac70a3ea75cc621556b52156e07d",
+        "statements": 84555,
+        "us": 4413643,
+        "wall": 9441279
+      }
+    ]
+  },
+  "script": "5dfbe16b163ef211cde9b6733766a90925676fc06f6da0684ba5346e8f63b591"
+}
