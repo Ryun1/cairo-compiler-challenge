@@ -1,0 +1,110 @@
+{
+  "cases": {
+    "high_cast": [
+      "%{ memory[ap + 0] = (memory[fp + -3] + -100) % PRIME < 340282366920938463463374607431768211456 %}",
+      "jmp rel 7 if [ap + 0] != 0, ap++; // 0",
+      "[ap + 0] = [fp + -3] + 340282366920938463463374607431768211356, ap++; // 2",
+      "[ap + -1] = [[fp + -4] + 0]; // 4",
+      "jmp rel 14; // 5",
+      "[fp + -3] = [ap + 0] + 100, ap++; // 7",
+      "[ap + -1] = [[fp + -4] + 0]; // 9",
+      "[ap + 0] = [fp + -4] + 1, ap++; // 10",
+      "[ap + 0] = 0, ap++; // 12",
+      "[ap + 0] = 0, ap++; // 14",
+      "[fp + -3] = [ap + 0] + 100, ap++; // 16",
+      "ret; // 18",
+      "[ap + 0] = [fp + -4] + 1, ap++; // 19",
+      "[ap + 0] = 0, ap++; // 21",
+      "[ap + 0] = 0, ap++; // 23",
+      "[ap + 0] = 42, ap++; // 25",
+      "ret; // 27"
+    ],
+    "high_split": [
+      "%{ memory[ap + 0] = 340282366920938463463374607431768211456 <= (memory[fp + -3] + -100) % PRIME %}",
+      "jmp rel 7 if [ap + 0] != 0, ap++; // 0",
+      "[ap + 0] = [fp + -3] + -100, ap++; // 2",
+      "[ap + -1] = [[fp + -4] + 0]; // 4",
+      "jmp rel 14; // 5",
+      "[ap + 0] = [fp + -3] + 340282366920938463463374607431768211356, ap++; // 7",
+      "[ap + -1] = [[fp + -4] + 0]; // 9",
+      "[ap + 0] = [fp + -4] + 1, ap++; // 10",
+      "[ap + 0] = 0, ap++; // 12",
+      "[ap + 0] = 0, ap++; // 14",
+      "[ap + 0] = 42, ap++; // 16",
+      "ret; // 18",
+      "[ap + 0] = [fp + -4] + 1, ap++; // 19",
+      "[ap + 0] = 0, ap++; // 21",
+      "[ap + 0] = 0, ap++; // 23",
+      "[fp + -3] = [ap + 0] + 100, ap++; // 25",
+      "ret; // 27"
+    ],
+    "low_cast": [
+      "%{ memory[ap + 0] = 340282366920938463463374607431768211456 <= (memory[fp + -3] + -100) % PRIME %}",
+      "jmp rel 7 if [ap + 0] != 0, ap++; // 0",
+      "[fp + -3] = [ap + 0] + 100, ap++; // 2",
+      "[ap + -1] = [[fp + -4] + 0]; // 4",
+      "jmp rel 14; // 5",
+      "[ap + 0] = [fp + -3] + 340282366920938463463374607431768211356, ap++; // 7",
+      "[ap + -1] = [[fp + -4] + 0]; // 9",
+      "[ap + 0] = [fp + -4] + 1, ap++; // 10",
+      "[ap + 0] = 0, ap++; // 12",
+      "[ap + 0] = 0, ap++; // 14",
+      "[ap + 0] = [fp + -3] + 100, ap++; // 16",
+      "ret; // 18",
+      "[ap + 0] = [fp + -4] + 1, ap++; // 19",
+      "[ap + 0] = 0, ap++; // 21",
+      "[ap + 0] = 0, ap++; // 23",
+      "[ap + 0] = 42, ap++; // 25",
+      "ret; // 27"
+    ],
+    "low_split": [
+      "%{ memory[ap + 0] = 340282366920938463463374607431768211456 <= (memory[fp + -3] + -100) % PRIME %}",
+      "jmp rel 7 if [ap + 0] != 0, ap++; // 0",
+      "[ap + 0] = [fp + -3] + -100, ap++; // 2",
+      "[ap + -1] = [[fp + -4] + 0]; // 4",
+      "jmp rel 14; // 5",
+      "[ap + 0] = [fp + -3] + 340282366920938463463374607431768211356, ap++; // 7",
+      "[ap + -1] = [[fp + -4] + 0]; // 9",
+      "[ap + 0] = [fp + -4] + 1, ap++; // 10",
+      "[ap + 0] = 0, ap++; // 12",
+      "[ap + 0] = 0, ap++; // 14",
+      "[ap + 0] = [fp + -3] + 100, ap++; // 16",
+      "ret; // 18",
+      "[ap + 0] = [fp + -4] + 1, ap++; // 19",
+      "[ap + 0] = 0, ap++; // 21",
+      "[ap + 0] = 0, ap++; // 23",
+      "[ap + 0] = 42, ap++; // 25",
+      "ret; // 27"
+    ]
+  },
+  "pins": {
+    "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+    "commit": "72046497258d0767c988aa2a0e360807827fad78",
+    "inputs": {
+      "capabilities/Target.lean": "4d0d2d06457615f789c4be679c3ce0e40c4f2392b14e7b8c6508193902013e89",
+      "capabilities/emit.rs": "9786006c9a5ecd056c6334d9e23888742de8e36f9abf3bf15e00ead56ae1ce49",
+      "capabilities/high.cairo": "a8577e67fc88c9f88f8a4697b87659e0585670e155c84a7f52a52000a6221fe5",
+      "capabilities/low.cairo": "591bc300b477c4c078a20774355e70ebf68f7263291b8f964ec1d3b427e31a41",
+      "capabilities/translation.py": "2390b3447fb98b670f290e70542866c0067563bdb23bff6476c10ea00524eba9",
+      "induction/Guard.lean": "b3853ae46a91e9ad9e7320cdfcec7581a866cbd099386c8e5af6f8389ab4f422",
+      "partition/Demand.lean": "bb2c08939246830256899d1649094b22f0b47657c5f7c1c64b937b706fff5895",
+      "partition/Partition.lean": "a6902c0f4279ea3cad2fdc95bed6081f515f6fc68014b7821f2788be0728b602",
+      "partition/decode.py": "85a97f3fb4bc45e1918c4a202f74562fc4e05a073cc5df805c2bea84f59d1fe8",
+      "partition/validate.py": "81912ac24cd3635b82659bf0dbd3efbae9fd8c875fdf8151d7db1c6e380d851f"
+    },
+    "tools": {
+      "casm": "fa599ab03f79b7c952531d9c186fe843f8730153f0cf1640f9825c3f2380b838",
+      "emit": "3fe9e915b887783c6e39b2d6371c6943610c837e538478949ab7483259d1f854"
+    },
+    "tree": "d0fc2d56a5f706a086ae375fc795ccccdf2be442"
+  },
+  "proof": {
+    "axioms": "'Guard.split_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Guard.hint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Guard.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Guard.all_iterations' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Guard.complete' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Partition.equivalent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Partition.reversed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Partition.exact_tree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Partition.exists_tree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Demand.covers' does not depend on any axioms\n'Demand.sufficient' depends on axioms: [propext, Quot.sound]\n'Demand.minimal' does not depend on any axioms\n'Target.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Target.available' depends on axioms: [propext, Quot.sound]\n'Target.exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Target.dominates' depends on axioms: [propext]\n'valid_high_cast' depends on axioms: [propext, Classical.choice, Quot.sound]\n'valid_high_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n'valid_low_cast' depends on axioms: [propext, Classical.choice, Quot.sound]\n'valid_low_split' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "trees": {
+      "high_cast": "(.branch false 100 (.literal 42) (.affine 100 0))",
+      "high_split": "(.branch true 100 (.literal 42) (.affine 100 0))",
+      "low_cast": "(.branch false 100 (.affine 0 100) (.literal 42))",
+      "low_split": "(.branch true 100 (.affine 0 100) (.literal 42))"
+    }
+  }
+}
