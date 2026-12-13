@@ -1,0 +1,2272 @@
+{
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "68c93b30c03abe231463c677ab7d4da19e5f83ef8795d3834e2e102d56b6a8ff",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "c06331688d5c1b677c9b4969c330dbb34461ab03",
+      "driver": "f09dfaf99646b33630ab2e79fdb57f792124fda784d5eb5840498ad340a1aaf6",
+      "tree": "e887562e9d877dce399f1e132f0ee5b52c28f3d4"
+    },
+    "B": {
+      "binary": "88ba1e674b0bf26d001429bed86d3a03847893a9d7f48fed464e16083d498838",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "a31b108a090c4be0e3d923d394f659e15fb7d200",
+      "driver": "5127488de8e620cca8281fe81ab0544b783e54a3057449d0f7913360968ed630",
+      "tree": "777639fe14d489cbf514f1c60a340413e4cd166e"
+    }
+  },
+  "sources": {
+    "../../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../../flow/link.py": "766d1408f3382d4f628f1fe90974dd31a3aa0e7063d736335db652bd1a78ac60",
+    "../../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "contract.py": "a34ce9923752368f9525b6cc68bd96ba5c91ae98ec2d7b2a86a9b3bbff64406a",
+    "reconciliation/cairo_project.toml": "dc8cb4d10292545fe4ec1e310a001c195fc579eee12a639a2467924fde57f08e",
+    "reconciliation/lib.cairo": "826e0e9570a16f0095d588cf0b3e59608e4b4eacf545bed9b0c770c277a9b5f1"
+  },
+  "trials": [
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "reconciliation::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "balance",
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "name": "open",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "changes",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "adjust",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::i64>"
+                      },
+                      {
+                        "name": "quantities",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "reconcile",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::i128, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "reconciliation::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "reconciliation::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1721,
+            "compiled_hash": "0x5259717df4a8db2daec06f289b66140b48e74038820ec47f3f70bacf7138738",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x1f30275ab70dd1890c0789c4570632b6f0b0284d11c2d9e587d0368f7027018"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 861,
+            "unsupported": null
+          },
+          "vm": {
+            "reconciliation::tests::batch_256": {
+              "builtin.range_check_builtin": 2833,
+              "gas": 2649440,
+              "holes": 39,
+              "steps": 21632,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_8": {
+              "builtin.range_check_builtin": 105,
+              "gas": 400080,
+              "holes": 39,
+              "steps": 1048,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_96": {
+              "builtin.range_check_builtin": 1073,
+              "gas": 1198240,
+              "holes": 39,
+              "steps": 8352,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::empty": {
+              "builtin.range_check_builtin": 19,
+              "gas": 328560,
+              "holes": 39,
+              "steps": 393,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::one": {
+              "builtin.range_check_builtin": 28,
+              "gas": 336590,
+              "holes": 39,
+              "steps": 467,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::weighted": {
+              "builtin.range_check_builtin": 1363,
+              "gas": 1676940,
+              "holes": 39,
+              "steps": 12936,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "reconciliation::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "balance",
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "name": "open",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "changes",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "adjust",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::i64>"
+                      },
+                      {
+                        "name": "quantities",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "reconcile",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::i128, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "reconciliation::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "reconciliation::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1721,
+            "compiled_hash": "0x5259717df4a8db2daec06f289b66140b48e74038820ec47f3f70bacf7138738",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x1f30275ab70dd1890c0789c4570632b6f0b0284d11c2d9e587d0368f7027018"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 861,
+            "unsupported": null
+          },
+          "vm": {
+            "reconciliation::tests::batch_256": {
+              "builtin.range_check_builtin": 2833,
+              "gas": 2649440,
+              "holes": 39,
+              "steps": 21632,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_8": {
+              "builtin.range_check_builtin": 105,
+              "gas": 400080,
+              "holes": 39,
+              "steps": 1048,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_96": {
+              "builtin.range_check_builtin": 1073,
+              "gas": 1198240,
+              "holes": 39,
+              "steps": 8352,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::empty": {
+              "builtin.range_check_builtin": 19,
+              "gas": 328560,
+              "holes": 39,
+              "steps": 393,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::one": {
+              "builtin.range_check_builtin": 28,
+              "gas": 336590,
+              "holes": 39,
+              "steps": 467,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::weighted": {
+              "builtin.range_check_builtin": 1363,
+              "gas": 1676940,
+              "holes": 39,
+              "steps": 12936,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "reconciliation::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "balance",
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "name": "open",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "changes",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "adjust",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::i64>"
+                      },
+                      {
+                        "name": "quantities",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "reconcile",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::i128, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "reconciliation::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "reconciliation::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1721,
+            "compiled_hash": "0x5259717df4a8db2daec06f289b66140b48e74038820ec47f3f70bacf7138738",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x1f30275ab70dd1890c0789c4570632b6f0b0284d11c2d9e587d0368f7027018"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 861,
+            "unsupported": null
+          },
+          "vm": {
+            "reconciliation::tests::batch_256": {
+              "builtin.range_check_builtin": 2833,
+              "gas": 2649440,
+              "holes": 39,
+              "steps": 21632,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_8": {
+              "builtin.range_check_builtin": 105,
+              "gas": 400080,
+              "holes": 39,
+              "steps": 1048,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_96": {
+              "builtin.range_check_builtin": 1073,
+              "gas": 1198240,
+              "holes": 39,
+              "steps": 8352,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::empty": {
+              "builtin.range_check_builtin": 19,
+              "gas": 328560,
+              "holes": 39,
+              "steps": 393,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::one": {
+              "builtin.range_check_builtin": 28,
+              "gas": 336590,
+              "holes": 39,
+              "steps": 467,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::weighted": {
+              "builtin.range_check_builtin": 1363,
+              "gas": 1676940,
+              "holes": 39,
+              "steps": 12936,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "reconciliation::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "balance",
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "name": "open",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "changes",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "adjust",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::i64>"
+                      },
+                      {
+                        "name": "quantities",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "reconcile",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::i128, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "reconciliation::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "reconciliation::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1721,
+            "compiled_hash": "0x5259717df4a8db2daec06f289b66140b48e74038820ec47f3f70bacf7138738",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x1f30275ab70dd1890c0789c4570632b6f0b0284d11c2d9e587d0368f7027018"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 861,
+            "unsupported": null
+          },
+          "vm": {
+            "reconciliation::tests::batch_256": {
+              "builtin.range_check_builtin": 2833,
+              "gas": 2649440,
+              "holes": 39,
+              "steps": 21632,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_8": {
+              "builtin.range_check_builtin": 105,
+              "gas": 400080,
+              "holes": 39,
+              "steps": 1048,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_96": {
+              "builtin.range_check_builtin": 1073,
+              "gas": 1198240,
+              "holes": 39,
+              "steps": 8352,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::empty": {
+              "builtin.range_check_builtin": 19,
+              "gas": 328560,
+              "holes": 39,
+              "steps": 393,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::one": {
+              "builtin.range_check_builtin": 28,
+              "gas": 336590,
+              "holes": 39,
+              "steps": 467,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::weighted": {
+              "builtin.range_check_builtin": 1363,
+              "gas": 1676940,
+              "holes": 39,
+              "steps": 12936,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        }
+      ],
+      "second": "A"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "reconciliation::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "balance",
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "name": "open",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "changes",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "adjust",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::i64>"
+                      },
+                      {
+                        "name": "quantities",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "reconcile",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::i128, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "reconciliation::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "reconciliation::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1721,
+            "compiled_hash": "0x5259717df4a8db2daec06f289b66140b48e74038820ec47f3f70bacf7138738",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x1f30275ab70dd1890c0789c4570632b6f0b0284d11c2d9e587d0368f7027018"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 861,
+            "unsupported": null
+          },
+          "vm": {
+            "reconciliation::tests::batch_256": {
+              "builtin.range_check_builtin": 2833,
+              "gas": 2649440,
+              "holes": 39,
+              "steps": 21632,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_8": {
+              "builtin.range_check_builtin": 105,
+              "gas": 400080,
+              "holes": 39,
+              "steps": 1048,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_96": {
+              "builtin.range_check_builtin": 1073,
+              "gas": 1198240,
+              "holes": 39,
+              "steps": 8352,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::empty": {
+              "builtin.range_check_builtin": 19,
+              "gas": 328560,
+              "holes": 39,
+              "steps": 393,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::one": {
+              "builtin.range_check_builtin": 28,
+              "gas": 336590,
+              "holes": 39,
+              "steps": 467,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::weighted": {
+              "builtin.range_check_builtin": 1363,
+              "gas": 1676940,
+              "holes": 39,
+              "steps": 12936,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "reconciliation::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "balance",
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "name": "open",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "changes",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "adjust",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::i64>"
+                      },
+                      {
+                        "name": "quantities",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "reconcile",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::i128, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "reconciliation::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "reconciliation::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1702,
+            "compiled_hash": "0x607dde386d662cb8f08315132ea9eac20b636a119932b42800855e0ebb1d4f0",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x1f30275ab70dd1890c0789c4570632b6f0b0284d11c2d9e587d0368f7027018"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 848,
+            "unsupported": null
+          },
+          "vm": {
+            "reconciliation::tests::batch_256": {
+              "builtin.range_check_builtin": 2325,
+              "gas": 2461380,
+              "holes": 39,
+              "steps": 20107,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_8": {
+              "builtin.range_check_builtin": 93,
+              "gas": 395540,
+              "holes": 39,
+              "steps": 1011,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_96": {
+              "builtin.range_check_builtin": 885,
+              "gas": 1128580,
+              "holes": 39,
+              "steps": 7787,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::empty": {
+              "builtin.range_check_builtin": 19,
+              "gas": 328560,
+              "holes": 39,
+              "steps": 393,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::one": {
+              "builtin.range_check_builtin": 30,
+              "gas": 337230,
+              "holes": 39,
+              "steps": 472,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::weighted": {
+              "builtin.range_check_builtin": 1269,
+              "gas": 1632660,
+              "holes": 39,
+              "steps": 12559,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "reconciliation::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "balance",
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "name": "open",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "changes",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "adjust",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::i64>"
+                      },
+                      {
+                        "name": "quantities",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "reconcile",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::i128, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "reconciliation::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "reconciliation::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1702,
+            "compiled_hash": "0x607dde386d662cb8f08315132ea9eac20b636a119932b42800855e0ebb1d4f0",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x1f30275ab70dd1890c0789c4570632b6f0b0284d11c2d9e587d0368f7027018"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 848,
+            "unsupported": null
+          },
+          "vm": {
+            "reconciliation::tests::batch_256": {
+              "builtin.range_check_builtin": 2325,
+              "gas": 2461380,
+              "holes": 39,
+              "steps": 20107,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_8": {
+              "builtin.range_check_builtin": 93,
+              "gas": 395540,
+              "holes": 39,
+              "steps": 1011,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_96": {
+              "builtin.range_check_builtin": 885,
+              "gas": 1128580,
+              "holes": 39,
+              "steps": 7787,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::empty": {
+              "builtin.range_check_builtin": 19,
+              "gas": 328560,
+              "holes": 39,
+              "steps": 393,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::one": {
+              "builtin.range_check_builtin": 30,
+              "gas": 337230,
+              "holes": 39,
+              "steps": 472,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::weighted": {
+              "builtin.range_check_builtin": 1269,
+              "gas": 1632660,
+              "holes": 39,
+              "steps": 12559,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "reconciliation::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "balance",
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "name": "open",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "changes",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "adjust",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::i64>"
+                      },
+                      {
+                        "name": "quantities",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "reconcile",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::i128, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "reconciliation::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "reconciliation::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1721,
+            "compiled_hash": "0x5259717df4a8db2daec06f289b66140b48e74038820ec47f3f70bacf7138738",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x1f30275ab70dd1890c0789c4570632b6f0b0284d11c2d9e587d0368f7027018"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 861,
+            "unsupported": null
+          },
+          "vm": {
+            "reconciliation::tests::batch_256": {
+              "builtin.range_check_builtin": 2833,
+              "gas": 2649440,
+              "holes": 39,
+              "steps": 21632,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_8": {
+              "builtin.range_check_builtin": 105,
+              "gas": 400080,
+              "holes": 39,
+              "steps": 1048,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_96": {
+              "builtin.range_check_builtin": 1073,
+              "gas": 1198240,
+              "holes": 39,
+              "steps": 8352,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::empty": {
+              "builtin.range_check_builtin": 19,
+              "gas": 328560,
+              "holes": 39,
+              "steps": 393,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::one": {
+              "builtin.range_check_builtin": 28,
+              "gas": 336590,
+              "holes": 39,
+              "steps": 467,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::weighted": {
+              "builtin.range_check_builtin": 1363,
+              "gas": 1676940,
+              "holes": 39,
+              "steps": 12936,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        }
+      ],
+      "second": "B"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "reconciliation::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "balance",
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "name": "open",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "changes",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "adjust",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::i64>"
+                      },
+                      {
+                        "name": "quantities",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "reconcile",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::i128, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "reconciliation::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "reconciliation::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1721,
+            "compiled_hash": "0x5259717df4a8db2daec06f289b66140b48e74038820ec47f3f70bacf7138738",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x1f30275ab70dd1890c0789c4570632b6f0b0284d11c2d9e587d0368f7027018"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 861,
+            "unsupported": null
+          },
+          "vm": {
+            "reconciliation::tests::batch_256": {
+              "builtin.range_check_builtin": 2833,
+              "gas": 2649440,
+              "holes": 39,
+              "steps": 21632,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_8": {
+              "builtin.range_check_builtin": 105,
+              "gas": 400080,
+              "holes": 39,
+              "steps": 1048,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_96": {
+              "builtin.range_check_builtin": 1073,
+              "gas": 1198240,
+              "holes": 39,
+              "steps": 8352,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::empty": {
+              "builtin.range_check_builtin": 19,
+              "gas": 328560,
+              "holes": 39,
+              "steps": 393,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::one": {
+              "builtin.range_check_builtin": 28,
+              "gas": 336590,
+              "holes": 39,
+              "steps": 467,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::weighted": {
+              "builtin.range_check_builtin": 1363,
+              "gas": 1676940,
+              "holes": 39,
+              "steps": 12936,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "reconciliation::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "balance",
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "name": "open",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "changes",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "adjust",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::i64>"
+                      },
+                      {
+                        "name": "quantities",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "reconcile",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::i128, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "reconciliation::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "reconciliation::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1702,
+            "compiled_hash": "0x607dde386d662cb8f08315132ea9eac20b636a119932b42800855e0ebb1d4f0",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x1f30275ab70dd1890c0789c4570632b6f0b0284d11c2d9e587d0368f7027018"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 848,
+            "unsupported": null
+          },
+          "vm": {
+            "reconciliation::tests::batch_256": {
+              "builtin.range_check_builtin": 2325,
+              "gas": 2461380,
+              "holes": 39,
+              "steps": 20107,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_8": {
+              "builtin.range_check_builtin": 93,
+              "gas": 395540,
+              "holes": 39,
+              "steps": 1011,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_96": {
+              "builtin.range_check_builtin": 885,
+              "gas": 1128580,
+              "holes": 39,
+              "steps": 7787,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::empty": {
+              "builtin.range_check_builtin": 19,
+              "gas": 328560,
+              "holes": 39,
+              "steps": 393,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::one": {
+              "builtin.range_check_builtin": 30,
+              "gas": 337230,
+              "holes": 39,
+              "steps": 472,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::weighted": {
+              "builtin.range_check_builtin": 1269,
+              "gas": 1632660,
+              "holes": 39,
+              "steps": 12559,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "reconciliation::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "balance",
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "name": "open",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "changes",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "adjust",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::i64>"
+                      },
+                      {
+                        "name": "quantities",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "reconcile",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::i128, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "reconciliation::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "reconciliation::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1702,
+            "compiled_hash": "0x607dde386d662cb8f08315132ea9eac20b636a119932b42800855e0ebb1d4f0",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x1f30275ab70dd1890c0789c4570632b6f0b0284d11c2d9e587d0368f7027018"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 848,
+            "unsupported": null
+          },
+          "vm": {
+            "reconciliation::tests::batch_256": {
+              "builtin.range_check_builtin": 2325,
+              "gas": 2461380,
+              "holes": 39,
+              "steps": 20107,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_8": {
+              "builtin.range_check_builtin": 93,
+              "gas": 395540,
+              "holes": 39,
+              "steps": 1011,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_96": {
+              "builtin.range_check_builtin": 885,
+              "gas": 1128580,
+              "holes": 39,
+              "steps": 7787,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::empty": {
+              "builtin.range_check_builtin": 19,
+              "gas": 328560,
+              "holes": 39,
+              "steps": 393,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::one": {
+              "builtin.range_check_builtin": 30,
+              "gas": 337230,
+              "holes": 39,
+              "steps": 472,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::weighted": {
+              "builtin.range_check_builtin": 1269,
+              "gas": 1632660,
+              "holes": 39,
+              "steps": 12559,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "reconciliation::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i32>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i32>",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::i64>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::i64>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "balance",
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "name": "open",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "changes",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "adjust",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i64"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "prices",
+                        "type": "core::array::Span::<core::integer::i64>"
+                      },
+                      {
+                        "name": "quantities",
+                        "type": "core::array::Span::<core::integer::i32>"
+                      }
+                    ],
+                    "name": "reconcile",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "statement",
+                    "outputs": [
+                      {
+                        "type": "(core::integer::i128, core::integer::i128)"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "reconciliation::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "reconciliation::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1721,
+            "compiled_hash": "0x5259717df4a8db2daec06f289b66140b48e74038820ec47f3f70bacf7138738",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 3,
+                  "selector": "0x17a005c93c25cfad921beeb9f8874f527e367400e135bf9e55fced3990e6d9c"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x1f30275ab70dd1890c0789c4570632b6f0b0284d11c2d9e587d0368f7027018"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2373a96a4bf67a6b825549533683a273458ec8c11b156b3e79176d207059305"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 861,
+            "unsupported": null
+          },
+          "vm": {
+            "reconciliation::tests::batch_256": {
+              "builtin.range_check_builtin": 2833,
+              "gas": 2649440,
+              "holes": 39,
+              "steps": 21632,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_8": {
+              "builtin.range_check_builtin": 105,
+              "gas": 400080,
+              "holes": 39,
+              "steps": 1048,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::batch_96": {
+              "builtin.range_check_builtin": 1073,
+              "gas": 1198240,
+              "holes": 39,
+              "steps": 8352,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::empty": {
+              "builtin.range_check_builtin": 19,
+              "gas": 328560,
+              "holes": 39,
+              "steps": 393,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::one": {
+              "builtin.range_check_builtin": 28,
+              "gas": 336590,
+              "holes": 39,
+              "steps": 467,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            },
+            "reconciliation::tests::weighted": {
+              "builtin.range_check_builtin": 1363,
+              "gas": 1676940,
+              "holes": 39,
+              "steps": 12936,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 3
+            }
+          }
+        }
+      ],
+      "second": "B"
+    }
+  ]
+}
