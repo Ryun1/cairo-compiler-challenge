@@ -1,0 +1,553 @@
+{
+  "application": false,
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "74e36f2970a8f1b5710edd5a3837ffd1faf9aab3b0d92e49ad551bbd3fc03a27",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "dd1a93fa703cbbdfbbc4e12f88efc3a671bd2f91",
+      "tree": "0f308a07eb9e315e7f94aa0287d46c08c3517ef1"
+    },
+    "B": {
+      "binary": "9b02c1b96f82a75e907f5d01a5a8d945b710accb42e3004fbd88e50488da5853",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "0d60b04270991ff22d47b6f1159f78fbabc3cc00",
+      "tree": "ca96a3fd2025d85480ffce448a11cb5e73ab74c9"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "vm": {
+        "cases::cases::malformed_signed_0": {
+          "builtin.range_check_builtin": 14,
+          "gas": 22710,
+          "holes": 3,
+          "steps": 216
+        },
+        "cases::cases::malformed_signed_1": {
+          "builtin.range_check_builtin": 14,
+          "gas": 22710,
+          "holes": 3,
+          "steps": 216
+        },
+        "cases::cases::malformed_signed_2": {
+          "builtin.range_check_builtin": 14,
+          "gas": 22710,
+          "holes": 3,
+          "steps": 216
+        },
+        "cases::cases::malformed_unsigned_0": {
+          "builtin.range_check_builtin": 13,
+          "gas": 22670,
+          "holes": 2,
+          "steps": 213
+        },
+        "cases::cases::malformed_unsigned_1": {
+          "builtin.range_check_builtin": 13,
+          "gas": 22670,
+          "holes": 2,
+          "steps": 213
+        },
+        "cases::cases::malformed_unsigned_2": {
+          "builtin.range_check_builtin": 13,
+          "gas": 22670,
+          "holes": 2,
+          "steps": 214
+        },
+        "cases::cases::roundtrip_nested_0": {
+          "builtin.range_check_builtin": 7,
+          "gas": 20120,
+          "holes": 4,
+          "steps": 197
+        },
+        "cases::cases::roundtrip_nested_1": {
+          "builtin.range_check_builtin": 20,
+          "gas": 40030,
+          "holes": 4,
+          "steps": 387
+        },
+        "cases::cases::roundtrip_nested_32": {
+          "builtin.range_check_builtin": 487,
+          "gas": 779420,
+          "holes": 4,
+          "steps": 7438
+        },
+        "cases::cases::roundtrip_nested_4": {
+          "builtin.range_check_builtin": 67,
+          "gas": 114620,
+          "holes": 4,
+          "steps": 1098
+        },
+        "cases::cases::roundtrip_nested_96": {
+          "builtin.range_check_builtin": 1447,
+          "gas": 2302620,
+          "holes": 4,
+          "steps": 21966
+        },
+        "cases::cases::roundtrip_signed_0": {
+          "builtin.range_check_builtin": 7,
+          "gas": 19990,
+          "holes": 1,
+          "steps": 196
+        },
+        "cases::cases::roundtrip_signed_1": {
+          "builtin.range_check_builtin": 16,
+          "gas": 35320,
+          "holes": 1,
+          "steps": 343
+        },
+        "cases::cases::roundtrip_signed_32": {
+          "builtin.range_check_builtin": 295,
+          "gas": 506750,
+          "holes": 1,
+          "steps": 4846
+        },
+        "cases::cases::roundtrip_signed_4": {
+          "builtin.range_check_builtin": 43,
+          "gas": 80810,
+          "holes": 1,
+          "steps": 777
+        },
+        "cases::cases::roundtrip_signed_96": {
+          "builtin.range_check_builtin": 871,
+          "gas": 1484670,
+          "holes": 1,
+          "steps": 14190
+        },
+        "cases::cases::roundtrip_unsigned_0": {
+          "builtin.range_check_builtin": 7,
+          "gas": 19990,
+          "holes": 1,
+          "steps": 196
+        },
+        "cases::cases::roundtrip_unsigned_1": {
+          "builtin.range_check_builtin": 15,
+          "gas": 35300,
+          "holes": 1,
+          "steps": 340
+        },
+        "cases::cases::roundtrip_unsigned_32": {
+          "builtin.range_check_builtin": 263,
+          "gas": 506110,
+          "holes": 1,
+          "steps": 4750
+        },
+        "cases::cases::roundtrip_unsigned_4": {
+          "builtin.range_check_builtin": 39,
+          "gas": 80630,
+          "holes": 1,
+          "steps": 764
+        },
+        "cases::cases::roundtrip_unsigned_96": {
+          "builtin.range_check_builtin": 775,
+          "gas": 1482750,
+          "holes": 1,
+          "steps": 13902
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::cases::malformed_signed_0": {
+          "builtin.range_check_builtin": 14,
+          "gas": 20580,
+          "holes": 1,
+          "steps": 197
+        },
+        "cases::cases::malformed_signed_1": {
+          "builtin.range_check_builtin": 14,
+          "gas": 20580,
+          "holes": 1,
+          "steps": 197
+        },
+        "cases::cases::malformed_signed_2": {
+          "builtin.range_check_builtin": 14,
+          "gas": 20580,
+          "holes": 1,
+          "steps": 197
+        },
+        "cases::cases::malformed_unsigned_0": {
+          "builtin.range_check_builtin": 13,
+          "gas": 20310,
+          "holes": 1,
+          "steps": 194
+        },
+        "cases::cases::malformed_unsigned_1": {
+          "builtin.range_check_builtin": 13,
+          "gas": 20310,
+          "holes": 1,
+          "steps": 194
+        },
+        "cases::cases::malformed_unsigned_2": {
+          "builtin.range_check_builtin": 13,
+          "gas": 20310,
+          "holes": 1,
+          "steps": 195
+        },
+        "cases::cases::roundtrip_nested_0": {
+          "builtin.range_check_builtin": 7,
+          "gas": 20120,
+          "holes": 4,
+          "steps": 197
+        },
+        "cases::cases::roundtrip_nested_1": {
+          "builtin.range_check_builtin": 20,
+          "gas": 40030,
+          "holes": 4,
+          "steps": 387
+        },
+        "cases::cases::roundtrip_nested_32": {
+          "builtin.range_check_builtin": 487,
+          "gas": 779420,
+          "holes": 4,
+          "steps": 7438
+        },
+        "cases::cases::roundtrip_nested_4": {
+          "builtin.range_check_builtin": 67,
+          "gas": 114620,
+          "holes": 4,
+          "steps": 1098
+        },
+        "cases::cases::roundtrip_nested_96": {
+          "builtin.range_check_builtin": 1447,
+          "gas": 2302620,
+          "holes": 4,
+          "steps": 21966
+        },
+        "cases::cases::roundtrip_signed_0": {
+          "builtin.range_check_builtin": 7,
+          "gas": 19990,
+          "holes": 1,
+          "steps": 196
+        },
+        "cases::cases::roundtrip_signed_1": {
+          "builtin.range_check_builtin": 16,
+          "gas": 34420,
+          "holes": 1,
+          "steps": 334
+        },
+        "cases::cases::roundtrip_signed_32": {
+          "builtin.range_check_builtin": 295,
+          "gas": 476350,
+          "holes": 1,
+          "steps": 4558
+        },
+        "cases::cases::roundtrip_signed_4": {
+          "builtin.range_check_builtin": 43,
+          "gas": 77010,
+          "holes": 1,
+          "steps": 741
+        },
+        "cases::cases::roundtrip_signed_96": {
+          "builtin.range_check_builtin": 871,
+          "gas": 1393470,
+          "holes": 1,
+          "steps": 13326
+        },
+        "cases::cases::roundtrip_unsigned_0": {
+          "builtin.range_check_builtin": 7,
+          "gas": 19990,
+          "holes": 1,
+          "steps": 196
+        },
+        "cases::cases::roundtrip_unsigned_1": {
+          "builtin.range_check_builtin": 15,
+          "gas": 34050,
+          "holes": 1,
+          "steps": 331
+        },
+        "cases::cases::roundtrip_unsigned_32": {
+          "builtin.range_check_builtin": 263,
+          "gas": 464510,
+          "holes": 1,
+          "steps": 4462
+        },
+        "cases::cases::roundtrip_unsigned_4": {
+          "builtin.range_check_builtin": 39,
+          "gas": 75430,
+          "holes": 1,
+          "steps": 728
+        },
+        "cases::cases::roundtrip_unsigned_96": {
+          "builtin.range_check_builtin": 775,
+          "gas": 1357950,
+          "holes": 1,
+          "steps": 13038
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::cases::malformed_signed_0": {
+          "builtin.range_check_builtin": 14,
+          "gas": 20580,
+          "holes": 1,
+          "steps": 197
+        },
+        "cases::cases::malformed_signed_1": {
+          "builtin.range_check_builtin": 14,
+          "gas": 20580,
+          "holes": 1,
+          "steps": 197
+        },
+        "cases::cases::malformed_signed_2": {
+          "builtin.range_check_builtin": 14,
+          "gas": 20580,
+          "holes": 1,
+          "steps": 197
+        },
+        "cases::cases::malformed_unsigned_0": {
+          "builtin.range_check_builtin": 13,
+          "gas": 20310,
+          "holes": 1,
+          "steps": 194
+        },
+        "cases::cases::malformed_unsigned_1": {
+          "builtin.range_check_builtin": 13,
+          "gas": 20310,
+          "holes": 1,
+          "steps": 194
+        },
+        "cases::cases::malformed_unsigned_2": {
+          "builtin.range_check_builtin": 13,
+          "gas": 20310,
+          "holes": 1,
+          "steps": 195
+        },
+        "cases::cases::roundtrip_nested_0": {
+          "builtin.range_check_builtin": 7,
+          "gas": 20120,
+          "holes": 4,
+          "steps": 197
+        },
+        "cases::cases::roundtrip_nested_1": {
+          "builtin.range_check_builtin": 20,
+          "gas": 40030,
+          "holes": 4,
+          "steps": 387
+        },
+        "cases::cases::roundtrip_nested_32": {
+          "builtin.range_check_builtin": 487,
+          "gas": 779420,
+          "holes": 4,
+          "steps": 7438
+        },
+        "cases::cases::roundtrip_nested_4": {
+          "builtin.range_check_builtin": 67,
+          "gas": 114620,
+          "holes": 4,
+          "steps": 1098
+        },
+        "cases::cases::roundtrip_nested_96": {
+          "builtin.range_check_builtin": 1447,
+          "gas": 2302620,
+          "holes": 4,
+          "steps": 21966
+        },
+        "cases::cases::roundtrip_signed_0": {
+          "builtin.range_check_builtin": 7,
+          "gas": 19990,
+          "holes": 1,
+          "steps": 196
+        },
+        "cases::cases::roundtrip_signed_1": {
+          "builtin.range_check_builtin": 16,
+          "gas": 34420,
+          "holes": 1,
+          "steps": 334
+        },
+        "cases::cases::roundtrip_signed_32": {
+          "builtin.range_check_builtin": 295,
+          "gas": 476350,
+          "holes": 1,
+          "steps": 4558
+        },
+        "cases::cases::roundtrip_signed_4": {
+          "builtin.range_check_builtin": 43,
+          "gas": 77010,
+          "holes": 1,
+          "steps": 741
+        },
+        "cases::cases::roundtrip_signed_96": {
+          "builtin.range_check_builtin": 871,
+          "gas": 1393470,
+          "holes": 1,
+          "steps": 13326
+        },
+        "cases::cases::roundtrip_unsigned_0": {
+          "builtin.range_check_builtin": 7,
+          "gas": 19990,
+          "holes": 1,
+          "steps": 196
+        },
+        "cases::cases::roundtrip_unsigned_1": {
+          "builtin.range_check_builtin": 15,
+          "gas": 34050,
+          "holes": 1,
+          "steps": 331
+        },
+        "cases::cases::roundtrip_unsigned_32": {
+          "builtin.range_check_builtin": 263,
+          "gas": 464510,
+          "holes": 1,
+          "steps": 4462
+        },
+        "cases::cases::roundtrip_unsigned_4": {
+          "builtin.range_check_builtin": 39,
+          "gas": 75430,
+          "holes": 1,
+          "steps": 728
+        },
+        "cases::cases::roundtrip_unsigned_96": {
+          "builtin.range_check_builtin": 775,
+          "gas": 1357950,
+          "holes": 1,
+          "steps": 13038
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "vm": {
+        "cases::cases::malformed_signed_0": {
+          "builtin.range_check_builtin": 14,
+          "gas": 22710,
+          "holes": 3,
+          "steps": 216
+        },
+        "cases::cases::malformed_signed_1": {
+          "builtin.range_check_builtin": 14,
+          "gas": 22710,
+          "holes": 3,
+          "steps": 216
+        },
+        "cases::cases::malformed_signed_2": {
+          "builtin.range_check_builtin": 14,
+          "gas": 22710,
+          "holes": 3,
+          "steps": 216
+        },
+        "cases::cases::malformed_unsigned_0": {
+          "builtin.range_check_builtin": 13,
+          "gas": 22670,
+          "holes": 2,
+          "steps": 213
+        },
+        "cases::cases::malformed_unsigned_1": {
+          "builtin.range_check_builtin": 13,
+          "gas": 22670,
+          "holes": 2,
+          "steps": 213
+        },
+        "cases::cases::malformed_unsigned_2": {
+          "builtin.range_check_builtin": 13,
+          "gas": 22670,
+          "holes": 2,
+          "steps": 214
+        },
+        "cases::cases::roundtrip_nested_0": {
+          "builtin.range_check_builtin": 7,
+          "gas": 20120,
+          "holes": 4,
+          "steps": 197
+        },
+        "cases::cases::roundtrip_nested_1": {
+          "builtin.range_check_builtin": 20,
+          "gas": 40030,
+          "holes": 4,
+          "steps": 387
+        },
+        "cases::cases::roundtrip_nested_32": {
+          "builtin.range_check_builtin": 487,
+          "gas": 779420,
+          "holes": 4,
+          "steps": 7438
+        },
+        "cases::cases::roundtrip_nested_4": {
+          "builtin.range_check_builtin": 67,
+          "gas": 114620,
+          "holes": 4,
+          "steps": 1098
+        },
+        "cases::cases::roundtrip_nested_96": {
+          "builtin.range_check_builtin": 1447,
+          "gas": 2302620,
+          "holes": 4,
+          "steps": 21966
+        },
+        "cases::cases::roundtrip_signed_0": {
+          "builtin.range_check_builtin": 7,
+          "gas": 19990,
+          "holes": 1,
+          "steps": 196
+        },
+        "cases::cases::roundtrip_signed_1": {
+          "builtin.range_check_builtin": 16,
+          "gas": 35320,
+          "holes": 1,
+          "steps": 343
+        },
+        "cases::cases::roundtrip_signed_32": {
+          "builtin.range_check_builtin": 295,
+          "gas": 506750,
+          "holes": 1,
+          "steps": 4846
+        },
+        "cases::cases::roundtrip_signed_4": {
+          "builtin.range_check_builtin": 43,
+          "gas": 80810,
+          "holes": 1,
+          "steps": 777
+        },
+        "cases::cases::roundtrip_signed_96": {
+          "builtin.range_check_builtin": 871,
+          "gas": 1484670,
+          "holes": 1,
+          "steps": 14190
+        },
+        "cases::cases::roundtrip_unsigned_0": {
+          "builtin.range_check_builtin": 7,
+          "gas": 19990,
+          "holes": 1,
+          "steps": 196
+        },
+        "cases::cases::roundtrip_unsigned_1": {
+          "builtin.range_check_builtin": 15,
+          "gas": 35300,
+          "holes": 1,
+          "steps": 340
+        },
+        "cases::cases::roundtrip_unsigned_32": {
+          "builtin.range_check_builtin": 263,
+          "gas": 506110,
+          "holes": 1,
+          "steps": 4750
+        },
+        "cases::cases::roundtrip_unsigned_4": {
+          "builtin.range_check_builtin": 39,
+          "gas": 80630,
+          "holes": 1,
+          "steps": 764
+        },
+        "cases::cases::roundtrip_unsigned_96": {
+          "builtin.range_check_builtin": 775,
+          "gas": 1482750,
+          "holes": 1,
+          "steps": 13902
+        }
+      }
+    }
+  ],
+  "source": "5d6cc1eac2a193ac69be5e784dc8793ddd1a9775ad97b4441531da806ad6c624"
+}
