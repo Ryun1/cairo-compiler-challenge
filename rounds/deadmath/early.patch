@@ -1,0 +1,138 @@
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding.rs
+index dcd24386b..2c60019b4 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding.rs
+@@ -1912,6 +1912,28 @@ fn var_info_if_copy<'db>(
+     variables[input.var_id].info.copyable.is_ok().then(|| VarInfo::Var(input).into())
+ }
+ 
++/// Total core integer instructions without implicit resources, failure
++/// branches or linear outputs. This is stronger than reusable_outputs:
++/// if the operands are droppable, the entire instruction can disappear.
++/// A concrete function id (including all type parameters) is still
++/// required for reuse, even for commutative arithmetic.
++pub(super) fn total_integer<'db>(db: &'db dyn Database, c: &StatementCall<'db>) -> bool {
++    if c.with_coupon
++        || c.is_specialization_base_call
++        || c.outputs.len() != 1
++        || !matches!(c.inputs.len(), 1 | 2)
++    {
++        return false;
++    }
++    let Some((id, _)) = c.function.get_extern(db) else { return false };
++    let lib = priv_const_folding_info(db);
++    if c.inputs.len() == 1 {
++        lib.upcast_fns.contains(&id)
++    } else {
++        id == lib.bounded_int_add || id == lib.bounded_int_sub || id == lib.bounded_int_mul
++    }
++}
++
+ /// Effects of a total operation with multiple reusable outputs. Only an
+ /// already executed call can be shared. Both families consume builtins,
+ /// so this says nothing about moving or speculating a call.
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/fusion.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/fusion.rs
+index da57a1980..4f5df5f41 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/fusion.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/fusion.rs
+@@ -107,21 +107,7 @@ struct Node<'db> {
+ fn independent<'db>(db: &'db dyn Database, stmt: &Statement<'db>) -> bool {
+     match stmt {
+         Statement::Const(c) => !c.boxed,
+-        Statement::Call(c)
+-            if !c.with_coupon && !c.is_specialization_base_call && c.outputs.len() == 1 =>
+-        {
+-            let Some((id, _)) = c.function.get_extern(db) else { return false };
+-            let lib = priv_const_folding_info(db);
+-            match c.inputs.len() {
+-                1 => lib.upcast_fns.contains(&id),
+-                2 => {
+-                    id == lib.bounded_int_add
+-                        || id == lib.bounded_int_sub
+-                        || id == lib.bounded_int_mul
+-                }
+-                _ => false,
+-            }
+-        }
++        Statement::Call(c) => super::super::total_integer(db, c),
+         _ => false,
+     }
+ }
+diff --git a/crates/cairo-lang-lowering/src/optimizations/cse.rs b/crates/cairo-lang-lowering/src/optimizations/cse.rs
+index 2f87b696d..ab13eee2e 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/cse.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/cse.rs
+@@ -66,6 +66,9 @@ struct CseContext<'db> {
+     /// an integer-indexed vector's base can increase branch balancing costs.
+     addresses: UnorderedHashSet<VariableId>,
+     paths: UnorderedHashSet<VariableId>,
++    /// Block-local bounded expressions. Do not enlarge the maps
++    /// cloned on each branch or keep a product live across a join.
++    exact: UnorderedHashMap<(FunctionId<'db>, [VariableId; 2]), VariableId>,
+     /// Arena.
+     variables: &'db VariableArena<'db>,
+ }
+@@ -79,6 +82,7 @@ impl<'db> CseContext<'db> {
+             scalars: Default::default(),
+             addresses: Default::default(),
+             paths: Default::default(),
++            exact: Default::default(),
+             variables,
+         }
+     }
+@@ -159,7 +163,24 @@ impl<'db> CseContext<'db> {
+                 ExpressionKey::MultiResult(s.function, args)
+             }
+             Statement::Call(s) => {
+-                let Some(op) = Scalar::classify(s, reusable) else { return false };
++                let Some(op) = Scalar::classify(s, reusable) else {
++                    if s.inputs.len() != 2
++                        || !db.is_some_and(|db| super::const_folding::total_integer(db, s))
++                    {
++                        return false;
++                    }
++                    let args = [0, 1].map(|i| self.resolve_var(s.inputs[i].var_id));
++                    return match self.exact.entry((s.function, args)) {
++                        Entry::Vacant(e) => {
++                            e.insert(outputs[0]);
++                            false
++                        }
++                        Entry::Occupied(e) => {
++                            self.var_replacements.insert(outputs[0], *e.get());
++                            true
++                        }
++                    };
++                };
+                 let args = [0, 1].map(|i| self.resolve_var(s.inputs[i].var_id));
+                 self.scalars.insert(s.outputs[0], (op, args));
+                 scalar_key(op, args)
+@@ -233,6 +254,7 @@ pub(super) fn cse_with_calls<'db>(
+         ctx.expression_map = block_expression_map
+             .remove(&block_id)
+             .unwrap_or_else(|| panic!("{block_id:?} expressions were not prepared"));
++        ctx.exact.clear();
+         block.statements.retain(|stmt| !ctx.process_statement(stmt, db, reusable, derivations));
+         match &block.end {
+             // No following blocks, no need to propagate expressions.
+diff --git a/crates/cairo-lang-lowering/src/optimizations/reorder_statements.rs b/crates/cairo-lang-lowering/src/optimizations/reorder_statements.rs
+index 712623928..e80638f21 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/reorder_statements.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/reorder_statements.rs
+@@ -112,6 +112,17 @@ impl<'db> Analyzer<'db, '_> for ReorderStatementsContext<'db> {
+                 optional_target_location = Some((block_id, index));
+             }
+         }
++        // Removing a dead instruction does not require permission
++        // to move a live one. In particular, moving a typed witness
++        // can extend ranges and trigger branch padding. Keep all live
++        // definitions at their current sites.
++        if immovable
++            && optional_target_location.is_none()
++            && let Statement::Call(call) = stmt
++            && super::const_folding::total_integer(self.db, call)
++        {
++            immovable = false;
++        }
+         if immovable {
+             for var_usage in stmt.inputs() {
+                 info.next_use.insert(var_usage.var_id, statement_location);

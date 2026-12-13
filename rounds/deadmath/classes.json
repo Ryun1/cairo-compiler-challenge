@@ -1,0 +1,3992 @@
+{
+  "deps": {
+    "certified": {
+      "cairo_lang_compiler": "e9c35ef98a5c0422418386a2290fc0dc7e70397f09d26901c983c58bc821ae00",
+      "cairo_lang_filesystem": "47978b34bf63b95c27e0020d66a5b61e66a6a801a43c9bf2351b1e677449a48a",
+      "cairo_lang_lowering": "6fcc858fcefc878ec3328be835dcaa566c7f41caccc24d8037d95731f2196503",
+      "cairo_lang_starknet": "d7fc1483031678cc0a1742ae6eea853e72a72c9dfb3fd82804a334c26bae5389",
+      "cairo_lang_starknet_classes": "60619f5d04927a9ae11881bd52ddab9d8b9ee88ccd476dbd28b8b79aef50eb50",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    },
+    "deadmath": {
+      "cairo_lang_compiler": "444f2fafa40308eaf51f4a25f25d135f0d4d22256c95705b5ac7a11ac6ce69b7",
+      "cairo_lang_filesystem": "8c93d77c7ad06a29f7cf180ce2f09bf4e3604a99d496b7d92ba5888a6e718a28",
+      "cairo_lang_lowering": "d33fd270a0f4914bdcd7a7d9b6d28f2e781dc5d3e270cbe807151473e5627f3d",
+      "cairo_lang_starknet": "491dec2cdd8812430b271f8757b2c43021fe3141ab918fa78213ceee7de8752f",
+      "cairo_lang_starknet_classes": "c31baa8b334d1a628676c2110f39adc736869b904a40eafbf54dc0a50dba2acd",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    }
+  },
+  "driver": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+  "harness": "c871318cc06ad195342466b87c7e895eb745a783e52ab661a2a83004c218cae6",
+  "linker": "3bdf4633e9d5bfc9484368a78b49c58b57a233f94df9e8fff445d2f1d0b15986",
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "certified": {
+      "binary": "34fe323d681c78755beb8f72f9b939b974ed1d05dcb69fb72a9853fdc9e4d9ca",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "af2058f56c179ff71c60c061ea736c0134499f9f",
+      "driver": "6e5a253c166480f5a4fb24f24a73c85aed36426cabc1ba787740f7a9d2987cd6",
+      "tree": "79f413ebae4f6eff52546589e79bfdfbd6eb733e"
+    },
+    "deadmath": {
+      "binary": "a4fbc1acf7a21b51e5f4de88efeedabdd90eed42f6160442824dfa67407dd1a6",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "9bf354e35bfa68901568ce537cefba3433f3b337",
+      "driver": "529c41464c9ac0a6ca83e754fb7d8d2d1822fefc5ba24cd3ed37b9babaa39d20",
+      "tree": "176150da9a2ab29c1c1e4f5a916dddc73e313cf9"
+    }
+  },
+  "runner": "59eee6abcd9e46d78d4fb32263ec27384359969bb099cd3a2ce7d8cf870fc253",
+  "samples": [
+    {
+      "arm": "certified",
+      "drops_128_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 487,
+        "compiled_hash": "0x345fdcac69f34138a1f4e63e0090305fab9734875593900afed4bb178aca68",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 319,
+        "unsupported": null
+      },
+      "drops_32_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 328,
+        "compiled_hash": "0x245479fd23344be5597a96a369a6470b02892b97227ebea5c43276b80c284c1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 262,
+        "unsupported": null
+      },
+      "drops_64_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 328,
+        "compiled_hash": "0x4cc25f753aa8eed33d34ba94caa677bdf29b1c1fd6a65c7b0463eca8d8ed6f5",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 262,
+        "unsupported": null
+      },
+      "repeated_128_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 335,
+        "compiled_hash": "0x1005ee074bb6ef538e51c14f97f0bd9e3c2b2c692c8790d37a924710e3c54c4",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 283,
+        "unsupported": null
+      },
+      "repeated_32_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 335,
+        "compiled_hash": "0x4d8ce1bf112998581dbc8fb9619c3032aaa9db3668b514dbacec23bfa4aaf7e",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 291,
+        "unsupported": null
+      },
+      "repeated_64_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 335,
+        "compiled_hash": "0x31c78bb23b5f40c967f69c1b1b2566edd1dec3ec5a03786df510f6058a79706",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 291,
+        "unsupported": null
+      },
+      "settlement_128_always": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 583,
+        "compiled_hash": "0x6471ea508056e170d671677ce8f34ba93880704041180fb6652ef5f2b0cad14",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 390,
+        "unsupported": null
+      },
+      "settlement_128_default": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 607,
+        "compiled_hash": "0x2746ac2daa5516f5909e5a1c5488501622d3b66b55fb10863744092f8f1a21e",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 401,
+        "unsupported": null
+      },
+      "settlement_128_never": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1048,
+        "compiled_hash": "0x717777fe5b6c27949bfd11818f22c666d195c93141af477ac254987eff34a6f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 525,
+        "unsupported": null
+      },
+      "settlement_32_always": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 593,
+        "compiled_hash": "0x168e9f572d67851662a7f9b4cc1edc1319dc6be15a1b8ab180c5d968d591123",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 389,
+        "unsupported": null
+      },
+      "settlement_32_default": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 617,
+        "compiled_hash": "0xcecd07ee3ada45359417aa92ce2f876775e2995c00abfa15435c09867d0649",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 400,
+        "unsupported": null
+      },
+      "settlement_32_never": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 829,
+        "compiled_hash": "0x792ff4d2aeca9980d0b99305f1f5100e674c9436eff6921c736f790d64130d1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 438,
+        "unsupported": null
+      },
+      "settlement_64_always": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 593,
+        "compiled_hash": "0x1789ddf462b129e2549e3363488407f465aaff9e84ef9d173b550c3c134855e",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 389,
+        "unsupported": null
+      },
+      "settlement_64_default": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 617,
+        "compiled_hash": "0x528ac38fd7fc2a59e61cbb21f432c608bda20b6a52a4c4a02d181e743348057",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 400,
+        "unsupported": null
+      },
+      "settlement_64_never": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 829,
+        "compiled_hash": "0x2705c5c2a32150e45d15ce0e72c084cc1cb0ef149bf86fac3652fdfcd202977",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 438,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "deadmath",
+      "drops_128_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 484,
+        "compiled_hash": "0x5cfc200f0d16d8ce562487f1a97c9766bf4f67916fc72339629118311f585c3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "drops_32_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 323,
+        "compiled_hash": "0x6d640ea2d6076b550ef908a713de31d27e35298249a9d677b3f565873af8b25",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 239,
+        "unsupported": null
+      },
+      "drops_64_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 323,
+        "compiled_hash": "0x77b8c4dbd0d7f6fa7ec25b9def9c29ee5ac00b631d410d2664a8c141eb438d7",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 239,
+        "unsupported": null
+      },
+      "repeated_128_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x668a864306430759d5e36a3f8b83c52b5842be1f6256739dfddee960f93be2e",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 272,
+        "unsupported": null
+      },
+      "repeated_32_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x7dbef72b79869742210e601099c6f4a53b61ea36ebe0ea180b6acb3145990f3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 272,
+        "unsupported": null
+      },
+      "repeated_64_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x1dbd0b000b5d2da4a5129c0a94ec9b8f27a29f60e08c3e05bcf2e95b4032188",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 272,
+        "unsupported": null
+      },
+      "settlement_128_always": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 581,
+        "compiled_hash": "0x423823d78ebe86009dd9c89555828713a6a6bfc5038575c5157876c653d760b",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 379,
+        "unsupported": null
+      },
+      "settlement_128_default": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 605,
+        "compiled_hash": "0x23d7455f7eb34fd416281a3787aa53a9e0a57216c200873b1684f2a5eb7ec32",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 386,
+        "unsupported": null
+      },
+      "settlement_128_never": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1048,
+        "compiled_hash": "0x717777fe5b6c27949bfd11818f22c666d195c93141af477ac254987eff34a6f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 525,
+        "unsupported": null
+      },
+      "settlement_32_always": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 593,
+        "compiled_hash": "0x168e9f572d67851662a7f9b4cc1edc1319dc6be15a1b8ab180c5d968d591123",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 379,
+        "unsupported": null
+      },
+      "settlement_32_default": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 617,
+        "compiled_hash": "0xcecd07ee3ada45359417aa92ce2f876775e2995c00abfa15435c09867d0649",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 386,
+        "unsupported": null
+      },
+      "settlement_32_never": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 829,
+        "compiled_hash": "0x792ff4d2aeca9980d0b99305f1f5100e674c9436eff6921c736f790d64130d1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 438,
+        "unsupported": null
+      },
+      "settlement_64_always": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 593,
+        "compiled_hash": "0x1789ddf462b129e2549e3363488407f465aaff9e84ef9d173b550c3c134855e",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 379,
+        "unsupported": null
+      },
+      "settlement_64_default": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 617,
+        "compiled_hash": "0x528ac38fd7fc2a59e61cbb21f432c608bda20b6a52a4c4a02d181e743348057",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 386,
+        "unsupported": null
+      },
+      "settlement_64_never": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 829,
+        "compiled_hash": "0x2705c5c2a32150e45d15ce0e72c084cc1cb0ef149bf86fac3652fdfcd202977",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 438,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "deadmath",
+      "drops_128_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 484,
+        "compiled_hash": "0x5cfc200f0d16d8ce562487f1a97c9766bf4f67916fc72339629118311f585c3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 297,
+        "unsupported": null
+      },
+      "drops_32_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 323,
+        "compiled_hash": "0x6d640ea2d6076b550ef908a713de31d27e35298249a9d677b3f565873af8b25",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 239,
+        "unsupported": null
+      },
+      "drops_64_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 323,
+        "compiled_hash": "0x77b8c4dbd0d7f6fa7ec25b9def9c29ee5ac00b631d410d2664a8c141eb438d7",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 239,
+        "unsupported": null
+      },
+      "repeated_128_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x668a864306430759d5e36a3f8b83c52b5842be1f6256739dfddee960f93be2e",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 272,
+        "unsupported": null
+      },
+      "repeated_32_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x7dbef72b79869742210e601099c6f4a53b61ea36ebe0ea180b6acb3145990f3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 272,
+        "unsupported": null
+      },
+      "repeated_64_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 333,
+        "compiled_hash": "0x1dbd0b000b5d2da4a5129c0a94ec9b8f27a29f60e08c3e05bcf2e95b4032188",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 272,
+        "unsupported": null
+      },
+      "settlement_128_always": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 581,
+        "compiled_hash": "0x423823d78ebe86009dd9c89555828713a6a6bfc5038575c5157876c653d760b",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 379,
+        "unsupported": null
+      },
+      "settlement_128_default": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 605,
+        "compiled_hash": "0x23d7455f7eb34fd416281a3787aa53a9e0a57216c200873b1684f2a5eb7ec32",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 386,
+        "unsupported": null
+      },
+      "settlement_128_never": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1048,
+        "compiled_hash": "0x717777fe5b6c27949bfd11818f22c666d195c93141af477ac254987eff34a6f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 525,
+        "unsupported": null
+      },
+      "settlement_32_always": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 593,
+        "compiled_hash": "0x168e9f572d67851662a7f9b4cc1edc1319dc6be15a1b8ab180c5d968d591123",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 379,
+        "unsupported": null
+      },
+      "settlement_32_default": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 617,
+        "compiled_hash": "0xcecd07ee3ada45359417aa92ce2f876775e2995c00abfa15435c09867d0649",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 386,
+        "unsupported": null
+      },
+      "settlement_32_never": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 829,
+        "compiled_hash": "0x792ff4d2aeca9980d0b99305f1f5100e674c9436eff6921c736f790d64130d1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 438,
+        "unsupported": null
+      },
+      "settlement_64_always": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 593,
+        "compiled_hash": "0x1789ddf462b129e2549e3363488407f465aaff9e84ef9d173b550c3c134855e",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 379,
+        "unsupported": null
+      },
+      "settlement_64_default": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 617,
+        "compiled_hash": "0x528ac38fd7fc2a59e61cbb21f432c608bda20b6a52a4c4a02d181e743348057",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 386,
+        "unsupported": null
+      },
+      "settlement_64_never": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 829,
+        "compiled_hash": "0x2705c5c2a32150e45d15ce0e72c084cc1cb0ef149bf86fac3652fdfcd202977",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 438,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "certified",
+      "drops_128_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "core::integer::i128"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 487,
+        "compiled_hash": "0x345fdcac69f34138a1f4e63e0090305fab9734875593900afed4bb178aca68",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 319,
+        "unsupported": null
+      },
+      "drops_32_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "core::integer::i32"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 328,
+        "compiled_hash": "0x245479fd23344be5597a96a369a6470b02892b97227ebea5c43276b80c284c1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 262,
+        "unsupported": null
+      },
+      "drops_64_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "core::integer::i64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 328,
+        "compiled_hash": "0x4cc25f753aa8eed33d34ba94caa677bdf29b1c1fd6a65c7b0463eca8d8ed6f5",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 262,
+        "unsupported": null
+      },
+      "repeated_128_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 335,
+        "compiled_hash": "0x1005ee074bb6ef538e51c14f97f0bd9e3c2b2c692c8790d37a924710e3c54c4",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 283,
+        "unsupported": null
+      },
+      "repeated_32_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 335,
+        "compiled_hash": "0x4d8ce1bf112998581dbc8fb9619c3032aaa9db3668b514dbacec23bfa4aaf7e",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 291,
+        "unsupported": null
+      },
+      "repeated_64_default": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 335,
+        "compiled_hash": "0x31c78bb23b5f40c967f69c1b1b2566edd1dec3ec5a03786df510f6058a79706",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 291,
+        "unsupported": null
+      },
+      "settlement_128_always": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 583,
+        "compiled_hash": "0x6471ea508056e170d671677ce8f34ba93880704041180fb6652ef5f2b0cad14",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 390,
+        "unsupported": null
+      },
+      "settlement_128_default": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 607,
+        "compiled_hash": "0x2746ac2daa5516f5909e5a1c5488501622d3b66b55fb10863744092f8f1a21e",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 401,
+        "unsupported": null
+      },
+      "settlement_128_never": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i128, core::integer::i128, core::integer::i128)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1048,
+        "compiled_hash": "0x717777fe5b6c27949bfd11818f22c666d195c93141af477ac254987eff34a6f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 525,
+        "unsupported": null
+      },
+      "settlement_32_always": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 593,
+        "compiled_hash": "0x168e9f572d67851662a7f9b4cc1edc1319dc6be15a1b8ab180c5d968d591123",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 389,
+        "unsupported": null
+      },
+      "settlement_32_default": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 617,
+        "compiled_hash": "0xcecd07ee3ada45359417aa92ce2f876775e2995c00abfa15435c09867d0649",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 400,
+        "unsupported": null
+      },
+      "settlement_32_never": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i16"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i32, core::integer::i32, core::integer::i32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 829,
+        "compiled_hash": "0x792ff4d2aeca9980d0b99305f1f5100e674c9436eff6921c736f790d64130d1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 438,
+        "unsupported": null
+      },
+      "settlement_64_always": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 593,
+        "compiled_hash": "0x1789ddf462b129e2549e3363488407f465aaff9e84ef9d173b550c3c134855e",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 389,
+        "unsupported": null
+      },
+      "settlement_64_default": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 617,
+        "compiled_hash": "0x528ac38fd7fc2a59e61cbb21f432c608bda20b6a52a4c4a02d181e743348057",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 400,
+        "unsupported": null
+      },
+      "settlement_64_never": {
+        "abi": [
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "inputs": [
+              {
+                "name": "b",
+                "type": "core::integer::i64"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "e",
+                "type": "core::integer::i32"
+              },
+              {
+                "name": "side",
+                "type": "core::bool"
+              }
+            ],
+            "name": "apply",
+            "outputs": [
+              {
+                "type": "(core::integer::i64, core::integer::i64, core::integer::i64)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "ledger::Account::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 829,
+        "compiled_hash": "0x2705c5c2a32150e45d15ce0e72c084cc1cb0ef149bf86fac3652fdfcd202977",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0xe537dd07185cef44be492502a912a1496b4d1670f9680482db83f23fbccad4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 438,
+        "unsupported": null
+      }
+    }
+  ],
+  "sources": {
+    "drops_128_default": "\nfn terms(x:i128,y:i128,u:i128,v:i128)->(i128,i128,i128){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n\nfn unit_cost(x:i128,y:i128,u:i128,v:i128)->i128{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i128,a:i64,c:i64,d:i64,e:i64,side:bool)->(i128,i128,i128){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i64,c:i64,d:i64,e:i64)->i128{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i64,c:i64,d:i64,e:i64)->(i128,i128,i128,i128){\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i64,c:i64,d:i64,e:i64)->i128{\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i128,y:i128)->i128{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i64,c:i64,d:i64,e:i64)->(Array<i128>,i128){\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,a:i64,c:i64,d:i64,e:i64)->i128 {\n        super::drops(a,c,d,e)\n    }\n}\n",
+    "drops_32_default": "\nfn terms(x:i32,y:i32,u:i32,v:i32)->(i32,i32,i32){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n\nfn unit_cost(x:i32,y:i32,u:i32,v:i32)->i32{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i32,a:i16,c:i16,d:i16,e:i16,side:bool)->(i32,i32,i32){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i16,c:i16,d:i16,e:i16)->i32{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i16,c:i16,d:i16,e:i16)->(i32,i32,i32,i32){\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i16,c:i16,d:i16,e:i16)->i32{\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i32,y:i32)->i32{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i16,c:i16,d:i16,e:i16)->(Array<i32>,i32){\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,a:i16,c:i16,d:i16,e:i16)->i32 {\n        super::drops(a,c,d,e)\n    }\n}\n",
+    "drops_64_default": "\nfn terms(x:i64,y:i64,u:i64,v:i64)->(i64,i64,i64){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n\nfn unit_cost(x:i64,y:i64,u:i64,v:i64)->i64{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i64,a:i32,c:i32,d:i32,e:i32,side:bool)->(i64,i64,i64){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i32,c:i32,d:i32,e:i32)->i64{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i32,c:i32,d:i32,e:i32)->(i64,i64,i64,i64){\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i32,c:i32,d:i32,e:i32)->i64{\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i64,y:i64)->i64{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i32,c:i32,d:i32,e:i32)->(Array<i64>,i64){\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,a:i32,c:i32,d:i32,e:i32)->i64 {\n        super::drops(a,c,d,e)\n    }\n}\n",
+    "repeated_128_default": "\nfn terms(x:i128,y:i128,u:i128,v:i128)->(i128,i128,i128){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n\nfn unit_cost(x:i128,y:i128,u:i128,v:i128)->i128{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i128,a:i64,c:i64,d:i64,e:i64,side:bool)->(i128,i128,i128){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i64,c:i64,d:i64,e:i64)->i128{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i64,c:i64,d:i64,e:i64)->(i128,i128,i128,i128){\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i64,c:i64,d:i64,e:i64)->i128{\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i128,y:i128)->i128{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i64,c:i64,d:i64,e:i64)->(Array<i128>,i128){\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,a:i64,c:i64,d:i64,e:i64)->(i128,i128,i128,i128) {\n        super::repeated(a,c,d,e)\n    }\n}\n",
+    "repeated_32_default": "\nfn terms(x:i32,y:i32,u:i32,v:i32)->(i32,i32,i32){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n\nfn unit_cost(x:i32,y:i32,u:i32,v:i32)->i32{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i32,a:i16,c:i16,d:i16,e:i16,side:bool)->(i32,i32,i32){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i16,c:i16,d:i16,e:i16)->i32{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i16,c:i16,d:i16,e:i16)->(i32,i32,i32,i32){\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i16,c:i16,d:i16,e:i16)->i32{\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i32,y:i32)->i32{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i16,c:i16,d:i16,e:i16)->(Array<i32>,i32){\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,a:i16,c:i16,d:i16,e:i16)->(i32,i32,i32,i32) {\n        super::repeated(a,c,d,e)\n    }\n}\n",
+    "repeated_64_default": "\nfn terms(x:i64,y:i64,u:i64,v:i64)->(i64,i64,i64){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n\nfn unit_cost(x:i64,y:i64,u:i64,v:i64)->i64{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i64,a:i32,c:i32,d:i32,e:i32,side:bool)->(i64,i64,i64){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i32,c:i32,d:i32,e:i32)->i64{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i32,c:i32,d:i32,e:i32)->(i64,i64,i64,i64){\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i32,c:i32,d:i32,e:i32)->i64{\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i64,y:i64)->i64{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i32,c:i32,d:i32,e:i32)->(Array<i64>,i64){\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,a:i32,c:i32,d:i32,e:i32)->(i64,i64,i64,i64) {\n        super::repeated(a,c,d,e)\n    }\n}\n",
+    "settlement_128_always": "#[inline(always)]\nfn terms(x:i128,y:i128,u:i128,v:i128)->(i128,i128,i128){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n#[inline(always)]\nfn unit_cost(x:i128,y:i128,u:i128,v:i128)->i128{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i128,a:i64,c:i64,d:i64,e:i64,side:bool)->(i128,i128,i128){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i64,c:i64,d:i64,e:i64)->i128{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i64,c:i64,d:i64,e:i64)->(i128,i128,i128,i128){\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i64,c:i64,d:i64,e:i64)->i128{\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i128,y:i128)->i128{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i64,c:i64,d:i64,e:i64)->(Array<i128>,i128){\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,b:i128,a:i64,c:i64,d:i64,e:i64,side:bool)->(i128,i128,i128) {\n        super::settlement(b,a,c,d,e,side)\n    }\n}\n",
+    "settlement_128_default": "\nfn terms(x:i128,y:i128,u:i128,v:i128)->(i128,i128,i128){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n\nfn unit_cost(x:i128,y:i128,u:i128,v:i128)->i128{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i128,a:i64,c:i64,d:i64,e:i64,side:bool)->(i128,i128,i128){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i64,c:i64,d:i64,e:i64)->i128{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i64,c:i64,d:i64,e:i64)->(i128,i128,i128,i128){\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i64,c:i64,d:i64,e:i64)->i128{\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i128,y:i128)->i128{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i64,c:i64,d:i64,e:i64)->(Array<i128>,i128){\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,b:i128,a:i64,c:i64,d:i64,e:i64,side:bool)->(i128,i128,i128) {\n        super::settlement(b,a,c,d,e,side)\n    }\n}\n",
+    "settlement_128_never": "#[inline(never)]\nfn terms(x:i128,y:i128,u:i128,v:i128)->(i128,i128,i128){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n#[inline(never)]\nfn unit_cost(x:i128,y:i128,u:i128,v:i128)->i128{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i128,a:i64,c:i64,d:i64,e:i64,side:bool)->(i128,i128,i128){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i64,c:i64,d:i64,e:i64)->i128{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i64,c:i64,d:i64,e:i64)->(i128,i128,i128,i128){\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i64,c:i64,d:i64,e:i64)->i128{\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i128,y:i128)->i128{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i64,c:i64,d:i64,e:i64)->(Array<i128>,i128){\n    let x:i128=a.into(); let y:i128=c.into();\n    let u:i128=d.into(); let v:i128=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,b:i128,a:i64,c:i64,d:i64,e:i64,side:bool)->(i128,i128,i128) {\n        super::settlement(b,a,c,d,e,side)\n    }\n}\n",
+    "settlement_32_always": "#[inline(always)]\nfn terms(x:i32,y:i32,u:i32,v:i32)->(i32,i32,i32){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n#[inline(always)]\nfn unit_cost(x:i32,y:i32,u:i32,v:i32)->i32{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i32,a:i16,c:i16,d:i16,e:i16,side:bool)->(i32,i32,i32){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i16,c:i16,d:i16,e:i16)->i32{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i16,c:i16,d:i16,e:i16)->(i32,i32,i32,i32){\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i16,c:i16,d:i16,e:i16)->i32{\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i32,y:i32)->i32{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i16,c:i16,d:i16,e:i16)->(Array<i32>,i32){\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,b:i32,a:i16,c:i16,d:i16,e:i16,side:bool)->(i32,i32,i32) {\n        super::settlement(b,a,c,d,e,side)\n    }\n}\n",
+    "settlement_32_default": "\nfn terms(x:i32,y:i32,u:i32,v:i32)->(i32,i32,i32){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n\nfn unit_cost(x:i32,y:i32,u:i32,v:i32)->i32{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i32,a:i16,c:i16,d:i16,e:i16,side:bool)->(i32,i32,i32){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i16,c:i16,d:i16,e:i16)->i32{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i16,c:i16,d:i16,e:i16)->(i32,i32,i32,i32){\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i16,c:i16,d:i16,e:i16)->i32{\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i32,y:i32)->i32{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i16,c:i16,d:i16,e:i16)->(Array<i32>,i32){\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,b:i32,a:i16,c:i16,d:i16,e:i16,side:bool)->(i32,i32,i32) {\n        super::settlement(b,a,c,d,e,side)\n    }\n}\n",
+    "settlement_32_never": "#[inline(never)]\nfn terms(x:i32,y:i32,u:i32,v:i32)->(i32,i32,i32){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n#[inline(never)]\nfn unit_cost(x:i32,y:i32,u:i32,v:i32)->i32{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i32,a:i16,c:i16,d:i16,e:i16,side:bool)->(i32,i32,i32){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i16,c:i16,d:i16,e:i16)->i32{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i16,c:i16,d:i16,e:i16)->(i32,i32,i32,i32){\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i16,c:i16,d:i16,e:i16)->i32{\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i32,y:i32)->i32{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i16,c:i16,d:i16,e:i16)->(Array<i32>,i32){\n    let x:i32=a.into(); let y:i32=c.into();\n    let u:i32=d.into(); let v:i32=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,b:i32,a:i16,c:i16,d:i16,e:i16,side:bool)->(i32,i32,i32) {\n        super::settlement(b,a,c,d,e,side)\n    }\n}\n",
+    "settlement_64_always": "#[inline(always)]\nfn terms(x:i64,y:i64,u:i64,v:i64)->(i64,i64,i64){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n#[inline(always)]\nfn unit_cost(x:i64,y:i64,u:i64,v:i64)->i64{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i64,a:i32,c:i32,d:i32,e:i32,side:bool)->(i64,i64,i64){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i32,c:i32,d:i32,e:i32)->i64{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i32,c:i32,d:i32,e:i32)->(i64,i64,i64,i64){\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i32,c:i32,d:i32,e:i32)->i64{\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i64,y:i64)->i64{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i32,c:i32,d:i32,e:i32)->(Array<i64>,i64){\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,b:i64,a:i32,c:i32,d:i32,e:i32,side:bool)->(i64,i64,i64) {\n        super::settlement(b,a,c,d,e,side)\n    }\n}\n",
+    "settlement_64_default": "\nfn terms(x:i64,y:i64,u:i64,v:i64)->(i64,i64,i64){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n\nfn unit_cost(x:i64,y:i64,u:i64,v:i64)->i64{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i64,a:i32,c:i32,d:i32,e:i32,side:bool)->(i64,i64,i64){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i32,c:i32,d:i32,e:i32)->i64{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i32,c:i32,d:i32,e:i32)->(i64,i64,i64,i64){\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i32,c:i32,d:i32,e:i32)->i64{\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i64,y:i64)->i64{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i32,c:i32,d:i32,e:i32)->(Array<i64>,i64){\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,b:i64,a:i32,c:i32,d:i32,e:i32,side:bool)->(i64,i64,i64) {\n        super::settlement(b,a,c,d,e,side)\n    }\n}\n",
+    "settlement_64_never": "#[inline(never)]\nfn terms(x:i64,y:i64,u:i64,v:i64)->(i64,i64,i64){\n    (x*y-u*v,x*u-y*v,x*y-u*v+u*v)\n}\n#[inline(never)]\nfn unit_cost(x:i64,y:i64,u:i64,v:i64)->i64{\n    x*y-u*v\n}\n#[inline(never)]\npub fn settlement(b:i64,a:i32,c:i32,d:i32,e:i32,side:bool)->(i64,i64,i64){\n    let (m,n,j)=terms(a.into(),c.into(),d.into(),e.into());\n    let booked=b+if side {m} else {n};\n    let mark=b+j;\n    (booked-mark,booked,mark)\n}\n#[inline(never)]\npub fn spread(a:i32,c:i32,d:i32,e:i32)->i64{\n    unit_cost(a.into(),c.into(),d.into(),e.into())\n}\n#[inline(never)]\npub fn repeated(a:i32,c:i32,d:i32,e:i32)->(i64,i64,i64,i64){\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    (unit_cost(x,y,u,v),unit_cost(y,x,v,u),unit_cost(x,v,u,y),unit_cost(u,v,x,y))\n}\n#[inline(never)]\npub fn drops(a:i32,c:i32,d:i32,e:i32)->i64{\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    let _=x*y-u*v;\n    let _=u*v+x;\n    let _=x*u;\n    y*v\n}\n#[inline(never)]\npub fn may_fail(x:i64,y:i64)->i64{\n    let _=x*y;\n    let _=x-y;\n    y\n}\n#[inline(never)]\npub fn logged(a:i32,c:i32,d:i32,e:i32)->(Array<i64>,i64){\n    let x:i64=a.into(); let y:i64=c.into();\n    let u:i64=d.into(); let v:i64=e.into();\n    let mut log=array![x*y];\n    log.append(u*v);\n    log.append(x*y-u*v);\n    (log,x*y+u)\n}\n\n#[starknet::contract]\nmod Account {\n    #[storage]\n    struct Storage {}\n    #[external(v0)]\n    fn apply(self:@ContractState,b:i64,a:i32,c:i32,d:i32,e:i32,side:bool)->(i64,i64,i64) {\n        super::settlement(b,a,c,d,e,side)\n    }\n}\n"
+  }
+}
