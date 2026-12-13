@@ -1,0 +1,2172 @@
+{
+  "classes": {
+    "A": {
+      "abi": [
+        {
+          "members": [
+            {
+              "name": "data",
+              "type": "core::array::Array::<core::bytes_31::bytes31>"
+            },
+            {
+              "name": "pending_word",
+              "type": "core::felt252"
+            },
+            {
+              "name": "pending_word_len",
+              "type": "core::internal::bounded_int::BoundedInt::<0, 30>"
+            }
+          ],
+          "name": "core::byte_array::ByteArray",
+          "type": "struct"
+        },
+        {
+          "inputs": [
+            {
+              "name": "data",
+              "type": "core::byte_array::ByteArray"
+            }
+          ],
+          "name": "inspect",
+          "outputs": [
+            {
+              "type": "(core::integer::u64, core::byte_array::ByteArray)"
+            }
+          ],
+          "state_mutability": "view",
+          "type": "function"
+        },
+        {
+          "name": "core::bool",
+          "type": "enum",
+          "variants": [
+            {
+              "name": "False",
+              "type": "()"
+            },
+            {
+              "name": "True",
+              "type": "()"
+            }
+          ]
+        },
+        {
+          "inputs": [
+            {
+              "name": "left",
+              "type": "core::byte_array::ByteArray"
+            },
+            {
+              "name": "right",
+              "type": "core::byte_array::ByteArray"
+            }
+          ],
+          "name": "same",
+          "outputs": [
+            {
+              "type": "core::bool"
+            }
+          ],
+          "state_mutability": "view",
+          "type": "function"
+        },
+        {
+          "kind": "enum",
+          "name": "contract::contract::Packet::Event",
+          "type": "event",
+          "variants": []
+        }
+      ],
+      "digest": "9091d7f41311f086fa4b27644759af0d68417be3fdae93acf3b9d11098c51b0a",
+      "selectors": {
+        "CONSTRUCTOR": [],
+        "EXTERNAL": [
+          "0xabc97ab12a9102eb415bedc68249e108538d2e3d3b0ff0f847efa83b27aceb",
+          "0x3db6b41102a29ecc505b69ad4668818105aee551ed2fb6750521336167f0cb0"
+        ],
+        "L1_HANDLER": []
+      },
+      "tool": "8708b708c38976908ff83813136f55ce7cba3853cddb9db916983c5b2f0ef26c",
+      "words": 1233
+    },
+    "B": {
+      "abi": [
+        {
+          "members": [
+            {
+              "name": "data",
+              "type": "core::array::Array::<core::bytes_31::bytes31>"
+            },
+            {
+              "name": "pending_word",
+              "type": "core::felt252"
+            },
+            {
+              "name": "pending_word_len",
+              "type": "core::internal::bounded_int::BoundedInt::<0, 30>"
+            }
+          ],
+          "name": "core::byte_array::ByteArray",
+          "type": "struct"
+        },
+        {
+          "inputs": [
+            {
+              "name": "data",
+              "type": "core::byte_array::ByteArray"
+            }
+          ],
+          "name": "inspect",
+          "outputs": [
+            {
+              "type": "(core::integer::u64, core::byte_array::ByteArray)"
+            }
+          ],
+          "state_mutability": "view",
+          "type": "function"
+        },
+        {
+          "name": "core::bool",
+          "type": "enum",
+          "variants": [
+            {
+              "name": "False",
+              "type": "()"
+            },
+            {
+              "name": "True",
+              "type": "()"
+            }
+          ]
+        },
+        {
+          "inputs": [
+            {
+              "name": "left",
+              "type": "core::byte_array::ByteArray"
+            },
+            {
+              "name": "right",
+              "type": "core::byte_array::ByteArray"
+            }
+          ],
+          "name": "same",
+          "outputs": [
+            {
+              "type": "core::bool"
+            }
+          ],
+          "state_mutability": "view",
+          "type": "function"
+        },
+        {
+          "kind": "enum",
+          "name": "contract::contract::Packet::Event",
+          "type": "event",
+          "variants": []
+        }
+      ],
+      "digest": "9091d7f41311f086fa4b27644759af0d68417be3fdae93acf3b9d11098c51b0a",
+      "selectors": {
+        "CONSTRUCTOR": [],
+        "EXTERNAL": [
+          "0xabc97ab12a9102eb415bedc68249e108538d2e3d3b0ff0f847efa83b27aceb",
+          "0x3db6b41102a29ecc505b69ad4668818105aee551ed2fb6750521336167f0cb0"
+        ],
+        "L1_HANDLER": []
+      },
+      "tool": "8708b708c38976908ff83813136f55ce7cba3853cddb9db916983c5b2f0ef26c",
+      "words": 1233
+    }
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "529542f9e48bba324a25391dc673839f843edcd6efe4374a53b6eae86b8a6089",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "c06331688d5c1b677c9b4969c330dbb34461ab03",
+      "tree": "e887562e9d877dce399f1e132f0ee5b52c28f3d4"
+    },
+    "B": {
+      "binary": "529542f9e48bba324a25391dc673839f843edcd6efe4374a53b6eae86b8a6089",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "c06331688d5c1b677c9b4969c330dbb34461ab03",
+      "tree": "e887562e9d877dce399f1e132f0ee5b52c28f3d4"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "vm": {
+        "contract::contract::equal_0": {
+          "builtin.range_check_builtin": 22,
+          "gas": 62330,
+          "holes": 104,
+          "steps": 451
+        },
+        "contract::contract::equal_1": {
+          "builtin.range_check_builtin": 43,
+          "gas": 84940,
+          "holes": 180,
+          "steps": 635
+        },
+        "contract::contract::equal_1024": {
+          "builtin.range_check_builtin": 25880,
+          "gas": 23680430,
+          "holes": 71596,
+          "steps": 202096
+        },
+        "contract::contract::equal_15": {
+          "builtin.range_check_builtin": 337,
+          "gas": 397180,
+          "holes": 1272,
+          "steps": 3182
+        },
+        "contract::contract::equal_16": {
+          "builtin.range_check_builtin": 356,
+          "gas": 419490,
+          "holes": 1356,
+          "steps": 3353
+        },
+        "contract::contract::equal_17": {
+          "builtin.range_check_builtin": 449,
+          "gas": 441800,
+          "holes": 1256,
+          "steps": 3748
+        },
+        "contract::contract::equal_30": {
+          "builtin.range_check_builtin": 774,
+          "gas": 731830,
+          "holes": 2166,
+          "steps": 6267
+        },
+        "contract::contract::equal_31": {
+          "builtin.range_check_builtin": 803,
+          "gas": 758500,
+          "holes": 2246,
+          "steps": 6501
+        },
+        "contract::contract::equal_310": {
+          "builtin.range_check_builtin": 7850,
+          "gas": 7193670,
+          "holes": 21722,
+          "steps": 61445
+        },
+        "contract::contract::equal_3100": {
+          "builtin.range_check_builtin": 78320,
+          "gas": 71556670,
+          "holes": 216482,
+          "steps": 610998
+        },
+        "contract::contract::equal_32": {
+          "builtin.range_check_builtin": 824,
+          "gas": 798770,
+          "holes": 2348,
+          "steps": 6729
+        },
+        "contract::contract::equal_62": {
+          "builtin.range_check_builtin": 1586,
+          "gas": 1473430,
+          "holes": 4410,
+          "steps": 12605
+        },
+        "contract::contract::equal_63": {
+          "builtin.range_check_builtin": 1607,
+          "gas": 1513700,
+          "holes": 4512,
+          "steps": 12833
+        },
+        "contract::contract::equal_96": {
+          "builtin.range_check_builtin": 2432,
+          "gas": 2273150,
+          "holes": 6832,
+          "steps": 19298
+        },
+        "contract::contract::head_1": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 569
+        },
+        "contract::contract::head_1024": {
+          "builtin.range_check_builtin": 308,
+          "gas": 250550,
+          "holes": 86,
+          "steps": 2261
+        },
+        "contract::contract::head_15": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 571
+        },
+        "contract::contract::head_16": {
+          "builtin.range_check_builtin": 40,
+          "gas": 64370,
+          "holes": 96,
+          "steps": 559
+        },
+        "contract::contract::head_17": {
+          "builtin.range_check_builtin": 48,
+          "gas": 64370,
+          "holes": 78,
+          "steps": 581
+        },
+        "contract::contract::head_30": {
+          "builtin.range_check_builtin": 48,
+          "gas": 64370,
+          "holes": 78,
+          "steps": 581
+        },
+        "contract::contract::head_31": {
+          "builtin.range_check_builtin": 52,
+          "gas": 68830,
+          "holes": 88,
+          "steps": 621
+        },
+        "contract::contract::head_310": {
+          "builtin.range_check_builtin": 124,
+          "gas": 119770,
+          "holes": 88,
+          "steps": 1080
+        },
+        "contract::contract::head_3100": {
+          "builtin.range_check_builtin": 844,
+          "gas": 639170,
+          "holes": 88,
+          "steps": 5770
+        },
+        "contract::contract::head_32": {
+          "builtin.range_check_builtin": 52,
+          "gas": 68530,
+          "holes": 86,
+          "steps": 620
+        },
+        "contract::contract::head_62": {
+          "builtin.range_check_builtin": 60,
+          "gas": 74490,
+          "holes": 88,
+          "steps": 672
+        },
+        "contract::contract::head_63": {
+          "builtin.range_check_builtin": 60,
+          "gas": 74290,
+          "holes": 86,
+          "steps": 672
+        },
+        "contract::contract::head_96": {
+          "builtin.range_check_builtin": 68,
+          "gas": 79850,
+          "holes": 86,
+          "steps": 722
+        },
+        "contract::contract::inspect_0": {
+          "builtin.range_check_builtin": 15,
+          "gas": 53090,
+          "holes": 97,
+          "steps": 373
+        },
+        "contract::contract::inspect_1": {
+          "builtin.range_check_builtin": 27,
+          "gas": 64880,
+          "holes": 103,
+          "steps": 472
+        },
+        "contract::contract::inspect_1024": {
+          "builtin.range_check_builtin": 14546,
+          "gas": 12444490,
+          "holes": 4129,
+          "steps": 109069
+        },
+        "contract::contract::inspect_15": {
+          "builtin.range_check_builtin": 195,
+          "gas": 227240,
+          "holes": 201,
+          "steps": 1838
+        },
+        "contract::contract::inspect_16": {
+          "builtin.range_check_builtin": 206,
+          "gas": 238830,
+          "holes": 211,
+          "steps": 1930
+        },
+        "contract::contract::inspect_17": {
+          "builtin.range_check_builtin": 254,
+          "gas": 250420,
+          "holes": 129,
+          "steps": 2134
+        },
+        "contract::contract::inspect_30": {
+          "builtin.range_check_builtin": 436,
+          "gas": 401090,
+          "holes": 168,
+          "steps": 3478
+        },
+        "contract::contract::inspect_31": {
+          "builtin.range_check_builtin": 454,
+          "gas": 418430,
+          "holes": 174,
+          "steps": 3636
+        },
+        "contract::contract::inspect_310": {
+          "builtin.range_check_builtin": 4414,
+          "gas": 3794870,
+          "holes": 1272,
+          "steps": 33255
+        },
+        "contract::contract::inspect_3100": {
+          "builtin.range_check_builtin": 44014,
+          "gas": 37559270,
+          "holes": 12252,
+          "steps": 329445
+        },
+        "contract::contract::inspect_32": {
+          "builtin.range_check_builtin": 466,
+          "gas": 439270,
+          "holes": 225,
+          "steps": 3756
+        },
+        "contract::contract::inspect_62": {
+          "builtin.range_check_builtin": 894,
+          "gas": 793590,
+          "holes": 296,
+          "steps": 6927
+        },
+        "contract::contract::inspect_63": {
+          "builtin.range_check_builtin": 906,
+          "gas": 814530,
+          "holes": 347,
+          "steps": 7048
+        },
+        "contract::contract::inspect_96": {
+          "builtin.range_check_builtin": 1370,
+          "gas": 1212770,
+          "holes": 483,
+          "steps": 10532
+        },
+        "contract::contract::longer_0": {
+          "builtin.range_check_builtin": 19,
+          "gas": 36410,
+          "holes": 12,
+          "steps": 334
+        },
+        "contract::contract::longer_1": {
+          "builtin.range_check_builtin": 19,
+          "gas": 36410,
+          "holes": 11,
+          "steps": 335
+        },
+        "contract::contract::longer_1024": {
+          "builtin.range_check_builtin": 283,
+          "gas": 223890,
+          "holes": 11,
+          "steps": 2025
+        },
+        "contract::contract::longer_15": {
+          "builtin.range_check_builtin": 18,
+          "gas": 36410,
+          "holes": 14,
+          "steps": 329
+        },
+        "contract::contract::longer_16": {
+          "builtin.range_check_builtin": 19,
+          "gas": 36410,
+          "holes": 12,
+          "steps": 329
+        },
+        "contract::contract::longer_17": {
+          "builtin.range_check_builtin": 21,
+          "gas": 36410,
+          "holes": 7,
+          "steps": 335
+        },
+        "contract::contract::longer_30": {
+          "builtin.range_check_builtin": 24,
+          "gas": 39290,
+          "holes": 10,
+          "steps": 359
+        },
+        "contract::contract::longer_31": {
+          "builtin.range_check_builtin": 27,
+          "gas": 41870,
+          "holes": 12,
+          "steps": 383
+        },
+        "contract::contract::longer_310": {
+          "builtin.range_check_builtin": 99,
+          "gas": 92910,
+          "holes": 12,
+          "steps": 843
+        },
+        "contract::contract::longer_3100": {
+          "builtin.range_check_builtin": 819,
+          "gas": 612410,
+          "holes": 12,
+          "steps": 5534
+        },
+        "contract::contract::longer_32": {
+          "builtin.range_check_builtin": 27,
+          "gas": 41870,
+          "holes": 11,
+          "steps": 384
+        },
+        "contract::contract::longer_62": {
+          "builtin.range_check_builtin": 35,
+          "gas": 47530,
+          "holes": 12,
+          "steps": 434
+        },
+        "contract::contract::longer_63": {
+          "builtin.range_check_builtin": 35,
+          "gas": 47530,
+          "holes": 11,
+          "steps": 435
+        },
+        "contract::contract::longer_96": {
+          "builtin.range_check_builtin": 43,
+          "gas": 53190,
+          "holes": 11,
+          "steps": 486
+        },
+        "contract::contract::middle_1": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 569
+        },
+        "contract::contract::middle_1024": {
+          "builtin.range_check_builtin": 13108,
+          "gas": 11957430,
+          "holes": 35826,
+          "steps": 102225
+        },
+        "contract::contract::middle_15": {
+          "builtin.range_check_builtin": 189,
+          "gas": 220540,
+          "holes": 636,
+          "steps": 1838
+        },
+        "contract::contract::middle_16": {
+          "builtin.range_check_builtin": 208,
+          "gas": 242850,
+          "holes": 720,
+          "steps": 2009
+        },
+        "contract::contract::middle_17": {
+          "builtin.range_check_builtin": 248,
+          "gas": 242850,
+          "holes": 622,
+          "steps": 2125
+        },
+        "contract::contract::middle_30": {
+          "builtin.range_check_builtin": 423,
+          "gas": 399020,
+          "holes": 1124,
+          "steps": 3486
+        },
+        "contract::contract::middle_31": {
+          "builtin.range_check_builtin": 427,
+          "gas": 403480,
+          "holes": 1136,
+          "steps": 3528
+        },
+        "contract::contract::middle_310": {
+          "builtin.range_check_builtin": 3999,
+          "gas": 3666620,
+          "holes": 10908,
+          "steps": 31350
+        },
+        "contract::contract::middle_3100": {
+          "builtin.range_check_builtin": 39594,
+          "gas": 36107670,
+          "holes": 108288,
+          "steps": 308470
+        },
+        "contract::contract::middle_32": {
+          "builtin.range_check_builtin": 452,
+          "gas": 425490,
+          "holes": 1202,
+          "steps": 3720
+        },
+        "contract::contract::middle_62": {
+          "builtin.range_check_builtin": 835,
+          "gas": 783860,
+          "holes": 2252,
+          "steps": 6726
+        },
+        "contract::contract::middle_63": {
+          "builtin.range_check_builtin": 835,
+          "gas": 783660,
+          "holes": 2250,
+          "steps": 6726
+        },
+        "contract::contract::middle_96": {
+          "builtin.range_check_builtin": 1268,
+          "gas": 1168490,
+          "holes": 3434,
+          "steps": 10069
+        },
+        "contract::contract::tail_1": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 569
+        },
+        "contract::contract::tail_1024": {
+          "builtin.range_check_builtin": 25879,
+          "gas": 23659760,
+          "holes": 71506,
+          "steps": 202029
+        },
+        "contract::contract::tail_15": {
+          "builtin.range_check_builtin": 336,
+          "gas": 376710,
+          "holes": 1182,
+          "steps": 3117
+        },
+        "contract::contract::tail_16": {
+          "builtin.range_check_builtin": 355,
+          "gas": 399020,
+          "holes": 1266,
+          "steps": 3288
+        },
+        "contract::contract::tail_17": {
+          "builtin.range_check_builtin": 448,
+          "gas": 421330,
+          "holes": 1166,
+          "steps": 3683
+        },
+        "contract::contract::tail_30": {
+          "builtin.range_check_builtin": 773,
+          "gas": 711360,
+          "holes": 2076,
+          "steps": 6202
+        },
+        "contract::contract::tail_31": {
+          "builtin.range_check_builtin": 802,
+          "gas": 738130,
+          "holes": 2156,
+          "steps": 6437
+        },
+        "contract::contract::tail_310": {
+          "builtin.range_check_builtin": 7849,
+          "gas": 7173400,
+          "holes": 21632,
+          "steps": 61382
+        },
+        "contract::contract::tail_3100": {
+          "builtin.range_check_builtin": 78319,
+          "gas": 71536100,
+          "holes": 216392,
+          "steps": 610932
+        },
+        "contract::contract::tail_32": {
+          "builtin.range_check_builtin": 823,
+          "gas": 777900,
+          "holes": 2258,
+          "steps": 6660
+        },
+        "contract::contract::tail_62": {
+          "builtin.range_check_builtin": 1585,
+          "gas": 1453160,
+          "holes": 4320,
+          "steps": 12542
+        },
+        "contract::contract::tail_63": {
+          "builtin.range_check_builtin": 1606,
+          "gas": 1493030,
+          "holes": 4422,
+          "steps": 12766
+        },
+        "contract::contract::tail_96": {
+          "builtin.range_check_builtin": 2431,
+          "gas": 2252580,
+          "holes": 6742,
+          "steps": 19232
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "contract::contract::equal_0": {
+          "builtin.range_check_builtin": 22,
+          "gas": 62330,
+          "holes": 104,
+          "steps": 451
+        },
+        "contract::contract::equal_1": {
+          "builtin.range_check_builtin": 43,
+          "gas": 84940,
+          "holes": 180,
+          "steps": 635
+        },
+        "contract::contract::equal_1024": {
+          "builtin.range_check_builtin": 25880,
+          "gas": 23680430,
+          "holes": 71596,
+          "steps": 202096
+        },
+        "contract::contract::equal_15": {
+          "builtin.range_check_builtin": 337,
+          "gas": 397180,
+          "holes": 1272,
+          "steps": 3182
+        },
+        "contract::contract::equal_16": {
+          "builtin.range_check_builtin": 356,
+          "gas": 419490,
+          "holes": 1356,
+          "steps": 3353
+        },
+        "contract::contract::equal_17": {
+          "builtin.range_check_builtin": 449,
+          "gas": 441800,
+          "holes": 1256,
+          "steps": 3748
+        },
+        "contract::contract::equal_30": {
+          "builtin.range_check_builtin": 774,
+          "gas": 731830,
+          "holes": 2166,
+          "steps": 6267
+        },
+        "contract::contract::equal_31": {
+          "builtin.range_check_builtin": 803,
+          "gas": 758500,
+          "holes": 2246,
+          "steps": 6501
+        },
+        "contract::contract::equal_310": {
+          "builtin.range_check_builtin": 7850,
+          "gas": 7193670,
+          "holes": 21722,
+          "steps": 61445
+        },
+        "contract::contract::equal_3100": {
+          "builtin.range_check_builtin": 78320,
+          "gas": 71556670,
+          "holes": 216482,
+          "steps": 610998
+        },
+        "contract::contract::equal_32": {
+          "builtin.range_check_builtin": 824,
+          "gas": 798770,
+          "holes": 2348,
+          "steps": 6729
+        },
+        "contract::contract::equal_62": {
+          "builtin.range_check_builtin": 1586,
+          "gas": 1473430,
+          "holes": 4410,
+          "steps": 12605
+        },
+        "contract::contract::equal_63": {
+          "builtin.range_check_builtin": 1607,
+          "gas": 1513700,
+          "holes": 4512,
+          "steps": 12833
+        },
+        "contract::contract::equal_96": {
+          "builtin.range_check_builtin": 2432,
+          "gas": 2273150,
+          "holes": 6832,
+          "steps": 19298
+        },
+        "contract::contract::head_1": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 569
+        },
+        "contract::contract::head_1024": {
+          "builtin.range_check_builtin": 308,
+          "gas": 250550,
+          "holes": 86,
+          "steps": 2261
+        },
+        "contract::contract::head_15": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 571
+        },
+        "contract::contract::head_16": {
+          "builtin.range_check_builtin": 40,
+          "gas": 64370,
+          "holes": 96,
+          "steps": 559
+        },
+        "contract::contract::head_17": {
+          "builtin.range_check_builtin": 48,
+          "gas": 64370,
+          "holes": 78,
+          "steps": 581
+        },
+        "contract::contract::head_30": {
+          "builtin.range_check_builtin": 48,
+          "gas": 64370,
+          "holes": 78,
+          "steps": 581
+        },
+        "contract::contract::head_31": {
+          "builtin.range_check_builtin": 52,
+          "gas": 68830,
+          "holes": 88,
+          "steps": 621
+        },
+        "contract::contract::head_310": {
+          "builtin.range_check_builtin": 124,
+          "gas": 119770,
+          "holes": 88,
+          "steps": 1080
+        },
+        "contract::contract::head_3100": {
+          "builtin.range_check_builtin": 844,
+          "gas": 639170,
+          "holes": 88,
+          "steps": 5770
+        },
+        "contract::contract::head_32": {
+          "builtin.range_check_builtin": 52,
+          "gas": 68530,
+          "holes": 86,
+          "steps": 620
+        },
+        "contract::contract::head_62": {
+          "builtin.range_check_builtin": 60,
+          "gas": 74490,
+          "holes": 88,
+          "steps": 672
+        },
+        "contract::contract::head_63": {
+          "builtin.range_check_builtin": 60,
+          "gas": 74290,
+          "holes": 86,
+          "steps": 672
+        },
+        "contract::contract::head_96": {
+          "builtin.range_check_builtin": 68,
+          "gas": 79850,
+          "holes": 86,
+          "steps": 722
+        },
+        "contract::contract::inspect_0": {
+          "builtin.range_check_builtin": 15,
+          "gas": 53090,
+          "holes": 97,
+          "steps": 373
+        },
+        "contract::contract::inspect_1": {
+          "builtin.range_check_builtin": 27,
+          "gas": 64880,
+          "holes": 103,
+          "steps": 472
+        },
+        "contract::contract::inspect_1024": {
+          "builtin.range_check_builtin": 14546,
+          "gas": 12444490,
+          "holes": 4129,
+          "steps": 109069
+        },
+        "contract::contract::inspect_15": {
+          "builtin.range_check_builtin": 195,
+          "gas": 227240,
+          "holes": 201,
+          "steps": 1838
+        },
+        "contract::contract::inspect_16": {
+          "builtin.range_check_builtin": 206,
+          "gas": 238830,
+          "holes": 211,
+          "steps": 1930
+        },
+        "contract::contract::inspect_17": {
+          "builtin.range_check_builtin": 254,
+          "gas": 250420,
+          "holes": 129,
+          "steps": 2134
+        },
+        "contract::contract::inspect_30": {
+          "builtin.range_check_builtin": 436,
+          "gas": 401090,
+          "holes": 168,
+          "steps": 3478
+        },
+        "contract::contract::inspect_31": {
+          "builtin.range_check_builtin": 454,
+          "gas": 418430,
+          "holes": 174,
+          "steps": 3636
+        },
+        "contract::contract::inspect_310": {
+          "builtin.range_check_builtin": 4414,
+          "gas": 3794870,
+          "holes": 1272,
+          "steps": 33255
+        },
+        "contract::contract::inspect_3100": {
+          "builtin.range_check_builtin": 44014,
+          "gas": 37559270,
+          "holes": 12252,
+          "steps": 329445
+        },
+        "contract::contract::inspect_32": {
+          "builtin.range_check_builtin": 466,
+          "gas": 439270,
+          "holes": 225,
+          "steps": 3756
+        },
+        "contract::contract::inspect_62": {
+          "builtin.range_check_builtin": 894,
+          "gas": 793590,
+          "holes": 296,
+          "steps": 6927
+        },
+        "contract::contract::inspect_63": {
+          "builtin.range_check_builtin": 906,
+          "gas": 814530,
+          "holes": 347,
+          "steps": 7048
+        },
+        "contract::contract::inspect_96": {
+          "builtin.range_check_builtin": 1370,
+          "gas": 1212770,
+          "holes": 483,
+          "steps": 10532
+        },
+        "contract::contract::longer_0": {
+          "builtin.range_check_builtin": 19,
+          "gas": 36410,
+          "holes": 12,
+          "steps": 334
+        },
+        "contract::contract::longer_1": {
+          "builtin.range_check_builtin": 19,
+          "gas": 36410,
+          "holes": 11,
+          "steps": 335
+        },
+        "contract::contract::longer_1024": {
+          "builtin.range_check_builtin": 283,
+          "gas": 223890,
+          "holes": 11,
+          "steps": 2025
+        },
+        "contract::contract::longer_15": {
+          "builtin.range_check_builtin": 18,
+          "gas": 36410,
+          "holes": 14,
+          "steps": 329
+        },
+        "contract::contract::longer_16": {
+          "builtin.range_check_builtin": 19,
+          "gas": 36410,
+          "holes": 12,
+          "steps": 329
+        },
+        "contract::contract::longer_17": {
+          "builtin.range_check_builtin": 21,
+          "gas": 36410,
+          "holes": 7,
+          "steps": 335
+        },
+        "contract::contract::longer_30": {
+          "builtin.range_check_builtin": 24,
+          "gas": 39290,
+          "holes": 10,
+          "steps": 359
+        },
+        "contract::contract::longer_31": {
+          "builtin.range_check_builtin": 27,
+          "gas": 41870,
+          "holes": 12,
+          "steps": 383
+        },
+        "contract::contract::longer_310": {
+          "builtin.range_check_builtin": 99,
+          "gas": 92910,
+          "holes": 12,
+          "steps": 843
+        },
+        "contract::contract::longer_3100": {
+          "builtin.range_check_builtin": 819,
+          "gas": 612410,
+          "holes": 12,
+          "steps": 5534
+        },
+        "contract::contract::longer_32": {
+          "builtin.range_check_builtin": 27,
+          "gas": 41870,
+          "holes": 11,
+          "steps": 384
+        },
+        "contract::contract::longer_62": {
+          "builtin.range_check_builtin": 35,
+          "gas": 47530,
+          "holes": 12,
+          "steps": 434
+        },
+        "contract::contract::longer_63": {
+          "builtin.range_check_builtin": 35,
+          "gas": 47530,
+          "holes": 11,
+          "steps": 435
+        },
+        "contract::contract::longer_96": {
+          "builtin.range_check_builtin": 43,
+          "gas": 53190,
+          "holes": 11,
+          "steps": 486
+        },
+        "contract::contract::middle_1": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 569
+        },
+        "contract::contract::middle_1024": {
+          "builtin.range_check_builtin": 13108,
+          "gas": 11957430,
+          "holes": 35826,
+          "steps": 102225
+        },
+        "contract::contract::middle_15": {
+          "builtin.range_check_builtin": 189,
+          "gas": 220540,
+          "holes": 636,
+          "steps": 1838
+        },
+        "contract::contract::middle_16": {
+          "builtin.range_check_builtin": 208,
+          "gas": 242850,
+          "holes": 720,
+          "steps": 2009
+        },
+        "contract::contract::middle_17": {
+          "builtin.range_check_builtin": 248,
+          "gas": 242850,
+          "holes": 622,
+          "steps": 2125
+        },
+        "contract::contract::middle_30": {
+          "builtin.range_check_builtin": 423,
+          "gas": 399020,
+          "holes": 1124,
+          "steps": 3486
+        },
+        "contract::contract::middle_31": {
+          "builtin.range_check_builtin": 427,
+          "gas": 403480,
+          "holes": 1136,
+          "steps": 3528
+        },
+        "contract::contract::middle_310": {
+          "builtin.range_check_builtin": 3999,
+          "gas": 3666620,
+          "holes": 10908,
+          "steps": 31350
+        },
+        "contract::contract::middle_3100": {
+          "builtin.range_check_builtin": 39594,
+          "gas": 36107670,
+          "holes": 108288,
+          "steps": 308470
+        },
+        "contract::contract::middle_32": {
+          "builtin.range_check_builtin": 452,
+          "gas": 425490,
+          "holes": 1202,
+          "steps": 3720
+        },
+        "contract::contract::middle_62": {
+          "builtin.range_check_builtin": 835,
+          "gas": 783860,
+          "holes": 2252,
+          "steps": 6726
+        },
+        "contract::contract::middle_63": {
+          "builtin.range_check_builtin": 835,
+          "gas": 783660,
+          "holes": 2250,
+          "steps": 6726
+        },
+        "contract::contract::middle_96": {
+          "builtin.range_check_builtin": 1268,
+          "gas": 1168490,
+          "holes": 3434,
+          "steps": 10069
+        },
+        "contract::contract::tail_1": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 569
+        },
+        "contract::contract::tail_1024": {
+          "builtin.range_check_builtin": 25879,
+          "gas": 23659760,
+          "holes": 71506,
+          "steps": 202029
+        },
+        "contract::contract::tail_15": {
+          "builtin.range_check_builtin": 336,
+          "gas": 376710,
+          "holes": 1182,
+          "steps": 3117
+        },
+        "contract::contract::tail_16": {
+          "builtin.range_check_builtin": 355,
+          "gas": 399020,
+          "holes": 1266,
+          "steps": 3288
+        },
+        "contract::contract::tail_17": {
+          "builtin.range_check_builtin": 448,
+          "gas": 421330,
+          "holes": 1166,
+          "steps": 3683
+        },
+        "contract::contract::tail_30": {
+          "builtin.range_check_builtin": 773,
+          "gas": 711360,
+          "holes": 2076,
+          "steps": 6202
+        },
+        "contract::contract::tail_31": {
+          "builtin.range_check_builtin": 802,
+          "gas": 738130,
+          "holes": 2156,
+          "steps": 6437
+        },
+        "contract::contract::tail_310": {
+          "builtin.range_check_builtin": 7849,
+          "gas": 7173400,
+          "holes": 21632,
+          "steps": 61382
+        },
+        "contract::contract::tail_3100": {
+          "builtin.range_check_builtin": 78319,
+          "gas": 71536100,
+          "holes": 216392,
+          "steps": 610932
+        },
+        "contract::contract::tail_32": {
+          "builtin.range_check_builtin": 823,
+          "gas": 777900,
+          "holes": 2258,
+          "steps": 6660
+        },
+        "contract::contract::tail_62": {
+          "builtin.range_check_builtin": 1585,
+          "gas": 1453160,
+          "holes": 4320,
+          "steps": 12542
+        },
+        "contract::contract::tail_63": {
+          "builtin.range_check_builtin": 1606,
+          "gas": 1493030,
+          "holes": 4422,
+          "steps": 12766
+        },
+        "contract::contract::tail_96": {
+          "builtin.range_check_builtin": 2431,
+          "gas": 2252580,
+          "holes": 6742,
+          "steps": 19232
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "contract::contract::equal_0": {
+          "builtin.range_check_builtin": 22,
+          "gas": 62330,
+          "holes": 104,
+          "steps": 451
+        },
+        "contract::contract::equal_1": {
+          "builtin.range_check_builtin": 43,
+          "gas": 84940,
+          "holes": 180,
+          "steps": 635
+        },
+        "contract::contract::equal_1024": {
+          "builtin.range_check_builtin": 25880,
+          "gas": 23680430,
+          "holes": 71596,
+          "steps": 202096
+        },
+        "contract::contract::equal_15": {
+          "builtin.range_check_builtin": 337,
+          "gas": 397180,
+          "holes": 1272,
+          "steps": 3182
+        },
+        "contract::contract::equal_16": {
+          "builtin.range_check_builtin": 356,
+          "gas": 419490,
+          "holes": 1356,
+          "steps": 3353
+        },
+        "contract::contract::equal_17": {
+          "builtin.range_check_builtin": 449,
+          "gas": 441800,
+          "holes": 1256,
+          "steps": 3748
+        },
+        "contract::contract::equal_30": {
+          "builtin.range_check_builtin": 774,
+          "gas": 731830,
+          "holes": 2166,
+          "steps": 6267
+        },
+        "contract::contract::equal_31": {
+          "builtin.range_check_builtin": 803,
+          "gas": 758500,
+          "holes": 2246,
+          "steps": 6501
+        },
+        "contract::contract::equal_310": {
+          "builtin.range_check_builtin": 7850,
+          "gas": 7193670,
+          "holes": 21722,
+          "steps": 61445
+        },
+        "contract::contract::equal_3100": {
+          "builtin.range_check_builtin": 78320,
+          "gas": 71556670,
+          "holes": 216482,
+          "steps": 610998
+        },
+        "contract::contract::equal_32": {
+          "builtin.range_check_builtin": 824,
+          "gas": 798770,
+          "holes": 2348,
+          "steps": 6729
+        },
+        "contract::contract::equal_62": {
+          "builtin.range_check_builtin": 1586,
+          "gas": 1473430,
+          "holes": 4410,
+          "steps": 12605
+        },
+        "contract::contract::equal_63": {
+          "builtin.range_check_builtin": 1607,
+          "gas": 1513700,
+          "holes": 4512,
+          "steps": 12833
+        },
+        "contract::contract::equal_96": {
+          "builtin.range_check_builtin": 2432,
+          "gas": 2273150,
+          "holes": 6832,
+          "steps": 19298
+        },
+        "contract::contract::head_1": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 569
+        },
+        "contract::contract::head_1024": {
+          "builtin.range_check_builtin": 308,
+          "gas": 250550,
+          "holes": 86,
+          "steps": 2261
+        },
+        "contract::contract::head_15": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 571
+        },
+        "contract::contract::head_16": {
+          "builtin.range_check_builtin": 40,
+          "gas": 64370,
+          "holes": 96,
+          "steps": 559
+        },
+        "contract::contract::head_17": {
+          "builtin.range_check_builtin": 48,
+          "gas": 64370,
+          "holes": 78,
+          "steps": 581
+        },
+        "contract::contract::head_30": {
+          "builtin.range_check_builtin": 48,
+          "gas": 64370,
+          "holes": 78,
+          "steps": 581
+        },
+        "contract::contract::head_31": {
+          "builtin.range_check_builtin": 52,
+          "gas": 68830,
+          "holes": 88,
+          "steps": 621
+        },
+        "contract::contract::head_310": {
+          "builtin.range_check_builtin": 124,
+          "gas": 119770,
+          "holes": 88,
+          "steps": 1080
+        },
+        "contract::contract::head_3100": {
+          "builtin.range_check_builtin": 844,
+          "gas": 639170,
+          "holes": 88,
+          "steps": 5770
+        },
+        "contract::contract::head_32": {
+          "builtin.range_check_builtin": 52,
+          "gas": 68530,
+          "holes": 86,
+          "steps": 620
+        },
+        "contract::contract::head_62": {
+          "builtin.range_check_builtin": 60,
+          "gas": 74490,
+          "holes": 88,
+          "steps": 672
+        },
+        "contract::contract::head_63": {
+          "builtin.range_check_builtin": 60,
+          "gas": 74290,
+          "holes": 86,
+          "steps": 672
+        },
+        "contract::contract::head_96": {
+          "builtin.range_check_builtin": 68,
+          "gas": 79850,
+          "holes": 86,
+          "steps": 722
+        },
+        "contract::contract::inspect_0": {
+          "builtin.range_check_builtin": 15,
+          "gas": 53090,
+          "holes": 97,
+          "steps": 373
+        },
+        "contract::contract::inspect_1": {
+          "builtin.range_check_builtin": 27,
+          "gas": 64880,
+          "holes": 103,
+          "steps": 472
+        },
+        "contract::contract::inspect_1024": {
+          "builtin.range_check_builtin": 14546,
+          "gas": 12444490,
+          "holes": 4129,
+          "steps": 109069
+        },
+        "contract::contract::inspect_15": {
+          "builtin.range_check_builtin": 195,
+          "gas": 227240,
+          "holes": 201,
+          "steps": 1838
+        },
+        "contract::contract::inspect_16": {
+          "builtin.range_check_builtin": 206,
+          "gas": 238830,
+          "holes": 211,
+          "steps": 1930
+        },
+        "contract::contract::inspect_17": {
+          "builtin.range_check_builtin": 254,
+          "gas": 250420,
+          "holes": 129,
+          "steps": 2134
+        },
+        "contract::contract::inspect_30": {
+          "builtin.range_check_builtin": 436,
+          "gas": 401090,
+          "holes": 168,
+          "steps": 3478
+        },
+        "contract::contract::inspect_31": {
+          "builtin.range_check_builtin": 454,
+          "gas": 418430,
+          "holes": 174,
+          "steps": 3636
+        },
+        "contract::contract::inspect_310": {
+          "builtin.range_check_builtin": 4414,
+          "gas": 3794870,
+          "holes": 1272,
+          "steps": 33255
+        },
+        "contract::contract::inspect_3100": {
+          "builtin.range_check_builtin": 44014,
+          "gas": 37559270,
+          "holes": 12252,
+          "steps": 329445
+        },
+        "contract::contract::inspect_32": {
+          "builtin.range_check_builtin": 466,
+          "gas": 439270,
+          "holes": 225,
+          "steps": 3756
+        },
+        "contract::contract::inspect_62": {
+          "builtin.range_check_builtin": 894,
+          "gas": 793590,
+          "holes": 296,
+          "steps": 6927
+        },
+        "contract::contract::inspect_63": {
+          "builtin.range_check_builtin": 906,
+          "gas": 814530,
+          "holes": 347,
+          "steps": 7048
+        },
+        "contract::contract::inspect_96": {
+          "builtin.range_check_builtin": 1370,
+          "gas": 1212770,
+          "holes": 483,
+          "steps": 10532
+        },
+        "contract::contract::longer_0": {
+          "builtin.range_check_builtin": 19,
+          "gas": 36410,
+          "holes": 12,
+          "steps": 334
+        },
+        "contract::contract::longer_1": {
+          "builtin.range_check_builtin": 19,
+          "gas": 36410,
+          "holes": 11,
+          "steps": 335
+        },
+        "contract::contract::longer_1024": {
+          "builtin.range_check_builtin": 283,
+          "gas": 223890,
+          "holes": 11,
+          "steps": 2025
+        },
+        "contract::contract::longer_15": {
+          "builtin.range_check_builtin": 18,
+          "gas": 36410,
+          "holes": 14,
+          "steps": 329
+        },
+        "contract::contract::longer_16": {
+          "builtin.range_check_builtin": 19,
+          "gas": 36410,
+          "holes": 12,
+          "steps": 329
+        },
+        "contract::contract::longer_17": {
+          "builtin.range_check_builtin": 21,
+          "gas": 36410,
+          "holes": 7,
+          "steps": 335
+        },
+        "contract::contract::longer_30": {
+          "builtin.range_check_builtin": 24,
+          "gas": 39290,
+          "holes": 10,
+          "steps": 359
+        },
+        "contract::contract::longer_31": {
+          "builtin.range_check_builtin": 27,
+          "gas": 41870,
+          "holes": 12,
+          "steps": 383
+        },
+        "contract::contract::longer_310": {
+          "builtin.range_check_builtin": 99,
+          "gas": 92910,
+          "holes": 12,
+          "steps": 843
+        },
+        "contract::contract::longer_3100": {
+          "builtin.range_check_builtin": 819,
+          "gas": 612410,
+          "holes": 12,
+          "steps": 5534
+        },
+        "contract::contract::longer_32": {
+          "builtin.range_check_builtin": 27,
+          "gas": 41870,
+          "holes": 11,
+          "steps": 384
+        },
+        "contract::contract::longer_62": {
+          "builtin.range_check_builtin": 35,
+          "gas": 47530,
+          "holes": 12,
+          "steps": 434
+        },
+        "contract::contract::longer_63": {
+          "builtin.range_check_builtin": 35,
+          "gas": 47530,
+          "holes": 11,
+          "steps": 435
+        },
+        "contract::contract::longer_96": {
+          "builtin.range_check_builtin": 43,
+          "gas": 53190,
+          "holes": 11,
+          "steps": 486
+        },
+        "contract::contract::middle_1": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 569
+        },
+        "contract::contract::middle_1024": {
+          "builtin.range_check_builtin": 13108,
+          "gas": 11957430,
+          "holes": 35826,
+          "steps": 102225
+        },
+        "contract::contract::middle_15": {
+          "builtin.range_check_builtin": 189,
+          "gas": 220540,
+          "holes": 636,
+          "steps": 1838
+        },
+        "contract::contract::middle_16": {
+          "builtin.range_check_builtin": 208,
+          "gas": 242850,
+          "holes": 720,
+          "steps": 2009
+        },
+        "contract::contract::middle_17": {
+          "builtin.range_check_builtin": 248,
+          "gas": 242850,
+          "holes": 622,
+          "steps": 2125
+        },
+        "contract::contract::middle_30": {
+          "builtin.range_check_builtin": 423,
+          "gas": 399020,
+          "holes": 1124,
+          "steps": 3486
+        },
+        "contract::contract::middle_31": {
+          "builtin.range_check_builtin": 427,
+          "gas": 403480,
+          "holes": 1136,
+          "steps": 3528
+        },
+        "contract::contract::middle_310": {
+          "builtin.range_check_builtin": 3999,
+          "gas": 3666620,
+          "holes": 10908,
+          "steps": 31350
+        },
+        "contract::contract::middle_3100": {
+          "builtin.range_check_builtin": 39594,
+          "gas": 36107670,
+          "holes": 108288,
+          "steps": 308470
+        },
+        "contract::contract::middle_32": {
+          "builtin.range_check_builtin": 452,
+          "gas": 425490,
+          "holes": 1202,
+          "steps": 3720
+        },
+        "contract::contract::middle_62": {
+          "builtin.range_check_builtin": 835,
+          "gas": 783860,
+          "holes": 2252,
+          "steps": 6726
+        },
+        "contract::contract::middle_63": {
+          "builtin.range_check_builtin": 835,
+          "gas": 783660,
+          "holes": 2250,
+          "steps": 6726
+        },
+        "contract::contract::middle_96": {
+          "builtin.range_check_builtin": 1268,
+          "gas": 1168490,
+          "holes": 3434,
+          "steps": 10069
+        },
+        "contract::contract::tail_1": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 569
+        },
+        "contract::contract::tail_1024": {
+          "builtin.range_check_builtin": 25879,
+          "gas": 23659760,
+          "holes": 71506,
+          "steps": 202029
+        },
+        "contract::contract::tail_15": {
+          "builtin.range_check_builtin": 336,
+          "gas": 376710,
+          "holes": 1182,
+          "steps": 3117
+        },
+        "contract::contract::tail_16": {
+          "builtin.range_check_builtin": 355,
+          "gas": 399020,
+          "holes": 1266,
+          "steps": 3288
+        },
+        "contract::contract::tail_17": {
+          "builtin.range_check_builtin": 448,
+          "gas": 421330,
+          "holes": 1166,
+          "steps": 3683
+        },
+        "contract::contract::tail_30": {
+          "builtin.range_check_builtin": 773,
+          "gas": 711360,
+          "holes": 2076,
+          "steps": 6202
+        },
+        "contract::contract::tail_31": {
+          "builtin.range_check_builtin": 802,
+          "gas": 738130,
+          "holes": 2156,
+          "steps": 6437
+        },
+        "contract::contract::tail_310": {
+          "builtin.range_check_builtin": 7849,
+          "gas": 7173400,
+          "holes": 21632,
+          "steps": 61382
+        },
+        "contract::contract::tail_3100": {
+          "builtin.range_check_builtin": 78319,
+          "gas": 71536100,
+          "holes": 216392,
+          "steps": 610932
+        },
+        "contract::contract::tail_32": {
+          "builtin.range_check_builtin": 823,
+          "gas": 777900,
+          "holes": 2258,
+          "steps": 6660
+        },
+        "contract::contract::tail_62": {
+          "builtin.range_check_builtin": 1585,
+          "gas": 1453160,
+          "holes": 4320,
+          "steps": 12542
+        },
+        "contract::contract::tail_63": {
+          "builtin.range_check_builtin": 1606,
+          "gas": 1493030,
+          "holes": 4422,
+          "steps": 12766
+        },
+        "contract::contract::tail_96": {
+          "builtin.range_check_builtin": 2431,
+          "gas": 2252580,
+          "holes": 6742,
+          "steps": 19232
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "vm": {
+        "contract::contract::equal_0": {
+          "builtin.range_check_builtin": 22,
+          "gas": 62330,
+          "holes": 104,
+          "steps": 451
+        },
+        "contract::contract::equal_1": {
+          "builtin.range_check_builtin": 43,
+          "gas": 84940,
+          "holes": 180,
+          "steps": 635
+        },
+        "contract::contract::equal_1024": {
+          "builtin.range_check_builtin": 25880,
+          "gas": 23680430,
+          "holes": 71596,
+          "steps": 202096
+        },
+        "contract::contract::equal_15": {
+          "builtin.range_check_builtin": 337,
+          "gas": 397180,
+          "holes": 1272,
+          "steps": 3182
+        },
+        "contract::contract::equal_16": {
+          "builtin.range_check_builtin": 356,
+          "gas": 419490,
+          "holes": 1356,
+          "steps": 3353
+        },
+        "contract::contract::equal_17": {
+          "builtin.range_check_builtin": 449,
+          "gas": 441800,
+          "holes": 1256,
+          "steps": 3748
+        },
+        "contract::contract::equal_30": {
+          "builtin.range_check_builtin": 774,
+          "gas": 731830,
+          "holes": 2166,
+          "steps": 6267
+        },
+        "contract::contract::equal_31": {
+          "builtin.range_check_builtin": 803,
+          "gas": 758500,
+          "holes": 2246,
+          "steps": 6501
+        },
+        "contract::contract::equal_310": {
+          "builtin.range_check_builtin": 7850,
+          "gas": 7193670,
+          "holes": 21722,
+          "steps": 61445
+        },
+        "contract::contract::equal_3100": {
+          "builtin.range_check_builtin": 78320,
+          "gas": 71556670,
+          "holes": 216482,
+          "steps": 610998
+        },
+        "contract::contract::equal_32": {
+          "builtin.range_check_builtin": 824,
+          "gas": 798770,
+          "holes": 2348,
+          "steps": 6729
+        },
+        "contract::contract::equal_62": {
+          "builtin.range_check_builtin": 1586,
+          "gas": 1473430,
+          "holes": 4410,
+          "steps": 12605
+        },
+        "contract::contract::equal_63": {
+          "builtin.range_check_builtin": 1607,
+          "gas": 1513700,
+          "holes": 4512,
+          "steps": 12833
+        },
+        "contract::contract::equal_96": {
+          "builtin.range_check_builtin": 2432,
+          "gas": 2273150,
+          "holes": 6832,
+          "steps": 19298
+        },
+        "contract::contract::head_1": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 569
+        },
+        "contract::contract::head_1024": {
+          "builtin.range_check_builtin": 308,
+          "gas": 250550,
+          "holes": 86,
+          "steps": 2261
+        },
+        "contract::contract::head_15": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 571
+        },
+        "contract::contract::head_16": {
+          "builtin.range_check_builtin": 40,
+          "gas": 64370,
+          "holes": 96,
+          "steps": 559
+        },
+        "contract::contract::head_17": {
+          "builtin.range_check_builtin": 48,
+          "gas": 64370,
+          "holes": 78,
+          "steps": 581
+        },
+        "contract::contract::head_30": {
+          "builtin.range_check_builtin": 48,
+          "gas": 64370,
+          "holes": 78,
+          "steps": 581
+        },
+        "contract::contract::head_31": {
+          "builtin.range_check_builtin": 52,
+          "gas": 68830,
+          "holes": 88,
+          "steps": 621
+        },
+        "contract::contract::head_310": {
+          "builtin.range_check_builtin": 124,
+          "gas": 119770,
+          "holes": 88,
+          "steps": 1080
+        },
+        "contract::contract::head_3100": {
+          "builtin.range_check_builtin": 844,
+          "gas": 639170,
+          "holes": 88,
+          "steps": 5770
+        },
+        "contract::contract::head_32": {
+          "builtin.range_check_builtin": 52,
+          "gas": 68530,
+          "holes": 86,
+          "steps": 620
+        },
+        "contract::contract::head_62": {
+          "builtin.range_check_builtin": 60,
+          "gas": 74490,
+          "holes": 88,
+          "steps": 672
+        },
+        "contract::contract::head_63": {
+          "builtin.range_check_builtin": 60,
+          "gas": 74290,
+          "holes": 86,
+          "steps": 672
+        },
+        "contract::contract::head_96": {
+          "builtin.range_check_builtin": 68,
+          "gas": 79850,
+          "holes": 86,
+          "steps": 722
+        },
+        "contract::contract::inspect_0": {
+          "builtin.range_check_builtin": 15,
+          "gas": 53090,
+          "holes": 97,
+          "steps": 373
+        },
+        "contract::contract::inspect_1": {
+          "builtin.range_check_builtin": 27,
+          "gas": 64880,
+          "holes": 103,
+          "steps": 472
+        },
+        "contract::contract::inspect_1024": {
+          "builtin.range_check_builtin": 14546,
+          "gas": 12444490,
+          "holes": 4129,
+          "steps": 109069
+        },
+        "contract::contract::inspect_15": {
+          "builtin.range_check_builtin": 195,
+          "gas": 227240,
+          "holes": 201,
+          "steps": 1838
+        },
+        "contract::contract::inspect_16": {
+          "builtin.range_check_builtin": 206,
+          "gas": 238830,
+          "holes": 211,
+          "steps": 1930
+        },
+        "contract::contract::inspect_17": {
+          "builtin.range_check_builtin": 254,
+          "gas": 250420,
+          "holes": 129,
+          "steps": 2134
+        },
+        "contract::contract::inspect_30": {
+          "builtin.range_check_builtin": 436,
+          "gas": 401090,
+          "holes": 168,
+          "steps": 3478
+        },
+        "contract::contract::inspect_31": {
+          "builtin.range_check_builtin": 454,
+          "gas": 418430,
+          "holes": 174,
+          "steps": 3636
+        },
+        "contract::contract::inspect_310": {
+          "builtin.range_check_builtin": 4414,
+          "gas": 3794870,
+          "holes": 1272,
+          "steps": 33255
+        },
+        "contract::contract::inspect_3100": {
+          "builtin.range_check_builtin": 44014,
+          "gas": 37559270,
+          "holes": 12252,
+          "steps": 329445
+        },
+        "contract::contract::inspect_32": {
+          "builtin.range_check_builtin": 466,
+          "gas": 439270,
+          "holes": 225,
+          "steps": 3756
+        },
+        "contract::contract::inspect_62": {
+          "builtin.range_check_builtin": 894,
+          "gas": 793590,
+          "holes": 296,
+          "steps": 6927
+        },
+        "contract::contract::inspect_63": {
+          "builtin.range_check_builtin": 906,
+          "gas": 814530,
+          "holes": 347,
+          "steps": 7048
+        },
+        "contract::contract::inspect_96": {
+          "builtin.range_check_builtin": 1370,
+          "gas": 1212770,
+          "holes": 483,
+          "steps": 10532
+        },
+        "contract::contract::longer_0": {
+          "builtin.range_check_builtin": 19,
+          "gas": 36410,
+          "holes": 12,
+          "steps": 334
+        },
+        "contract::contract::longer_1": {
+          "builtin.range_check_builtin": 19,
+          "gas": 36410,
+          "holes": 11,
+          "steps": 335
+        },
+        "contract::contract::longer_1024": {
+          "builtin.range_check_builtin": 283,
+          "gas": 223890,
+          "holes": 11,
+          "steps": 2025
+        },
+        "contract::contract::longer_15": {
+          "builtin.range_check_builtin": 18,
+          "gas": 36410,
+          "holes": 14,
+          "steps": 329
+        },
+        "contract::contract::longer_16": {
+          "builtin.range_check_builtin": 19,
+          "gas": 36410,
+          "holes": 12,
+          "steps": 329
+        },
+        "contract::contract::longer_17": {
+          "builtin.range_check_builtin": 21,
+          "gas": 36410,
+          "holes": 7,
+          "steps": 335
+        },
+        "contract::contract::longer_30": {
+          "builtin.range_check_builtin": 24,
+          "gas": 39290,
+          "holes": 10,
+          "steps": 359
+        },
+        "contract::contract::longer_31": {
+          "builtin.range_check_builtin": 27,
+          "gas": 41870,
+          "holes": 12,
+          "steps": 383
+        },
+        "contract::contract::longer_310": {
+          "builtin.range_check_builtin": 99,
+          "gas": 92910,
+          "holes": 12,
+          "steps": 843
+        },
+        "contract::contract::longer_3100": {
+          "builtin.range_check_builtin": 819,
+          "gas": 612410,
+          "holes": 12,
+          "steps": 5534
+        },
+        "contract::contract::longer_32": {
+          "builtin.range_check_builtin": 27,
+          "gas": 41870,
+          "holes": 11,
+          "steps": 384
+        },
+        "contract::contract::longer_62": {
+          "builtin.range_check_builtin": 35,
+          "gas": 47530,
+          "holes": 12,
+          "steps": 434
+        },
+        "contract::contract::longer_63": {
+          "builtin.range_check_builtin": 35,
+          "gas": 47530,
+          "holes": 11,
+          "steps": 435
+        },
+        "contract::contract::longer_96": {
+          "builtin.range_check_builtin": 43,
+          "gas": 53190,
+          "holes": 11,
+          "steps": 486
+        },
+        "contract::contract::middle_1": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 569
+        },
+        "contract::contract::middle_1024": {
+          "builtin.range_check_builtin": 13108,
+          "gas": 11957430,
+          "holes": 35826,
+          "steps": 102225
+        },
+        "contract::contract::middle_15": {
+          "builtin.range_check_builtin": 189,
+          "gas": 220540,
+          "holes": 636,
+          "steps": 1838
+        },
+        "contract::contract::middle_16": {
+          "builtin.range_check_builtin": 208,
+          "gas": 242850,
+          "holes": 720,
+          "steps": 2009
+        },
+        "contract::contract::middle_17": {
+          "builtin.range_check_builtin": 248,
+          "gas": 242850,
+          "holes": 622,
+          "steps": 2125
+        },
+        "contract::contract::middle_30": {
+          "builtin.range_check_builtin": 423,
+          "gas": 399020,
+          "holes": 1124,
+          "steps": 3486
+        },
+        "contract::contract::middle_31": {
+          "builtin.range_check_builtin": 427,
+          "gas": 403480,
+          "holes": 1136,
+          "steps": 3528
+        },
+        "contract::contract::middle_310": {
+          "builtin.range_check_builtin": 3999,
+          "gas": 3666620,
+          "holes": 10908,
+          "steps": 31350
+        },
+        "contract::contract::middle_3100": {
+          "builtin.range_check_builtin": 39594,
+          "gas": 36107670,
+          "holes": 108288,
+          "steps": 308470
+        },
+        "contract::contract::middle_32": {
+          "builtin.range_check_builtin": 452,
+          "gas": 425490,
+          "holes": 1202,
+          "steps": 3720
+        },
+        "contract::contract::middle_62": {
+          "builtin.range_check_builtin": 835,
+          "gas": 783860,
+          "holes": 2252,
+          "steps": 6726
+        },
+        "contract::contract::middle_63": {
+          "builtin.range_check_builtin": 835,
+          "gas": 783660,
+          "holes": 2250,
+          "steps": 6726
+        },
+        "contract::contract::middle_96": {
+          "builtin.range_check_builtin": 1268,
+          "gas": 1168490,
+          "holes": 3434,
+          "steps": 10069
+        },
+        "contract::contract::tail_1": {
+          "builtin.range_check_builtin": 42,
+          "gas": 64370,
+          "holes": 90,
+          "steps": 569
+        },
+        "contract::contract::tail_1024": {
+          "builtin.range_check_builtin": 25879,
+          "gas": 23659760,
+          "holes": 71506,
+          "steps": 202029
+        },
+        "contract::contract::tail_15": {
+          "builtin.range_check_builtin": 336,
+          "gas": 376710,
+          "holes": 1182,
+          "steps": 3117
+        },
+        "contract::contract::tail_16": {
+          "builtin.range_check_builtin": 355,
+          "gas": 399020,
+          "holes": 1266,
+          "steps": 3288
+        },
+        "contract::contract::tail_17": {
+          "builtin.range_check_builtin": 448,
+          "gas": 421330,
+          "holes": 1166,
+          "steps": 3683
+        },
+        "contract::contract::tail_30": {
+          "builtin.range_check_builtin": 773,
+          "gas": 711360,
+          "holes": 2076,
+          "steps": 6202
+        },
+        "contract::contract::tail_31": {
+          "builtin.range_check_builtin": 802,
+          "gas": 738130,
+          "holes": 2156,
+          "steps": 6437
+        },
+        "contract::contract::tail_310": {
+          "builtin.range_check_builtin": 7849,
+          "gas": 7173400,
+          "holes": 21632,
+          "steps": 61382
+        },
+        "contract::contract::tail_3100": {
+          "builtin.range_check_builtin": 78319,
+          "gas": 71536100,
+          "holes": 216392,
+          "steps": 610932
+        },
+        "contract::contract::tail_32": {
+          "builtin.range_check_builtin": 823,
+          "gas": 777900,
+          "holes": 2258,
+          "steps": 6660
+        },
+        "contract::contract::tail_62": {
+          "builtin.range_check_builtin": 1585,
+          "gas": 1453160,
+          "holes": 4320,
+          "steps": 12542
+        },
+        "contract::contract::tail_63": {
+          "builtin.range_check_builtin": 1606,
+          "gas": 1493030,
+          "holes": 4422,
+          "steps": 12766
+        },
+        "contract::contract::tail_96": {
+          "builtin.range_check_builtin": 2431,
+          "gas": 2252580,
+          "holes": 6742,
+          "steps": 19232
+        }
+      }
+    }
+  ],
+  "source": "4e21f5df301c32993153f13bd78fbc3e452257f55e149277c7f178a590fa797b"
+}
