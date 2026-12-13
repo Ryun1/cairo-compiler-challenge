@@ -1,0 +1,18 @@
+diff --git a/crates/cairo-lang-runnable-utils/src/builder.rs b/crates/cairo-lang-runnable-utils/src/builder.rs
+index ac231cd32..fc2538811 100644
+--- a/crates/cairo-lang-runnable-utils/src/builder.rs
++++ b/crates/cairo-lang-runnable-utils/src/builder.rs
+@@ -100,7 +100,12 @@ impl RunnableBuilder {
+         let program_info = ProgramRegistryInfo::new(&sierra_program)?;
+         let gas_usage_check = metadata_config.is_some();
+         let metadata = create_metadata(&sierra_program, &program_info, metadata_config)?;
+-        let casm_program = cairo_lang_sierra_to_casm::compiler::compile_with_division_chains(
++        let compile = if gas_usage_check {
++            cairo_lang_sierra_to_casm::compiler::compile_with_division_chains
++        } else {
++            cairo_lang_sierra_to_casm::compiler::compile
++        };
++        let casm_program = compile(
+             &sierra_program,
+             &program_info,
+             &metadata,

@@ -1,0 +1,26 @@
+diff --git a/crates/cairo-lang-runnable-utils/src/builder.rs b/crates/cairo-lang-runnable-utils/src/builder.rs
+index 0acfb2ed4..ac231cd32 100644
+--- a/crates/cairo-lang-runnable-utils/src/builder.rs
++++ b/crates/cairo-lang-runnable-utils/src/builder.rs
+@@ -100,7 +100,7 @@ impl RunnableBuilder {
+         let program_info = ProgramRegistryInfo::new(&sierra_program)?;
+         let gas_usage_check = metadata_config.is_some();
+         let metadata = create_metadata(&sierra_program, &program_info, metadata_config)?;
+-        let casm_program = cairo_lang_sierra_to_casm::compiler::compile(
++        let casm_program = cairo_lang_sierra_to_casm::compiler::compile_with_division_chains(
+             &sierra_program,
+             &program_info,
+             &metadata,
+diff --git a/crates/cairo-lang-starknet-classes/src/casm_contract_class.rs b/crates/cairo-lang-starknet-classes/src/casm_contract_class.rs
+index 1ee7cbbb2..38775b85d 100644
+--- a/crates/cairo-lang-starknet-classes/src/casm_contract_class.rs
++++ b/crates/cairo-lang-starknet-classes/src/casm_contract_class.rs
+@@ -552,7 +552,7 @@ impl CasmContractClass {
+             require(metadata.gas_info.function_costs[*function_id] == expected_entry_point_cost)
+                 .ok_or(StarknetSierraCompilationError::UnexpectedEntryPointCost)?;
+         }
+-        let cairo_program = cairo_lang_sierra_to_casm::compiler::compile(
++        let cairo_program = cairo_lang_sierra_to_casm::compiler::compile_with_division_chains(
+             &program,
+             &program_info,
+             &metadata,
