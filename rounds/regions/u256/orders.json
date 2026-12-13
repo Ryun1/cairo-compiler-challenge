@@ -1,0 +1,1996 @@
+{
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "3d9d6c22ee4e1b439fbb09f90053e7ded11ea29ac34abe7117a04677d6a02cae",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "7c2dd2c336ed0b4dfa0a5d88b72818ed638d8d7f",
+      "driver": "ecdb8855acae3ea8bf40b46631a898b721979a8a609c2e48a4dccd0df85a23f5",
+      "tree": "243af177ecc84b5b6d0dd76d78fac63588491285"
+    },
+    "B": {
+      "binary": "34660fb3a52733ff326b5ace6e5559a9cf8b919f3696e4284f1873a6e79a996b",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "8f11aed72f9e2945998db26357ec5f3b3d3e99dd",
+      "driver": "794a8ec7577c2bd1499d2be5cede9a811f27600a4d0c9687aefeb37f7c465f66",
+      "tree": "21efcafd41388b0d19eddfc6feebf9977ab332f0"
+    }
+  },
+  "sources": {
+    "../../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../../flow/link.py": "766d1408f3382d4f628f1fe90974dd31a3aa0e7063d736335db652bd1a78ac60",
+    "../../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "contract.py": "6b2ef560eee150350e91af1724e27aa0ab86d952c38d5cb82f8b81fd258434f4",
+    "orders/cairo_project.toml": "dc70d1f53001264afb2c496852132c16d49f7811df025747983593043b2384cd",
+    "orders/lib.cairo": "2fc12418362a656d8cb51b3f0eec643ba47a4b302674bb8b531a7cf3033612db"
+  },
+  "trials": [
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ISettlement",
+                "name": "Settlement",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "merchant",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "platform_fee",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "carrier",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "dispatch_fee",
+                    "type": "core::integer::u256"
+                  }
+                ],
+                "name": "orders::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<orders::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<orders::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<orders::Payment>"
+                      }
+                    ],
+                    "name": "post",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ISettlement",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::settlement::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1406,
+            "compiled_hash": "0x3b6d873438dc46b9ff474b175b25ef0680b5b5e16a49ea88d60f142180e8d8d",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x3023f17c6c151428a83e388ec4de34e239b102d8cb4b01068f4cdc2ed6b83b6"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 682,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2172590,
+              "holes": 1174,
+              "steps": 16714,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::batch_carry": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2230790,
+              "holes": 664,
+              "steps": 17347,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::ceiling": {
+              "builtin.range_check_builtin": 32,
+              "gas": 270080,
+              "holes": 68,
+              "steps": 545,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 2
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 42,
+              "gas": 415150,
+              "holes": 86,
+              "steps": 778,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 62,
+              "gas": 442610,
+              "holes": 103,
+              "steps": 1027,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ISettlement",
+                "name": "Settlement",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "merchant",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "platform_fee",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "carrier",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "dispatch_fee",
+                    "type": "core::integer::u256"
+                  }
+                ],
+                "name": "orders::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<orders::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<orders::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<orders::Payment>"
+                      }
+                    ],
+                    "name": "post",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ISettlement",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::settlement::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1406,
+            "compiled_hash": "0x3b6d873438dc46b9ff474b175b25ef0680b5b5e16a49ea88d60f142180e8d8d",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x3023f17c6c151428a83e388ec4de34e239b102d8cb4b01068f4cdc2ed6b83b6"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 682,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2172590,
+              "holes": 1174,
+              "steps": 16714,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::batch_carry": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2230790,
+              "holes": 664,
+              "steps": 17347,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::ceiling": {
+              "builtin.range_check_builtin": 32,
+              "gas": 270080,
+              "holes": 68,
+              "steps": 545,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 2
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 42,
+              "gas": 415150,
+              "holes": 86,
+              "steps": 778,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 62,
+              "gas": 442610,
+              "holes": 103,
+              "steps": 1027,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ISettlement",
+                "name": "Settlement",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "merchant",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "platform_fee",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "carrier",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "dispatch_fee",
+                    "type": "core::integer::u256"
+                  }
+                ],
+                "name": "orders::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<orders::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<orders::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<orders::Payment>"
+                      }
+                    ],
+                    "name": "post",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ISettlement",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::settlement::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1406,
+            "compiled_hash": "0x3b6d873438dc46b9ff474b175b25ef0680b5b5e16a49ea88d60f142180e8d8d",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x3023f17c6c151428a83e388ec4de34e239b102d8cb4b01068f4cdc2ed6b83b6"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 682,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2172590,
+              "holes": 1174,
+              "steps": 16714,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::batch_carry": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2230790,
+              "holes": 664,
+              "steps": 17347,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::ceiling": {
+              "builtin.range_check_builtin": 32,
+              "gas": 270080,
+              "holes": 68,
+              "steps": 545,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 2
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 42,
+              "gas": 415150,
+              "holes": 86,
+              "steps": 778,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 62,
+              "gas": 442610,
+              "holes": 103,
+              "steps": 1027,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ISettlement",
+                "name": "Settlement",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "merchant",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "platform_fee",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "carrier",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "dispatch_fee",
+                    "type": "core::integer::u256"
+                  }
+                ],
+                "name": "orders::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<orders::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<orders::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<orders::Payment>"
+                      }
+                    ],
+                    "name": "post",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ISettlement",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::settlement::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1406,
+            "compiled_hash": "0x3b6d873438dc46b9ff474b175b25ef0680b5b5e16a49ea88d60f142180e8d8d",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x3023f17c6c151428a83e388ec4de34e239b102d8cb4b01068f4cdc2ed6b83b6"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 682,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2172590,
+              "holes": 1174,
+              "steps": 16714,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::batch_carry": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2230790,
+              "holes": 664,
+              "steps": 17347,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::ceiling": {
+              "builtin.range_check_builtin": 32,
+              "gas": 270080,
+              "holes": 68,
+              "steps": 545,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 2
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 42,
+              "gas": 415150,
+              "holes": 86,
+              "steps": 778,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 62,
+              "gas": 442610,
+              "holes": 103,
+              "steps": 1027,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        }
+      ],
+      "second": "A"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ISettlement",
+                "name": "Settlement",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "merchant",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "platform_fee",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "carrier",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "dispatch_fee",
+                    "type": "core::integer::u256"
+                  }
+                ],
+                "name": "orders::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<orders::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<orders::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<orders::Payment>"
+                      }
+                    ],
+                    "name": "post",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ISettlement",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::settlement::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1406,
+            "compiled_hash": "0x3b6d873438dc46b9ff474b175b25ef0680b5b5e16a49ea88d60f142180e8d8d",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x3023f17c6c151428a83e388ec4de34e239b102d8cb4b01068f4cdc2ed6b83b6"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 682,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2172590,
+              "holes": 1174,
+              "steps": 16714,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::batch_carry": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2230790,
+              "holes": 664,
+              "steps": 17347,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::ceiling": {
+              "builtin.range_check_builtin": 32,
+              "gas": 270080,
+              "holes": 68,
+              "steps": 545,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 2
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 42,
+              "gas": 415150,
+              "holes": 86,
+              "steps": 778,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 62,
+              "gas": 442610,
+              "holes": 103,
+              "steps": 1027,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ISettlement",
+                "name": "Settlement",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "merchant",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "platform_fee",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "carrier",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "dispatch_fee",
+                    "type": "core::integer::u256"
+                  }
+                ],
+                "name": "orders::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<orders::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<orders::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<orders::Payment>"
+                      }
+                    ],
+                    "name": "post",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ISettlement",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::settlement::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1277,
+            "compiled_hash": "0x3d8cca9143c7cf318bab455daa3915fd4e34ab6bdb06f49f5a422d50246591a",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x3023f17c6c151428a83e388ec4de34e239b102d8cb4b01068f4cdc2ed6b83b6"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 606,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch": {
+              "builtin.range_check_builtin": 1062,
+              "gas": 1891790,
+              "holes": 914,
+              "steps": 14114,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::batch_carry": {
+              "builtin.range_check_builtin": 1190,
+              "gas": 1965990,
+              "holes": 468,
+              "steps": 14747,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::ceiling": {
+              "builtin.range_check_builtin": 28,
+              "gas": 265760,
+              "holes": 64,
+              "steps": 505,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 2
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 38,
+              "gas": 410830,
+              "holes": 82,
+              "steps": 738,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 54,
+              "gas": 433970,
+              "holes": 95,
+              "steps": 947,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ISettlement",
+                "name": "Settlement",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "merchant",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "platform_fee",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "carrier",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "dispatch_fee",
+                    "type": "core::integer::u256"
+                  }
+                ],
+                "name": "orders::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<orders::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<orders::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<orders::Payment>"
+                      }
+                    ],
+                    "name": "post",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ISettlement",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::settlement::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1277,
+            "compiled_hash": "0x3d8cca9143c7cf318bab455daa3915fd4e34ab6bdb06f49f5a422d50246591a",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x3023f17c6c151428a83e388ec4de34e239b102d8cb4b01068f4cdc2ed6b83b6"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 606,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch": {
+              "builtin.range_check_builtin": 1062,
+              "gas": 1891790,
+              "holes": 914,
+              "steps": 14114,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::batch_carry": {
+              "builtin.range_check_builtin": 1190,
+              "gas": 1965990,
+              "holes": 468,
+              "steps": 14747,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::ceiling": {
+              "builtin.range_check_builtin": 28,
+              "gas": 265760,
+              "holes": 64,
+              "steps": 505,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 2
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 38,
+              "gas": 410830,
+              "holes": 82,
+              "steps": 738,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 54,
+              "gas": 433970,
+              "holes": 95,
+              "steps": 947,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ISettlement",
+                "name": "Settlement",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "merchant",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "platform_fee",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "carrier",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "dispatch_fee",
+                    "type": "core::integer::u256"
+                  }
+                ],
+                "name": "orders::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<orders::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<orders::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<orders::Payment>"
+                      }
+                    ],
+                    "name": "post",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ISettlement",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::settlement::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1406,
+            "compiled_hash": "0x3b6d873438dc46b9ff474b175b25ef0680b5b5e16a49ea88d60f142180e8d8d",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x3023f17c6c151428a83e388ec4de34e239b102d8cb4b01068f4cdc2ed6b83b6"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 682,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2172590,
+              "holes": 1174,
+              "steps": 16714,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::batch_carry": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2230790,
+              "holes": 664,
+              "steps": 17347,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::ceiling": {
+              "builtin.range_check_builtin": 32,
+              "gas": 270080,
+              "holes": 68,
+              "steps": 545,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 2
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 42,
+              "gas": 415150,
+              "holes": 86,
+              "steps": 778,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 62,
+              "gas": 442610,
+              "holes": 103,
+              "steps": 1027,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        }
+      ],
+      "second": "B"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ISettlement",
+                "name": "Settlement",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "merchant",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "platform_fee",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "carrier",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "dispatch_fee",
+                    "type": "core::integer::u256"
+                  }
+                ],
+                "name": "orders::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<orders::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<orders::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<orders::Payment>"
+                      }
+                    ],
+                    "name": "post",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ISettlement",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::settlement::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1406,
+            "compiled_hash": "0x3b6d873438dc46b9ff474b175b25ef0680b5b5e16a49ea88d60f142180e8d8d",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x3023f17c6c151428a83e388ec4de34e239b102d8cb4b01068f4cdc2ed6b83b6"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 682,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2172590,
+              "holes": 1174,
+              "steps": 16714,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::batch_carry": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2230790,
+              "holes": 664,
+              "steps": 17347,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::ceiling": {
+              "builtin.range_check_builtin": 32,
+              "gas": 270080,
+              "holes": 68,
+              "steps": 545,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 2
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 42,
+              "gas": 415150,
+              "holes": 86,
+              "steps": 778,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 62,
+              "gas": 442610,
+              "holes": 103,
+              "steps": 1027,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ISettlement",
+                "name": "Settlement",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "merchant",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "platform_fee",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "carrier",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "dispatch_fee",
+                    "type": "core::integer::u256"
+                  }
+                ],
+                "name": "orders::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<orders::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<orders::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<orders::Payment>"
+                      }
+                    ],
+                    "name": "post",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ISettlement",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::settlement::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1277,
+            "compiled_hash": "0x3d8cca9143c7cf318bab455daa3915fd4e34ab6bdb06f49f5a422d50246591a",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x3023f17c6c151428a83e388ec4de34e239b102d8cb4b01068f4cdc2ed6b83b6"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 606,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch": {
+              "builtin.range_check_builtin": 1062,
+              "gas": 1891790,
+              "holes": 914,
+              "steps": 14114,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::batch_carry": {
+              "builtin.range_check_builtin": 1190,
+              "gas": 1965990,
+              "holes": 468,
+              "steps": 14747,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::ceiling": {
+              "builtin.range_check_builtin": 28,
+              "gas": 265760,
+              "holes": 64,
+              "steps": 505,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 2
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 38,
+              "gas": 410830,
+              "holes": 82,
+              "steps": 738,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 54,
+              "gas": 433970,
+              "holes": 95,
+              "steps": 947,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ISettlement",
+                "name": "Settlement",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "merchant",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "platform_fee",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "carrier",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "dispatch_fee",
+                    "type": "core::integer::u256"
+                  }
+                ],
+                "name": "orders::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<orders::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<orders::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<orders::Payment>"
+                      }
+                    ],
+                    "name": "post",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ISettlement",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::settlement::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1277,
+            "compiled_hash": "0x3d8cca9143c7cf318bab455daa3915fd4e34ab6bdb06f49f5a422d50246591a",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x3023f17c6c151428a83e388ec4de34e239b102d8cb4b01068f4cdc2ed6b83b6"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 606,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch": {
+              "builtin.range_check_builtin": 1062,
+              "gas": 1891790,
+              "holes": 914,
+              "steps": 14114,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::batch_carry": {
+              "builtin.range_check_builtin": 1190,
+              "gas": 1965990,
+              "holes": 468,
+              "steps": 14747,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::ceiling": {
+              "builtin.range_check_builtin": 28,
+              "gas": 265760,
+              "holes": 64,
+              "steps": 505,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 2
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 38,
+              "gas": 410830,
+              "holes": 82,
+              "steps": 738,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 54,
+              "gas": 433970,
+              "holes": 95,
+              "steps": 947,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "orders::ISettlement",
+                "name": "Settlement",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "merchant",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "platform_fee",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "carrier",
+                    "type": "core::integer::u256"
+                  },
+                  {
+                    "name": "dispatch_fee",
+                    "type": "core::integer::u256"
+                  }
+                ],
+                "name": "orders::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<orders::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<orders::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "items",
+                        "type": "core::array::Span::<orders::Payment>"
+                      }
+                    ],
+                    "name": "post",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "orders::ISettlement",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "orders::settlement::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1406,
+            "compiled_hash": "0x3b6d873438dc46b9ff474b175b25ef0680b5b5e16a49ea88d60f142180e8d8d",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x3023f17c6c151428a83e388ec4de34e239b102d8cb4b01068f4cdc2ed6b83b6"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 682,
+            "unsupported": null
+          },
+          "vm": {
+            "orders::tests::batch": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2172590,
+              "holes": 1174,
+              "steps": 16714,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::batch_carry": {
+              "builtin.range_check_builtin": 1322,
+              "gas": 2230790,
+              "holes": 664,
+              "steps": 17347,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::ceiling": {
+              "builtin.range_check_builtin": 32,
+              "gas": 270080,
+              "holes": 68,
+              "steps": 545,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 4,
+              "syscall.StorageWrite": 2
+            },
+            "orders::tests::empty": {
+              "builtin.range_check_builtin": 42,
+              "gas": 415150,
+              "holes": 86,
+              "steps": 778,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "orders::tests::one": {
+              "builtin.range_check_builtin": 62,
+              "gas": 442610,
+              "holes": 103,
+              "steps": 1027,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        }
+      ],
+      "second": "B"
+    }
+  ]
+}
