@@ -1,0 +1,1540 @@
+type u8 = u8 [storable: true, drop: true, dup: true, zero_sized: false];
+type ClassHash = ClassHash [storable: true, drop: true, dup: true, zero_sized: false];
+type Unit = Struct<ut@Tuple> [storable: true, drop: true, dup: true, zero_sized: true];
+type core::option::Option::<core::starknet::class_hash::ClassHash> = Enum<ut@core::option::Option::<core::starknet::class_hash::ClassHash>, ClassHash, Unit> [storable: true, drop: true, dup: true, zero_sized: false];
+type ContractAddress = ContractAddress [storable: true, drop: true, dup: true, zero_sized: false];
+type core::option::Option::<core::starknet::contract_address::ContractAddress> = Enum<ut@core::option::Option::<core::starknet::contract_address::ContractAddress>, ContractAddress, Unit> [storable: true, drop: true, dup: true, zero_sized: false];
+type i128 = i128 [storable: true, drop: true, dup: true, zero_sized: false];
+type core::option::Option::<core::integer::i128> = Enum<ut@core::option::Option::<core::integer::i128>, i128, Unit> [storable: true, drop: true, dup: true, zero_sized: false];
+type i64 = i64 [storable: true, drop: true, dup: true, zero_sized: false];
+type core::option::Option::<core::integer::i64> = Enum<ut@core::option::Option::<core::integer::i64>, i64, Unit> [storable: true, drop: true, dup: true, zero_sized: false];
+type i32 = i32 [storable: true, drop: true, dup: true, zero_sized: false];
+type core::option::Option::<core::integer::i32> = Enum<ut@core::option::Option::<core::integer::i32>, i32, Unit> [storable: true, drop: true, dup: true, zero_sized: false];
+type i16 = i16 [storable: true, drop: true, dup: true, zero_sized: false];
+type core::option::Option::<core::integer::i16> = Enum<ut@core::option::Option::<core::integer::i16>, i16, Unit> [storable: true, drop: true, dup: true, zero_sized: false];
+type i8 = i8 [storable: true, drop: true, dup: true, zero_sized: false];
+type core::option::Option::<core::integer::i8> = Enum<ut@core::option::Option::<core::integer::i8>, i8, Unit> [storable: true, drop: true, dup: true, zero_sized: false];
+type RangeCheck = RangeCheck [storable: true, drop: false, dup: false, zero_sized: false];
+type u128 = u128 [storable: true, drop: true, dup: true, zero_sized: false];
+type core::option::Option::<core::integer::u128> = Enum<ut@core::option::Option::<core::integer::u128>, u128, Unit> [storable: true, drop: true, dup: true, zero_sized: false];
+type u64 = u64 [storable: true, drop: true, dup: true, zero_sized: false];
+type core::option::Option::<core::integer::u64> = Enum<ut@core::option::Option::<core::integer::u64>, u64, Unit> [storable: true, drop: true, dup: true, zero_sized: false];
+type u32 = u32 [storable: true, drop: true, dup: true, zero_sized: false];
+type core::option::Option::<core::integer::u32> = Enum<ut@core::option::Option::<core::integer::u32>, u32, Unit> [storable: true, drop: true, dup: true, zero_sized: false];
+type u16 = u16 [storable: true, drop: true, dup: true, zero_sized: false];
+type core::option::Option::<core::integer::u16> = Enum<ut@core::option::Option::<core::integer::u16>, u16, Unit> [storable: true, drop: true, dup: true, zero_sized: false];
+type core::option::Option::<core::integer::u8> = Enum<ut@core::option::Option::<core::integer::u8>, u8, Unit> [storable: true, drop: true, dup: true, zero_sized: false];
+type felt252 = felt252 [storable: true, drop: true, dup: true, zero_sized: false];
+
+libfunc dup<u8> = dup<u8>;
+libfunc u8_to_felt252 = u8_to_felt252;
+libfunc drop<felt252> = drop<felt252>;
+libfunc upcast<u8, u8> = upcast<u8, u8>;
+libfunc enum_init<core::option::Option::<core::integer::u8>, 0> = enum_init<core::option::Option::<core::integer::u8>, 0>;
+libfunc store_temp<core::option::Option::<core::integer::u8>> = store_temp<core::option::Option::<core::integer::u8>>;
+libfunc upcast<u8, u16> = upcast<u8, u16>;
+libfunc enum_init<core::option::Option::<core::integer::u16>, 0> = enum_init<core::option::Option::<core::integer::u16>, 0>;
+libfunc store_temp<core::option::Option::<core::integer::u16>> = store_temp<core::option::Option::<core::integer::u16>>;
+libfunc upcast<u8, u32> = upcast<u8, u32>;
+libfunc enum_init<core::option::Option::<core::integer::u32>, 0> = enum_init<core::option::Option::<core::integer::u32>, 0>;
+libfunc store_temp<core::option::Option::<core::integer::u32>> = store_temp<core::option::Option::<core::integer::u32>>;
+libfunc upcast<u8, u64> = upcast<u8, u64>;
+libfunc enum_init<core::option::Option::<core::integer::u64>, 0> = enum_init<core::option::Option::<core::integer::u64>, 0>;
+libfunc store_temp<core::option::Option::<core::integer::u64>> = store_temp<core::option::Option::<core::integer::u64>>;
+libfunc upcast<u8, u128> = upcast<u8, u128>;
+libfunc enum_init<core::option::Option::<core::integer::u128>, 0> = enum_init<core::option::Option::<core::integer::u128>, 0>;
+libfunc store_temp<core::option::Option::<core::integer::u128>> = store_temp<core::option::Option::<core::integer::u128>>;
+libfunc downcast<u8, i8> = downcast<u8, i8>;
+libfunc branch_align = branch_align;
+libfunc enum_init<core::option::Option::<core::integer::i8>, 0> = enum_init<core::option::Option::<core::integer::i8>, 0>;
+libfunc store_temp<RangeCheck> = store_temp<RangeCheck>;
+libfunc store_temp<core::option::Option::<core::integer::i8>> = store_temp<core::option::Option::<core::integer::i8>>;
+libfunc struct_construct<Unit> = struct_construct<Unit>;
+libfunc enum_init<core::option::Option::<core::integer::i8>, 1> = enum_init<core::option::Option::<core::integer::i8>, 1>;
+libfunc upcast<u8, i16> = upcast<u8, i16>;
+libfunc enum_init<core::option::Option::<core::integer::i16>, 0> = enum_init<core::option::Option::<core::integer::i16>, 0>;
+libfunc store_temp<core::option::Option::<core::integer::i16>> = store_temp<core::option::Option::<core::integer::i16>>;
+libfunc upcast<u8, i32> = upcast<u8, i32>;
+libfunc enum_init<core::option::Option::<core::integer::i32>, 0> = enum_init<core::option::Option::<core::integer::i32>, 0>;
+libfunc store_temp<core::option::Option::<core::integer::i32>> = store_temp<core::option::Option::<core::integer::i32>>;
+libfunc upcast<u8, i64> = upcast<u8, i64>;
+libfunc enum_init<core::option::Option::<core::integer::i64>, 0> = enum_init<core::option::Option::<core::integer::i64>, 0>;
+libfunc store_temp<core::option::Option::<core::integer::i64>> = store_temp<core::option::Option::<core::integer::i64>>;
+libfunc upcast<u8, i128> = upcast<u8, i128>;
+libfunc enum_init<core::option::Option::<core::integer::i128>, 0> = enum_init<core::option::Option::<core::integer::i128>, 0>;
+libfunc store_temp<core::option::Option::<core::integer::i128>> = store_temp<core::option::Option::<core::integer::i128>>;
+libfunc dup<u16> = dup<u16>;
+libfunc u16_to_felt252 = u16_to_felt252;
+libfunc downcast<u16, u8> = downcast<u16, u8>;
+libfunc enum_init<core::option::Option::<core::integer::u8>, 1> = enum_init<core::option::Option::<core::integer::u8>, 1>;
+libfunc upcast<u16, u16> = upcast<u16, u16>;
+libfunc upcast<u16, u32> = upcast<u16, u32>;
+libfunc upcast<u16, u64> = upcast<u16, u64>;
+libfunc upcast<u16, u128> = upcast<u16, u128>;
+libfunc downcast<u16, i8> = downcast<u16, i8>;
+libfunc downcast<u16, i16> = downcast<u16, i16>;
+libfunc enum_init<core::option::Option::<core::integer::i16>, 1> = enum_init<core::option::Option::<core::integer::i16>, 1>;
+libfunc upcast<u16, i32> = upcast<u16, i32>;
+libfunc upcast<u16, i64> = upcast<u16, i64>;
+libfunc upcast<u16, i128> = upcast<u16, i128>;
+libfunc dup<u32> = dup<u32>;
+libfunc u32_to_felt252 = u32_to_felt252;
+libfunc downcast<u32, u8> = downcast<u32, u8>;
+libfunc downcast<u32, u16> = downcast<u32, u16>;
+libfunc enum_init<core::option::Option::<core::integer::u16>, 1> = enum_init<core::option::Option::<core::integer::u16>, 1>;
+libfunc upcast<u32, u32> = upcast<u32, u32>;
+libfunc upcast<u32, u64> = upcast<u32, u64>;
+libfunc upcast<u32, u128> = upcast<u32, u128>;
+libfunc downcast<u32, i8> = downcast<u32, i8>;
+libfunc downcast<u32, i16> = downcast<u32, i16>;
+libfunc downcast<u32, i32> = downcast<u32, i32>;
+libfunc enum_init<core::option::Option::<core::integer::i32>, 1> = enum_init<core::option::Option::<core::integer::i32>, 1>;
+libfunc upcast<u32, i64> = upcast<u32, i64>;
+libfunc upcast<u32, i128> = upcast<u32, i128>;
+libfunc dup<u64> = dup<u64>;
+libfunc u64_to_felt252 = u64_to_felt252;
+libfunc downcast<u64, u8> = downcast<u64, u8>;
+libfunc downcast<u64, u16> = downcast<u64, u16>;
+libfunc downcast<u64, u32> = downcast<u64, u32>;
+libfunc enum_init<core::option::Option::<core::integer::u32>, 1> = enum_init<core::option::Option::<core::integer::u32>, 1>;
+libfunc upcast<u64, u64> = upcast<u64, u64>;
+libfunc upcast<u64, u128> = upcast<u64, u128>;
+libfunc downcast<u64, i8> = downcast<u64, i8>;
+libfunc downcast<u64, i16> = downcast<u64, i16>;
+libfunc downcast<u64, i32> = downcast<u64, i32>;
+libfunc downcast<u64, i64> = downcast<u64, i64>;
+libfunc enum_init<core::option::Option::<core::integer::i64>, 1> = enum_init<core::option::Option::<core::integer::i64>, 1>;
+libfunc upcast<u64, i128> = upcast<u64, i128>;
+libfunc dup<u128> = dup<u128>;
+libfunc u128_to_felt252 = u128_to_felt252;
+libfunc downcast<u128, u8> = downcast<u128, u8>;
+libfunc downcast<u128, u16> = downcast<u128, u16>;
+libfunc downcast<u128, u32> = downcast<u128, u32>;
+libfunc downcast<u128, u64> = downcast<u128, u64>;
+libfunc enum_init<core::option::Option::<core::integer::u64>, 1> = enum_init<core::option::Option::<core::integer::u64>, 1>;
+libfunc downcast<u128, i8> = downcast<u128, i8>;
+libfunc downcast<u128, i16> = downcast<u128, i16>;
+libfunc downcast<u128, i32> = downcast<u128, i32>;
+libfunc downcast<u128, i64> = downcast<u128, i64>;
+libfunc downcast<u128, i128> = downcast<u128, i128>;
+libfunc enum_init<core::option::Option::<core::integer::i128>, 1> = enum_init<core::option::Option::<core::integer::i128>, 1>;
+libfunc dup<i8> = dup<i8>;
+libfunc i8_to_felt252 = i8_to_felt252;
+libfunc downcast<i8, u8> = downcast<i8, u8>;
+libfunc downcast<i8, u16> = downcast<i8, u16>;
+libfunc downcast<i8, u32> = downcast<i8, u32>;
+libfunc downcast<i8, u64> = downcast<i8, u64>;
+libfunc upcast<i8, i16> = upcast<i8, i16>;
+libfunc upcast<i8, i32> = upcast<i8, i32>;
+libfunc upcast<i8, i64> = upcast<i8, i64>;
+libfunc upcast<i8, i128> = upcast<i8, i128>;
+libfunc dup<i16> = dup<i16>;
+libfunc i16_to_felt252 = i16_to_felt252;
+libfunc downcast<i16, u8> = downcast<i16, u8>;
+libfunc downcast<i16, u16> = downcast<i16, u16>;
+libfunc downcast<i16, u32> = downcast<i16, u32>;
+libfunc downcast<i16, u64> = downcast<i16, u64>;
+libfunc downcast<i16, i8> = downcast<i16, i8>;
+libfunc upcast<i16, i32> = upcast<i16, i32>;
+libfunc upcast<i16, i64> = upcast<i16, i64>;
+libfunc upcast<i16, i128> = upcast<i16, i128>;
+libfunc dup<i32> = dup<i32>;
+libfunc i32_to_felt252 = i32_to_felt252;
+libfunc downcast<i32, u8> = downcast<i32, u8>;
+libfunc downcast<i32, u16> = downcast<i32, u16>;
+libfunc downcast<i32, u32> = downcast<i32, u32>;
+libfunc downcast<i32, u64> = downcast<i32, u64>;
+libfunc downcast<i32, i8> = downcast<i32, i8>;
+libfunc downcast<i32, i16> = downcast<i32, i16>;
+libfunc upcast<i32, i64> = upcast<i32, i64>;
+libfunc upcast<i32, i128> = upcast<i32, i128>;
+libfunc dup<i64> = dup<i64>;
+libfunc i64_to_felt252 = i64_to_felt252;
+libfunc downcast<i64, u8> = downcast<i64, u8>;
+libfunc downcast<i64, u16> = downcast<i64, u16>;
+libfunc downcast<i64, u32> = downcast<i64, u32>;
+libfunc downcast<i64, u64> = downcast<i64, u64>;
+libfunc downcast<i64, i8> = downcast<i64, i8>;
+libfunc downcast<i64, i16> = downcast<i64, i16>;
+libfunc downcast<i64, i32> = downcast<i64, i32>;
+libfunc upcast<i64, i128> = upcast<i64, i128>;
+libfunc dup<i128> = dup<i128>;
+libfunc i128_to_felt252 = i128_to_felt252;
+libfunc downcast<i128, u8> = downcast<i128, u8>;
+libfunc downcast<i128, u16> = downcast<i128, u16>;
+libfunc downcast<i128, u32> = downcast<i128, u32>;
+libfunc downcast<i128, u64> = downcast<i128, u64>;
+libfunc downcast<i128, i8> = downcast<i128, i8>;
+libfunc downcast<i128, i16> = downcast<i128, i16>;
+libfunc downcast<i128, i32> = downcast<i128, i32>;
+libfunc downcast<i128, i64> = downcast<i128, i64>;
+libfunc dup<ContractAddress> = dup<ContractAddress>;
+libfunc contract_address_to_felt252 = contract_address_to_felt252;
+libfunc enum_init<core::option::Option::<core::starknet::contract_address::ContractAddress>, 0> = enum_init<core::option::Option::<core::starknet::contract_address::ContractAddress>, 0>;
+libfunc store_temp<core::option::Option::<core::starknet::contract_address::ContractAddress>> = store_temp<core::option::Option::<core::starknet::contract_address::ContractAddress>>;
+libfunc dup<ClassHash> = dup<ClassHash>;
+libfunc class_hash_to_felt252 = class_hash_to_felt252;
+libfunc enum_init<core::option::Option::<core::starknet::class_hash::ClassHash>, 0> = enum_init<core::option::Option::<core::starknet::class_hash::ClassHash>, 0>;
+libfunc store_temp<core::option::Option::<core::starknet::class_hash::ClassHash>> = store_temp<core::option::Option::<core::starknet::class_hash::ClassHash>>;
+
+F0:
+dup<u8>([0]) -> ([0], [1]);
+u8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u8, u8>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u8>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u8>>([4]) -> ([4]);
+return([4]);
+F1:
+dup<u8>([0]) -> ([0], [1]);
+u8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u8, u16>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u16>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u16>>([4]) -> ([4]);
+return([4]);
+F2:
+dup<u8>([0]) -> ([0], [1]);
+u8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u8, u32>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u32>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u32>>([4]) -> ([4]);
+return([4]);
+F3:
+dup<u8>([0]) -> ([0], [1]);
+u8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u8, u64>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u64>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u64>>([4]) -> ([4]);
+return([4]);
+F4:
+dup<u8>([0]) -> ([0], [1]);
+u8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u8, u128>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u128>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u128>>([4]) -> ([4]);
+return([4]);
+F5:
+dup<u8>([1]) -> ([1], [2]);
+u8_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u8, i8>([0], [1]) { fallthrough([4], [5]) F5_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i8>>([7]) -> ([7]);
+return([4], [7]);
+F5_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i8>>([9]) -> ([9]);
+return([6], [9]);
+F6:
+dup<u8>([0]) -> ([0], [1]);
+u8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u8, i16>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i16>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i16>>([4]) -> ([4]);
+return([4]);
+F7:
+dup<u8>([0]) -> ([0], [1]);
+u8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u8, i32>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i32>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i32>>([4]) -> ([4]);
+return([4]);
+F8:
+dup<u8>([0]) -> ([0], [1]);
+u8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u8, i64>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i64>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i64>>([4]) -> ([4]);
+return([4]);
+F9:
+dup<u8>([0]) -> ([0], [1]);
+u8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u8, i128>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i128>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i128>>([4]) -> ([4]);
+return([4]);
+F10:
+dup<u16>([1]) -> ([1], [2]);
+u16_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u16, u8>([0], [1]) { fallthrough([4], [5]) F10_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u8>>([7]) -> ([7]);
+return([4], [7]);
+F10_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u8>>([9]) -> ([9]);
+return([6], [9]);
+F11:
+dup<u16>([0]) -> ([0], [1]);
+u16_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u16, u16>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u16>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u16>>([4]) -> ([4]);
+return([4]);
+F12:
+dup<u16>([0]) -> ([0], [1]);
+u16_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u16, u32>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u32>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u32>>([4]) -> ([4]);
+return([4]);
+F13:
+dup<u16>([0]) -> ([0], [1]);
+u16_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u16, u64>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u64>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u64>>([4]) -> ([4]);
+return([4]);
+F14:
+dup<u16>([0]) -> ([0], [1]);
+u16_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u16, u128>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u128>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u128>>([4]) -> ([4]);
+return([4]);
+F15:
+dup<u16>([1]) -> ([1], [2]);
+u16_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u16, i8>([0], [1]) { fallthrough([4], [5]) F15_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i8>>([7]) -> ([7]);
+return([4], [7]);
+F15_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i8>>([9]) -> ([9]);
+return([6], [9]);
+F16:
+dup<u16>([1]) -> ([1], [2]);
+u16_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u16, i16>([0], [1]) { fallthrough([4], [5]) F16_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i16>>([7]) -> ([7]);
+return([4], [7]);
+F16_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i16>>([9]) -> ([9]);
+return([6], [9]);
+F17:
+dup<u16>([0]) -> ([0], [1]);
+u16_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u16, i32>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i32>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i32>>([4]) -> ([4]);
+return([4]);
+F18:
+dup<u16>([0]) -> ([0], [1]);
+u16_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u16, i64>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i64>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i64>>([4]) -> ([4]);
+return([4]);
+F19:
+dup<u16>([0]) -> ([0], [1]);
+u16_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u16, i128>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i128>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i128>>([4]) -> ([4]);
+return([4]);
+F20:
+dup<u32>([1]) -> ([1], [2]);
+u32_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u32, u8>([0], [1]) { fallthrough([4], [5]) F20_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u8>>([7]) -> ([7]);
+return([4], [7]);
+F20_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u8>>([9]) -> ([9]);
+return([6], [9]);
+F21:
+dup<u32>([1]) -> ([1], [2]);
+u32_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u32, u16>([0], [1]) { fallthrough([4], [5]) F21_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u16>>([7]) -> ([7]);
+return([4], [7]);
+F21_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u16>>([9]) -> ([9]);
+return([6], [9]);
+F22:
+dup<u32>([0]) -> ([0], [1]);
+u32_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u32, u32>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u32>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u32>>([4]) -> ([4]);
+return([4]);
+F23:
+dup<u32>([0]) -> ([0], [1]);
+u32_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u32, u64>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u64>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u64>>([4]) -> ([4]);
+return([4]);
+F24:
+dup<u32>([0]) -> ([0], [1]);
+u32_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u32, u128>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u128>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u128>>([4]) -> ([4]);
+return([4]);
+F25:
+dup<u32>([1]) -> ([1], [2]);
+u32_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u32, i8>([0], [1]) { fallthrough([4], [5]) F25_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i8>>([7]) -> ([7]);
+return([4], [7]);
+F25_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i8>>([9]) -> ([9]);
+return([6], [9]);
+F26:
+dup<u32>([1]) -> ([1], [2]);
+u32_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u32, i16>([0], [1]) { fallthrough([4], [5]) F26_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i16>>([7]) -> ([7]);
+return([4], [7]);
+F26_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i16>>([9]) -> ([9]);
+return([6], [9]);
+F27:
+dup<u32>([1]) -> ([1], [2]);
+u32_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u32, i32>([0], [1]) { fallthrough([4], [5]) F27_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i32>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i32>>([7]) -> ([7]);
+return([4], [7]);
+F27_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i32>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i32>>([9]) -> ([9]);
+return([6], [9]);
+F28:
+dup<u32>([0]) -> ([0], [1]);
+u32_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u32, i64>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i64>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i64>>([4]) -> ([4]);
+return([4]);
+F29:
+dup<u32>([0]) -> ([0], [1]);
+u32_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u32, i128>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i128>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i128>>([4]) -> ([4]);
+return([4]);
+F30:
+dup<u64>([1]) -> ([1], [2]);
+u64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u64, u8>([0], [1]) { fallthrough([4], [5]) F30_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u8>>([7]) -> ([7]);
+return([4], [7]);
+F30_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u8>>([9]) -> ([9]);
+return([6], [9]);
+F31:
+dup<u64>([1]) -> ([1], [2]);
+u64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u64, u16>([0], [1]) { fallthrough([4], [5]) F31_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u16>>([7]) -> ([7]);
+return([4], [7]);
+F31_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u16>>([9]) -> ([9]);
+return([6], [9]);
+F32:
+dup<u64>([1]) -> ([1], [2]);
+u64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u64, u32>([0], [1]) { fallthrough([4], [5]) F32_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u32>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u32>>([7]) -> ([7]);
+return([4], [7]);
+F32_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u32>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u32>>([9]) -> ([9]);
+return([6], [9]);
+F33:
+dup<u64>([0]) -> ([0], [1]);
+u64_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u64, u64>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u64>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u64>>([4]) -> ([4]);
+return([4]);
+F34:
+dup<u64>([0]) -> ([0], [1]);
+u64_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u64, u128>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::u128>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u128>>([4]) -> ([4]);
+return([4]);
+F35:
+dup<u64>([1]) -> ([1], [2]);
+u64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u64, i8>([0], [1]) { fallthrough([4], [5]) F35_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i8>>([7]) -> ([7]);
+return([4], [7]);
+F35_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i8>>([9]) -> ([9]);
+return([6], [9]);
+F36:
+dup<u64>([1]) -> ([1], [2]);
+u64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u64, i16>([0], [1]) { fallthrough([4], [5]) F36_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i16>>([7]) -> ([7]);
+return([4], [7]);
+F36_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i16>>([9]) -> ([9]);
+return([6], [9]);
+F37:
+dup<u64>([1]) -> ([1], [2]);
+u64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u64, i32>([0], [1]) { fallthrough([4], [5]) F37_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i32>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i32>>([7]) -> ([7]);
+return([4], [7]);
+F37_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i32>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i32>>([9]) -> ([9]);
+return([6], [9]);
+F38:
+dup<u64>([1]) -> ([1], [2]);
+u64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u64, i64>([0], [1]) { fallthrough([4], [5]) F38_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i64>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i64>>([7]) -> ([7]);
+return([4], [7]);
+F38_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i64>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i64>>([9]) -> ([9]);
+return([6], [9]);
+F39:
+dup<u64>([0]) -> ([0], [1]);
+u64_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<u64, i128>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i128>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i128>>([4]) -> ([4]);
+return([4]);
+F40:
+dup<u128>([1]) -> ([1], [2]);
+u128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u128, u8>([0], [1]) { fallthrough([4], [5]) F40_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u8>>([7]) -> ([7]);
+return([4], [7]);
+F40_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u8>>([9]) -> ([9]);
+return([6], [9]);
+F41:
+dup<u128>([1]) -> ([1], [2]);
+u128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u128, u16>([0], [1]) { fallthrough([4], [5]) F41_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u16>>([7]) -> ([7]);
+return([4], [7]);
+F41_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u16>>([9]) -> ([9]);
+return([6], [9]);
+F42:
+dup<u128>([1]) -> ([1], [2]);
+u128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u128, u32>([0], [1]) { fallthrough([4], [5]) F42_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u32>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u32>>([7]) -> ([7]);
+return([4], [7]);
+F42_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u32>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u32>>([9]) -> ([9]);
+return([6], [9]);
+F43:
+dup<u128>([1]) -> ([1], [2]);
+u128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u128, u64>([0], [1]) { fallthrough([4], [5]) F43_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u64>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u64>>([7]) -> ([7]);
+return([4], [7]);
+F43_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u64>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u64>>([9]) -> ([9]);
+return([6], [9]);
+F44:
+dup<u128>([0]) -> ([0], [1]);
+u128_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+enum_init<core::option::Option::<core::integer::u128>, 0>([0]) -> ([3]);
+store_temp<core::option::Option::<core::integer::u128>>([3]) -> ([3]);
+return([3]);
+F45:
+dup<u128>([1]) -> ([1], [2]);
+u128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u128, i8>([0], [1]) { fallthrough([4], [5]) F45_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i8>>([7]) -> ([7]);
+return([4], [7]);
+F45_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i8>>([9]) -> ([9]);
+return([6], [9]);
+F46:
+dup<u128>([1]) -> ([1], [2]);
+u128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u128, i16>([0], [1]) { fallthrough([4], [5]) F46_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i16>>([7]) -> ([7]);
+return([4], [7]);
+F46_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i16>>([9]) -> ([9]);
+return([6], [9]);
+F47:
+dup<u128>([1]) -> ([1], [2]);
+u128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u128, i32>([0], [1]) { fallthrough([4], [5]) F47_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i32>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i32>>([7]) -> ([7]);
+return([4], [7]);
+F47_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i32>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i32>>([9]) -> ([9]);
+return([6], [9]);
+F48:
+dup<u128>([1]) -> ([1], [2]);
+u128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u128, i64>([0], [1]) { fallthrough([4], [5]) F48_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i64>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i64>>([7]) -> ([7]);
+return([4], [7]);
+F48_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i64>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i64>>([9]) -> ([9]);
+return([6], [9]);
+F49:
+dup<u128>([1]) -> ([1], [2]);
+u128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<u128, i128>([0], [1]) { fallthrough([4], [5]) F49_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i128>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i128>>([7]) -> ([7]);
+return([4], [7]);
+F49_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i128>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i128>>([9]) -> ([9]);
+return([6], [9]);
+F50:
+dup<i8>([1]) -> ([1], [2]);
+i8_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i8, u8>([0], [1]) { fallthrough([4], [5]) F50_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u8>>([7]) -> ([7]);
+return([4], [7]);
+F50_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u8>>([9]) -> ([9]);
+return([6], [9]);
+F51:
+dup<i8>([1]) -> ([1], [2]);
+i8_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i8, u16>([0], [1]) { fallthrough([4], [5]) F51_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u16>>([7]) -> ([7]);
+return([4], [7]);
+F51_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u16>>([9]) -> ([9]);
+return([6], [9]);
+F52:
+dup<i8>([1]) -> ([1], [2]);
+i8_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i8, u32>([0], [1]) { fallthrough([4], [5]) F52_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u32>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u32>>([7]) -> ([7]);
+return([4], [7]);
+F52_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u32>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u32>>([9]) -> ([9]);
+return([6], [9]);
+F53:
+dup<i8>([1]) -> ([1], [2]);
+i8_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i8, u64>([0], [1]) { fallthrough([4], [5]) F53_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u64>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u64>>([7]) -> ([7]);
+return([4], [7]);
+F53_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u64>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u64>>([9]) -> ([9]);
+return([6], [9]);
+F54:
+dup<i8>([0]) -> ([0], [1]);
+i8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+enum_init<core::option::Option::<core::integer::i8>, 0>([0]) -> ([3]);
+store_temp<core::option::Option::<core::integer::i8>>([3]) -> ([3]);
+return([3]);
+F55:
+dup<i8>([0]) -> ([0], [1]);
+i8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<i8, i16>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i16>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i16>>([4]) -> ([4]);
+return([4]);
+F56:
+dup<i8>([0]) -> ([0], [1]);
+i8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<i8, i32>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i32>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i32>>([4]) -> ([4]);
+return([4]);
+F57:
+dup<i8>([0]) -> ([0], [1]);
+i8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<i8, i64>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i64>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i64>>([4]) -> ([4]);
+return([4]);
+F58:
+dup<i8>([0]) -> ([0], [1]);
+i8_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<i8, i128>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i128>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i128>>([4]) -> ([4]);
+return([4]);
+F59:
+dup<i16>([1]) -> ([1], [2]);
+i16_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i16, u8>([0], [1]) { fallthrough([4], [5]) F59_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u8>>([7]) -> ([7]);
+return([4], [7]);
+F59_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u8>>([9]) -> ([9]);
+return([6], [9]);
+F60:
+dup<i16>([1]) -> ([1], [2]);
+i16_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i16, u16>([0], [1]) { fallthrough([4], [5]) F60_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u16>>([7]) -> ([7]);
+return([4], [7]);
+F60_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u16>>([9]) -> ([9]);
+return([6], [9]);
+F61:
+dup<i16>([1]) -> ([1], [2]);
+i16_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i16, u32>([0], [1]) { fallthrough([4], [5]) F61_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u32>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u32>>([7]) -> ([7]);
+return([4], [7]);
+F61_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u32>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u32>>([9]) -> ([9]);
+return([6], [9]);
+F62:
+dup<i16>([1]) -> ([1], [2]);
+i16_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i16, u64>([0], [1]) { fallthrough([4], [5]) F62_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u64>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u64>>([7]) -> ([7]);
+return([4], [7]);
+F62_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u64>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u64>>([9]) -> ([9]);
+return([6], [9]);
+F63:
+dup<i16>([1]) -> ([1], [2]);
+i16_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i16, i8>([0], [1]) { fallthrough([4], [5]) F63_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i8>>([7]) -> ([7]);
+return([4], [7]);
+F63_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i8>>([9]) -> ([9]);
+return([6], [9]);
+F64:
+dup<i16>([0]) -> ([0], [1]);
+i16_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+enum_init<core::option::Option::<core::integer::i16>, 0>([0]) -> ([3]);
+store_temp<core::option::Option::<core::integer::i16>>([3]) -> ([3]);
+return([3]);
+F65:
+dup<i16>([0]) -> ([0], [1]);
+i16_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<i16, i32>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i32>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i32>>([4]) -> ([4]);
+return([4]);
+F66:
+dup<i16>([0]) -> ([0], [1]);
+i16_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<i16, i64>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i64>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i64>>([4]) -> ([4]);
+return([4]);
+F67:
+dup<i16>([0]) -> ([0], [1]);
+i16_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<i16, i128>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i128>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i128>>([4]) -> ([4]);
+return([4]);
+F68:
+dup<i32>([1]) -> ([1], [2]);
+i32_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i32, u8>([0], [1]) { fallthrough([4], [5]) F68_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u8>>([7]) -> ([7]);
+return([4], [7]);
+F68_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u8>>([9]) -> ([9]);
+return([6], [9]);
+F69:
+dup<i32>([1]) -> ([1], [2]);
+i32_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i32, u16>([0], [1]) { fallthrough([4], [5]) F69_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u16>>([7]) -> ([7]);
+return([4], [7]);
+F69_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u16>>([9]) -> ([9]);
+return([6], [9]);
+F70:
+dup<i32>([1]) -> ([1], [2]);
+i32_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i32, u32>([0], [1]) { fallthrough([4], [5]) F70_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u32>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u32>>([7]) -> ([7]);
+return([4], [7]);
+F70_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u32>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u32>>([9]) -> ([9]);
+return([6], [9]);
+F71:
+dup<i32>([1]) -> ([1], [2]);
+i32_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i32, u64>([0], [1]) { fallthrough([4], [5]) F71_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u64>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u64>>([7]) -> ([7]);
+return([4], [7]);
+F71_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u64>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u64>>([9]) -> ([9]);
+return([6], [9]);
+F72:
+dup<i32>([1]) -> ([1], [2]);
+i32_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i32, i8>([0], [1]) { fallthrough([4], [5]) F72_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i8>>([7]) -> ([7]);
+return([4], [7]);
+F72_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i8>>([9]) -> ([9]);
+return([6], [9]);
+F73:
+dup<i32>([1]) -> ([1], [2]);
+i32_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i32, i16>([0], [1]) { fallthrough([4], [5]) F73_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i16>>([7]) -> ([7]);
+return([4], [7]);
+F73_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i16>>([9]) -> ([9]);
+return([6], [9]);
+F74:
+dup<i32>([0]) -> ([0], [1]);
+i32_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+enum_init<core::option::Option::<core::integer::i32>, 0>([0]) -> ([3]);
+store_temp<core::option::Option::<core::integer::i32>>([3]) -> ([3]);
+return([3]);
+F75:
+dup<i32>([0]) -> ([0], [1]);
+i32_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<i32, i64>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i64>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i64>>([4]) -> ([4]);
+return([4]);
+F76:
+dup<i32>([0]) -> ([0], [1]);
+i32_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<i32, i128>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i128>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i128>>([4]) -> ([4]);
+return([4]);
+F77:
+dup<i64>([1]) -> ([1], [2]);
+i64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i64, u8>([0], [1]) { fallthrough([4], [5]) F77_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u8>>([7]) -> ([7]);
+return([4], [7]);
+F77_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u8>>([9]) -> ([9]);
+return([6], [9]);
+F78:
+dup<i64>([1]) -> ([1], [2]);
+i64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i64, u16>([0], [1]) { fallthrough([4], [5]) F78_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u16>>([7]) -> ([7]);
+return([4], [7]);
+F78_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u16>>([9]) -> ([9]);
+return([6], [9]);
+F79:
+dup<i64>([1]) -> ([1], [2]);
+i64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i64, u32>([0], [1]) { fallthrough([4], [5]) F79_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u32>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u32>>([7]) -> ([7]);
+return([4], [7]);
+F79_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u32>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u32>>([9]) -> ([9]);
+return([6], [9]);
+F80:
+dup<i64>([1]) -> ([1], [2]);
+i64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i64, u64>([0], [1]) { fallthrough([4], [5]) F80_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u64>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u64>>([7]) -> ([7]);
+return([4], [7]);
+F80_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u64>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u64>>([9]) -> ([9]);
+return([6], [9]);
+F81:
+dup<i64>([1]) -> ([1], [2]);
+i64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i64, i8>([0], [1]) { fallthrough([4], [5]) F81_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i8>>([7]) -> ([7]);
+return([4], [7]);
+F81_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i8>>([9]) -> ([9]);
+return([6], [9]);
+F82:
+dup<i64>([1]) -> ([1], [2]);
+i64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i64, i16>([0], [1]) { fallthrough([4], [5]) F82_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i16>>([7]) -> ([7]);
+return([4], [7]);
+F82_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i16>>([9]) -> ([9]);
+return([6], [9]);
+F83:
+dup<i64>([1]) -> ([1], [2]);
+i64_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i64, i32>([0], [1]) { fallthrough([4], [5]) F83_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i32>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i32>>([7]) -> ([7]);
+return([4], [7]);
+F83_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i32>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i32>>([9]) -> ([9]);
+return([6], [9]);
+F84:
+dup<i64>([0]) -> ([0], [1]);
+i64_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+enum_init<core::option::Option::<core::integer::i64>, 0>([0]) -> ([3]);
+store_temp<core::option::Option::<core::integer::i64>>([3]) -> ([3]);
+return([3]);
+F85:
+dup<i64>([0]) -> ([0], [1]);
+i64_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+upcast<i64, i128>([0]) -> ([3]);
+enum_init<core::option::Option::<core::integer::i128>, 0>([3]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i128>>([4]) -> ([4]);
+return([4]);
+F86:
+dup<i128>([1]) -> ([1], [2]);
+i128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i128, u8>([0], [1]) { fallthrough([4], [5]) F86_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u8>>([7]) -> ([7]);
+return([4], [7]);
+F86_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u8>>([9]) -> ([9]);
+return([6], [9]);
+F87:
+dup<i128>([1]) -> ([1], [2]);
+i128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i128, u16>([0], [1]) { fallthrough([4], [5]) F87_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u16>>([7]) -> ([7]);
+return([4], [7]);
+F87_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u16>>([9]) -> ([9]);
+return([6], [9]);
+F88:
+dup<i128>([1]) -> ([1], [2]);
+i128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i128, u32>([0], [1]) { fallthrough([4], [5]) F88_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u32>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u32>>([7]) -> ([7]);
+return([4], [7]);
+F88_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u32>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u32>>([9]) -> ([9]);
+return([6], [9]);
+F89:
+dup<i128>([1]) -> ([1], [2]);
+i128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i128, u64>([0], [1]) { fallthrough([4], [5]) F89_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::u64>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::u64>>([7]) -> ([7]);
+return([4], [7]);
+F89_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::u64>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::u64>>([9]) -> ([9]);
+return([6], [9]);
+F90:
+dup<i128>([1]) -> ([1], [2]);
+i128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i128, i8>([0], [1]) { fallthrough([4], [5]) F90_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i8>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i8>>([7]) -> ([7]);
+return([4], [7]);
+F90_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i8>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i8>>([9]) -> ([9]);
+return([6], [9]);
+F91:
+dup<i128>([1]) -> ([1], [2]);
+i128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i128, i16>([0], [1]) { fallthrough([4], [5]) F91_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i16>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i16>>([7]) -> ([7]);
+return([4], [7]);
+F91_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i16>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i16>>([9]) -> ([9]);
+return([6], [9]);
+F92:
+dup<i128>([1]) -> ([1], [2]);
+i128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i128, i32>([0], [1]) { fallthrough([4], [5]) F92_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i32>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i32>>([7]) -> ([7]);
+return([4], [7]);
+F92_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i32>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i32>>([9]) -> ([9]);
+return([6], [9]);
+F93:
+dup<i128>([1]) -> ([1], [2]);
+i128_to_felt252([2]) -> ([3]);
+drop<felt252>([3]) -> ();
+downcast<i128, i64>([0], [1]) { fallthrough([4], [5]) F93_B0([6]) };
+branch_align() -> ();
+enum_init<core::option::Option::<core::integer::i64>, 0>([5]) -> ([7]);
+store_temp<RangeCheck>([4]) -> ([4]);
+store_temp<core::option::Option::<core::integer::i64>>([7]) -> ([7]);
+return([4], [7]);
+F93_B0:
+branch_align() -> ();
+struct_construct<Unit>() -> ([8]);
+enum_init<core::option::Option::<core::integer::i64>, 1>([8]) -> ([9]);
+store_temp<RangeCheck>([6]) -> ([6]);
+store_temp<core::option::Option::<core::integer::i64>>([9]) -> ([9]);
+return([6], [9]);
+F94:
+dup<i128>([0]) -> ([0], [1]);
+i128_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+enum_init<core::option::Option::<core::integer::i128>, 0>([0]) -> ([3]);
+store_temp<core::option::Option::<core::integer::i128>>([3]) -> ([3]);
+return([3]);
+F95:
+dup<ContractAddress>([0]) -> ([0], [1]);
+contract_address_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+enum_init<core::option::Option::<core::starknet::contract_address::ContractAddress>, 0>([0]) -> ([3]);
+store_temp<core::option::Option::<core::starknet::contract_address::ContractAddress>>([3]) -> ([3]);
+return([3]);
+F96:
+dup<ClassHash>([0]) -> ([0], [1]);
+class_hash_to_felt252([1]) -> ([2]);
+drop<felt252>([2]) -> ();
+enum_init<core::option::Option::<core::starknet::class_hash::ClassHash>, 0>([0]) -> ([3]);
+store_temp<core::option::Option::<core::starknet::class_hash::ClassHash>>([3]) -> ([3]);
+return([3]);
+
+typed::typed::from_u8_to_u8@F0([0]: u8) -> (core::option::Option::<core::integer::u8>);
+typed::typed::from_u8_to_u16@F1([0]: u8) -> (core::option::Option::<core::integer::u16>);
+typed::typed::from_u8_to_u32@F2([0]: u8) -> (core::option::Option::<core::integer::u32>);
+typed::typed::from_u8_to_u64@F3([0]: u8) -> (core::option::Option::<core::integer::u64>);
+typed::typed::from_u8_to_u128@F4([0]: u8) -> (core::option::Option::<core::integer::u128>);
+typed::typed::from_u8_to_i8@F5([0]: RangeCheck, [1]: u8) -> (RangeCheck, core::option::Option::<core::integer::i8>);
+typed::typed::from_u8_to_i16@F6([0]: u8) -> (core::option::Option::<core::integer::i16>);
+typed::typed::from_u8_to_i32@F7([0]: u8) -> (core::option::Option::<core::integer::i32>);
+typed::typed::from_u8_to_i64@F8([0]: u8) -> (core::option::Option::<core::integer::i64>);
+typed::typed::from_u8_to_i128@F9([0]: u8) -> (core::option::Option::<core::integer::i128>);
+typed::typed::from_u16_to_u8@F10([0]: RangeCheck, [1]: u16) -> (RangeCheck, core::option::Option::<core::integer::u8>);
+typed::typed::from_u16_to_u16@F11([0]: u16) -> (core::option::Option::<core::integer::u16>);
+typed::typed::from_u16_to_u32@F12([0]: u16) -> (core::option::Option::<core::integer::u32>);
+typed::typed::from_u16_to_u64@F13([0]: u16) -> (core::option::Option::<core::integer::u64>);
+typed::typed::from_u16_to_u128@F14([0]: u16) -> (core::option::Option::<core::integer::u128>);
+typed::typed::from_u16_to_i8@F15([0]: RangeCheck, [1]: u16) -> (RangeCheck, core::option::Option::<core::integer::i8>);
+typed::typed::from_u16_to_i16@F16([0]: RangeCheck, [1]: u16) -> (RangeCheck, core::option::Option::<core::integer::i16>);
+typed::typed::from_u16_to_i32@F17([0]: u16) -> (core::option::Option::<core::integer::i32>);
+typed::typed::from_u16_to_i64@F18([0]: u16) -> (core::option::Option::<core::integer::i64>);
+typed::typed::from_u16_to_i128@F19([0]: u16) -> (core::option::Option::<core::integer::i128>);
+typed::typed::from_u32_to_u8@F20([0]: RangeCheck, [1]: u32) -> (RangeCheck, core::option::Option::<core::integer::u8>);
+typed::typed::from_u32_to_u16@F21([0]: RangeCheck, [1]: u32) -> (RangeCheck, core::option::Option::<core::integer::u16>);
+typed::typed::from_u32_to_u32@F22([0]: u32) -> (core::option::Option::<core::integer::u32>);
+typed::typed::from_u32_to_u64@F23([0]: u32) -> (core::option::Option::<core::integer::u64>);
+typed::typed::from_u32_to_u128@F24([0]: u32) -> (core::option::Option::<core::integer::u128>);
+typed::typed::from_u32_to_i8@F25([0]: RangeCheck, [1]: u32) -> (RangeCheck, core::option::Option::<core::integer::i8>);
+typed::typed::from_u32_to_i16@F26([0]: RangeCheck, [1]: u32) -> (RangeCheck, core::option::Option::<core::integer::i16>);
+typed::typed::from_u32_to_i32@F27([0]: RangeCheck, [1]: u32) -> (RangeCheck, core::option::Option::<core::integer::i32>);
+typed::typed::from_u32_to_i64@F28([0]: u32) -> (core::option::Option::<core::integer::i64>);
+typed::typed::from_u32_to_i128@F29([0]: u32) -> (core::option::Option::<core::integer::i128>);
+typed::typed::from_u64_to_u8@F30([0]: RangeCheck, [1]: u64) -> (RangeCheck, core::option::Option::<core::integer::u8>);
+typed::typed::from_u64_to_u16@F31([0]: RangeCheck, [1]: u64) -> (RangeCheck, core::option::Option::<core::integer::u16>);
+typed::typed::from_u64_to_u32@F32([0]: RangeCheck, [1]: u64) -> (RangeCheck, core::option::Option::<core::integer::u32>);
+typed::typed::from_u64_to_u64@F33([0]: u64) -> (core::option::Option::<core::integer::u64>);
+typed::typed::from_u64_to_u128@F34([0]: u64) -> (core::option::Option::<core::integer::u128>);
+typed::typed::from_u64_to_i8@F35([0]: RangeCheck, [1]: u64) -> (RangeCheck, core::option::Option::<core::integer::i8>);
+typed::typed::from_u64_to_i16@F36([0]: RangeCheck, [1]: u64) -> (RangeCheck, core::option::Option::<core::integer::i16>);
+typed::typed::from_u64_to_i32@F37([0]: RangeCheck, [1]: u64) -> (RangeCheck, core::option::Option::<core::integer::i32>);
+typed::typed::from_u64_to_i64@F38([0]: RangeCheck, [1]: u64) -> (RangeCheck, core::option::Option::<core::integer::i64>);
+typed::typed::from_u64_to_i128@F39([0]: u64) -> (core::option::Option::<core::integer::i128>);
+typed::typed::from_u128_to_u8@F40([0]: RangeCheck, [1]: u128) -> (RangeCheck, core::option::Option::<core::integer::u8>);
+typed::typed::from_u128_to_u16@F41([0]: RangeCheck, [1]: u128) -> (RangeCheck, core::option::Option::<core::integer::u16>);
+typed::typed::from_u128_to_u32@F42([0]: RangeCheck, [1]: u128) -> (RangeCheck, core::option::Option::<core::integer::u32>);
+typed::typed::from_u128_to_u64@F43([0]: RangeCheck, [1]: u128) -> (RangeCheck, core::option::Option::<core::integer::u64>);
+typed::typed::from_u128_to_u128@F44([0]: u128) -> (core::option::Option::<core::integer::u128>);
+typed::typed::from_u128_to_i8@F45([0]: RangeCheck, [1]: u128) -> (RangeCheck, core::option::Option::<core::integer::i8>);
+typed::typed::from_u128_to_i16@F46([0]: RangeCheck, [1]: u128) -> (RangeCheck, core::option::Option::<core::integer::i16>);
+typed::typed::from_u128_to_i32@F47([0]: RangeCheck, [1]: u128) -> (RangeCheck, core::option::Option::<core::integer::i32>);
+typed::typed::from_u128_to_i64@F48([0]: RangeCheck, [1]: u128) -> (RangeCheck, core::option::Option::<core::integer::i64>);
+typed::typed::from_u128_to_i128@F49([0]: RangeCheck, [1]: u128) -> (RangeCheck, core::option::Option::<core::integer::i128>);
+typed::typed::from_i8_to_u8@F50([0]: RangeCheck, [1]: i8) -> (RangeCheck, core::option::Option::<core::integer::u8>);
+typed::typed::from_i8_to_u16@F51([0]: RangeCheck, [1]: i8) -> (RangeCheck, core::option::Option::<core::integer::u16>);
+typed::typed::from_i8_to_u32@F52([0]: RangeCheck, [1]: i8) -> (RangeCheck, core::option::Option::<core::integer::u32>);
+typed::typed::from_i8_to_u64@F53([0]: RangeCheck, [1]: i8) -> (RangeCheck, core::option::Option::<core::integer::u64>);
+typed::typed::from_i8_to_i8@F54([0]: i8) -> (core::option::Option::<core::integer::i8>);
+typed::typed::from_i8_to_i16@F55([0]: i8) -> (core::option::Option::<core::integer::i16>);
+typed::typed::from_i8_to_i32@F56([0]: i8) -> (core::option::Option::<core::integer::i32>);
+typed::typed::from_i8_to_i64@F57([0]: i8) -> (core::option::Option::<core::integer::i64>);
+typed::typed::from_i8_to_i128@F58([0]: i8) -> (core::option::Option::<core::integer::i128>);
+typed::typed::from_i16_to_u8@F59([0]: RangeCheck, [1]: i16) -> (RangeCheck, core::option::Option::<core::integer::u8>);
+typed::typed::from_i16_to_u16@F60([0]: RangeCheck, [1]: i16) -> (RangeCheck, core::option::Option::<core::integer::u16>);
+typed::typed::from_i16_to_u32@F61([0]: RangeCheck, [1]: i16) -> (RangeCheck, core::option::Option::<core::integer::u32>);
+typed::typed::from_i16_to_u64@F62([0]: RangeCheck, [1]: i16) -> (RangeCheck, core::option::Option::<core::integer::u64>);
+typed::typed::from_i16_to_i8@F63([0]: RangeCheck, [1]: i16) -> (RangeCheck, core::option::Option::<core::integer::i8>);
+typed::typed::from_i16_to_i16@F64([0]: i16) -> (core::option::Option::<core::integer::i16>);
+typed::typed::from_i16_to_i32@F65([0]: i16) -> (core::option::Option::<core::integer::i32>);
+typed::typed::from_i16_to_i64@F66([0]: i16) -> (core::option::Option::<core::integer::i64>);
+typed::typed::from_i16_to_i128@F67([0]: i16) -> (core::option::Option::<core::integer::i128>);
+typed::typed::from_i32_to_u8@F68([0]: RangeCheck, [1]: i32) -> (RangeCheck, core::option::Option::<core::integer::u8>);
+typed::typed::from_i32_to_u16@F69([0]: RangeCheck, [1]: i32) -> (RangeCheck, core::option::Option::<core::integer::u16>);
+typed::typed::from_i32_to_u32@F70([0]: RangeCheck, [1]: i32) -> (RangeCheck, core::option::Option::<core::integer::u32>);
+typed::typed::from_i32_to_u64@F71([0]: RangeCheck, [1]: i32) -> (RangeCheck, core::option::Option::<core::integer::u64>);
+typed::typed::from_i32_to_i8@F72([0]: RangeCheck, [1]: i32) -> (RangeCheck, core::option::Option::<core::integer::i8>);
+typed::typed::from_i32_to_i16@F73([0]: RangeCheck, [1]: i32) -> (RangeCheck, core::option::Option::<core::integer::i16>);
+typed::typed::from_i32_to_i32@F74([0]: i32) -> (core::option::Option::<core::integer::i32>);
+typed::typed::from_i32_to_i64@F75([0]: i32) -> (core::option::Option::<core::integer::i64>);
+typed::typed::from_i32_to_i128@F76([0]: i32) -> (core::option::Option::<core::integer::i128>);
+typed::typed::from_i64_to_u8@F77([0]: RangeCheck, [1]: i64) -> (RangeCheck, core::option::Option::<core::integer::u8>);
+typed::typed::from_i64_to_u16@F78([0]: RangeCheck, [1]: i64) -> (RangeCheck, core::option::Option::<core::integer::u16>);
+typed::typed::from_i64_to_u32@F79([0]: RangeCheck, [1]: i64) -> (RangeCheck, core::option::Option::<core::integer::u32>);
+typed::typed::from_i64_to_u64@F80([0]: RangeCheck, [1]: i64) -> (RangeCheck, core::option::Option::<core::integer::u64>);
+typed::typed::from_i64_to_i8@F81([0]: RangeCheck, [1]: i64) -> (RangeCheck, core::option::Option::<core::integer::i8>);
+typed::typed::from_i64_to_i16@F82([0]: RangeCheck, [1]: i64) -> (RangeCheck, core::option::Option::<core::integer::i16>);
+typed::typed::from_i64_to_i32@F83([0]: RangeCheck, [1]: i64) -> (RangeCheck, core::option::Option::<core::integer::i32>);
+typed::typed::from_i64_to_i64@F84([0]: i64) -> (core::option::Option::<core::integer::i64>);
+typed::typed::from_i64_to_i128@F85([0]: i64) -> (core::option::Option::<core::integer::i128>);
+typed::typed::from_i128_to_u8@F86([0]: RangeCheck, [1]: i128) -> (RangeCheck, core::option::Option::<core::integer::u8>);
+typed::typed::from_i128_to_u16@F87([0]: RangeCheck, [1]: i128) -> (RangeCheck, core::option::Option::<core::integer::u16>);
+typed::typed::from_i128_to_u32@F88([0]: RangeCheck, [1]: i128) -> (RangeCheck, core::option::Option::<core::integer::u32>);
+typed::typed::from_i128_to_u64@F89([0]: RangeCheck, [1]: i128) -> (RangeCheck, core::option::Option::<core::integer::u64>);
+typed::typed::from_i128_to_i8@F90([0]: RangeCheck, [1]: i128) -> (RangeCheck, core::option::Option::<core::integer::i8>);
+typed::typed::from_i128_to_i16@F91([0]: RangeCheck, [1]: i128) -> (RangeCheck, core::option::Option::<core::integer::i16>);
+typed::typed::from_i128_to_i32@F92([0]: RangeCheck, [1]: i128) -> (RangeCheck, core::option::Option::<core::integer::i32>);
+typed::typed::from_i128_to_i64@F93([0]: RangeCheck, [1]: i128) -> (RangeCheck, core::option::Option::<core::integer::i64>);
+typed::typed::from_i128_to_i128@F94([0]: i128) -> (core::option::Option::<core::integer::i128>);
+typed::typed::from_addr_to_addr@F95([0]: ContractAddress) -> (core::option::Option::<core::starknet::contract_address::ContractAddress>);
+typed::typed::from_class_to_class@F96([0]: ClassHash) -> (core::option::Option::<core::starknet::class_hash::ClassHash>);

@@ -1,0 +1,5738 @@
+{
+  "drivers": {
+    "A": "e67e9c9e3b565f47a123d00a5b3c99dea81ddb61613d002a79c8d906d66dc9fb",
+    "B": "8fdc89d4ca7428434696d259f4116dc63c95cd556de0486d0fef2de7ca5e6b6b"
+  },
+  "hashes": [
+    "f66f48ac0c564fa255e3e6e35c36d5cfaaf74035fb3261335c94274a860e0c22",
+    "f66f48ac0c564fa255e3e6e35c36d5cfaaf74035fb3261335c94274a860e0c22",
+    "f66f48ac0c564fa255e3e6e35c36d5cfaaf74035fb3261335c94274a860e0c22",
+    "f66f48ac0c564fa255e3e6e35c36d5cfaaf74035fb3261335c94274a860e0c22",
+    "f66f48ac0c564fa255e3e6e35c36d5cfaaf74035fb3261335c94274a860e0c22",
+    "8b493d1d322375e5afe96c4c98af2b4563c195b13946b85ef1402be1791341fd",
+    "8b493d1d322375e5afe96c4c98af2b4563c195b13946b85ef1402be1791341fd",
+    "f66f48ac0c564fa255e3e6e35c36d5cfaaf74035fb3261335c94274a860e0c22",
+    "f66f48ac0c564fa255e3e6e35c36d5cfaaf74035fb3261335c94274a860e0c22",
+    "8b493d1d322375e5afe96c4c98af2b4563c195b13946b85ef1402be1791341fd",
+    "8b493d1d322375e5afe96c4c98af2b4563c195b13946b85ef1402be1791341fd",
+    "f66f48ac0c564fa255e3e6e35c36d5cfaaf74035fb3261335c94274a860e0c22"
+  ],
+  "libraries": {
+    "A": {
+      "cairo_lang_compiler": "e9c35ef98a5c0422418386a2290fc0dc7e70397f09d26901c983c58bc821ae00",
+      "cairo_lang_filesystem": "47978b34bf63b95c27e0020d66a5b61e66a6a801a43c9bf2351b1e677449a48a",
+      "cairo_lang_lowering": "6fcc858fcefc878ec3328be835dcaa566c7f41caccc24d8037d95731f2196503",
+      "cairo_lang_starknet": "d7fc1483031678cc0a1742ae6eea853e72a72c9dfb3fd82804a334c26bae5389",
+      "cairo_lang_starknet_classes": "60619f5d04927a9ae11881bd52ddab9d8b9ee88ccd476dbd28b8b79aef50eb50",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    },
+    "B": {
+      "cairo_lang_compiler": "14dd0c9dfc20a756b3c5ccbe3170fca49747859d19f87429041e4e3749841a0c",
+      "cairo_lang_filesystem": "b3c6ebcc28d1f3258ca57a3d29dedaad12bf8f89e31c347bbacb072d9d56299c",
+      "cairo_lang_lowering": "e5fae56b46b164c24dcebec975ebe3f7bfd5ff7dd978730b452c52f499a21b8a",
+      "cairo_lang_starknet": "fb55a64881d7a130647769836b640b31a3de1b33097a57dc005550ead1bd7ae6",
+      "cairo_lang_starknet_classes": "079fe47390027742be8ef71a9118136de6887d760d26e9a13f71a260ff5d8d95",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    }
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "order": "AAAAABBAABBA",
+  "revisions": {
+    "A": {
+      "binary": "34fe323d681c78755beb8f72f9b939b974ed1d05dcb69fb72a9853fdc9e4d9ca",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "af2058f56c179ff71c60c061ea736c0134499f9f",
+      "tree": "79f413ebae4f6eff52546589e79bfdfbd6eb733e"
+    },
+    "B": {
+      "binary": "1bedf430dc02371c8991264be64c0f8735b929b2cd2d2a96896918a8ae1606ea",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "3dd0ecd12dd613045186f35d45422b6ce1439d0e",
+      "tree": "777baaa2aafb674572503fed0b3c7b62aa26e8a7"
+    }
+  },
+  "samples": {
+    "A": {
+      "contract": {
+        "abi": [
+          {
+            "interface_name": "migration::IImport",
+            "name": "Import",
+            "type": "impl"
+          },
+          {
+            "members": [
+              {
+                "name": "amount",
+                "type": "core::felt252"
+              },
+              {
+                "name": "discount",
+                "type": "core::felt252"
+              },
+              {
+                "name": "premium",
+                "type": "core::felt252"
+              }
+            ],
+            "name": "migration::Entry",
+            "type": "struct"
+          },
+          {
+            "members": [
+              {
+                "name": "snapshot",
+                "type": "@core::array::Array::<migration::Entry>"
+              }
+            ],
+            "name": "core::array::Span::<migration::Entry>",
+            "type": "struct"
+          },
+          {
+            "name": "core::option::Option::<core::integer::i128>",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "Some",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "None",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "inputs": [
+                  {
+                    "name": "entries",
+                    "type": "core::array::Span::<migration::Entry>"
+                  }
+                ],
+                "name": "import",
+                "outputs": [
+                  {
+                    "type": "core::option::Option::<core::integer::i128>"
+                  }
+                ],
+                "state_mutability": "external",
+                "type": "function"
+              },
+              {
+                "inputs": [],
+                "name": "balance",
+                "outputs": [
+                  {
+                    "type": "core::integer::i128"
+                  }
+                ],
+                "state_mutability": "view",
+                "type": "function"
+              }
+            ],
+            "name": "migration::IImport",
+            "type": "interface"
+          },
+          {
+            "kind": "enum",
+            "name": "migration::ledger::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 956,
+        "compiled_hash": "0x3a6cf25a2e58be5cbad1baf443b66ea9bbbb2512d52eabbff8231682340b892",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x85913c1177e7bb716abc8e1a928f0d257a7617bd38efcb640bba085b4c66d2"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 540,
+        "unsupported": null
+      },
+      "vm": {
+        "adapter::adapter::adapter_256": {
+          "builtin.range_check_builtin": 3332,
+          "gas": 2292150,
+          "holes": 2,
+          "steps": 20590
+        },
+        "adapter::adapter::adapter_96": {
+          "builtin.range_check_builtin": 1252,
+          "gas": 866550,
+          "holes": 2,
+          "steps": 7790
+        },
+        "adapter::adapter::adapter_empty": {
+          "builtin.range_check_builtin": 3,
+          "gas": 8020,
+          "holes": 2,
+          "steps": 79
+        },
+        "adapter::adapter::adapter_single": {
+          "builtin.range_check_builtin": 17,
+          "gas": 20100,
+          "holes": 2,
+          "steps": 190
+        },
+        "adapter::adapter::signed_floor": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3810,
+          "holes": 13,
+          "steps": 24
+        },
+        "adapter::adapter::signed_too_big": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 33
+        },
+        "adapter::adapter::signed_too_small": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 33
+        },
+        "grid::grid::test_direct_addr_addr": {
+          "builtin.range_check_builtin": 15,
+          "gas": 10950,
+          "holes": 6,
+          "steps": 95
+        },
+        "grid::grid::test_direct_addr_class": {
+          "builtin.range_check_builtin": 15,
+          "gas": 10950,
+          "holes": 6,
+          "steps": 95
+        },
+        "grid::grid::test_direct_addr_i128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 136
+        },
+        "grid::grid::test_direct_addr_i16": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_addr_i32": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_addr_i64": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_addr_i8": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_addr_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 132
+        },
+        "grid::grid::test_direct_addr_u16": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_addr_u32": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_addr_u64": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_addr_u8": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_class_addr": {
+          "builtin.range_check_builtin": 15,
+          "gas": 10950,
+          "holes": 6,
+          "steps": 95
+        },
+        "grid::grid::test_direct_class_class": {
+          "builtin.range_check_builtin": 15,
+          "gas": 10950,
+          "holes": 6,
+          "steps": 95
+        },
+        "grid::grid::test_direct_class_i128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 136
+        },
+        "grid::grid::test_direct_class_i16": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_class_i32": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_class_i64": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_class_i8": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_class_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 132
+        },
+        "grid::grid::test_direct_class_u16": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_class_u32": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_class_u64": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_class_u8": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i128_addr": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i128_class": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i128_i128": {
+          "builtin.range_check_builtin": 8,
+          "gas": 18780,
+          "holes": 41,
+          "steps": 124
+        },
+        "grid::grid::test_direct_i128_i16": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30840,
+          "holes": 33,
+          "steps": 248
+        },
+        "grid::grid::test_direct_i128_i32": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30840,
+          "holes": 33,
+          "steps": 248
+        },
+        "grid::grid::test_direct_i128_i64": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30840,
+          "holes": 33,
+          "steps": 248
+        },
+        "grid::grid::test_direct_i128_i8": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30840,
+          "holes": 33,
+          "steps": 248
+        },
+        "grid::grid::test_direct_i128_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 133
+        },
+        "grid::grid::test_direct_i128_u16": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23610,
+          "holes": 21,
+          "steps": 194
+        },
+        "grid::grid::test_direct_i128_u32": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23610,
+          "holes": 21,
+          "steps": 194
+        },
+        "grid::grid::test_direct_i128_u64": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23610,
+          "holes": 21,
+          "steps": 194
+        },
+        "grid::grid::test_direct_i128_u8": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23610,
+          "holes": 21,
+          "steps": 194
+        },
+        "grid::grid::test_direct_i16_addr": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i16_class": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i16_i128": {
+          "builtin.range_check_builtin": 8,
+          "gas": 18780,
+          "holes": 41,
+          "steps": 124
+        },
+        "grid::grid::test_direct_i16_i16": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18780,
+          "holes": 33,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i16_i32": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18780,
+          "holes": 33,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i16_i64": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18780,
+          "holes": 33,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i16_i8": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30840,
+          "holes": 33,
+          "steps": 248
+        },
+        "grid::grid::test_direct_i16_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 133
+        },
+        "grid::grid::test_direct_i16_u16": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i16_u32": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i16_u64": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i16_u8": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23610,
+          "holes": 21,
+          "steps": 194
+        },
+        "grid::grid::test_direct_i32_addr": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i32_class": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i32_i128": {
+          "builtin.range_check_builtin": 8,
+          "gas": 18780,
+          "holes": 41,
+          "steps": 124
+        },
+        "grid::grid::test_direct_i32_i16": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30840,
+          "holes": 33,
+          "steps": 248
+        },
+        "grid::grid::test_direct_i32_i32": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18780,
+          "holes": 33,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i32_i64": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18780,
+          "holes": 33,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i32_i8": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30840,
+          "holes": 33,
+          "steps": 248
+        },
+        "grid::grid::test_direct_i32_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 133
+        },
+        "grid::grid::test_direct_i32_u16": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23610,
+          "holes": 21,
+          "steps": 194
+        },
+        "grid::grid::test_direct_i32_u32": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i32_u64": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i32_u8": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23610,
+          "holes": 21,
+          "steps": 194
+        },
+        "grid::grid::test_direct_i64_addr": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i64_class": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i64_i128": {
+          "builtin.range_check_builtin": 8,
+          "gas": 18780,
+          "holes": 41,
+          "steps": 124
+        },
+        "grid::grid::test_direct_i64_i16": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30840,
+          "holes": 33,
+          "steps": 248
+        },
+        "grid::grid::test_direct_i64_i32": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30840,
+          "holes": 33,
+          "steps": 248
+        },
+        "grid::grid::test_direct_i64_i64": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18780,
+          "holes": 33,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i64_i8": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30840,
+          "holes": 33,
+          "steps": 248
+        },
+        "grid::grid::test_direct_i64_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 133
+        },
+        "grid::grid::test_direct_i64_u16": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23610,
+          "holes": 21,
+          "steps": 194
+        },
+        "grid::grid::test_direct_i64_u32": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23610,
+          "holes": 21,
+          "steps": 194
+        },
+        "grid::grid::test_direct_i64_u64": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i64_u8": {
+          "builtin.range_check_builtin": 29,
+          "gas": 23610,
+          "holes": 21,
+          "steps": 194
+        },
+        "grid::grid::test_direct_i8_addr": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i8_class": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i8_i128": {
+          "builtin.range_check_builtin": 8,
+          "gas": 18780,
+          "holes": 41,
+          "steps": 124
+        },
+        "grid::grid::test_direct_i8_i16": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18780,
+          "holes": 33,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i8_i32": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18780,
+          "holes": 33,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i8_i64": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18780,
+          "holes": 33,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i8_i8": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18780,
+          "holes": 33,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i8_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 133
+        },
+        "grid::grid::test_direct_i8_u16": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i8_u32": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i8_u64": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i8_u8": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_u128_addr": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u128_class": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u128_i128": {
+          "builtin.range_check_builtin": 13,
+          "gas": 15570,
+          "holes": 21,
+          "steps": 118
+        },
+        "grid::grid::test_direct_u128_i16": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u128_i32": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u128_i64": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u128_i8": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u128_u128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u128_u16": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u128_u32": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u128_u64": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u128_u8": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u16_addr": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u16_class": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u16_i128": {
+          "builtin.range_check_builtin": 4,
+          "gas": 9540,
+          "holes": 21,
+          "steps": 64
+        },
+        "grid::grid::test_direct_u16_i16": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u16_i32": {
+          "builtin.range_check_builtin": 8,
+          "gas": 9540,
+          "holes": 17,
+          "steps": 72
+        },
+        "grid::grid::test_direct_u16_i64": {
+          "builtin.range_check_builtin": 8,
+          "gas": 9540,
+          "holes": 17,
+          "steps": 72
+        },
+        "grid::grid::test_direct_u16_i8": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u16_u128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u16_u16": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u16_u32": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u16_u64": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u16_u8": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u32_addr": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u32_class": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u32_i128": {
+          "builtin.range_check_builtin": 4,
+          "gas": 9540,
+          "holes": 21,
+          "steps": 64
+        },
+        "grid::grid::test_direct_u32_i16": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u32_i32": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u32_i64": {
+          "builtin.range_check_builtin": 8,
+          "gas": 9540,
+          "holes": 17,
+          "steps": 72
+        },
+        "grid::grid::test_direct_u32_i8": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u32_u128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u32_u16": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u32_u32": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u32_u64": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u32_u8": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u64_addr": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u64_class": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u64_i128": {
+          "builtin.range_check_builtin": 4,
+          "gas": 9540,
+          "holes": 21,
+          "steps": 64
+        },
+        "grid::grid::test_direct_u64_i16": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u64_i32": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u64_i64": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u64_i8": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u64_u128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u64_u16": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u64_u32": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u64_u64": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u64_u8": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u8_addr": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u8_class": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u8_i128": {
+          "builtin.range_check_builtin": 4,
+          "gas": 9540,
+          "holes": 21,
+          "steps": 64
+        },
+        "grid::grid::test_direct_u8_i16": {
+          "builtin.range_check_builtin": 8,
+          "gas": 9540,
+          "holes": 17,
+          "steps": 72
+        },
+        "grid::grid::test_direct_u8_i32": {
+          "builtin.range_check_builtin": 8,
+          "gas": 9540,
+          "holes": 17,
+          "steps": 72
+        },
+        "grid::grid::test_direct_u8_i64": {
+          "builtin.range_check_builtin": 8,
+          "gas": 9540,
+          "holes": 17,
+          "steps": 72
+        },
+        "grid::grid::test_direct_u8_i8": {
+          "builtin.range_check_builtin": 17,
+          "gas": 15570,
+          "holes": 17,
+          "steps": 126
+        },
+        "grid::grid::test_direct_u8_u128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u8_u16": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u8_u32": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u8_u64": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u8_u8": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_failure_addr_addr": {
+          "builtin.range_check_builtin": 27,
+          "gas": 17780,
+          "holes": 6,
+          "steps": 159
+        },
+        "grid::grid::test_failure_addr_class": {
+          "builtin.range_check_builtin": 39,
+          "gas": 27680,
+          "holes": 36,
+          "steps": 195
+        },
+        "grid::grid::test_failure_addr_i128": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48500,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_addr_i16": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_addr_i32": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_addr_i64": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_addr_i8": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_addr_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 39140,
+          "holes": 57,
+          "steps": 251
+        },
+        "grid::grid::test_failure_addr_u16": {
+          "builtin.range_check_builtin": 48,
+          "gas": 37940,
+          "holes": 65,
+          "steps": 250
+        },
+        "grid::grid::test_failure_addr_u32": {
+          "builtin.range_check_builtin": 48,
+          "gas": 37940,
+          "holes": 65,
+          "steps": 250
+        },
+        "grid::grid::test_failure_addr_u64": {
+          "builtin.range_check_builtin": 48,
+          "gas": 37940,
+          "holes": 65,
+          "steps": 250
+        },
+        "grid::grid::test_failure_addr_u8": {
+          "builtin.range_check_builtin": 48,
+          "gas": 37940,
+          "holes": 65,
+          "steps": 250
+        },
+        "grid::grid::test_failure_class_addr": {
+          "builtin.range_check_builtin": 39,
+          "gas": 27680,
+          "holes": 36,
+          "steps": 195
+        },
+        "grid::grid::test_failure_class_class": {
+          "builtin.range_check_builtin": 27,
+          "gas": 17780,
+          "holes": 6,
+          "steps": 159
+        },
+        "grid::grid::test_failure_class_i128": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48500,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_class_i16": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_class_i32": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_class_i64": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_class_i8": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_class_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 39140,
+          "holes": 57,
+          "steps": 251
+        },
+        "grid::grid::test_failure_class_u16": {
+          "builtin.range_check_builtin": 48,
+          "gas": 37940,
+          "holes": 65,
+          "steps": 250
+        },
+        "grid::grid::test_failure_class_u32": {
+          "builtin.range_check_builtin": 48,
+          "gas": 37940,
+          "holes": 65,
+          "steps": 250
+        },
+        "grid::grid::test_failure_class_u64": {
+          "builtin.range_check_builtin": 48,
+          "gas": 37940,
+          "holes": 65,
+          "steps": 250
+        },
+        "grid::grid::test_failure_class_u8": {
+          "builtin.range_check_builtin": 48,
+          "gas": 37940,
+          "holes": 65,
+          "steps": 250
+        },
+        "grid::grid::test_failure_i128_addr": {
+          "builtin.range_check_builtin": 50,
+          "gas": 48100,
+          "holes": 93,
+          "steps": 303
+        },
+        "grid::grid::test_failure_i128_class": {
+          "builtin.range_check_builtin": 50,
+          "gas": 48100,
+          "holes": 93,
+          "steps": 303
+        },
+        "grid::grid::test_failure_i128_i128": {
+          "builtin.range_check_builtin": 20,
+          "gas": 24620,
+          "holes": 41,
+          "steps": 182
+        },
+        "grid::grid::test_failure_i128_i16": {
+          "builtin.range_check_builtin": 38,
+          "gas": 58460,
+          "holes": 169,
+          "steps": 300
+        },
+        "grid::grid::test_failure_i128_i32": {
+          "builtin.range_check_builtin": 38,
+          "gas": 58460,
+          "holes": 169,
+          "steps": 300
+        },
+        "grid::grid::test_failure_i128_i64": {
+          "builtin.range_check_builtin": 38,
+          "gas": 58460,
+          "holes": 169,
+          "steps": 300
+        },
+        "grid::grid::test_failure_i128_i8": {
+          "builtin.range_check_builtin": 38,
+          "gas": 58460,
+          "holes": 169,
+          "steps": 300
+        },
+        "grid::grid::test_failure_i128_u128": {
+          "builtin.range_check_builtin": 44,
+          "gas": 51200,
+          "holes": 104,
+          "steps": 294
+        },
+        "grid::grid::test_failure_i128_u16": {
+          "builtin.range_check_builtin": 35,
+          "gas": 48800,
+          "holes": 133,
+          "steps": 261
+        },
+        "grid::grid::test_failure_i128_u32": {
+          "builtin.range_check_builtin": 35,
+          "gas": 48800,
+          "holes": 133,
+          "steps": 261
+        },
+        "grid::grid::test_failure_i128_u64": {
+          "builtin.range_check_builtin": 35,
+          "gas": 48800,
+          "holes": 133,
+          "steps": 261
+        },
+        "grid::grid::test_failure_i128_u8": {
+          "builtin.range_check_builtin": 35,
+          "gas": 48800,
+          "holes": 133,
+          "steps": 261
+        },
+        "grid::grid::test_failure_i16_addr": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i16_class": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i16_i128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 60260,
+          "holes": 119,
+          "steps": 388
+        },
+        "grid::grid::test_failure_i16_i16": {
+          "builtin.range_check_builtin": 28,
+          "gas": 24620,
+          "holes": 33,
+          "steps": 198
+        },
+        "grid::grid::test_failure_i16_i32": {
+          "builtin.range_check_builtin": 70,
+          "gas": 60260,
+          "holes": 113,
+          "steps": 400
+        },
+        "grid::grid::test_failure_i16_i64": {
+          "builtin.range_check_builtin": 70,
+          "gas": 60260,
+          "holes": 113,
+          "steps": 400
+        },
+        "grid::grid::test_failure_i16_i8": {
+          "builtin.range_check_builtin": 52,
+          "gas": 58460,
+          "holes": 155,
+          "steps": 328
+        },
+        "grid::grid::test_failure_i16_u128": {
+          "builtin.range_check_builtin": 52,
+          "gas": 51200,
+          "holes": 96,
+          "steps": 310
+        },
+        "grid::grid::test_failure_i16_u16": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i16_u32": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i16_u64": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i16_u8": {
+          "builtin.range_check_builtin": 46,
+          "gas": 48800,
+          "holes": 122,
+          "steps": 283
+        },
+        "grid::grid::test_failure_i32_addr": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i32_class": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i32_i128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 60260,
+          "holes": 119,
+          "steps": 388
+        },
+        "grid::grid::test_failure_i32_i16": {
+          "builtin.range_check_builtin": 52,
+          "gas": 58460,
+          "holes": 155,
+          "steps": 328
+        },
+        "grid::grid::test_failure_i32_i32": {
+          "builtin.range_check_builtin": 28,
+          "gas": 24620,
+          "holes": 33,
+          "steps": 198
+        },
+        "grid::grid::test_failure_i32_i64": {
+          "builtin.range_check_builtin": 70,
+          "gas": 60260,
+          "holes": 113,
+          "steps": 400
+        },
+        "grid::grid::test_failure_i32_i8": {
+          "builtin.range_check_builtin": 52,
+          "gas": 58460,
+          "holes": 155,
+          "steps": 328
+        },
+        "grid::grid::test_failure_i32_u128": {
+          "builtin.range_check_builtin": 52,
+          "gas": 51200,
+          "holes": 96,
+          "steps": 310
+        },
+        "grid::grid::test_failure_i32_u16": {
+          "builtin.range_check_builtin": 46,
+          "gas": 48800,
+          "holes": 122,
+          "steps": 283
+        },
+        "grid::grid::test_failure_i32_u32": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i32_u64": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i32_u8": {
+          "builtin.range_check_builtin": 46,
+          "gas": 48800,
+          "holes": 122,
+          "steps": 283
+        },
+        "grid::grid::test_failure_i64_addr": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i64_class": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i64_i128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 60260,
+          "holes": 119,
+          "steps": 388
+        },
+        "grid::grid::test_failure_i64_i16": {
+          "builtin.range_check_builtin": 52,
+          "gas": 58460,
+          "holes": 155,
+          "steps": 328
+        },
+        "grid::grid::test_failure_i64_i32": {
+          "builtin.range_check_builtin": 52,
+          "gas": 58460,
+          "holes": 155,
+          "steps": 328
+        },
+        "grid::grid::test_failure_i64_i64": {
+          "builtin.range_check_builtin": 28,
+          "gas": 24620,
+          "holes": 33,
+          "steps": 198
+        },
+        "grid::grid::test_failure_i64_i8": {
+          "builtin.range_check_builtin": 52,
+          "gas": 58460,
+          "holes": 155,
+          "steps": 328
+        },
+        "grid::grid::test_failure_i64_u128": {
+          "builtin.range_check_builtin": 52,
+          "gas": 51200,
+          "holes": 96,
+          "steps": 310
+        },
+        "grid::grid::test_failure_i64_u16": {
+          "builtin.range_check_builtin": 46,
+          "gas": 48800,
+          "holes": 122,
+          "steps": 283
+        },
+        "grid::grid::test_failure_i64_u32": {
+          "builtin.range_check_builtin": 46,
+          "gas": 48800,
+          "holes": 122,
+          "steps": 283
+        },
+        "grid::grid::test_failure_i64_u64": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i64_u8": {
+          "builtin.range_check_builtin": 46,
+          "gas": 48800,
+          "holes": 122,
+          "steps": 283
+        },
+        "grid::grid::test_failure_i8_addr": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i8_class": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i8_i128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 60260,
+          "holes": 119,
+          "steps": 388
+        },
+        "grid::grid::test_failure_i8_i16": {
+          "builtin.range_check_builtin": 70,
+          "gas": 60260,
+          "holes": 113,
+          "steps": 400
+        },
+        "grid::grid::test_failure_i8_i32": {
+          "builtin.range_check_builtin": 70,
+          "gas": 60260,
+          "holes": 113,
+          "steps": 400
+        },
+        "grid::grid::test_failure_i8_i64": {
+          "builtin.range_check_builtin": 70,
+          "gas": 60260,
+          "holes": 113,
+          "steps": 400
+        },
+        "grid::grid::test_failure_i8_i8": {
+          "builtin.range_check_builtin": 28,
+          "gas": 24620,
+          "holes": 33,
+          "steps": 198
+        },
+        "grid::grid::test_failure_i8_u128": {
+          "builtin.range_check_builtin": 52,
+          "gas": 51200,
+          "holes": 96,
+          "steps": 310
+        },
+        "grid::grid::test_failure_i8_u16": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i8_u32": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i8_u64": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i8_u8": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_u128_addr": {
+          "builtin.range_check_builtin": 52,
+          "gas": 39940,
+          "holes": 49,
+          "steps": 275
+        },
+        "grid::grid::test_failure_u128_class": {
+          "builtin.range_check_builtin": 52,
+          "gas": 39940,
+          "holes": 49,
+          "steps": 275
+        },
+        "grid::grid::test_failure_u128_i128": {
+          "builtin.range_check_builtin": 47,
+          "gas": 51500,
+          "holes": 105,
+          "steps": 303
+        },
+        "grid::grid::test_failure_u128_i16": {
+          "builtin.range_check_builtin": 51,
+          "gas": 51500,
+          "holes": 101,
+          "steps": 311
+        },
+        "grid::grid::test_failure_u128_i32": {
+          "builtin.range_check_builtin": 51,
+          "gas": 51500,
+          "holes": 101,
+          "steps": 311
+        },
+        "grid::grid::test_failure_u128_i64": {
+          "builtin.range_check_builtin": 51,
+          "gas": 51500,
+          "holes": 101,
+          "steps": 311
+        },
+        "grid::grid::test_failure_u128_i8": {
+          "builtin.range_check_builtin": 51,
+          "gas": 51500,
+          "holes": 101,
+          "steps": 311
+        },
+        "grid::grid::test_failure_u128_u128": {
+          "builtin.range_check_builtin": 34,
+          "gas": 31280,
+          "holes": 45,
+          "steps": 196
+        },
+        "grid::grid::test_failure_u128_u16": {
+          "builtin.range_check_builtin": 37,
+          "gas": 40340,
+          "holes": 85,
+          "steps": 231
+        },
+        "grid::grid::test_failure_u128_u32": {
+          "builtin.range_check_builtin": 37,
+          "gas": 40340,
+          "holes": 85,
+          "steps": 231
+        },
+        "grid::grid::test_failure_u128_u64": {
+          "builtin.range_check_builtin": 37,
+          "gas": 40340,
+          "holes": 85,
+          "steps": 231
+        },
+        "grid::grid::test_failure_u128_u8": {
+          "builtin.range_check_builtin": 37,
+          "gas": 40340,
+          "holes": 85,
+          "steps": 231
+        },
+        "grid::grid::test_failure_u16_addr": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u16_class": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u16_i128": {
+          "builtin.range_check_builtin": 60,
+          "gas": 50900,
+          "holes": 84,
+          "steps": 349
+        },
+        "grid::grid::test_failure_u16_i16": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u16_i32": {
+          "builtin.range_check_builtin": 67,
+          "gas": 50900,
+          "holes": 77,
+          "steps": 363
+        },
+        "grid::grid::test_failure_u16_i64": {
+          "builtin.range_check_builtin": 67,
+          "gas": 50900,
+          "holes": 77,
+          "steps": 363
+        },
+        "grid::grid::test_failure_u16_i8": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u16_u128": {
+          "builtin.range_check_builtin": 50,
+          "gas": 41240,
+          "holes": 60,
+          "steps": 275
+        },
+        "grid::grid::test_failure_u16_u16": {
+          "builtin.range_check_builtin": 23,
+          "gas": 18590,
+          "holes": 21,
+          "steps": 152
+        },
+        "grid::grid::test_failure_u16_u32": {
+          "builtin.range_check_builtin": 53,
+          "gas": 40040,
+          "holes": 64,
+          "steps": 280
+        },
+        "grid::grid::test_failure_u16_u64": {
+          "builtin.range_check_builtin": 53,
+          "gas": 40040,
+          "holes": 64,
+          "steps": 280
+        },
+        "grid::grid::test_failure_u16_u8": {
+          "builtin.range_check_builtin": 44,
+          "gas": 39140,
+          "holes": 85,
+          "steps": 244
+        },
+        "grid::grid::test_failure_u32_addr": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u32_class": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u32_i128": {
+          "builtin.range_check_builtin": 60,
+          "gas": 50900,
+          "holes": 84,
+          "steps": 349
+        },
+        "grid::grid::test_failure_u32_i16": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u32_i32": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u32_i64": {
+          "builtin.range_check_builtin": 67,
+          "gas": 50900,
+          "holes": 77,
+          "steps": 363
+        },
+        "grid::grid::test_failure_u32_i8": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u32_u128": {
+          "builtin.range_check_builtin": 50,
+          "gas": 41240,
+          "holes": 60,
+          "steps": 275
+        },
+        "grid::grid::test_failure_u32_u16": {
+          "builtin.range_check_builtin": 44,
+          "gas": 39140,
+          "holes": 85,
+          "steps": 244
+        },
+        "grid::grid::test_failure_u32_u32": {
+          "builtin.range_check_builtin": 23,
+          "gas": 18590,
+          "holes": 21,
+          "steps": 152
+        },
+        "grid::grid::test_failure_u32_u64": {
+          "builtin.range_check_builtin": 53,
+          "gas": 40040,
+          "holes": 64,
+          "steps": 280
+        },
+        "grid::grid::test_failure_u32_u8": {
+          "builtin.range_check_builtin": 44,
+          "gas": 39140,
+          "holes": 85,
+          "steps": 244
+        },
+        "grid::grid::test_failure_u64_addr": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u64_class": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u64_i128": {
+          "builtin.range_check_builtin": 60,
+          "gas": 50900,
+          "holes": 84,
+          "steps": 349
+        },
+        "grid::grid::test_failure_u64_i16": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u64_i32": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u64_i64": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u64_i8": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u64_u128": {
+          "builtin.range_check_builtin": 50,
+          "gas": 41240,
+          "holes": 60,
+          "steps": 275
+        },
+        "grid::grid::test_failure_u64_u16": {
+          "builtin.range_check_builtin": 44,
+          "gas": 39140,
+          "holes": 85,
+          "steps": 244
+        },
+        "grid::grid::test_failure_u64_u32": {
+          "builtin.range_check_builtin": 44,
+          "gas": 39140,
+          "holes": 85,
+          "steps": 244
+        },
+        "grid::grid::test_failure_u64_u64": {
+          "builtin.range_check_builtin": 23,
+          "gas": 18590,
+          "holes": 21,
+          "steps": 152
+        },
+        "grid::grid::test_failure_u64_u8": {
+          "builtin.range_check_builtin": 44,
+          "gas": 39140,
+          "holes": 85,
+          "steps": 244
+        },
+        "grid::grid::test_failure_u8_addr": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u8_class": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u8_i128": {
+          "builtin.range_check_builtin": 60,
+          "gas": 50900,
+          "holes": 84,
+          "steps": 349
+        },
+        "grid::grid::test_failure_u8_i16": {
+          "builtin.range_check_builtin": 67,
+          "gas": 50900,
+          "holes": 77,
+          "steps": 363
+        },
+        "grid::grid::test_failure_u8_i32": {
+          "builtin.range_check_builtin": 67,
+          "gas": 50900,
+          "holes": 77,
+          "steps": 363
+        },
+        "grid::grid::test_failure_u8_i64": {
+          "builtin.range_check_builtin": 67,
+          "gas": 50900,
+          "holes": 77,
+          "steps": 363
+        },
+        "grid::grid::test_failure_u8_i8": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u8_u128": {
+          "builtin.range_check_builtin": 50,
+          "gas": 41240,
+          "holes": 60,
+          "steps": 275
+        },
+        "grid::grid::test_failure_u8_u16": {
+          "builtin.range_check_builtin": 53,
+          "gas": 40040,
+          "holes": 64,
+          "steps": 280
+        },
+        "grid::grid::test_failure_u8_u32": {
+          "builtin.range_check_builtin": 53,
+          "gas": 40040,
+          "holes": 64,
+          "steps": 280
+        },
+        "grid::grid::test_failure_u8_u64": {
+          "builtin.range_check_builtin": 53,
+          "gas": 40040,
+          "holes": 64,
+          "steps": 280
+        },
+        "grid::grid::test_failure_u8_u8": {
+          "builtin.range_check_builtin": 23,
+          "gas": 18590,
+          "holes": 21,
+          "steps": 152
+        },
+        "grid::grid::test_success_addr_addr": {
+          "builtin.range_check_builtin": 27,
+          "gas": 18590,
+          "holes": 6,
+          "steps": 163
+        },
+        "grid::grid::test_success_addr_class": {
+          "builtin.range_check_builtin": 42,
+          "gas": 27680,
+          "holes": 26,
+          "steps": 202
+        },
+        "grid::grid::test_success_addr_i128": {
+          "builtin.range_check_builtin": 61,
+          "gas": 46800,
+          "holes": 63,
+          "steps": 322
+        },
+        "grid::grid::test_success_addr_i16": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_addr_i32": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_addr_i64": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_addr_i8": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_addr_u128": {
+          "builtin.range_check_builtin": 52,
+          "gas": 38940,
+          "holes": 41,
+          "steps": 264
+        },
+        "grid::grid::test_success_addr_u16": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_addr_u32": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_addr_u64": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_addr_u8": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_class_addr": {
+          "builtin.range_check_builtin": 42,
+          "gas": 27680,
+          "holes": 26,
+          "steps": 202
+        },
+        "grid::grid::test_success_class_class": {
+          "builtin.range_check_builtin": 27,
+          "gas": 18590,
+          "holes": 6,
+          "steps": 163
+        },
+        "grid::grid::test_success_class_i128": {
+          "builtin.range_check_builtin": 61,
+          "gas": 46800,
+          "holes": 63,
+          "steps": 322
+        },
+        "grid::grid::test_success_class_i16": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_class_i32": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_class_i64": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_class_i8": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_class_u128": {
+          "builtin.range_check_builtin": 52,
+          "gas": 38940,
+          "holes": 41,
+          "steps": 264
+        },
+        "grid::grid::test_success_class_u16": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_class_u32": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_class_u64": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_class_u8": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_i128_addr": {
+          "builtin.range_check_builtin": 53,
+          "gas": 36900,
+          "holes": 12,
+          "steps": 306
+        },
+        "grid::grid::test_success_i128_class": {
+          "builtin.range_check_builtin": 53,
+          "gas": 36900,
+          "holes": 12,
+          "steps": 306
+        },
+        "grid::grid::test_success_i128_i128": {
+          "builtin.range_check_builtin": 20,
+          "gas": 26820,
+          "holes": 41,
+          "steps": 196
+        },
+        "grid::grid::test_success_i128_i16": {
+          "builtin.range_check_builtin": 60,
+          "gas": 47340,
+          "holes": 41,
+          "steps": 372
+        },
+        "grid::grid::test_success_i128_i32": {
+          "builtin.range_check_builtin": 60,
+          "gas": 47340,
+          "holes": 41,
+          "steps": 372
+        },
+        "grid::grid::test_success_i128_i64": {
+          "builtin.range_check_builtin": 60,
+          "gas": 47340,
+          "holes": 41,
+          "steps": 372
+        },
+        "grid::grid::test_success_i128_i8": {
+          "builtin.range_check_builtin": 60,
+          "gas": 47340,
+          "holes": 41,
+          "steps": 372
+        },
+        "grid::grid::test_success_i128_u128": {
+          "builtin.range_check_builtin": 45,
+          "gas": 40200,
+          "holes": 28,
+          "steps": 294
+        },
+        "grid::grid::test_success_i128_u16": {
+          "builtin.range_check_builtin": 52,
+          "gas": 38700,
+          "holes": 29,
+          "steps": 310
+        },
+        "grid::grid::test_success_i128_u32": {
+          "builtin.range_check_builtin": 52,
+          "gas": 38700,
+          "holes": 29,
+          "steps": 310
+        },
+        "grid::grid::test_success_i128_u64": {
+          "builtin.range_check_builtin": 52,
+          "gas": 38700,
+          "holes": 29,
+          "steps": 310
+        },
+        "grid::grid::test_success_i128_u8": {
+          "builtin.range_check_builtin": 52,
+          "gas": 38700,
+          "holes": 29,
+          "steps": 310
+        },
+        "grid::grid::test_success_i16_addr": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i16_class": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i16_i128": {
+          "builtin.range_check_builtin": 54,
+          "gas": 52200,
+          "holes": 71,
+          "steps": 354
+        },
+        "grid::grid::test_success_i16_i16": {
+          "builtin.range_check_builtin": 28,
+          "gas": 26820,
+          "holes": 33,
+          "steps": 212
+        },
+        "grid::grid::test_success_i16_i32": {
+          "builtin.range_check_builtin": 62,
+          "gas": 52200,
+          "holes": 63,
+          "steps": 370
+        },
+        "grid::grid::test_success_i16_i64": {
+          "builtin.range_check_builtin": 62,
+          "gas": 52200,
+          "holes": 63,
+          "steps": 370
+        },
+        "grid::grid::test_success_i16_i8": {
+          "builtin.range_check_builtin": 74,
+          "gas": 52200,
+          "holes": 45,
+          "steps": 400
+        },
+        "grid::grid::test_success_i16_u128": {
+          "builtin.range_check_builtin": 53,
+          "gas": 44250,
+          "holes": 35,
+          "steps": 310
+        },
+        "grid::grid::test_success_i16_u16": {
+          "builtin.range_check_builtin": 57,
+          "gas": 42750,
+          "holes": 42,
+          "steps": 317
+        },
+        "grid::grid::test_success_i16_u32": {
+          "builtin.range_check_builtin": 57,
+          "gas": 42750,
+          "holes": 42,
+          "steps": 317
+        },
+        "grid::grid::test_success_i16_u64": {
+          "builtin.range_check_builtin": 57,
+          "gas": 42750,
+          "holes": 42,
+          "steps": 317
+        },
+        "grid::grid::test_success_i16_u8": {
+          "builtin.range_check_builtin": 63,
+          "gas": 42750,
+          "holes": 33,
+          "steps": 332
+        },
+        "grid::grid::test_success_i32_addr": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i32_class": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i32_i128": {
+          "builtin.range_check_builtin": 54,
+          "gas": 52200,
+          "holes": 71,
+          "steps": 354
+        },
+        "grid::grid::test_success_i32_i16": {
+          "builtin.range_check_builtin": 74,
+          "gas": 52200,
+          "holes": 45,
+          "steps": 400
+        },
+        "grid::grid::test_success_i32_i32": {
+          "builtin.range_check_builtin": 28,
+          "gas": 26820,
+          "holes": 33,
+          "steps": 212
+        },
+        "grid::grid::test_success_i32_i64": {
+          "builtin.range_check_builtin": 62,
+          "gas": 52200,
+          "holes": 63,
+          "steps": 370
+        },
+        "grid::grid::test_success_i32_i8": {
+          "builtin.range_check_builtin": 74,
+          "gas": 52200,
+          "holes": 45,
+          "steps": 400
+        },
+        "grid::grid::test_success_i32_u128": {
+          "builtin.range_check_builtin": 53,
+          "gas": 44250,
+          "holes": 35,
+          "steps": 310
+        },
+        "grid::grid::test_success_i32_u16": {
+          "builtin.range_check_builtin": 63,
+          "gas": 42750,
+          "holes": 33,
+          "steps": 332
+        },
+        "grid::grid::test_success_i32_u32": {
+          "builtin.range_check_builtin": 57,
+          "gas": 42750,
+          "holes": 42,
+          "steps": 317
+        },
+        "grid::grid::test_success_i32_u64": {
+          "builtin.range_check_builtin": 57,
+          "gas": 42750,
+          "holes": 42,
+          "steps": 317
+        },
+        "grid::grid::test_success_i32_u8": {
+          "builtin.range_check_builtin": 63,
+          "gas": 42750,
+          "holes": 33,
+          "steps": 332
+        },
+        "grid::grid::test_success_i64_addr": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i64_class": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i64_i128": {
+          "builtin.range_check_builtin": 54,
+          "gas": 52200,
+          "holes": 71,
+          "steps": 354
+        },
+        "grid::grid::test_success_i64_i16": {
+          "builtin.range_check_builtin": 74,
+          "gas": 52200,
+          "holes": 45,
+          "steps": 400
+        },
+        "grid::grid::test_success_i64_i32": {
+          "builtin.range_check_builtin": 74,
+          "gas": 52200,
+          "holes": 45,
+          "steps": 400
+        },
+        "grid::grid::test_success_i64_i64": {
+          "builtin.range_check_builtin": 28,
+          "gas": 26820,
+          "holes": 33,
+          "steps": 212
+        },
+        "grid::grid::test_success_i64_i8": {
+          "builtin.range_check_builtin": 74,
+          "gas": 52200,
+          "holes": 45,
+          "steps": 400
+        },
+        "grid::grid::test_success_i64_u128": {
+          "builtin.range_check_builtin": 53,
+          "gas": 44250,
+          "holes": 35,
+          "steps": 310
+        },
+        "grid::grid::test_success_i64_u16": {
+          "builtin.range_check_builtin": 63,
+          "gas": 42750,
+          "holes": 33,
+          "steps": 332
+        },
+        "grid::grid::test_success_i64_u32": {
+          "builtin.range_check_builtin": 63,
+          "gas": 42750,
+          "holes": 33,
+          "steps": 332
+        },
+        "grid::grid::test_success_i64_u64": {
+          "builtin.range_check_builtin": 57,
+          "gas": 42750,
+          "holes": 42,
+          "steps": 317
+        },
+        "grid::grid::test_success_i64_u8": {
+          "builtin.range_check_builtin": 63,
+          "gas": 42750,
+          "holes": 33,
+          "steps": 332
+        },
+        "grid::grid::test_success_i8_addr": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i8_class": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i8_i128": {
+          "builtin.range_check_builtin": 54,
+          "gas": 52200,
+          "holes": 71,
+          "steps": 354
+        },
+        "grid::grid::test_success_i8_i16": {
+          "builtin.range_check_builtin": 62,
+          "gas": 52200,
+          "holes": 63,
+          "steps": 370
+        },
+        "grid::grid::test_success_i8_i32": {
+          "builtin.range_check_builtin": 62,
+          "gas": 52200,
+          "holes": 63,
+          "steps": 370
+        },
+        "grid::grid::test_success_i8_i64": {
+          "builtin.range_check_builtin": 62,
+          "gas": 52200,
+          "holes": 63,
+          "steps": 370
+        },
+        "grid::grid::test_success_i8_i8": {
+          "builtin.range_check_builtin": 28,
+          "gas": 26820,
+          "holes": 33,
+          "steps": 212
+        },
+        "grid::grid::test_success_i8_u128": {
+          "builtin.range_check_builtin": 53,
+          "gas": 44250,
+          "holes": 35,
+          "steps": 310
+        },
+        "grid::grid::test_success_i8_u16": {
+          "builtin.range_check_builtin": 57,
+          "gas": 42750,
+          "holes": 42,
+          "steps": 317
+        },
+        "grid::grid::test_success_i8_u32": {
+          "builtin.range_check_builtin": 57,
+          "gas": 42750,
+          "holes": 42,
+          "steps": 317
+        },
+        "grid::grid::test_success_i8_u64": {
+          "builtin.range_check_builtin": 57,
+          "gas": 42750,
+          "holes": 42,
+          "steps": 317
+        },
+        "grid::grid::test_success_i8_u8": {
+          "builtin.range_check_builtin": 57,
+          "gas": 42750,
+          "holes": 42,
+          "steps": 317
+        },
+        "grid::grid::test_success_u128_addr": {
+          "builtin.range_check_builtin": 40,
+          "gas": 28560,
+          "holes": 13,
+          "steps": 238
+        },
+        "grid::grid::test_success_u128_class": {
+          "builtin.range_check_builtin": 40,
+          "gas": 28560,
+          "holes": 13,
+          "steps": 238
+        },
+        "grid::grid::test_success_u128_i128": {
+          "builtin.range_check_builtin": 44,
+          "gas": 37200,
+          "holes": 37,
+          "steps": 288
+        },
+        "grid::grid::test_success_u128_i16": {
+          "builtin.range_check_builtin": 48,
+          "gas": 37200,
+          "holes": 33,
+          "steps": 296
+        },
+        "grid::grid::test_success_u128_i32": {
+          "builtin.range_check_builtin": 48,
+          "gas": 37200,
+          "holes": 33,
+          "steps": 296
+        },
+        "grid::grid::test_success_u128_i64": {
+          "builtin.range_check_builtin": 48,
+          "gas": 37200,
+          "holes": 33,
+          "steps": 296
+        },
+        "grid::grid::test_success_u128_i8": {
+          "builtin.range_check_builtin": 48,
+          "gas": 37200,
+          "holes": 33,
+          "steps": 296
+        },
+        "grid::grid::test_success_u128_u128": {
+          "builtin.range_check_builtin": 23,
+          "gas": 23820,
+          "holes": 26,
+          "steps": 164
+        },
+        "grid::grid::test_success_u128_u16": {
+          "builtin.range_check_builtin": 39,
+          "gas": 30060,
+          "holes": 31,
+          "steps": 235
+        },
+        "grid::grid::test_success_u128_u32": {
+          "builtin.range_check_builtin": 39,
+          "gas": 30060,
+          "holes": 31,
+          "steps": 235
+        },
+        "grid::grid::test_success_u128_u64": {
+          "builtin.range_check_builtin": 39,
+          "gas": 30060,
+          "holes": 31,
+          "steps": 235
+        },
+        "grid::grid::test_success_u128_u8": {
+          "builtin.range_check_builtin": 39,
+          "gas": 30060,
+          "holes": 31,
+          "steps": 235
+        },
+        "grid::grid::test_success_u16_addr": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u16_class": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u16_i128": {
+          "builtin.range_check_builtin": 45,
+          "gas": 41250,
+          "holes": 43,
+          "steps": 289
+        },
+        "grid::grid::test_success_u16_i16": {
+          "builtin.range_check_builtin": 55,
+          "gas": 41250,
+          "holes": 33,
+          "steps": 309
+        },
+        "grid::grid::test_success_u16_i32": {
+          "builtin.range_check_builtin": 49,
+          "gas": 41250,
+          "holes": 39,
+          "steps": 297
+        },
+        "grid::grid::test_success_u16_i64": {
+          "builtin.range_check_builtin": 49,
+          "gas": 41250,
+          "holes": 39,
+          "steps": 297
+        },
+        "grid::grid::test_success_u16_i8": {
+          "builtin.range_check_builtin": 55,
+          "gas": 41250,
+          "holes": 33,
+          "steps": 309
+        },
+        "grid::grid::test_success_u16_u128": {
+          "builtin.range_check_builtin": 36,
+          "gas": 34500,
+          "holes": 29,
+          "steps": 228
+        },
+        "grid::grid::test_success_u16_u16": {
+          "builtin.range_check_builtin": 23,
+          "gas": 19590,
+          "holes": 21,
+          "steps": 158
+        },
+        "grid::grid::test_success_u16_u32": {
+          "builtin.range_check_builtin": 40,
+          "gas": 33300,
+          "holes": 37,
+          "steps": 236
+        },
+        "grid::grid::test_success_u16_u64": {
+          "builtin.range_check_builtin": 40,
+          "gas": 33300,
+          "holes": 37,
+          "steps": 236
+        },
+        "grid::grid::test_success_u16_u8": {
+          "builtin.range_check_builtin": 46,
+          "gas": 33300,
+          "holes": 31,
+          "steps": 248
+        },
+        "grid::grid::test_success_u32_addr": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u32_class": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u32_i128": {
+          "builtin.range_check_builtin": 45,
+          "gas": 41250,
+          "holes": 43,
+          "steps": 289
+        },
+        "grid::grid::test_success_u32_i16": {
+          "builtin.range_check_builtin": 55,
+          "gas": 41250,
+          "holes": 33,
+          "steps": 309
+        },
+        "grid::grid::test_success_u32_i32": {
+          "builtin.range_check_builtin": 55,
+          "gas": 41250,
+          "holes": 33,
+          "steps": 309
+        },
+        "grid::grid::test_success_u32_i64": {
+          "builtin.range_check_builtin": 49,
+          "gas": 41250,
+          "holes": 39,
+          "steps": 297
+        },
+        "grid::grid::test_success_u32_i8": {
+          "builtin.range_check_builtin": 55,
+          "gas": 41250,
+          "holes": 33,
+          "steps": 309
+        },
+        "grid::grid::test_success_u32_u128": {
+          "builtin.range_check_builtin": 36,
+          "gas": 34500,
+          "holes": 29,
+          "steps": 228
+        },
+        "grid::grid::test_success_u32_u16": {
+          "builtin.range_check_builtin": 46,
+          "gas": 33300,
+          "holes": 31,
+          "steps": 248
+        },
+        "grid::grid::test_success_u32_u32": {
+          "builtin.range_check_builtin": 23,
+          "gas": 19590,
+          "holes": 21,
+          "steps": 158
+        },
+        "grid::grid::test_success_u32_u64": {
+          "builtin.range_check_builtin": 40,
+          "gas": 33300,
+          "holes": 37,
+          "steps": 236
+        },
+        "grid::grid::test_success_u32_u8": {
+          "builtin.range_check_builtin": 46,
+          "gas": 33300,
+          "holes": 31,
+          "steps": 248
+        },
+        "grid::grid::test_success_u64_addr": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u64_class": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u64_i128": {
+          "builtin.range_check_builtin": 45,
+          "gas": 41250,
+          "holes": 43,
+          "steps": 289
+        },
+        "grid::grid::test_success_u64_i16": {
+          "builtin.range_check_builtin": 55,
+          "gas": 41250,
+          "holes": 33,
+          "steps": 309
+        },
+        "grid::grid::test_success_u64_i32": {
+          "builtin.range_check_builtin": 55,
+          "gas": 41250,
+          "holes": 33,
+          "steps": 309
+        },
+        "grid::grid::test_success_u64_i64": {
+          "builtin.range_check_builtin": 55,
+          "gas": 41250,
+          "holes": 33,
+          "steps": 309
+        },
+        "grid::grid::test_success_u64_i8": {
+          "builtin.range_check_builtin": 55,
+          "gas": 41250,
+          "holes": 33,
+          "steps": 309
+        },
+        "grid::grid::test_success_u64_u128": {
+          "builtin.range_check_builtin": 36,
+          "gas": 34500,
+          "holes": 29,
+          "steps": 228
+        },
+        "grid::grid::test_success_u64_u16": {
+          "builtin.range_check_builtin": 46,
+          "gas": 33300,
+          "holes": 31,
+          "steps": 248
+        },
+        "grid::grid::test_success_u64_u32": {
+          "builtin.range_check_builtin": 46,
+          "gas": 33300,
+          "holes": 31,
+          "steps": 248
+        },
+        "grid::grid::test_success_u64_u64": {
+          "builtin.range_check_builtin": 23,
+          "gas": 19590,
+          "holes": 21,
+          "steps": 158
+        },
+        "grid::grid::test_success_u64_u8": {
+          "builtin.range_check_builtin": 46,
+          "gas": 33300,
+          "holes": 31,
+          "steps": 248
+        },
+        "grid::grid::test_success_u8_addr": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u8_class": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u8_i128": {
+          "builtin.range_check_builtin": 45,
+          "gas": 41250,
+          "holes": 43,
+          "steps": 289
+        },
+        "grid::grid::test_success_u8_i16": {
+          "builtin.range_check_builtin": 49,
+          "gas": 41250,
+          "holes": 39,
+          "steps": 297
+        },
+        "grid::grid::test_success_u8_i32": {
+          "builtin.range_check_builtin": 49,
+          "gas": 41250,
+          "holes": 39,
+          "steps": 297
+        },
+        "grid::grid::test_success_u8_i64": {
+          "builtin.range_check_builtin": 49,
+          "gas": 41250,
+          "holes": 39,
+          "steps": 297
+        },
+        "grid::grid::test_success_u8_i8": {
+          "builtin.range_check_builtin": 55,
+          "gas": 41250,
+          "holes": 33,
+          "steps": 309
+        },
+        "grid::grid::test_success_u8_u128": {
+          "builtin.range_check_builtin": 36,
+          "gas": 34500,
+          "holes": 29,
+          "steps": 228
+        },
+        "grid::grid::test_success_u8_u16": {
+          "builtin.range_check_builtin": 40,
+          "gas": 33300,
+          "holes": 37,
+          "steps": 236
+        },
+        "grid::grid::test_success_u8_u32": {
+          "builtin.range_check_builtin": 40,
+          "gas": 33300,
+          "holes": 37,
+          "steps": 236
+        },
+        "grid::grid::test_success_u8_u64": {
+          "builtin.range_check_builtin": 40,
+          "gas": 33300,
+          "holes": 37,
+          "steps": 236
+        },
+        "grid::grid::test_success_u8_u8": {
+          "builtin.range_check_builtin": 23,
+          "gas": 19590,
+          "holes": 21,
+          "steps": 158
+        },
+        "migration::tests::amount": {
+          "builtin.range_check_builtin": 36,
+          "gas": 307100,
+          "holes": 22,
+          "steps": 618,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 1
+        },
+        "migration::tests::batch": {
+          "builtin.range_check_builtin": 1568,
+          "gas": 1596080,
+          "holes": 6,
+          "steps": 12287,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 2
+        },
+        "migration::tests::discount": {
+          "builtin.range_check_builtin": 1558,
+          "gas": 1573210,
+          "holes": 19,
+          "steps": 12214,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 1
+        },
+        "migration::tests::empty": {
+          "builtin.range_check_builtin": 32,
+          "gas": 317360,
+          "holes": 6,
+          "steps": 575,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 2
+        },
+        "migration::tests::large": {
+          "builtin.range_check_builtin": 4128,
+          "gas": 3727280,
+          "holes": 6,
+          "steps": 31807,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 2
+        },
+        "migration::tests::negative": {
+          "builtin.range_check_builtin": 24,
+          "gas": 203490,
+          "holes": 4,
+          "steps": 351,
+          "syscall.LibraryCall": 2,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 1
+        },
+        "migration::tests::one": {
+          "builtin.range_check_builtin": 48,
+          "gas": 330680,
+          "holes": 6,
+          "steps": 697,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 2
+        },
+        "migration::tests::premium": {
+          "builtin.range_check_builtin": 1560,
+          "gas": 1573820,
+          "holes": 16,
+          "steps": 12219,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 1
+        },
+        "negative::negative::changed_field": {
+          "builtin.range_check_builtin": 16,
+          "gas": 11900,
+          "holes": 14,
+          "steps": 89
+        },
+        "negative::negative::disjoint": {
+          "builtin.range_check_builtin": 12,
+          "gas": 9650,
+          "holes": 7,
+          "steps": 78
+        },
+        "negative::negative::failures": {
+          "builtin.range_check_builtin": 17,
+          "gas": 14380,
+          "holes": 21,
+          "steps": 101
+        },
+        "negative::negative::join": {
+          "builtin.range_check_builtin": 12,
+          "gas": 13600,
+          "holes": 16,
+          "steps": 104
+        },
+        "negative::negative::limbs": {
+          "builtin.range_check_builtin": 4,
+          "gas": 5320,
+          "holes": 6,
+          "steps": 42
+        },
+        "negative::negative::user_impl": {
+          "builtin.range_check_builtin": 11,
+          "gas": 9650,
+          "holes": 14,
+          "steps": 71
+        }
+      }
+    },
+    "B": {
+      "contract": {
+        "abi": [
+          {
+            "interface_name": "migration::IImport",
+            "name": "Import",
+            "type": "impl"
+          },
+          {
+            "members": [
+              {
+                "name": "amount",
+                "type": "core::felt252"
+              },
+              {
+                "name": "discount",
+                "type": "core::felt252"
+              },
+              {
+                "name": "premium",
+                "type": "core::felt252"
+              }
+            ],
+            "name": "migration::Entry",
+            "type": "struct"
+          },
+          {
+            "members": [
+              {
+                "name": "snapshot",
+                "type": "@core::array::Array::<migration::Entry>"
+              }
+            ],
+            "name": "core::array::Span::<migration::Entry>",
+            "type": "struct"
+          },
+          {
+            "name": "core::option::Option::<core::integer::i128>",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "Some",
+                "type": "core::integer::i128"
+              },
+              {
+                "name": "None",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "inputs": [
+                  {
+                    "name": "entries",
+                    "type": "core::array::Span::<migration::Entry>"
+                  }
+                ],
+                "name": "import",
+                "outputs": [
+                  {
+                    "type": "core::option::Option::<core::integer::i128>"
+                  }
+                ],
+                "state_mutability": "external",
+                "type": "function"
+              },
+              {
+                "inputs": [],
+                "name": "balance",
+                "outputs": [
+                  {
+                    "type": "core::integer::i128"
+                  }
+                ],
+                "state_mutability": "view",
+                "type": "function"
+              }
+            ],
+            "name": "migration::IImport",
+            "type": "interface"
+          },
+          {
+            "kind": "enum",
+            "name": "migration::ledger::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 751,
+        "compiled_hash": "0x593eca7a23f8588fa73961bf073f49b5802e8a0facf079b0515ff5c6632e5f9",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x85913c1177e7bb716abc8e1a928f0d257a7617bd38efcb640bba085b4c66d2"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 497,
+        "unsupported": null
+      },
+      "vm": {
+        "adapter::adapter::adapter_256": {
+          "builtin.range_check_builtin": 516,
+          "gas": 1403830,
+          "holes": 2,
+          "steps": 13678
+        },
+        "adapter::adapter::adapter_96": {
+          "builtin.range_check_builtin": 196,
+          "gas": 533430,
+          "holes": 2,
+          "steps": 5198
+        },
+        "adapter::adapter::adapter_empty": {
+          "builtin.range_check_builtin": 3,
+          "gas": 8020,
+          "holes": 2,
+          "steps": 79
+        },
+        "adapter::adapter::adapter_single": {
+          "builtin.range_check_builtin": 6,
+          "gas": 16630,
+          "holes": 2,
+          "steps": 163
+        },
+        "adapter::adapter::signed_floor": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3170,
+          "holes": 9,
+          "steps": 24
+        },
+        "adapter::adapter::signed_too_big": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2770,
+          "holes": 1,
+          "steps": 28
+        },
+        "adapter::adapter::signed_too_small": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2770,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::test_direct_addr_addr": {
+          "gas": 4400,
+          "holes": 1,
+          "steps": 45
+        },
+        "grid::grid::test_direct_addr_class": {
+          "builtin.range_check_builtin": 15,
+          "gas": 10950,
+          "holes": 6,
+          "steps": 95
+        },
+        "grid::grid::test_direct_addr_i128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 136
+        },
+        "grid::grid::test_direct_addr_i16": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_addr_i32": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_addr_i64": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_addr_i8": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_addr_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 132
+        },
+        "grid::grid::test_direct_addr_u16": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_addr_u32": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_addr_u64": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_addr_u8": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_class_addr": {
+          "builtin.range_check_builtin": 15,
+          "gas": 10950,
+          "holes": 6,
+          "steps": 95
+        },
+        "grid::grid::test_direct_class_class": {
+          "gas": 4400,
+          "holes": 1,
+          "steps": 45
+        },
+        "grid::grid::test_direct_class_i128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 136
+        },
+        "grid::grid::test_direct_class_i16": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_class_i32": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_class_i64": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_class_i8": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 17,
+          "steps": 144
+        },
+        "grid::grid::test_direct_class_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 132
+        },
+        "grid::grid::test_direct_class_u16": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_class_u32": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_class_u64": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_class_u8": {
+          "builtin.range_check_builtin": 20,
+          "gas": 17580,
+          "holes": 21,
+          "steps": 140
+        },
+        "grid::grid::test_direct_i128_addr": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i128_class": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i128_i128": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i128_i16": {
+          "builtin.range_check_builtin": 22,
+          "gas": 22860,
+          "holes": 1,
+          "steps": 210
+        },
+        "grid::grid::test_direct_i128_i32": {
+          "builtin.range_check_builtin": 22,
+          "gas": 22860,
+          "holes": 1,
+          "steps": 210
+        },
+        "grid::grid::test_direct_i128_i64": {
+          "builtin.range_check_builtin": 22,
+          "gas": 22860,
+          "holes": 1,
+          "steps": 210
+        },
+        "grid::grid::test_direct_i128_i8": {
+          "builtin.range_check_builtin": 22,
+          "gas": 22860,
+          "holes": 1,
+          "steps": 210
+        },
+        "grid::grid::test_direct_i128_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 133
+        },
+        "grid::grid::test_direct_i128_u16": {
+          "builtin.range_check_builtin": 15,
+          "gas": 17450,
+          "holes": 5,
+          "steps": 159
+        },
+        "grid::grid::test_direct_i128_u32": {
+          "builtin.range_check_builtin": 15,
+          "gas": 17450,
+          "holes": 5,
+          "steps": 159
+        },
+        "grid::grid::test_direct_i128_u64": {
+          "builtin.range_check_builtin": 15,
+          "gas": 17450,
+          "holes": 5,
+          "steps": 159
+        },
+        "grid::grid::test_direct_i128_u8": {
+          "builtin.range_check_builtin": 15,
+          "gas": 17450,
+          "holes": 5,
+          "steps": 159
+        },
+        "grid::grid::test_direct_i16_addr": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i16_class": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i16_i128": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i16_i16": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i16_i32": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i16_i64": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i16_i8": {
+          "builtin.range_check_builtin": 22,
+          "gas": 22860,
+          "holes": 1,
+          "steps": 210
+        },
+        "grid::grid::test_direct_i16_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 133
+        },
+        "grid::grid::test_direct_i16_u16": {
+          "builtin.range_check_builtin": 8,
+          "gas": 11660,
+          "holes": 5,
+          "steps": 108
+        },
+        "grid::grid::test_direct_i16_u32": {
+          "builtin.range_check_builtin": 8,
+          "gas": 11660,
+          "holes": 5,
+          "steps": 108
+        },
+        "grid::grid::test_direct_i16_u64": {
+          "builtin.range_check_builtin": 8,
+          "gas": 11660,
+          "holes": 5,
+          "steps": 108
+        },
+        "grid::grid::test_direct_i16_u8": {
+          "builtin.range_check_builtin": 15,
+          "gas": 17450,
+          "holes": 5,
+          "steps": 159
+        },
+        "grid::grid::test_direct_i32_addr": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i32_class": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i32_i128": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i32_i16": {
+          "builtin.range_check_builtin": 22,
+          "gas": 22860,
+          "holes": 1,
+          "steps": 210
+        },
+        "grid::grid::test_direct_i32_i32": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i32_i64": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i32_i8": {
+          "builtin.range_check_builtin": 22,
+          "gas": 22860,
+          "holes": 1,
+          "steps": 210
+        },
+        "grid::grid::test_direct_i32_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 133
+        },
+        "grid::grid::test_direct_i32_u16": {
+          "builtin.range_check_builtin": 15,
+          "gas": 17450,
+          "holes": 5,
+          "steps": 159
+        },
+        "grid::grid::test_direct_i32_u32": {
+          "builtin.range_check_builtin": 8,
+          "gas": 11660,
+          "holes": 5,
+          "steps": 108
+        },
+        "grid::grid::test_direct_i32_u64": {
+          "builtin.range_check_builtin": 8,
+          "gas": 11660,
+          "holes": 5,
+          "steps": 108
+        },
+        "grid::grid::test_direct_i32_u8": {
+          "builtin.range_check_builtin": 15,
+          "gas": 17450,
+          "holes": 5,
+          "steps": 159
+        },
+        "grid::grid::test_direct_i64_addr": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i64_class": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i64_i128": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i64_i16": {
+          "builtin.range_check_builtin": 22,
+          "gas": 22860,
+          "holes": 1,
+          "steps": 210
+        },
+        "grid::grid::test_direct_i64_i32": {
+          "builtin.range_check_builtin": 22,
+          "gas": 22860,
+          "holes": 1,
+          "steps": 210
+        },
+        "grid::grid::test_direct_i64_i64": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i64_i8": {
+          "builtin.range_check_builtin": 22,
+          "gas": 22860,
+          "holes": 1,
+          "steps": 210
+        },
+        "grid::grid::test_direct_i64_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 133
+        },
+        "grid::grid::test_direct_i64_u16": {
+          "builtin.range_check_builtin": 15,
+          "gas": 17450,
+          "holes": 5,
+          "steps": 159
+        },
+        "grid::grid::test_direct_i64_u32": {
+          "builtin.range_check_builtin": 15,
+          "gas": 17450,
+          "holes": 5,
+          "steps": 159
+        },
+        "grid::grid::test_direct_i64_u64": {
+          "builtin.range_check_builtin": 8,
+          "gas": 11660,
+          "holes": 5,
+          "steps": 108
+        },
+        "grid::grid::test_direct_i64_u8": {
+          "builtin.range_check_builtin": 15,
+          "gas": 17450,
+          "holes": 5,
+          "steps": 159
+        },
+        "grid::grid::test_direct_i8_addr": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i8_class": {
+          "builtin.range_check_builtin": 24,
+          "gas": 16480,
+          "holes": 5,
+          "steps": 145
+        },
+        "grid::grid::test_direct_i8_i128": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i8_i16": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i8_i32": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i8_i64": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i8_i8": {
+          "gas": 7500,
+          "holes": 1,
+          "steps": 76
+        },
+        "grid::grid::test_direct_i8_u128": {
+          "builtin.range_check_builtin": 16,
+          "gas": 18380,
+          "holes": 21,
+          "steps": 133
+        },
+        "grid::grid::test_direct_i8_u16": {
+          "builtin.range_check_builtin": 8,
+          "gas": 11660,
+          "holes": 5,
+          "steps": 108
+        },
+        "grid::grid::test_direct_i8_u32": {
+          "builtin.range_check_builtin": 8,
+          "gas": 11660,
+          "holes": 5,
+          "steps": 108
+        },
+        "grid::grid::test_direct_i8_u64": {
+          "builtin.range_check_builtin": 8,
+          "gas": 11660,
+          "holes": 5,
+          "steps": 108
+        },
+        "grid::grid::test_direct_i8_u8": {
+          "builtin.range_check_builtin": 8,
+          "gas": 11660,
+          "holes": 5,
+          "steps": 108
+        },
+        "grid::grid::test_direct_u128_addr": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u128_class": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u128_i128": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u128_i16": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u128_i32": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u128_i64": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u128_i8": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u128_u128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u128_u16": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u128_u32": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u128_u64": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u128_u8": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u16_addr": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u16_class": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u16_i128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u16_i16": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u16_i32": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u16_i64": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u16_i8": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u16_u128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u16_u16": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u16_u32": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u16_u64": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u16_u8": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u32_addr": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u32_class": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u32_i128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u32_i16": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u32_i32": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u32_i64": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u32_i8": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u32_u128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u32_u16": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u32_u32": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u32_u64": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u32_u8": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u64_addr": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u64_class": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u64_i128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u64_i16": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u64_i32": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u64_i64": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u64_i8": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u64_u128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u64_u16": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u64_u32": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u64_u64": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u64_u8": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u8_addr": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u8_class": {
+          "builtin.range_check_builtin": 12,
+          "gas": 8840,
+          "holes": 5,
+          "steps": 77
+        },
+        "grid::grid::test_direct_u8_i128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u8_i16": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u8_i32": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u8_i64": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u8_i8": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10390,
+          "holes": 1,
+          "steps": 96
+        },
+        "grid::grid::test_direct_u8_u128": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u8_u16": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u8_u32": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u8_u64": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_direct_u8_u8": {
+          "gas": 3900,
+          "holes": 1,
+          "steps": 40
+        },
+        "grid::grid::test_failure_addr_addr": {
+          "builtin.range_check_builtin": 27,
+          "gas": 17780,
+          "holes": 6,
+          "steps": 159
+        },
+        "grid::grid::test_failure_addr_class": {
+          "builtin.range_check_builtin": 27,
+          "gas": 17780,
+          "holes": 6,
+          "steps": 159
+        },
+        "grid::grid::test_failure_addr_i128": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48500,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_addr_i16": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_addr_i32": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_addr_i64": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_addr_i8": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_addr_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 39140,
+          "holes": 57,
+          "steps": 251
+        },
+        "grid::grid::test_failure_addr_u16": {
+          "builtin.range_check_builtin": 36,
+          "gas": 23540,
+          "holes": 9,
+          "steps": 210
+        },
+        "grid::grid::test_failure_addr_u32": {
+          "builtin.range_check_builtin": 36,
+          "gas": 23540,
+          "holes": 9,
+          "steps": 210
+        },
+        "grid::grid::test_failure_addr_u64": {
+          "builtin.range_check_builtin": 36,
+          "gas": 23540,
+          "holes": 9,
+          "steps": 210
+        },
+        "grid::grid::test_failure_addr_u8": {
+          "builtin.range_check_builtin": 36,
+          "gas": 23540,
+          "holes": 9,
+          "steps": 210
+        },
+        "grid::grid::test_failure_class_addr": {
+          "builtin.range_check_builtin": 27,
+          "gas": 17780,
+          "holes": 6,
+          "steps": 159
+        },
+        "grid::grid::test_failure_class_class": {
+          "builtin.range_check_builtin": 27,
+          "gas": 17780,
+          "holes": 6,
+          "steps": 159
+        },
+        "grid::grid::test_failure_class_i128": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48500,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_class_i16": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_class_i32": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_class_i64": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_class_i8": {
+          "builtin.range_check_builtin": 62,
+          "gas": 48500,
+          "holes": 81,
+          "steps": 327
+        },
+        "grid::grid::test_failure_class_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 39140,
+          "holes": 57,
+          "steps": 251
+        },
+        "grid::grid::test_failure_class_u16": {
+          "builtin.range_check_builtin": 36,
+          "gas": 23540,
+          "holes": 9,
+          "steps": 210
+        },
+        "grid::grid::test_failure_class_u32": {
+          "builtin.range_check_builtin": 36,
+          "gas": 23540,
+          "holes": 9,
+          "steps": 210
+        },
+        "grid::grid::test_failure_class_u64": {
+          "builtin.range_check_builtin": 36,
+          "gas": 23540,
+          "holes": 9,
+          "steps": 210
+        },
+        "grid::grid::test_failure_class_u8": {
+          "builtin.range_check_builtin": 36,
+          "gas": 23540,
+          "holes": 9,
+          "steps": 210
+        },
+        "grid::grid::test_failure_i128_addr": {
+          "builtin.range_check_builtin": 50,
+          "gas": 48100,
+          "holes": 93,
+          "steps": 303
+        },
+        "grid::grid::test_failure_i128_class": {
+          "builtin.range_check_builtin": 50,
+          "gas": 48100,
+          "holes": 93,
+          "steps": 303
+        },
+        "grid::grid::test_failure_i128_i128": {
+          "builtin.range_check_builtin": 20,
+          "gas": 24620,
+          "holes": 41,
+          "steps": 182
+        },
+        "grid::grid::test_failure_i128_i16": {
+          "builtin.range_check_builtin": 26,
+          "gas": 36680,
+          "holes": 71,
+          "steps": 260
+        },
+        "grid::grid::test_failure_i128_i32": {
+          "builtin.range_check_builtin": 26,
+          "gas": 36680,
+          "holes": 71,
+          "steps": 260
+        },
+        "grid::grid::test_failure_i128_i64": {
+          "builtin.range_check_builtin": 26,
+          "gas": 36680,
+          "holes": 71,
+          "steps": 260
+        },
+        "grid::grid::test_failure_i128_i8": {
+          "builtin.range_check_builtin": 26,
+          "gas": 36680,
+          "holes": 71,
+          "steps": 260
+        },
+        "grid::grid::test_failure_i128_u128": {
+          "builtin.range_check_builtin": 44,
+          "gas": 51200,
+          "holes": 104,
+          "steps": 294
+        },
+        "grid::grid::test_failure_i128_u16": {
+          "builtin.range_check_builtin": 23,
+          "gas": 30650,
+          "holes": 56,
+          "steps": 221
+        },
+        "grid::grid::test_failure_i128_u32": {
+          "builtin.range_check_builtin": 23,
+          "gas": 30650,
+          "holes": 56,
+          "steps": 221
+        },
+        "grid::grid::test_failure_i128_u64": {
+          "builtin.range_check_builtin": 23,
+          "gas": 30650,
+          "holes": 56,
+          "steps": 221
+        },
+        "grid::grid::test_failure_i128_u8": {
+          "builtin.range_check_builtin": 23,
+          "gas": 30650,
+          "holes": 56,
+          "steps": 221
+        },
+        "grid::grid::test_failure_i16_addr": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i16_class": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i16_i128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 60260,
+          "holes": 119,
+          "steps": 388
+        },
+        "grid::grid::test_failure_i16_i16": {
+          "builtin.range_check_builtin": 28,
+          "gas": 24620,
+          "holes": 33,
+          "steps": 198
+        },
+        "grid::grid::test_failure_i16_i32": {
+          "builtin.range_check_builtin": 70,
+          "gas": 60260,
+          "holes": 113,
+          "steps": 400
+        },
+        "grid::grid::test_failure_i16_i64": {
+          "builtin.range_check_builtin": 70,
+          "gas": 60260,
+          "holes": 113,
+          "steps": 400
+        },
+        "grid::grid::test_failure_i16_i8": {
+          "builtin.range_check_builtin": 40,
+          "gas": 36680,
+          "holes": 57,
+          "steps": 288
+        },
+        "grid::grid::test_failure_i16_u128": {
+          "builtin.range_check_builtin": 52,
+          "gas": 51200,
+          "holes": 96,
+          "steps": 310
+        },
+        "grid::grid::test_failure_i16_u16": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i16_u32": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i16_u64": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i16_u8": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30650,
+          "holes": 45,
+          "steps": 243
+        },
+        "grid::grid::test_failure_i32_addr": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i32_class": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i32_i128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 60260,
+          "holes": 119,
+          "steps": 388
+        },
+        "grid::grid::test_failure_i32_i16": {
+          "builtin.range_check_builtin": 40,
+          "gas": 36680,
+          "holes": 57,
+          "steps": 288
+        },
+        "grid::grid::test_failure_i32_i32": {
+          "builtin.range_check_builtin": 28,
+          "gas": 24620,
+          "holes": 33,
+          "steps": 198
+        },
+        "grid::grid::test_failure_i32_i64": {
+          "builtin.range_check_builtin": 70,
+          "gas": 60260,
+          "holes": 113,
+          "steps": 400
+        },
+        "grid::grid::test_failure_i32_i8": {
+          "builtin.range_check_builtin": 40,
+          "gas": 36680,
+          "holes": 57,
+          "steps": 288
+        },
+        "grid::grid::test_failure_i32_u128": {
+          "builtin.range_check_builtin": 52,
+          "gas": 51200,
+          "holes": 96,
+          "steps": 310
+        },
+        "grid::grid::test_failure_i32_u16": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30650,
+          "holes": 45,
+          "steps": 243
+        },
+        "grid::grid::test_failure_i32_u32": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i32_u64": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i32_u8": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30650,
+          "holes": 45,
+          "steps": 243
+        },
+        "grid::grid::test_failure_i64_addr": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i64_class": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i64_i128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 60260,
+          "holes": 119,
+          "steps": 388
+        },
+        "grid::grid::test_failure_i64_i16": {
+          "builtin.range_check_builtin": 40,
+          "gas": 36680,
+          "holes": 57,
+          "steps": 288
+        },
+        "grid::grid::test_failure_i64_i32": {
+          "builtin.range_check_builtin": 40,
+          "gas": 36680,
+          "holes": 57,
+          "steps": 288
+        },
+        "grid::grid::test_failure_i64_i64": {
+          "builtin.range_check_builtin": 28,
+          "gas": 24620,
+          "holes": 33,
+          "steps": 198
+        },
+        "grid::grid::test_failure_i64_i8": {
+          "builtin.range_check_builtin": 40,
+          "gas": 36680,
+          "holes": 57,
+          "steps": 288
+        },
+        "grid::grid::test_failure_i64_u128": {
+          "builtin.range_check_builtin": 52,
+          "gas": 51200,
+          "holes": 96,
+          "steps": 310
+        },
+        "grid::grid::test_failure_i64_u16": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30650,
+          "holes": 45,
+          "steps": 243
+        },
+        "grid::grid::test_failure_i64_u32": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30650,
+          "holes": 45,
+          "steps": 243
+        },
+        "grid::grid::test_failure_i64_u64": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i64_u8": {
+          "builtin.range_check_builtin": 34,
+          "gas": 30650,
+          "holes": 45,
+          "steps": 243
+        },
+        "grid::grid::test_failure_i8_addr": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i8_class": {
+          "builtin.range_check_builtin": 58,
+          "gas": 48100,
+          "holes": 85,
+          "steps": 319
+        },
+        "grid::grid::test_failure_i8_i128": {
+          "builtin.range_check_builtin": 64,
+          "gas": 60260,
+          "holes": 119,
+          "steps": 388
+        },
+        "grid::grid::test_failure_i8_i16": {
+          "builtin.range_check_builtin": 70,
+          "gas": 60260,
+          "holes": 113,
+          "steps": 400
+        },
+        "grid::grid::test_failure_i8_i32": {
+          "builtin.range_check_builtin": 70,
+          "gas": 60260,
+          "holes": 113,
+          "steps": 400
+        },
+        "grid::grid::test_failure_i8_i64": {
+          "builtin.range_check_builtin": 70,
+          "gas": 60260,
+          "holes": 113,
+          "steps": 400
+        },
+        "grid::grid::test_failure_i8_i8": {
+          "builtin.range_check_builtin": 28,
+          "gas": 24620,
+          "holes": 33,
+          "steps": 198
+        },
+        "grid::grid::test_failure_i8_u128": {
+          "builtin.range_check_builtin": 52,
+          "gas": 51200,
+          "holes": 96,
+          "steps": 310
+        },
+        "grid::grid::test_failure_i8_u16": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i8_u32": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i8_u64": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_i8_u8": {
+          "builtin.range_check_builtin": 55,
+          "gas": 49700,
+          "holes": 104,
+          "steps": 316
+        },
+        "grid::grid::test_failure_u128_addr": {
+          "builtin.range_check_builtin": 52,
+          "gas": 39940,
+          "holes": 49,
+          "steps": 275
+        },
+        "grid::grid::test_failure_u128_class": {
+          "builtin.range_check_builtin": 52,
+          "gas": 39940,
+          "holes": 49,
+          "steps": 275
+        },
+        "grid::grid::test_failure_u128_i128": {
+          "builtin.range_check_builtin": 47,
+          "gas": 51500,
+          "holes": 105,
+          "steps": 303
+        },
+        "grid::grid::test_failure_u128_i16": {
+          "builtin.range_check_builtin": 51,
+          "gas": 51500,
+          "holes": 101,
+          "steps": 311
+        },
+        "grid::grid::test_failure_u128_i32": {
+          "builtin.range_check_builtin": 51,
+          "gas": 51500,
+          "holes": 101,
+          "steps": 311
+        },
+        "grid::grid::test_failure_u128_i64": {
+          "builtin.range_check_builtin": 51,
+          "gas": 51500,
+          "holes": 101,
+          "steps": 311
+        },
+        "grid::grid::test_failure_u128_i8": {
+          "builtin.range_check_builtin": 51,
+          "gas": 51500,
+          "holes": 101,
+          "steps": 311
+        },
+        "grid::grid::test_failure_u128_u128": {
+          "builtin.range_check_builtin": 34,
+          "gas": 31280,
+          "holes": 45,
+          "steps": 196
+        },
+        "grid::grid::test_failure_u128_u16": {
+          "builtin.range_check_builtin": 22,
+          "gas": 25820,
+          "holes": 36,
+          "steps": 181
+        },
+        "grid::grid::test_failure_u128_u32": {
+          "builtin.range_check_builtin": 22,
+          "gas": 25820,
+          "holes": 36,
+          "steps": 181
+        },
+        "grid::grid::test_failure_u128_u64": {
+          "builtin.range_check_builtin": 22,
+          "gas": 25820,
+          "holes": 36,
+          "steps": 181
+        },
+        "grid::grid::test_failure_u128_u8": {
+          "builtin.range_check_builtin": 22,
+          "gas": 25820,
+          "holes": 36,
+          "steps": 181
+        },
+        "grid::grid::test_failure_u16_addr": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u16_class": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u16_i128": {
+          "builtin.range_check_builtin": 60,
+          "gas": 50900,
+          "holes": 84,
+          "steps": 349
+        },
+        "grid::grid::test_failure_u16_i16": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u16_i32": {
+          "builtin.range_check_builtin": 67,
+          "gas": 50900,
+          "holes": 77,
+          "steps": 363
+        },
+        "grid::grid::test_failure_u16_i64": {
+          "builtin.range_check_builtin": 67,
+          "gas": 50900,
+          "holes": 77,
+          "steps": 363
+        },
+        "grid::grid::test_failure_u16_i8": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u16_u128": {
+          "builtin.range_check_builtin": 50,
+          "gas": 41240,
+          "holes": 60,
+          "steps": 275
+        },
+        "grid::grid::test_failure_u16_u16": {
+          "builtin.range_check_builtin": 23,
+          "gas": 18590,
+          "holes": 21,
+          "steps": 152
+        },
+        "grid::grid::test_failure_u16_u32": {
+          "builtin.range_check_builtin": 53,
+          "gas": 40040,
+          "holes": 64,
+          "steps": 280
+        },
+        "grid::grid::test_failure_u16_u64": {
+          "builtin.range_check_builtin": 53,
+          "gas": 40040,
+          "holes": 64,
+          "steps": 280
+        },
+        "grid::grid::test_failure_u16_u8": {
+          "builtin.range_check_builtin": 29,
+          "gas": 24620,
+          "holes": 36,
+          "steps": 194
+        },
+        "grid::grid::test_failure_u32_addr": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u32_class": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u32_i128": {
+          "builtin.range_check_builtin": 60,
+          "gas": 50900,
+          "holes": 84,
+          "steps": 349
+        },
+        "grid::grid::test_failure_u32_i16": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u32_i32": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u32_i64": {
+          "builtin.range_check_builtin": 67,
+          "gas": 50900,
+          "holes": 77,
+          "steps": 363
+        },
+        "grid::grid::test_failure_u32_i8": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u32_u128": {
+          "builtin.range_check_builtin": 50,
+          "gas": 41240,
+          "holes": 60,
+          "steps": 275
+        },
+        "grid::grid::test_failure_u32_u16": {
+          "builtin.range_check_builtin": 29,
+          "gas": 24620,
+          "holes": 36,
+          "steps": 194
+        },
+        "grid::grid::test_failure_u32_u32": {
+          "builtin.range_check_builtin": 23,
+          "gas": 18590,
+          "holes": 21,
+          "steps": 152
+        },
+        "grid::grid::test_failure_u32_u64": {
+          "builtin.range_check_builtin": 53,
+          "gas": 40040,
+          "holes": 64,
+          "steps": 280
+        },
+        "grid::grid::test_failure_u32_u8": {
+          "builtin.range_check_builtin": 29,
+          "gas": 24620,
+          "holes": 36,
+          "steps": 194
+        },
+        "grid::grid::test_failure_u64_addr": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u64_class": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u64_i128": {
+          "builtin.range_check_builtin": 60,
+          "gas": 50900,
+          "holes": 84,
+          "steps": 349
+        },
+        "grid::grid::test_failure_u64_i16": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u64_i32": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u64_i64": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u64_i8": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u64_u128": {
+          "builtin.range_check_builtin": 50,
+          "gas": 41240,
+          "holes": 60,
+          "steps": 275
+        },
+        "grid::grid::test_failure_u64_u16": {
+          "builtin.range_check_builtin": 29,
+          "gas": 24620,
+          "holes": 36,
+          "steps": 194
+        },
+        "grid::grid::test_failure_u64_u32": {
+          "builtin.range_check_builtin": 29,
+          "gas": 24620,
+          "holes": 36,
+          "steps": 194
+        },
+        "grid::grid::test_failure_u64_u64": {
+          "builtin.range_check_builtin": 23,
+          "gas": 18590,
+          "holes": 21,
+          "steps": 152
+        },
+        "grid::grid::test_failure_u64_u8": {
+          "builtin.range_check_builtin": 29,
+          "gas": 24620,
+          "holes": 36,
+          "steps": 194
+        },
+        "grid::grid::test_failure_u8_addr": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u8_class": {
+          "builtin.range_check_builtin": 56,
+          "gas": 38740,
+          "holes": 49,
+          "steps": 282
+        },
+        "grid::grid::test_failure_u8_i128": {
+          "builtin.range_check_builtin": 60,
+          "gas": 50900,
+          "holes": 84,
+          "steps": 349
+        },
+        "grid::grid::test_failure_u8_i16": {
+          "builtin.range_check_builtin": 67,
+          "gas": 50900,
+          "holes": 77,
+          "steps": 363
+        },
+        "grid::grid::test_failure_u8_i32": {
+          "builtin.range_check_builtin": 67,
+          "gas": 50900,
+          "holes": 77,
+          "steps": 363
+        },
+        "grid::grid::test_failure_u8_i64": {
+          "builtin.range_check_builtin": 67,
+          "gas": 50900,
+          "holes": 77,
+          "steps": 363
+        },
+        "grid::grid::test_failure_u8_i8": {
+          "builtin.range_check_builtin": 58,
+          "gas": 50000,
+          "holes": 101,
+          "steps": 324
+        },
+        "grid::grid::test_failure_u8_u128": {
+          "builtin.range_check_builtin": 50,
+          "gas": 41240,
+          "holes": 60,
+          "steps": 275
+        },
+        "grid::grid::test_failure_u8_u16": {
+          "builtin.range_check_builtin": 53,
+          "gas": 40040,
+          "holes": 64,
+          "steps": 280
+        },
+        "grid::grid::test_failure_u8_u32": {
+          "builtin.range_check_builtin": 53,
+          "gas": 40040,
+          "holes": 64,
+          "steps": 280
+        },
+        "grid::grid::test_failure_u8_u64": {
+          "builtin.range_check_builtin": 53,
+          "gas": 40040,
+          "holes": 64,
+          "steps": 280
+        },
+        "grid::grid::test_failure_u8_u8": {
+          "builtin.range_check_builtin": 23,
+          "gas": 18590,
+          "holes": 21,
+          "steps": 152
+        },
+        "grid::grid::test_success_addr_addr": {
+          "builtin.range_check_builtin": 27,
+          "gas": 18590,
+          "holes": 6,
+          "steps": 163
+        },
+        "grid::grid::test_success_addr_class": {
+          "builtin.range_check_builtin": 42,
+          "gas": 27680,
+          "holes": 26,
+          "steps": 202
+        },
+        "grid::grid::test_success_addr_i128": {
+          "builtin.range_check_builtin": 61,
+          "gas": 46800,
+          "holes": 63,
+          "steps": 322
+        },
+        "grid::grid::test_success_addr_i16": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_addr_i32": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_addr_i64": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_addr_i8": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_addr_u128": {
+          "builtin.range_check_builtin": 52,
+          "gas": 38940,
+          "holes": 41,
+          "steps": 264
+        },
+        "grid::grid::test_success_addr_u16": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_addr_u32": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_addr_u64": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_addr_u8": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_class_addr": {
+          "builtin.range_check_builtin": 42,
+          "gas": 27680,
+          "holes": 26,
+          "steps": 202
+        },
+        "grid::grid::test_success_class_class": {
+          "builtin.range_check_builtin": 27,
+          "gas": 18590,
+          "holes": 6,
+          "steps": 163
+        },
+        "grid::grid::test_success_class_i128": {
+          "builtin.range_check_builtin": 61,
+          "gas": 46800,
+          "holes": 63,
+          "steps": 322
+        },
+        "grid::grid::test_success_class_i16": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_class_i32": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_class_i64": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_class_i8": {
+          "builtin.range_check_builtin": 65,
+          "gas": 46800,
+          "holes": 59,
+          "steps": 330
+        },
+        "grid::grid::test_success_class_u128": {
+          "builtin.range_check_builtin": 52,
+          "gas": 38940,
+          "holes": 41,
+          "steps": 264
+        },
+        "grid::grid::test_success_class_u16": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_class_u32": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_class_u64": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_class_u8": {
+          "builtin.range_check_builtin": 56,
+          "gas": 37740,
+          "holes": 45,
+          "steps": 272
+        },
+        "grid::grid::test_success_i128_addr": {
+          "builtin.range_check_builtin": 53,
+          "gas": 36900,
+          "holes": 12,
+          "steps": 306
+        },
+        "grid::grid::test_success_i128_class": {
+          "builtin.range_check_builtin": 53,
+          "gas": 36900,
+          "holes": 12,
+          "steps": 306
+        },
+        "grid::grid::test_success_i128_i128": {
+          "builtin.range_check_builtin": 20,
+          "gas": 26820,
+          "holes": 41,
+          "steps": 196
+        },
+        "grid::grid::test_success_i128_i16": {
+          "builtin.range_check_builtin": 48,
+          "gas": 38880,
+          "holes": 29,
+          "steps": 344
+        },
+        "grid::grid::test_success_i128_i32": {
+          "builtin.range_check_builtin": 48,
+          "gas": 38880,
+          "holes": 29,
+          "steps": 344
+        },
+        "grid::grid::test_success_i128_i64": {
+          "builtin.range_check_builtin": 48,
+          "gas": 38880,
+          "holes": 29,
+          "steps": 344
+        },
+        "grid::grid::test_success_i128_i8": {
+          "builtin.range_check_builtin": 48,
+          "gas": 38880,
+          "holes": 29,
+          "steps": 344
+        },
+        "grid::grid::test_success_i128_u128": {
+          "builtin.range_check_builtin": 45,
+          "gas": 40200,
+          "holes": 28,
+          "steps": 294
+        },
+        "grid::grid::test_success_i128_u16": {
+          "builtin.range_check_builtin": 38,
+          "gas": 31650,
+          "holes": 27,
+          "steps": 282
+        },
+        "grid::grid::test_success_i128_u32": {
+          "builtin.range_check_builtin": 38,
+          "gas": 31650,
+          "holes": 27,
+          "steps": 282
+        },
+        "grid::grid::test_success_i128_u64": {
+          "builtin.range_check_builtin": 38,
+          "gas": 31650,
+          "holes": 27,
+          "steps": 282
+        },
+        "grid::grid::test_success_i128_u8": {
+          "builtin.range_check_builtin": 38,
+          "gas": 31650,
+          "holes": 27,
+          "steps": 282
+        },
+        "grid::grid::test_success_i16_addr": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i16_class": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i16_i128": {
+          "builtin.range_check_builtin": 46,
+          "gas": 38880,
+          "holes": 33,
+          "steps": 320
+        },
+        "grid::grid::test_success_i16_i16": {
+          "builtin.range_check_builtin": 28,
+          "gas": 26820,
+          "holes": 33,
+          "steps": 212
+        },
+        "grid::grid::test_success_i16_i32": {
+          "builtin.range_check_builtin": 46,
+          "gas": 38880,
+          "holes": 33,
+          "steps": 320
+        },
+        "grid::grid::test_success_i16_i64": {
+          "builtin.range_check_builtin": 46,
+          "gas": 38880,
+          "holes": 33,
+          "steps": 320
+        },
+        "grid::grid::test_success_i16_i8": {
+          "builtin.range_check_builtin": 62,
+          "gas": 42660,
+          "holes": 15,
+          "steps": 372
+        },
+        "grid::grid::test_success_i16_u128": {
+          "builtin.range_check_builtin": 53,
+          "gas": 44250,
+          "holes": 35,
+          "steps": 310
+        },
+        "grid::grid::test_success_i16_u16": {
+          "builtin.range_check_builtin": 45,
+          "gas": 33450,
+          "holes": 21,
+          "steps": 286
+        },
+        "grid::grid::test_success_i16_u32": {
+          "builtin.range_check_builtin": 45,
+          "gas": 33450,
+          "holes": 21,
+          "steps": 286
+        },
+        "grid::grid::test_success_i16_u64": {
+          "builtin.range_check_builtin": 45,
+          "gas": 33450,
+          "holes": 21,
+          "steps": 286
+        },
+        "grid::grid::test_success_i16_u8": {
+          "builtin.range_check_builtin": 49,
+          "gas": 34800,
+          "holes": 16,
+          "steps": 304
+        },
+        "grid::grid::test_success_i32_addr": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i32_class": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i32_i128": {
+          "builtin.range_check_builtin": 46,
+          "gas": 38880,
+          "holes": 33,
+          "steps": 320
+        },
+        "grid::grid::test_success_i32_i16": {
+          "builtin.range_check_builtin": 62,
+          "gas": 42660,
+          "holes": 15,
+          "steps": 372
+        },
+        "grid::grid::test_success_i32_i32": {
+          "builtin.range_check_builtin": 28,
+          "gas": 26820,
+          "holes": 33,
+          "steps": 212
+        },
+        "grid::grid::test_success_i32_i64": {
+          "builtin.range_check_builtin": 46,
+          "gas": 38880,
+          "holes": 33,
+          "steps": 320
+        },
+        "grid::grid::test_success_i32_i8": {
+          "builtin.range_check_builtin": 62,
+          "gas": 42660,
+          "holes": 15,
+          "steps": 372
+        },
+        "grid::grid::test_success_i32_u128": {
+          "builtin.range_check_builtin": 53,
+          "gas": 44250,
+          "holes": 35,
+          "steps": 310
+        },
+        "grid::grid::test_success_i32_u16": {
+          "builtin.range_check_builtin": 49,
+          "gas": 34800,
+          "holes": 16,
+          "steps": 304
+        },
+        "grid::grid::test_success_i32_u32": {
+          "builtin.range_check_builtin": 45,
+          "gas": 33450,
+          "holes": 21,
+          "steps": 286
+        },
+        "grid::grid::test_success_i32_u64": {
+          "builtin.range_check_builtin": 45,
+          "gas": 33450,
+          "holes": 21,
+          "steps": 286
+        },
+        "grid::grid::test_success_i32_u8": {
+          "builtin.range_check_builtin": 49,
+          "gas": 34800,
+          "holes": 16,
+          "steps": 304
+        },
+        "grid::grid::test_success_i64_addr": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i64_class": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i64_i128": {
+          "builtin.range_check_builtin": 46,
+          "gas": 38880,
+          "holes": 33,
+          "steps": 320
+        },
+        "grid::grid::test_success_i64_i16": {
+          "builtin.range_check_builtin": 62,
+          "gas": 42660,
+          "holes": 15,
+          "steps": 372
+        },
+        "grid::grid::test_success_i64_i32": {
+          "builtin.range_check_builtin": 62,
+          "gas": 42660,
+          "holes": 15,
+          "steps": 372
+        },
+        "grid::grid::test_success_i64_i64": {
+          "builtin.range_check_builtin": 28,
+          "gas": 26820,
+          "holes": 33,
+          "steps": 212
+        },
+        "grid::grid::test_success_i64_i8": {
+          "builtin.range_check_builtin": 62,
+          "gas": 42660,
+          "holes": 15,
+          "steps": 372
+        },
+        "grid::grid::test_success_i64_u128": {
+          "builtin.range_check_builtin": 53,
+          "gas": 44250,
+          "holes": 35,
+          "steps": 310
+        },
+        "grid::grid::test_success_i64_u16": {
+          "builtin.range_check_builtin": 49,
+          "gas": 34800,
+          "holes": 16,
+          "steps": 304
+        },
+        "grid::grid::test_success_i64_u32": {
+          "builtin.range_check_builtin": 49,
+          "gas": 34800,
+          "holes": 16,
+          "steps": 304
+        },
+        "grid::grid::test_success_i64_u64": {
+          "builtin.range_check_builtin": 45,
+          "gas": 33450,
+          "holes": 21,
+          "steps": 286
+        },
+        "grid::grid::test_success_i64_u8": {
+          "builtin.range_check_builtin": 49,
+          "gas": 34800,
+          "holes": 16,
+          "steps": 304
+        },
+        "grid::grid::test_success_i8_addr": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i8_class": {
+          "builtin.range_check_builtin": 61,
+          "gas": 40950,
+          "holes": 19,
+          "steps": 322
+        },
+        "grid::grid::test_success_i8_i128": {
+          "builtin.range_check_builtin": 46,
+          "gas": 38880,
+          "holes": 33,
+          "steps": 320
+        },
+        "grid::grid::test_success_i8_i16": {
+          "builtin.range_check_builtin": 46,
+          "gas": 38880,
+          "holes": 33,
+          "steps": 320
+        },
+        "grid::grid::test_success_i8_i32": {
+          "builtin.range_check_builtin": 46,
+          "gas": 38880,
+          "holes": 33,
+          "steps": 320
+        },
+        "grid::grid::test_success_i8_i64": {
+          "builtin.range_check_builtin": 46,
+          "gas": 38880,
+          "holes": 33,
+          "steps": 320
+        },
+        "grid::grid::test_success_i8_i8": {
+          "builtin.range_check_builtin": 28,
+          "gas": 26820,
+          "holes": 33,
+          "steps": 212
+        },
+        "grid::grid::test_success_i8_u128": {
+          "builtin.range_check_builtin": 53,
+          "gas": 44250,
+          "holes": 35,
+          "steps": 310
+        },
+        "grid::grid::test_success_i8_u16": {
+          "builtin.range_check_builtin": 45,
+          "gas": 33450,
+          "holes": 21,
+          "steps": 286
+        },
+        "grid::grid::test_success_i8_u32": {
+          "builtin.range_check_builtin": 45,
+          "gas": 33450,
+          "holes": 21,
+          "steps": 286
+        },
+        "grid::grid::test_success_i8_u64": {
+          "builtin.range_check_builtin": 45,
+          "gas": 33450,
+          "holes": 21,
+          "steps": 286
+        },
+        "grid::grid::test_success_i8_u8": {
+          "builtin.range_check_builtin": 45,
+          "gas": 33450,
+          "holes": 21,
+          "steps": 286
+        },
+        "grid::grid::test_success_u128_addr": {
+          "builtin.range_check_builtin": 40,
+          "gas": 28560,
+          "holes": 13,
+          "steps": 238
+        },
+        "grid::grid::test_success_u128_class": {
+          "builtin.range_check_builtin": 40,
+          "gas": 28560,
+          "holes": 13,
+          "steps": 238
+        },
+        "grid::grid::test_success_u128_i128": {
+          "builtin.range_check_builtin": 38,
+          "gas": 33150,
+          "holes": 22,
+          "steps": 265
+        },
+        "grid::grid::test_success_u128_i16": {
+          "builtin.range_check_builtin": 38,
+          "gas": 33150,
+          "holes": 22,
+          "steps": 265
+        },
+        "grid::grid::test_success_u128_i32": {
+          "builtin.range_check_builtin": 38,
+          "gas": 33150,
+          "holes": 22,
+          "steps": 265
+        },
+        "grid::grid::test_success_u128_i64": {
+          "builtin.range_check_builtin": 38,
+          "gas": 33150,
+          "holes": 22,
+          "steps": 265
+        },
+        "grid::grid::test_success_u128_i8": {
+          "builtin.range_check_builtin": 38,
+          "gas": 33150,
+          "holes": 22,
+          "steps": 265
+        },
+        "grid::grid::test_success_u128_u128": {
+          "builtin.range_check_builtin": 19,
+          "gas": 20490,
+          "holes": 21,
+          "steps": 151
+        },
+        "grid::grid::test_success_u128_u16": {
+          "builtin.range_check_builtin": 29,
+          "gas": 26820,
+          "holes": 22,
+          "steps": 211
+        },
+        "grid::grid::test_success_u128_u32": {
+          "builtin.range_check_builtin": 29,
+          "gas": 26820,
+          "holes": 22,
+          "steps": 211
+        },
+        "grid::grid::test_success_u128_u64": {
+          "builtin.range_check_builtin": 29,
+          "gas": 26820,
+          "holes": 22,
+          "steps": 211
+        },
+        "grid::grid::test_success_u128_u8": {
+          "builtin.range_check_builtin": 29,
+          "gas": 26820,
+          "holes": 22,
+          "steps": 211
+        },
+        "grid::grid::test_success_u16_addr": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u16_class": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u16_i128": {
+          "builtin.range_check_builtin": 41,
+          "gas": 31650,
+          "holes": 21,
+          "steps": 266
+        },
+        "grid::grid::test_success_u16_i16": {
+          "builtin.range_check_builtin": 45,
+          "gas": 32100,
+          "holes": 22,
+          "steps": 278
+        },
+        "grid::grid::test_success_u16_i32": {
+          "builtin.range_check_builtin": 41,
+          "gas": 31650,
+          "holes": 21,
+          "steps": 266
+        },
+        "grid::grid::test_success_u16_i64": {
+          "builtin.range_check_builtin": 41,
+          "gas": 31650,
+          "holes": 21,
+          "steps": 266
+        },
+        "grid::grid::test_success_u16_i8": {
+          "builtin.range_check_builtin": 45,
+          "gas": 32100,
+          "holes": 22,
+          "steps": 278
+        },
+        "grid::grid::test_success_u16_u128": {
+          "builtin.range_check_builtin": 32,
+          "gas": 25620,
+          "holes": 21,
+          "steps": 212
+        },
+        "grid::grid::test_success_u16_u16": {
+          "builtin.range_check_builtin": 23,
+          "gas": 19590,
+          "holes": 21,
+          "steps": 158
+        },
+        "grid::grid::test_success_u16_u32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 25620,
+          "holes": 21,
+          "steps": 212
+        },
+        "grid::grid::test_success_u16_u64": {
+          "builtin.range_check_builtin": 32,
+          "gas": 25620,
+          "holes": 21,
+          "steps": 212
+        },
+        "grid::grid::test_success_u16_u8": {
+          "builtin.range_check_builtin": 36,
+          "gas": 25980,
+          "holes": 22,
+          "steps": 224
+        },
+        "grid::grid::test_success_u32_addr": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u32_class": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u32_i128": {
+          "builtin.range_check_builtin": 41,
+          "gas": 31650,
+          "holes": 21,
+          "steps": 266
+        },
+        "grid::grid::test_success_u32_i16": {
+          "builtin.range_check_builtin": 45,
+          "gas": 32100,
+          "holes": 22,
+          "steps": 278
+        },
+        "grid::grid::test_success_u32_i32": {
+          "builtin.range_check_builtin": 45,
+          "gas": 32100,
+          "holes": 22,
+          "steps": 278
+        },
+        "grid::grid::test_success_u32_i64": {
+          "builtin.range_check_builtin": 41,
+          "gas": 31650,
+          "holes": 21,
+          "steps": 266
+        },
+        "grid::grid::test_success_u32_i8": {
+          "builtin.range_check_builtin": 45,
+          "gas": 32100,
+          "holes": 22,
+          "steps": 278
+        },
+        "grid::grid::test_success_u32_u128": {
+          "builtin.range_check_builtin": 32,
+          "gas": 25620,
+          "holes": 21,
+          "steps": 212
+        },
+        "grid::grid::test_success_u32_u16": {
+          "builtin.range_check_builtin": 36,
+          "gas": 25980,
+          "holes": 22,
+          "steps": 224
+        },
+        "grid::grid::test_success_u32_u32": {
+          "builtin.range_check_builtin": 23,
+          "gas": 19590,
+          "holes": 21,
+          "steps": 158
+        },
+        "grid::grid::test_success_u32_u64": {
+          "builtin.range_check_builtin": 32,
+          "gas": 25620,
+          "holes": 21,
+          "steps": 212
+        },
+        "grid::grid::test_success_u32_u8": {
+          "builtin.range_check_builtin": 36,
+          "gas": 25980,
+          "holes": 22,
+          "steps": 224
+        },
+        "grid::grid::test_success_u64_addr": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u64_class": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u64_i128": {
+          "builtin.range_check_builtin": 41,
+          "gas": 31650,
+          "holes": 21,
+          "steps": 266
+        },
+        "grid::grid::test_success_u64_i16": {
+          "builtin.range_check_builtin": 45,
+          "gas": 32100,
+          "holes": 22,
+          "steps": 278
+        },
+        "grid::grid::test_success_u64_i32": {
+          "builtin.range_check_builtin": 45,
+          "gas": 32100,
+          "holes": 22,
+          "steps": 278
+        },
+        "grid::grid::test_success_u64_i64": {
+          "builtin.range_check_builtin": 45,
+          "gas": 32100,
+          "holes": 22,
+          "steps": 278
+        },
+        "grid::grid::test_success_u64_i8": {
+          "builtin.range_check_builtin": 45,
+          "gas": 32100,
+          "holes": 22,
+          "steps": 278
+        },
+        "grid::grid::test_success_u64_u128": {
+          "builtin.range_check_builtin": 32,
+          "gas": 25620,
+          "holes": 21,
+          "steps": 212
+        },
+        "grid::grid::test_success_u64_u16": {
+          "builtin.range_check_builtin": 36,
+          "gas": 25980,
+          "holes": 22,
+          "steps": 224
+        },
+        "grid::grid::test_success_u64_u32": {
+          "builtin.range_check_builtin": 36,
+          "gas": 25980,
+          "holes": 22,
+          "steps": 224
+        },
+        "grid::grid::test_success_u64_u64": {
+          "builtin.range_check_builtin": 23,
+          "gas": 19590,
+          "holes": 21,
+          "steps": 158
+        },
+        "grid::grid::test_success_u64_u8": {
+          "builtin.range_check_builtin": 36,
+          "gas": 25980,
+          "holes": 22,
+          "steps": 224
+        },
+        "grid::grid::test_success_u8_addr": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u8_class": {
+          "builtin.range_check_builtin": 44,
+          "gas": 31800,
+          "holes": 13,
+          "steps": 245
+        },
+        "grid::grid::test_success_u8_i128": {
+          "builtin.range_check_builtin": 41,
+          "gas": 31650,
+          "holes": 21,
+          "steps": 266
+        },
+        "grid::grid::test_success_u8_i16": {
+          "builtin.range_check_builtin": 41,
+          "gas": 31650,
+          "holes": 21,
+          "steps": 266
+        },
+        "grid::grid::test_success_u8_i32": {
+          "builtin.range_check_builtin": 41,
+          "gas": 31650,
+          "holes": 21,
+          "steps": 266
+        },
+        "grid::grid::test_success_u8_i64": {
+          "builtin.range_check_builtin": 41,
+          "gas": 31650,
+          "holes": 21,
+          "steps": 266
+        },
+        "grid::grid::test_success_u8_i8": {
+          "builtin.range_check_builtin": 45,
+          "gas": 32100,
+          "holes": 22,
+          "steps": 278
+        },
+        "grid::grid::test_success_u8_u128": {
+          "builtin.range_check_builtin": 32,
+          "gas": 25620,
+          "holes": 21,
+          "steps": 212
+        },
+        "grid::grid::test_success_u8_u16": {
+          "builtin.range_check_builtin": 32,
+          "gas": 25620,
+          "holes": 21,
+          "steps": 212
+        },
+        "grid::grid::test_success_u8_u32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 25620,
+          "holes": 21,
+          "steps": 212
+        },
+        "grid::grid::test_success_u8_u64": {
+          "builtin.range_check_builtin": 32,
+          "gas": 25620,
+          "holes": 21,
+          "steps": 212
+        },
+        "grid::grid::test_success_u8_u8": {
+          "builtin.range_check_builtin": 23,
+          "gas": 19590,
+          "holes": 21,
+          "steps": 158
+        },
+        "migration::tests::amount": {
+          "builtin.range_check_builtin": 31,
+          "gas": 304970,
+          "holes": 14,
+          "steps": 601,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 1
+        },
+        "migration::tests::batch": {
+          "builtin.range_check_builtin": 1083,
+          "gas": 1416630,
+          "holes": 6,
+          "steps": 10832,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 2
+        },
+        "migration::tests::discount": {
+          "builtin.range_check_builtin": 1078,
+          "gas": 1395420,
+          "holes": 10,
+          "steps": 10773,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 1
+        },
+        "migration::tests::empty": {
+          "builtin.range_check_builtin": 27,
+          "gas": 315510,
+          "holes": 6,
+          "steps": 560,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 2
+        },
+        "migration::tests::large": {
+          "builtin.range_check_builtin": 2843,
+          "gas": 3251830,
+          "holes": 6,
+          "steps": 27952,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 2
+        },
+        "migration::tests::negative": {
+          "builtin.range_check_builtin": 19,
+          "gas": 201640,
+          "holes": 4,
+          "steps": 336,
+          "syscall.LibraryCall": 2,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 1
+        },
+        "migration::tests::one": {
+          "builtin.range_check_builtin": 38,
+          "gas": 326980,
+          "holes": 6,
+          "steps": 667,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 2
+        },
+        "migration::tests::premium": {
+          "builtin.range_check_builtin": 1080,
+          "gas": 1396020,
+          "holes": 6,
+          "steps": 10778,
+          "syscall.LibraryCall": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 1
+        },
+        "negative::negative::changed_field": {
+          "builtin.range_check_builtin": 16,
+          "gas": 11900,
+          "holes": 14,
+          "steps": 89
+        },
+        "negative::negative::disjoint": {
+          "builtin.range_check_builtin": 12,
+          "gas": 9650,
+          "holes": 7,
+          "steps": 78
+        },
+        "negative::negative::failures": {
+          "builtin.range_check_builtin": 17,
+          "gas": 14380,
+          "holes": 21,
+          "steps": 101
+        },
+        "negative::negative::join": {
+          "builtin.range_check_builtin": 12,
+          "gas": 13600,
+          "holes": 16,
+          "steps": 104
+        },
+        "negative::negative::limbs": {
+          "builtin.range_check_builtin": 4,
+          "gas": 5320,
+          "holes": 6,
+          "steps": 42
+        },
+        "negative::negative::user_impl": {
+          "builtin.range_check_builtin": 11,
+          "gas": 9650,
+          "holes": 14,
+          "steps": 71
+        }
+      }
+    }
+  },
+  "sources": {
+    "../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "../linearmul/deployed.py": "3bdf4633e9d5bfc9484368a78b49c58b57a233f94df9e8fff445d2f1d0b15986",
+    "ClassHash": "30bf3c0e29f20ce1e0b8c9141c8aa069b0e4c0d3aa1d2d64d242cb64f08b1b16",
+    "ContractAddress": "0a1e3954597f9d40236c639d0d7379bf4d331d5dfb75e1a6cdf7432fe0455136",
+    "adapter.cairo": "102b50c13e7ca862728d680ab03b7dad8d11bfcc96232c30dc41ad25284f0d6d",
+    "corpus.py": "2186dbbd95de2e064a8d1eb37c674facc2c4b91ee4bcc92ffb3233fb72b3d0a7",
+    "i128": "2d3227a5c5f59ce81df32f81b8f8274e433f59653c19bd52a2fd2195a177fb4f",
+    "i16": "d2527b1c8164ac41cd9d8c7c0defb6a108ebaf8ee0711df99979a8f9a9e549ba",
+    "i32": "24b603ffc879923c51f553454d8b20e9881732d1a80d9a5bc39e01f10ab4ac26",
+    "i64": "3acfed37966f1c19abef70a503785bb34364df5147a168ce27fd652918a6cab6",
+    "i8": "23fd11d0f9919550e3578b8a6965e9bd83e4f24b69c66238110c1197361a5aab",
+    "migration/cairo_project.toml": "012e3cccf3a49633a4c44db0f0e9b070ff55333f74f8607b362c940fe97a15b5",
+    "migration/lib.cairo": "0e95af9e0e735692a10e3d9fb78c75512ee9ee5926be8040b790b78b813e408c",
+    "negative.cairo": "9f19e64a62a9b63e88f9e3df407430b67cae6e955ae30901de458621460638ad",
+    "run.py": "c28137a079f4d351bc7a34a0f2ffdc3f39392e4ebb06f59421aa4edbc26310a9",
+    "u128": "26c74aa2010ad8b3dc9e0187047ee13c107a06661d64eb5c6c4d50420381fa4e",
+    "u16": "1d4e99215a03779c0f1d7fdb6a5a8954825bb517ccf63f4016df3a1afbbf6c23",
+    "u32": "5d714082729e0b42ac63cf23a289c1ba5a514876b86d92f70e710ecb1705e759",
+    "u64": "7906fbbf4f561160f61404df6e20c5f8f7c34412a28df327a002ef7cc7402ea2",
+    "u8": "3116c3ac30c03941b12730f06c8f4e0967aa18786bd3b510d0ee03be1b1bd479"
+  }
+}
