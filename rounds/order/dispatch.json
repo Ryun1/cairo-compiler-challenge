@@ -1,0 +1,1846 @@
+{
+  "libraries": {
+    "A": {
+      "cairo_lang_compiler": "e9c35ef98a5c0422418386a2290fc0dc7e70397f09d26901c983c58bc821ae00",
+      "cairo_lang_filesystem": "47978b34bf63b95c27e0020d66a5b61e66a6a801a43c9bf2351b1e677449a48a",
+      "cairo_lang_lowering": "6fcc858fcefc878ec3328be835dcaa566c7f41caccc24d8037d95731f2196503",
+      "cairo_lang_starknet": "d7fc1483031678cc0a1742ae6eea853e72a72c9dfb3fd82804a334c26bae5389",
+      "cairo_lang_starknet_classes": "60619f5d04927a9ae11881bd52ddab9d8b9ee88ccd476dbd28b8b79aef50eb50",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    },
+    "B": {
+      "cairo_lang_compiler": "faf98c66ba0f9379dc98961085ce7cd0e26f9eabfff978089f0b340ff868e569",
+      "cairo_lang_filesystem": "de8ca7ab3e1b37802cf394498598996180e1f20fd0df55ab69705cdd27a412e3",
+      "cairo_lang_lowering": "b97959ca65a0be89c85fcc0200762b1da4643ee11d23949a9c8fcf8b0e5e1aa0",
+      "cairo_lang_starknet": "b1f99ca523b26f555df7c336a1715919da76e45a100d4ec2a76c3571b8ab15d3",
+      "cairo_lang_starknet_classes": "00576c32a04ebe52a6d1846b353f2bbd5a5980f9151f9b1915dfde895be9c5a9",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    }
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "34fe323d681c78755beb8f72f9b939b974ed1d05dcb69fb72a9853fdc9e4d9ca",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "af2058f56c179ff71c60c061ea736c0134499f9f",
+      "driver": "6896c3d15da38fe73911dd6fa8db4e996f171a5e8eb742cc4f381aabd30a9a3e",
+      "tree": "79f413ebae4f6eff52546589e79bfdfbd6eb733e"
+    },
+    "B": {
+      "binary": "e9376a96a4f3684ea8c0450cf7a70b3263210d3b2129330ea01f07eeaedcee4a",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "23162d5c28fc42e5c0f75bf4002d70b90230cbdf",
+      "driver": "f3d764c2956302023a76dbbb366268ca0c83429fd468daf3d80bf01d9cad65d1",
+      "tree": "2391911b54859964d6dd47ef85d0c11bf8b27c57"
+    }
+  },
+  "sources": {
+    "../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "../linearmul/deployed.py": "3bdf4633e9d5bfc9484368a78b49c58b57a233f94df9e8fff445d2f1d0b15986",
+    "contract.py": "8358b9f68105e8cc8c1763f0bdde7c9f654c45f94afcce00775a7f0412b3472e",
+    "windows/cairo_project.toml": "8162c4f2ec9b8cf68e76e6f7164d023ef3d0ee7d7a0a4c64d3c543876b8d989a",
+    "windows/lib.cairo": "63bd85a2d995a7ae3840957f345de19858b56bdeb4a5964f002af5f4ce41d8f9"
+  },
+  "trials": [
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "windows::ICalendar",
+                "name": "Calendar",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "start",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "requested",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "expires",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "stop",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "windows::Booking",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<windows::Booking>"
+                  }
+                ],
+                "name": "core::array::Span::<windows::Booking>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "requests",
+                        "type": "core::array::Span::<windows::Booking>"
+                      }
+                    ],
+                    "name": "accept",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "count",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "windows::ICalendar",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "windows::calendar::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 884,
+            "compiled_hash": "0x101ed3baeaf852f187923589fe492dbf8cd1cd90816c3bc48436121e81ea40",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x131b330a0a6a71f55cf846629c867a922298dcca36c063aa6bc85cef0038657"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 550,
+            "unsupported": null
+          },
+          "vm": {
+            "windows::tests::batch": {
+              "builtin.range_check_builtin": 1167,
+              "gas": 1358730,
+              "holes": 48,
+              "steps": 10190,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::empty": {
+              "builtin.range_check_builtin": 79,
+              "gas": 348170,
+              "holes": 48,
+              "steps": 846,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::large": {
+              "builtin.range_check_builtin": 4431,
+              "gas": 4390410,
+              "holes": 48,
+              "steps": 38222,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::one": {
+              "builtin.range_check_builtin": 96,
+              "gas": 363960,
+              "holes": 48,
+              "steps": 992,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::single": {
+              "builtin.range_check_builtin": 29,
+              "gas": 201940,
+              "holes": 4,
+              "steps": 332,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "windows::ICalendar",
+                "name": "Calendar",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "start",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "requested",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "expires",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "stop",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "windows::Booking",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<windows::Booking>"
+                  }
+                ],
+                "name": "core::array::Span::<windows::Booking>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "requests",
+                        "type": "core::array::Span::<windows::Booking>"
+                      }
+                    ],
+                    "name": "accept",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "count",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "windows::ICalendar",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "windows::calendar::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 884,
+            "compiled_hash": "0x101ed3baeaf852f187923589fe492dbf8cd1cd90816c3bc48436121e81ea40",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x131b330a0a6a71f55cf846629c867a922298dcca36c063aa6bc85cef0038657"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 550,
+            "unsupported": null
+          },
+          "vm": {
+            "windows::tests::batch": {
+              "builtin.range_check_builtin": 1167,
+              "gas": 1358730,
+              "holes": 48,
+              "steps": 10190,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::empty": {
+              "builtin.range_check_builtin": 79,
+              "gas": 348170,
+              "holes": 48,
+              "steps": 846,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::large": {
+              "builtin.range_check_builtin": 4431,
+              "gas": 4390410,
+              "holes": 48,
+              "steps": 38222,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::one": {
+              "builtin.range_check_builtin": 96,
+              "gas": 363960,
+              "holes": 48,
+              "steps": 992,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::single": {
+              "builtin.range_check_builtin": 29,
+              "gas": 201940,
+              "holes": 4,
+              "steps": 332,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "windows::ICalendar",
+                "name": "Calendar",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "start",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "requested",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "expires",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "stop",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "windows::Booking",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<windows::Booking>"
+                  }
+                ],
+                "name": "core::array::Span::<windows::Booking>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "requests",
+                        "type": "core::array::Span::<windows::Booking>"
+                      }
+                    ],
+                    "name": "accept",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "count",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "windows::ICalendar",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "windows::calendar::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 884,
+            "compiled_hash": "0x101ed3baeaf852f187923589fe492dbf8cd1cd90816c3bc48436121e81ea40",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x131b330a0a6a71f55cf846629c867a922298dcca36c063aa6bc85cef0038657"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 550,
+            "unsupported": null
+          },
+          "vm": {
+            "windows::tests::batch": {
+              "builtin.range_check_builtin": 1167,
+              "gas": 1358730,
+              "holes": 48,
+              "steps": 10190,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::empty": {
+              "builtin.range_check_builtin": 79,
+              "gas": 348170,
+              "holes": 48,
+              "steps": 846,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::large": {
+              "builtin.range_check_builtin": 4431,
+              "gas": 4390410,
+              "holes": 48,
+              "steps": 38222,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::one": {
+              "builtin.range_check_builtin": 96,
+              "gas": 363960,
+              "holes": 48,
+              "steps": 992,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::single": {
+              "builtin.range_check_builtin": 29,
+              "gas": 201940,
+              "holes": 4,
+              "steps": 332,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "windows::ICalendar",
+                "name": "Calendar",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "start",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "requested",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "expires",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "stop",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "windows::Booking",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<windows::Booking>"
+                  }
+                ],
+                "name": "core::array::Span::<windows::Booking>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "requests",
+                        "type": "core::array::Span::<windows::Booking>"
+                      }
+                    ],
+                    "name": "accept",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "count",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "windows::ICalendar",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "windows::calendar::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 884,
+            "compiled_hash": "0x101ed3baeaf852f187923589fe492dbf8cd1cd90816c3bc48436121e81ea40",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x131b330a0a6a71f55cf846629c867a922298dcca36c063aa6bc85cef0038657"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 550,
+            "unsupported": null
+          },
+          "vm": {
+            "windows::tests::batch": {
+              "builtin.range_check_builtin": 1167,
+              "gas": 1358730,
+              "holes": 48,
+              "steps": 10190,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::empty": {
+              "builtin.range_check_builtin": 79,
+              "gas": 348170,
+              "holes": 48,
+              "steps": 846,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::large": {
+              "builtin.range_check_builtin": 4431,
+              "gas": 4390410,
+              "holes": 48,
+              "steps": 38222,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::one": {
+              "builtin.range_check_builtin": 96,
+              "gas": 363960,
+              "holes": 48,
+              "steps": 992,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::single": {
+              "builtin.range_check_builtin": 29,
+              "gas": 201940,
+              "holes": 4,
+              "steps": 332,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "A"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "windows::ICalendar",
+                "name": "Calendar",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "start",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "requested",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "expires",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "stop",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "windows::Booking",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<windows::Booking>"
+                  }
+                ],
+                "name": "core::array::Span::<windows::Booking>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "requests",
+                        "type": "core::array::Span::<windows::Booking>"
+                      }
+                    ],
+                    "name": "accept",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "count",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "windows::ICalendar",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "windows::calendar::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 884,
+            "compiled_hash": "0x101ed3baeaf852f187923589fe492dbf8cd1cd90816c3bc48436121e81ea40",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x131b330a0a6a71f55cf846629c867a922298dcca36c063aa6bc85cef0038657"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 550,
+            "unsupported": null
+          },
+          "vm": {
+            "windows::tests::batch": {
+              "builtin.range_check_builtin": 1167,
+              "gas": 1358730,
+              "holes": 48,
+              "steps": 10190,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::empty": {
+              "builtin.range_check_builtin": 79,
+              "gas": 348170,
+              "holes": 48,
+              "steps": 846,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::large": {
+              "builtin.range_check_builtin": 4431,
+              "gas": 4390410,
+              "holes": 48,
+              "steps": 38222,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::one": {
+              "builtin.range_check_builtin": 96,
+              "gas": 363960,
+              "holes": 48,
+              "steps": 992,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::single": {
+              "builtin.range_check_builtin": 29,
+              "gas": 201940,
+              "holes": 4,
+              "steps": 332,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "windows::ICalendar",
+                "name": "Calendar",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "start",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "requested",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "expires",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "stop",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "windows::Booking",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<windows::Booking>"
+                  }
+                ],
+                "name": "core::array::Span::<windows::Booking>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "requests",
+                        "type": "core::array::Span::<windows::Booking>"
+                      }
+                    ],
+                    "name": "accept",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "count",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "windows::ICalendar",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "windows::calendar::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 744,
+            "compiled_hash": "0x458be61bcd1664f4361108a893333c19cb02dd2cfef0a65f9f5951e90b8151b",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x131b330a0a6a71f55cf846629c867a922298dcca36c063aa6bc85cef0038657"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 426,
+            "unsupported": null
+          },
+          "vm": {
+            "windows::tests::batch": {
+              "builtin.range_check_builtin": 1037,
+              "gas": 1284270,
+              "holes": 32,
+              "steps": 9538,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::empty": {
+              "builtin.range_check_builtin": 77,
+              "gas": 346670,
+              "holes": 32,
+              "steps": 834,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::large": {
+              "builtin.range_check_builtin": 3917,
+              "gas": 4097070,
+              "holes": 32,
+              "steps": 35650,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::one": {
+              "builtin.range_check_builtin": 92,
+              "gas": 361320,
+              "holes": 32,
+              "steps": 970,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::single": {
+              "builtin.range_check_builtin": 27,
+              "gas": 200800,
+              "holes": 4,
+              "steps": 322,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "windows::ICalendar",
+                "name": "Calendar",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "start",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "requested",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "expires",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "stop",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "windows::Booking",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<windows::Booking>"
+                  }
+                ],
+                "name": "core::array::Span::<windows::Booking>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "requests",
+                        "type": "core::array::Span::<windows::Booking>"
+                      }
+                    ],
+                    "name": "accept",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "count",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "windows::ICalendar",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "windows::calendar::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 744,
+            "compiled_hash": "0x458be61bcd1664f4361108a893333c19cb02dd2cfef0a65f9f5951e90b8151b",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x131b330a0a6a71f55cf846629c867a922298dcca36c063aa6bc85cef0038657"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 426,
+            "unsupported": null
+          },
+          "vm": {
+            "windows::tests::batch": {
+              "builtin.range_check_builtin": 1037,
+              "gas": 1284270,
+              "holes": 32,
+              "steps": 9538,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::empty": {
+              "builtin.range_check_builtin": 77,
+              "gas": 346670,
+              "holes": 32,
+              "steps": 834,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::large": {
+              "builtin.range_check_builtin": 3917,
+              "gas": 4097070,
+              "holes": 32,
+              "steps": 35650,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::one": {
+              "builtin.range_check_builtin": 92,
+              "gas": 361320,
+              "holes": 32,
+              "steps": 970,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::single": {
+              "builtin.range_check_builtin": 27,
+              "gas": 200800,
+              "holes": 4,
+              "steps": 322,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "windows::ICalendar",
+                "name": "Calendar",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "start",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "requested",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "expires",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "stop",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "windows::Booking",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<windows::Booking>"
+                  }
+                ],
+                "name": "core::array::Span::<windows::Booking>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "requests",
+                        "type": "core::array::Span::<windows::Booking>"
+                      }
+                    ],
+                    "name": "accept",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "count",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "windows::ICalendar",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "windows::calendar::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 884,
+            "compiled_hash": "0x101ed3baeaf852f187923589fe492dbf8cd1cd90816c3bc48436121e81ea40",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x131b330a0a6a71f55cf846629c867a922298dcca36c063aa6bc85cef0038657"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 550,
+            "unsupported": null
+          },
+          "vm": {
+            "windows::tests::batch": {
+              "builtin.range_check_builtin": 1167,
+              "gas": 1358730,
+              "holes": 48,
+              "steps": 10190,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::empty": {
+              "builtin.range_check_builtin": 79,
+              "gas": 348170,
+              "holes": 48,
+              "steps": 846,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::large": {
+              "builtin.range_check_builtin": 4431,
+              "gas": 4390410,
+              "holes": 48,
+              "steps": 38222,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::one": {
+              "builtin.range_check_builtin": 96,
+              "gas": 363960,
+              "holes": 48,
+              "steps": 992,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::single": {
+              "builtin.range_check_builtin": 29,
+              "gas": 201940,
+              "holes": 4,
+              "steps": 332,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "B"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "windows::ICalendar",
+                "name": "Calendar",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "start",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "requested",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "expires",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "stop",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "windows::Booking",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<windows::Booking>"
+                  }
+                ],
+                "name": "core::array::Span::<windows::Booking>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "requests",
+                        "type": "core::array::Span::<windows::Booking>"
+                      }
+                    ],
+                    "name": "accept",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "count",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "windows::ICalendar",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "windows::calendar::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 884,
+            "compiled_hash": "0x101ed3baeaf852f187923589fe492dbf8cd1cd90816c3bc48436121e81ea40",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x131b330a0a6a71f55cf846629c867a922298dcca36c063aa6bc85cef0038657"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 550,
+            "unsupported": null
+          },
+          "vm": {
+            "windows::tests::batch": {
+              "builtin.range_check_builtin": 1167,
+              "gas": 1358730,
+              "holes": 48,
+              "steps": 10190,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::empty": {
+              "builtin.range_check_builtin": 79,
+              "gas": 348170,
+              "holes": 48,
+              "steps": 846,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::large": {
+              "builtin.range_check_builtin": 4431,
+              "gas": 4390410,
+              "holes": 48,
+              "steps": 38222,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::one": {
+              "builtin.range_check_builtin": 96,
+              "gas": 363960,
+              "holes": 48,
+              "steps": 992,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::single": {
+              "builtin.range_check_builtin": 29,
+              "gas": 201940,
+              "holes": 4,
+              "steps": 332,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "windows::ICalendar",
+                "name": "Calendar",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "start",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "requested",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "expires",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "stop",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "windows::Booking",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<windows::Booking>"
+                  }
+                ],
+                "name": "core::array::Span::<windows::Booking>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "requests",
+                        "type": "core::array::Span::<windows::Booking>"
+                      }
+                    ],
+                    "name": "accept",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "count",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "windows::ICalendar",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "windows::calendar::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 744,
+            "compiled_hash": "0x458be61bcd1664f4361108a893333c19cb02dd2cfef0a65f9f5951e90b8151b",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x131b330a0a6a71f55cf846629c867a922298dcca36c063aa6bc85cef0038657"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 426,
+            "unsupported": null
+          },
+          "vm": {
+            "windows::tests::batch": {
+              "builtin.range_check_builtin": 1037,
+              "gas": 1284270,
+              "holes": 32,
+              "steps": 9538,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::empty": {
+              "builtin.range_check_builtin": 77,
+              "gas": 346670,
+              "holes": 32,
+              "steps": 834,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::large": {
+              "builtin.range_check_builtin": 3917,
+              "gas": 4097070,
+              "holes": 32,
+              "steps": 35650,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::one": {
+              "builtin.range_check_builtin": 92,
+              "gas": 361320,
+              "holes": 32,
+              "steps": 970,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::single": {
+              "builtin.range_check_builtin": 27,
+              "gas": 200800,
+              "holes": 4,
+              "steps": 322,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "windows::ICalendar",
+                "name": "Calendar",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "start",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "requested",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "expires",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "stop",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "windows::Booking",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<windows::Booking>"
+                  }
+                ],
+                "name": "core::array::Span::<windows::Booking>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "requests",
+                        "type": "core::array::Span::<windows::Booking>"
+                      }
+                    ],
+                    "name": "accept",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "count",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "windows::ICalendar",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "windows::calendar::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 744,
+            "compiled_hash": "0x458be61bcd1664f4361108a893333c19cb02dd2cfef0a65f9f5951e90b8151b",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x131b330a0a6a71f55cf846629c867a922298dcca36c063aa6bc85cef0038657"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 426,
+            "unsupported": null
+          },
+          "vm": {
+            "windows::tests::batch": {
+              "builtin.range_check_builtin": 1037,
+              "gas": 1284270,
+              "holes": 32,
+              "steps": 9538,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::empty": {
+              "builtin.range_check_builtin": 77,
+              "gas": 346670,
+              "holes": 32,
+              "steps": 834,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::large": {
+              "builtin.range_check_builtin": 3917,
+              "gas": 4097070,
+              "holes": 32,
+              "steps": 35650,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::one": {
+              "builtin.range_check_builtin": 92,
+              "gas": 361320,
+              "holes": 32,
+              "steps": 970,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::single": {
+              "builtin.range_check_builtin": 27,
+              "gas": 200800,
+              "holes": 4,
+              "steps": 322,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "windows::ICalendar",
+                "name": "Calendar",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "start",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "requested",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "expires",
+                    "type": "core::integer::u64"
+                  },
+                  {
+                    "name": "stop",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "windows::Booking",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<windows::Booking>"
+                  }
+                ],
+                "name": "core::array::Span::<windows::Booking>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "requests",
+                        "type": "core::array::Span::<windows::Booking>"
+                      }
+                    ],
+                    "name": "accept",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "count",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u32"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "windows::ICalendar",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "windows::calendar::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 884,
+            "compiled_hash": "0x101ed3baeaf852f187923589fe492dbf8cd1cd90816c3bc48436121e81ea40",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0x131b330a0a6a71f55cf846629c867a922298dcca36c063aa6bc85cef0038657"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 550,
+            "unsupported": null
+          },
+          "vm": {
+            "windows::tests::batch": {
+              "builtin.range_check_builtin": 1167,
+              "gas": 1358730,
+              "holes": 48,
+              "steps": 10190,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::empty": {
+              "builtin.range_check_builtin": 79,
+              "gas": 348170,
+              "holes": 48,
+              "steps": 846,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::large": {
+              "builtin.range_check_builtin": 4431,
+              "gas": 4390410,
+              "holes": 48,
+              "steps": 38222,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::one": {
+              "builtin.range_check_builtin": 96,
+              "gas": 363960,
+              "holes": 48,
+              "steps": 992,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "windows::tests::single": {
+              "builtin.range_check_builtin": 29,
+              "gas": 201940,
+              "holes": 4,
+              "steps": 332,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "B"
+    }
+  ]
+}
