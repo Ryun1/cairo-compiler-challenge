@@ -1,0 +1,2516 @@
+{
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "4243fdf4e0fb52f980ad9b194ab85b184edbcfeb",
+      "driver": "65a0a3e1eabd82d4fd3dbda250fca7f8cac29b1c63ee711d932ddf793652865a",
+      "tree": "874e48647879fcffb6385e30e021192965817fd0"
+    },
+    "B": {
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "9956de4c06f1089fd0064e155ba907b687d17023",
+      "driver": "3d965d748f224c1e064a4b435b72d571531d89ebd72814f997186768972b42cc",
+      "tree": "ddc2d05eb41c90011a194ce23afcbe4a7870fe27"
+    }
+  },
+  "runner": "83a4154fa45541b663830b2c56bfb9681dd9f34e25ff954959de76e3d8e6f594",
+  "samples": [
+    {
+      "arm": "A",
+      "changing_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 454,
+        "compiled_hash": "0x6589d266fc3ceb30ccb0b288e84f86d4692ddb0be60164b52544d69e92b7814",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 310,
+        "unsupported": null
+      },
+      "felt_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::felt252"
+              },
+              {
+                "name": "b",
+                "type": "core::felt252"
+              },
+              {
+                "name": "c",
+                "type": "core::felt252"
+              },
+              {
+                "name": "d",
+                "type": "core::felt252"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 665,
+        "compiled_hash": "0x3c08c439223fd035ec56f4cdcaf65aa81d8037ead045e05ba0d2c1f4e7879f1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 355,
+        "unsupported": null
+      },
+      "felt_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 517,
+        "compiled_hash": "0x61521e5b33118cc4be0566ed0a9b6cbe9b4cd7584bce5d67ee8b9cc4a8537d3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 312,
+        "unsupported": null
+      },
+      "felt_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::felt252"
+              },
+              {
+                "name": "b",
+                "type": "core::felt252"
+              },
+              {
+                "name": "c",
+                "type": "core::felt252"
+              },
+              {
+                "name": "d",
+                "type": "core::felt252"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 389,
+        "compiled_hash": "0x1e0905fb19c06fec01b5b34939d401d125831c2955b1bc95051866365e12658",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 252,
+        "unsupported": null
+      },
+      "nested_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 842,
+        "compiled_hash": "0x115d262c8159039a4cbcaf555ee4079001deb0b2a2155bc87d9ef680e8e710b",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 407,
+        "unsupported": null
+      },
+      "nested_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 566,
+        "compiled_hash": "0xb48dfab6ac2f63cdc7032313c49fac0f8d925bedfaed8956197c6eba4b25cb",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 341,
+        "unsupported": null
+      },
+      "nested_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 566,
+        "compiled_hash": "0x43b914830ebe124762993027aff50f0c23e925742de1745f71f5b2921f24be1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 331,
+        "unsupported": null
+      },
+      "recur_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 716,
+        "compiled_hash": "0x6fcc36223e401ee1c39baa2d786723cdda6daeecf586ce8c1844edfa968a5e3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 360,
+        "unsupported": null
+      },
+      "recur_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 443,
+        "compiled_hash": "0x259c264f58bfd693cef90e637e6a5f288cceaab41aa767846c9187e419b41a2",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 300,
+        "unsupported": null
+      },
+      "recur_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 443,
+        "compiled_hash": "0x56a029421617c65ac6a91c864befb68cb6d86c2a2c738f1b79149bbe760999f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 292,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "B",
+      "changing_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 454,
+        "compiled_hash": "0x6589d266fc3ceb30ccb0b288e84f86d4692ddb0be60164b52544d69e92b7814",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 310,
+        "unsupported": null
+      },
+      "felt_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::felt252"
+              },
+              {
+                "name": "b",
+                "type": "core::felt252"
+              },
+              {
+                "name": "c",
+                "type": "core::felt252"
+              },
+              {
+                "name": "d",
+                "type": "core::felt252"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 661,
+        "compiled_hash": "0x884e27aa6721470120017a4cef5548d3e7f10831a9577fcb1a464fe4e157a0",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 442,
+        "unsupported": null
+      },
+      "felt_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 309,
+        "compiled_hash": "0x14ceef14f068eaff233ed30f89a2f8a7b052689afb71dec6fe2c63d69ccabf3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 334,
+        "unsupported": null
+      },
+      "felt_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::felt252"
+              },
+              {
+                "name": "b",
+                "type": "core::felt252"
+              },
+              {
+                "name": "c",
+                "type": "core::felt252"
+              },
+              {
+                "name": "d",
+                "type": "core::felt252"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 389,
+        "compiled_hash": "0x1e0905fb19c06fec01b5b34939d401d125831c2955b1bc95051866365e12658",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 252,
+        "unsupported": null
+      },
+      "nested_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 838,
+        "compiled_hash": "0x263eacdb4a9eb9b7ba1958a9f8cc6880a03ccc42cc9cca2112c6cdc8037945b",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 495,
+        "unsupported": null
+      },
+      "nested_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 309,
+        "compiled_hash": "0x14ceef14f068eaff233ed30f89a2f8a7b052689afb71dec6fe2c63d69ccabf3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 333,
+        "unsupported": null
+      },
+      "nested_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 566,
+        "compiled_hash": "0x43b914830ebe124762993027aff50f0c23e925742de1745f71f5b2921f24be1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 331,
+        "unsupported": null
+      },
+      "recur_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 794,
+        "compiled_hash": "0x40b5bf28fd3fb1a1fede7326cf4417b5943b00ab4cfc8baf5de314ca4be7a1a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 395,
+        "unsupported": null
+      },
+      "recur_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 398,
+        "compiled_hash": "0x75fd0b6ddddbbca67309f0f61a84634b5914e8c556bc5c88bdc92412528b9e2",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 294,
+        "unsupported": null
+      },
+      "recur_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 443,
+        "compiled_hash": "0x56a029421617c65ac6a91c864befb68cb6d86c2a2c738f1b79149bbe760999f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 292,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "B",
+      "changing_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 454,
+        "compiled_hash": "0x6589d266fc3ceb30ccb0b288e84f86d4692ddb0be60164b52544d69e92b7814",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 310,
+        "unsupported": null
+      },
+      "felt_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::felt252"
+              },
+              {
+                "name": "b",
+                "type": "core::felt252"
+              },
+              {
+                "name": "c",
+                "type": "core::felt252"
+              },
+              {
+                "name": "d",
+                "type": "core::felt252"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 661,
+        "compiled_hash": "0x884e27aa6721470120017a4cef5548d3e7f10831a9577fcb1a464fe4e157a0",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 442,
+        "unsupported": null
+      },
+      "felt_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 309,
+        "compiled_hash": "0x14ceef14f068eaff233ed30f89a2f8a7b052689afb71dec6fe2c63d69ccabf3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 334,
+        "unsupported": null
+      },
+      "felt_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::felt252"
+              },
+              {
+                "name": "b",
+                "type": "core::felt252"
+              },
+              {
+                "name": "c",
+                "type": "core::felt252"
+              },
+              {
+                "name": "d",
+                "type": "core::felt252"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 389,
+        "compiled_hash": "0x1e0905fb19c06fec01b5b34939d401d125831c2955b1bc95051866365e12658",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 252,
+        "unsupported": null
+      },
+      "nested_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 838,
+        "compiled_hash": "0x263eacdb4a9eb9b7ba1958a9f8cc6880a03ccc42cc9cca2112c6cdc8037945b",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 495,
+        "unsupported": null
+      },
+      "nested_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 309,
+        "compiled_hash": "0x14ceef14f068eaff233ed30f89a2f8a7b052689afb71dec6fe2c63d69ccabf3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 333,
+        "unsupported": null
+      },
+      "nested_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 566,
+        "compiled_hash": "0x43b914830ebe124762993027aff50f0c23e925742de1745f71f5b2921f24be1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 331,
+        "unsupported": null
+      },
+      "recur_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 794,
+        "compiled_hash": "0x40b5bf28fd3fb1a1fede7326cf4417b5943b00ab4cfc8baf5de314ca4be7a1a",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 395,
+        "unsupported": null
+      },
+      "recur_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 398,
+        "compiled_hash": "0x75fd0b6ddddbbca67309f0f61a84634b5914e8c556bc5c88bdc92412528b9e2",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 294,
+        "unsupported": null
+      },
+      "recur_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 443,
+        "compiled_hash": "0x56a029421617c65ac6a91c864befb68cb6d86c2a2c738f1b79149bbe760999f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 292,
+        "unsupported": null
+      }
+    },
+    {
+      "arm": "A",
+      "changing_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 454,
+        "compiled_hash": "0x6589d266fc3ceb30ccb0b288e84f86d4692ddb0be60164b52544d69e92b7814",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 310,
+        "unsupported": null
+      },
+      "felt_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::felt252"
+              },
+              {
+                "name": "b",
+                "type": "core::felt252"
+              },
+              {
+                "name": "c",
+                "type": "core::felt252"
+              },
+              {
+                "name": "d",
+                "type": "core::felt252"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 665,
+        "compiled_hash": "0x3c08c439223fd035ec56f4cdcaf65aa81d8037ead045e05ba0d2c1f4e7879f1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 355,
+        "unsupported": null
+      },
+      "felt_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 517,
+        "compiled_hash": "0x61521e5b33118cc4be0566ed0a9b6cbe9b4cd7584bce5d67ee8b9cc4a8537d3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 312,
+        "unsupported": null
+      },
+      "felt_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::felt252"
+              },
+              {
+                "name": "b",
+                "type": "core::felt252"
+              },
+              {
+                "name": "c",
+                "type": "core::felt252"
+              },
+              {
+                "name": "d",
+                "type": "core::felt252"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 389,
+        "compiled_hash": "0x1e0905fb19c06fec01b5b34939d401d125831c2955b1bc95051866365e12658",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 252,
+        "unsupported": null
+      },
+      "nested_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 842,
+        "compiled_hash": "0x115d262c8159039a4cbcaf555ee4079001deb0b2a2155bc87d9ef680e8e710b",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 407,
+        "unsupported": null
+      },
+      "nested_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u16"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 566,
+        "compiled_hash": "0xb48dfab6ac2f63cdc7032313c49fac0f8d925bedfaed8956197c6eba4b25cb",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 341,
+        "unsupported": null
+      },
+      "nested_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "c",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "d",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "(core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32, core::integer::u32)"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 566,
+        "compiled_hash": "0x43b914830ebe124762993027aff50f0c23e925742de1745f71f5b2921f24be1",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 331,
+        "unsupported": null
+      },
+      "recur_both": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 716,
+        "compiled_hash": "0x6fcc36223e401ee1c39baa2d786723cdda6daeecf586ce8c1844edfa968a5e3",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 360,
+        "unsupported": null
+      },
+      "recur_narrow": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "narrow",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 443,
+        "compiled_hash": "0x259c264f58bfd693cef90e637e6a5f288cceaab41aa767846c9187e419b41a2",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2a12b0bc373817bd122ab2fb076819fff68c56960e93d6313ee65c488bed18b"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 300,
+        "unsupported": null
+      },
+      "recur_wide": {
+        "abi": [
+          {
+            "inputs": [
+              {
+                "name": "n",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "a",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "b",
+                "type": "core::integer::u64"
+              },
+              {
+                "name": "acc",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "wide",
+            "outputs": [
+              {
+                "type": "core::integer::u64"
+              }
+            ],
+            "state_mutability": "view",
+            "type": "function"
+          },
+          {
+            "kind": "enum",
+            "name": "widths::Widths::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 443,
+        "compiled_hash": "0x56a029421617c65ac6a91c864befb68cb6d86c2a2c738f1b79149bbe760999f",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x2c2d2e432f7f778221409b69657ede39aca644534f8b2e8c0c2edbb841476c0"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 292,
+        "unsupported": null
+      }
+    }
+  ],
+  "sources": {
+    "changing_narrow": "#[starknet::contract]\nmod Widths {\n    #[storage]\n    struct Storage {}\npub fn changing(n: u32, a: u8, b: u16, acc: u64) -> u64 {\n    shift(n, (a.into(), b.into()), acc)\n}\n\nfn shift(n: u32, pair: (u64,u64), acc: u64) -> u64 {\n    if n == 0 {\n        return acc;\n    }\n    let (a,b) = pair;\n    let width: u32 = (a + b).try_into().unwrap();\n    shift(n - 1, (a + 1, b), acc + width.into())\n}\n#[external(v0)]\nfn narrow(self: @ContractState, n: u32, a: u8, b: u16, acc: u64) -> u64 { changing(n,a,b,acc) }\n}\n",
+    "felt_both": "#[starknet::contract]\nmod Widths {\n    #[storage]\n    struct Storage {}\npub fn felt(a: u8, b: u16, c: u8, d: u16) -> (u32, u32, u32, u32, u32, u32) {\n    sums_felt((a.into(), b.into(), c.into(), d.into()))\n}\n\nfn sums_felt(p: (felt252, felt252, felt252, felt252)) -> (u32, u32, u32, u32, u32, u32) {\n    let (a,b,c,d) = p;\n    (\n        (a + b).try_into().unwrap(),\n        (a + c).try_into().unwrap(),\n        (a + d).try_into().unwrap(),\n        (b + c).try_into().unwrap(),\n        (b + d).try_into().unwrap(),\n        (c + d).try_into().unwrap(),\n    )\n}\n#[external(v0)]\nfn narrow(self: @ContractState, a: u8, b: u16, c: u8, d: u16) -> (u32,u32,u32,u32,u32,u32) { felt(a,b,c,d) }\n#[external(v0)]\nfn wide(self: @ContractState, a: felt252, b: felt252, c: felt252, d: felt252) -> (u32,u32,u32,u32,u32,u32) { sums_felt((a,b,c,d)) }\n}\n",
+    "felt_narrow": "#[starknet::contract]\nmod Widths {\n    #[storage]\n    struct Storage {}\npub fn felt(a: u8, b: u16, c: u8, d: u16) -> (u32, u32, u32, u32, u32, u32) {\n    sums_felt((a.into(), b.into(), c.into(), d.into()))\n}\n\nfn sums_felt(p: (felt252, felt252, felt252, felt252)) -> (u32, u32, u32, u32, u32, u32) {\n    let (a,b,c,d) = p;\n    (\n        (a + b).try_into().unwrap(),\n        (a + c).try_into().unwrap(),\n        (a + d).try_into().unwrap(),\n        (b + c).try_into().unwrap(),\n        (b + d).try_into().unwrap(),\n        (c + d).try_into().unwrap(),\n    )\n}\n#[external(v0)]\nfn narrow(self: @ContractState, a: u8, b: u16, c: u8, d: u16) -> (u32,u32,u32,u32,u32,u32) { felt(a,b,c,d) }\n}\n",
+    "felt_wide": "#[starknet::contract]\nmod Widths {\n    #[storage]\n    struct Storage {}\npub fn felt(a: u8, b: u16, c: u8, d: u16) -> (u32, u32, u32, u32, u32, u32) {\n    sums_felt((a.into(), b.into(), c.into(), d.into()))\n}\n\nfn sums_felt(p: (felt252, felt252, felt252, felt252)) -> (u32, u32, u32, u32, u32, u32) {\n    let (a,b,c,d) = p;\n    (\n        (a + b).try_into().unwrap(),\n        (a + c).try_into().unwrap(),\n        (a + d).try_into().unwrap(),\n        (b + c).try_into().unwrap(),\n        (b + d).try_into().unwrap(),\n        (c + d).try_into().unwrap(),\n    )\n}\n#[external(v0)]\nfn wide(self: @ContractState, a: felt252, b: felt252, c: felt252, d: felt252) -> (u32,u32,u32,u32,u32,u32) { sums_felt((a,b,c,d)) }\n}\n",
+    "nested_both": "#[starknet::contract]\nmod Widths {\n    #[storage]\n    struct Storage {}\npub fn nested(a: u8, b: u16, c: u8, d: u16) -> (u32, u32, u32, u32, u32, u32) {\n    sums_nested(Packet { lo: (a.into(), b.into()), hi: (c.into(), d.into()) })\n}\n\nfn sums_nested(p: Packet) -> (u32, u32, u32, u32, u32, u32) {\n    let Packet { lo: (a, b), hi: (c, d) } = p;\n    (\n        (a + b).try_into().unwrap(),\n        (a + c).try_into().unwrap(),\n        (a + d).try_into().unwrap(),\n        (b + c).try_into().unwrap(),\n        (b + d).try_into().unwrap(),\n        (c + d).try_into().unwrap(),\n    )\n}\n\n#[derive(Copy, Drop)]\nstruct Packet { lo: (u64, u64), hi: (u64, u64) }\n#[external(v0)]\nfn narrow(self: @ContractState, a: u8, b: u16, c: u8, d: u16) -> (u32,u32,u32,u32,u32,u32) { nested(a,b,c,d) }\n#[external(v0)]\nfn wide(self: @ContractState, a: u64, b: u64, c: u64, d: u64) -> (u32,u32,u32,u32,u32,u32) { sums_nested(Packet { lo:(a,b),hi:(c,d) }) }\n}\n",
+    "nested_narrow": "#[starknet::contract]\nmod Widths {\n    #[storage]\n    struct Storage {}\npub fn nested(a: u8, b: u16, c: u8, d: u16) -> (u32, u32, u32, u32, u32, u32) {\n    sums_nested(Packet { lo: (a.into(), b.into()), hi: (c.into(), d.into()) })\n}\n\nfn sums_nested(p: Packet) -> (u32, u32, u32, u32, u32, u32) {\n    let Packet { lo: (a, b), hi: (c, d) } = p;\n    (\n        (a + b).try_into().unwrap(),\n        (a + c).try_into().unwrap(),\n        (a + d).try_into().unwrap(),\n        (b + c).try_into().unwrap(),\n        (b + d).try_into().unwrap(),\n        (c + d).try_into().unwrap(),\n    )\n}\n\n#[derive(Copy, Drop)]\nstruct Packet { lo: (u64, u64), hi: (u64, u64) }\n#[external(v0)]\nfn narrow(self: @ContractState, a: u8, b: u16, c: u8, d: u16) -> (u32,u32,u32,u32,u32,u32) { nested(a,b,c,d) }\n}\n",
+    "nested_wide": "#[starknet::contract]\nmod Widths {\n    #[storage]\n    struct Storage {}\npub fn nested(a: u8, b: u16, c: u8, d: u16) -> (u32, u32, u32, u32, u32, u32) {\n    sums_nested(Packet { lo: (a.into(), b.into()), hi: (c.into(), d.into()) })\n}\n\nfn sums_nested(p: Packet) -> (u32, u32, u32, u32, u32, u32) {\n    let Packet { lo: (a, b), hi: (c, d) } = p;\n    (\n        (a + b).try_into().unwrap(),\n        (a + c).try_into().unwrap(),\n        (a + d).try_into().unwrap(),\n        (b + c).try_into().unwrap(),\n        (b + d).try_into().unwrap(),\n        (c + d).try_into().unwrap(),\n    )\n}\n\n#[derive(Copy, Drop)]\nstruct Packet { lo: (u64, u64), hi: (u64, u64) }\n#[external(v0)]\nfn wide(self: @ContractState, a: u64, b: u64, c: u64, d: u64) -> (u32,u32,u32,u32,u32,u32) { sums_nested(Packet { lo:(a,b),hi:(c,d) }) }\n}\n",
+    "recur_both": "#[starknet::contract]\nmod Widths {\n    #[storage]\n    struct Storage {}\npub fn recur(n: u32, a: u8, b: u16, acc: u64) -> u64 {\n    fold(n, (a.into(), b.into()), acc)\n}\n\nfn fold(n: u32, pair: (u64,u64), acc: u64) -> u64 {\n    if n == 0 {\n        return acc;\n    }\n    let (a,b) = pair;\n    let width: u32 = (a + b).try_into().unwrap();\n    let next = acc + width.into();\n    fold(n - 1, pair, next)\n}\n#[external(v0)]\nfn narrow(self: @ContractState, n: u32, a: u8, b: u16, acc: u64) -> u64 { recur(n,a,b,acc) }\n#[external(v0)]\nfn wide(self: @ContractState, n: u32, a: u64, b: u64, acc: u64) -> u64 { fold(n,(a,b),acc) }\n}\n",
+    "recur_narrow": "#[starknet::contract]\nmod Widths {\n    #[storage]\n    struct Storage {}\npub fn recur(n: u32, a: u8, b: u16, acc: u64) -> u64 {\n    fold(n, (a.into(), b.into()), acc)\n}\n\nfn fold(n: u32, pair: (u64,u64), acc: u64) -> u64 {\n    if n == 0 {\n        return acc;\n    }\n    let (a,b) = pair;\n    let width: u32 = (a + b).try_into().unwrap();\n    let next = acc + width.into();\n    fold(n - 1, pair, next)\n}\n#[external(v0)]\nfn narrow(self: @ContractState, n: u32, a: u8, b: u16, acc: u64) -> u64 { recur(n,a,b,acc) }\n}\n",
+    "recur_wide": "#[starknet::contract]\nmod Widths {\n    #[storage]\n    struct Storage {}\npub fn recur(n: u32, a: u8, b: u16, acc: u64) -> u64 {\n    fold(n, (a.into(), b.into()), acc)\n}\n\nfn fold(n: u32, pair: (u64,u64), acc: u64) -> u64 {\n    if n == 0 {\n        return acc;\n    }\n    let (a,b) = pair;\n    let width: u32 = (a + b).try_into().unwrap();\n    let next = acc + width.into();\n    fold(n - 1, pair, next)\n}\n#[external(v0)]\nfn wide(self: @ContractState, n: u32, a: u64, b: u64, acc: u64) -> u64 { fold(n,(a,b),acc) }\n}\n"
+  }
+}
