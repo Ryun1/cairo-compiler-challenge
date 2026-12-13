@@ -1,0 +1,38 @@
+type u128 = u128 [storable: true, drop: true, dup: true, zero_sized: false];
+type core::integer::u256 = Struct<ut@core::integer::u256, u128, u128> [storable: true, drop: true, dup: true, zero_sized: false];
+type u32 = u32 [storable: true, drop: true, dup: true, zero_sized: false];
+type Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32> = Struct<ut@Tuple, core::integer::u256, core::integer::u256, core::integer::u256, u32> [storable: true, drop: true, dup: true, zero_sized: false];
+type Const<u32, 36> = Const<u32, 36> [storable: false, drop: false, dup: false, zero_sized: false];
+type Const<u128, 10633823966279327296825105735305134080> = Const<u128, 10633823966279327296825105735305134080> [storable: false, drop: false, dup: false, zero_sized: false];
+type Const<u128, 5> = Const<u128, 5> [storable: false, drop: false, dup: false, zero_sized: false];
+type Const<u128, 1> = Const<u128, 1> [storable: false, drop: false, dup: false, zero_sized: false];
+type Const<u128, 340282366920938463463374607431768211455> = Const<u128, 340282366920938463463374607431768211455> [storable: false, drop: false, dup: false, zero_sized: false];
+type Const<u128, 0> = Const<u128, 0> [storable: false, drop: false, dup: false, zero_sized: false];
+
+libfunc const_as_immediate<Const<u128, 0>> = const_as_immediate<Const<u128, 0>>;
+libfunc const_as_immediate<Const<u128, 340282366920938463463374607431768211455>> = const_as_immediate<Const<u128, 340282366920938463463374607431768211455>>;
+libfunc const_as_immediate<Const<u128, 1>> = const_as_immediate<Const<u128, 1>>;
+libfunc const_as_immediate<Const<u128, 5>> = const_as_immediate<Const<u128, 5>>;
+libfunc const_as_immediate<Const<u128, 10633823966279327296825105735305134080>> = const_as_immediate<Const<u128, 10633823966279327296825105735305134080>>;
+libfunc const_as_immediate<Const<u32, 36>> = const_as_immediate<Const<u32, 36>>;
+libfunc dup<u128> = dup<u128>;
+libfunc struct_construct<core::integer::u256> = struct_construct<core::integer::u256>;
+libfunc struct_construct<Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>> = struct_construct<Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>>;
+libfunc store_temp<Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>> = store_temp<Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>>;
+
+F0:
+const_as_immediate<Const<u128, 0>>() -> ([0]);
+const_as_immediate<Const<u128, 340282366920938463463374607431768211455>>() -> ([1]);
+const_as_immediate<Const<u128, 1>>() -> ([2]);
+const_as_immediate<Const<u128, 5>>() -> ([3]);
+const_as_immediate<Const<u128, 10633823966279327296825105735305134080>>() -> ([4]);
+const_as_immediate<Const<u32, 36>>() -> ([5]);
+dup<u128>([0]) -> ([0], [6]);
+struct_construct<core::integer::u256>([1], [6]) -> ([7]);
+struct_construct<core::integer::u256>([3], [2]) -> ([8]);
+struct_construct<core::integer::u256>([0], [4]) -> ([9]);
+struct_construct<Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>>([7], [8], [9], [5]) -> ([10]);
+store_temp<Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>>([10]) -> ([10]);
+return([10]);
+
+project::project::project@F0() -> (Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>);

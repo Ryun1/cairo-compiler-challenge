@@ -1,0 +1,89 @@
+type felt252 = felt252 [storable: true, drop: true, dup: true, zero_sized: false];
+type u128 = u128 [storable: true, drop: true, dup: true, zero_sized: false];
+type core::integer::u256 = Struct<ut@core::integer::u256, u128, u128> [storable: true, drop: true, dup: true, zero_sized: false];
+type u32 = u32 [storable: true, drop: true, dup: true, zero_sized: false];
+type Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32> = Struct<ut@Tuple, core::integer::u256, core::integer::u256, core::integer::u256, u32> [storable: true, drop: true, dup: true, zero_sized: false];
+type Const<u128, 0> = Const<u128, 0> [storable: false, drop: false, dup: false, zero_sized: false];
+type RangeCheck = RangeCheck [storable: true, drop: false, dup: false, zero_sized: false];
+type Const<NonZero<u32>, Const<u32, 36>> = Const<NonZero<u32>, Const<u32, 36>> [storable: false, drop: false, dup: false, zero_sized: false];
+type NonZero<u32> = NonZero<u32> [storable: true, drop: true, dup: true, zero_sized: false];
+type Const<u32, 36> = Const<u32, 36> [storable: false, drop: false, dup: false, zero_sized: false];
+type Const<felt252, -1> = Const<felt252, -1> [storable: false, drop: false, dup: false, zero_sized: false];
+type Const<felt252, 340282366920938463463374607431768211461> = Const<felt252, 340282366920938463463374607431768211461> [storable: false, drop: false, dup: false, zero_sized: false];
+type Const<felt252, 340282366920938463463374607431768211455> = Const<felt252, 340282366920938463463374607431768211455> [storable: false, drop: false, dup: false, zero_sized: false];
+
+libfunc const_as_immediate<Const<felt252, 340282366920938463463374607431768211455>> = const_as_immediate<Const<felt252, 340282366920938463463374607431768211455>>;
+libfunc const_as_immediate<Const<felt252, 340282366920938463463374607431768211461>> = const_as_immediate<Const<felt252, 340282366920938463463374607431768211461>>;
+libfunc const_as_immediate<Const<felt252, -1>> = const_as_immediate<Const<felt252, -1>>;
+libfunc const_as_immediate<Const<NonZero<u32>, Const<u32, 36>>> = const_as_immediate<Const<NonZero<u32>, Const<u32, 36>>>;
+libfunc store_temp<felt252> = store_temp<felt252>;
+libfunc u128s_from_felt252 = u128s_from_felt252;
+libfunc branch_align = branch_align;
+libfunc const_as_immediate<Const<u128, 0>> = const_as_immediate<Const<u128, 0>>;
+libfunc store_temp<RangeCheck> = store_temp<RangeCheck>;
+libfunc store_temp<u128> = store_temp<u128>;
+libfunc jump = jump;
+libfunc struct_construct<core::integer::u256> = struct_construct<core::integer::u256>;
+libfunc store_temp<NonZero<u32>> = store_temp<NonZero<u32>>;
+libfunc unwrap_non_zero<u32> = unwrap_non_zero<u32>;
+libfunc struct_construct<Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>> = struct_construct<Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>>;
+libfunc store_temp<Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>> = store_temp<Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>>;
+
+F0:
+const_as_immediate<Const<felt252, 340282366920938463463374607431768211455>>() -> ([1]);
+const_as_immediate<Const<felt252, 340282366920938463463374607431768211461>>() -> ([2]);
+const_as_immediate<Const<felt252, -1>>() -> ([3]);
+const_as_immediate<Const<NonZero<u32>, Const<u32, 36>>>() -> ([4]);
+store_temp<felt252>([1]) -> ([1]);
+u128s_from_felt252([0], [1]) { fallthrough([5], [6]) F0_B0([7], [8], [9]) };
+branch_align() -> ();
+const_as_immediate<Const<u128, 0>>() -> ([10]);
+store_temp<RangeCheck>([5]) -> ([11]);
+store_temp<u128>([6]) -> ([12]);
+store_temp<u128>([10]) -> ([13]);
+jump() { F0_B1() };
+F0_B0:
+branch_align() -> ();
+store_temp<RangeCheck>([7]) -> ([11]);
+store_temp<u128>([9]) -> ([12]);
+store_temp<u128>([8]) -> ([13]);
+F0_B1:
+struct_construct<core::integer::u256>([12], [13]) -> ([14]);
+store_temp<felt252>([2]) -> ([2]);
+u128s_from_felt252([11], [2]) { fallthrough([15], [16]) F0_B2([17], [18], [19]) };
+branch_align() -> ();
+const_as_immediate<Const<u128, 0>>() -> ([20]);
+store_temp<RangeCheck>([15]) -> ([21]);
+store_temp<u128>([16]) -> ([22]);
+store_temp<u128>([20]) -> ([23]);
+jump() { F0_B3() };
+F0_B2:
+branch_align() -> ();
+store_temp<RangeCheck>([17]) -> ([21]);
+store_temp<u128>([19]) -> ([22]);
+store_temp<u128>([18]) -> ([23]);
+F0_B3:
+struct_construct<core::integer::u256>([22], [23]) -> ([24]);
+store_temp<felt252>([3]) -> ([3]);
+u128s_from_felt252([21], [3]) { fallthrough([25], [26]) F0_B4([27], [28], [29]) };
+branch_align() -> ();
+const_as_immediate<Const<u128, 0>>() -> ([30]);
+store_temp<RangeCheck>([25]) -> ([31]);
+store_temp<u128>([26]) -> ([32]);
+store_temp<u128>([30]) -> ([33]);
+jump() { F0_B5() };
+F0_B4:
+branch_align() -> ();
+store_temp<RangeCheck>([27]) -> ([31]);
+store_temp<u128>([29]) -> ([32]);
+store_temp<u128>([28]) -> ([33]);
+F0_B5:
+store_temp<NonZero<u32>>([4]) -> ([4]);
+unwrap_non_zero<u32>([4]) -> ([34]);
+struct_construct<core::integer::u256>([32], [33]) -> ([35]);
+struct_construct<Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>>([14], [24], [35], [34]) -> ([36]);
+store_temp<RangeCheck>([31]) -> ([31]);
+store_temp<Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>>([36]) -> ([36]);
+return([31], [36]);
+
+project::project::project@F0([0]: RangeCheck) -> (RangeCheck, Tuple<core::integer::u256, core::integer::u256, core::integer::u256, u32>);

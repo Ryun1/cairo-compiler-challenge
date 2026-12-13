@@ -1,0 +1,58 @@
+type BoundedInt<10, 10> = BoundedInt<10, 10> [storable: true, drop: true, dup: true, zero_sized: false];
+type NonZero<BoundedInt<10, 10>> = NonZero<BoundedInt<10, 10>> [storable: true, drop: true, dup: true, zero_sized: false];
+type u32 = u32 [storable: true, drop: true, dup: true, zero_sized: false];
+type Tuple<u32> = Struct<ut@Tuple, u32> [storable: true, drop: true, dup: true, zero_sized: false];
+type core::panics::Panic = Struct<ut@core::panics::Panic> [storable: true, drop: true, dup: true, zero_sized: true];
+type Array<felt252> = Array<felt252> [storable: true, drop: true, dup: false, zero_sized: false];
+type Tuple<core::panics::Panic, Array<felt252>> = Struct<ut@Tuple, core::panics::Panic, Array<felt252>> [storable: true, drop: true, dup: false, zero_sized: false];
+type core::panics::PanicResult::<(core::integer::u32,)> = Enum<ut@core::panics::PanicResult::<(core::integer::u32,)>, Tuple<u32>, Tuple<core::panics::Panic, Array<felt252>>> [storable: true, drop: true, dup: false, zero_sized: false];
+type felt252 = felt252 [storable: true, drop: true, dup: true, zero_sized: false];
+type BoundedInt<48, 57> = BoundedInt<48, 57> [storable: true, drop: true, dup: true, zero_sized: false];
+type Const<BoundedInt<48, 48>, 48> = Const<BoundedInt<48, 48>, 48> [storable: false, drop: false, dup: false, zero_sized: false];
+type BoundedInt<48, 48> = BoundedInt<48, 48> [storable: true, drop: true, dup: true, zero_sized: false];
+type u8 = u8 [storable: true, drop: true, dup: true, zero_sized: false];
+type BoundedInt<0, 9> = BoundedInt<0, 9> [storable: true, drop: true, dup: true, zero_sized: false];
+type BoundedInt<0, 429496729> = BoundedInt<0, 429496729> [storable: true, drop: true, dup: true, zero_sized: false];
+type RangeCheck = RangeCheck [storable: true, drop: false, dup: false, zero_sized: false];
+type Const<NonZero<BoundedInt<10, 10>>, Const<BoundedInt<10, 10>, 10>> = Const<NonZero<BoundedInt<10, 10>>, Const<BoundedInt<10, 10>, 10>> [storable: false, drop: false, dup: false, zero_sized: false];
+type Const<BoundedInt<10, 10>, 10> = Const<BoundedInt<10, 10>, 10> [storable: false, drop: false, dup: false, zero_sized: false];
+
+libfunc const_as_immediate<Const<NonZero<BoundedInt<10, 10>>, Const<BoundedInt<10, 10>, 10>>> = const_as_immediate<Const<NonZero<BoundedInt<10, 10>>, Const<BoundedInt<10, 10>, 10>>>;
+libfunc bounded_int_div_rem<u32, BoundedInt<10, 10>> = bounded_int_div_rem<u32, BoundedInt<10, 10>>;
+libfunc upcast<BoundedInt<0, 429496729>, u32> = upcast<BoundedInt<0, 429496729>, u32>;
+libfunc drop<u32> = drop<u32>;
+libfunc dup<BoundedInt<0, 9>> = dup<BoundedInt<0, 9>>;
+libfunc upcast<BoundedInt<0, 9>, u32> = upcast<BoundedInt<0, 9>, u32>;
+libfunc upcast<BoundedInt<0, 9>, u8> = upcast<BoundedInt<0, 9>, u8>;
+libfunc drop<u8> = drop<u8>;
+libfunc const_as_immediate<Const<BoundedInt<48, 48>, 48>> = const_as_immediate<Const<BoundedInt<48, 48>, 48>>;
+libfunc bounded_int_add<BoundedInt<0, 9>, BoundedInt<48, 48>> = bounded_int_add<BoundedInt<0, 9>, BoundedInt<48, 48>>;
+libfunc upcast<BoundedInt<48, 57>, u8> = upcast<BoundedInt<48, 57>, u8>;
+libfunc upcast<u8, u32> = upcast<u8, u32>;
+libfunc struct_construct<Tuple<u32>> = struct_construct<Tuple<u32>>;
+libfunc enum_init<core::panics::PanicResult::<(core::integer::u32,)>, 0> = enum_init<core::panics::PanicResult::<(core::integer::u32,)>, 0>;
+libfunc store_temp<RangeCheck> = store_temp<RangeCheck>;
+libfunc store_temp<core::panics::PanicResult::<(core::integer::u32,)>> = store_temp<core::panics::PanicResult::<(core::integer::u32,)>>;
+
+F0:
+const_as_immediate<Const<NonZero<BoundedInt<10, 10>>, Const<BoundedInt<10, 10>, 10>>>() -> ([2]);
+bounded_int_div_rem<u32, BoundedInt<10, 10>>([0], [1], [2]) -> ([3], [4], [5]);
+upcast<BoundedInt<0, 429496729>, u32>([4]) -> ([6]);
+drop<u32>([6]) -> ();
+dup<BoundedInt<0, 9>>([5]) -> ([5], [7]);
+upcast<BoundedInt<0, 9>, u32>([7]) -> ([8]);
+drop<u32>([8]) -> ();
+dup<BoundedInt<0, 9>>([5]) -> ([5], [9]);
+upcast<BoundedInt<0, 9>, u8>([9]) -> ([10]);
+drop<u8>([10]) -> ();
+const_as_immediate<Const<BoundedInt<48, 48>, 48>>() -> ([11]);
+bounded_int_add<BoundedInt<0, 9>, BoundedInt<48, 48>>([5], [11]) -> ([12]);
+upcast<BoundedInt<48, 57>, u8>([12]) -> ([13]);
+upcast<u8, u32>([13]) -> ([14]);
+struct_construct<Tuple<u32>>([14]) -> ([15]);
+enum_init<core::panics::PanicResult::<(core::integer::u32,)>, 0>([15]) -> ([16]);
+store_temp<RangeCheck>([3]) -> ([3]);
+store_temp<core::panics::PanicResult::<(core::integer::u32,)>>([16]) -> ([16]);
+return([3], [16]);
+
+projection::projection::quotient@F0([0]: RangeCheck, [1]: u32) -> (RangeCheck, core::panics::PanicResult::<(core::integer::u32,)>);
