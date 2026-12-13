@@ -212,3 +212,17 @@ mutations of the expected instructions. The mapping from instruction
 templates to constraints requires human review. The Rust passes, general
 VM, cryptographic primitives, gas and proof system are outside these
 theorems. Independent upstream review is still required.
+
+## Five-hour search closeout
+
+The [search summary](findings.json) reached the 12:55:17 UTC cutoff.
+On the first flow-sensitive compiler, 509 of 512 alternative or default
+inlining thresholds failed at least one existing gas-sensitive test.
+Two additional choices failed the resource or size criteria. Only the
+existing threshold of 120 survived all six suites. No global threshold
+change was adopted.
+
+The same earlier compiler passed 61,512 generated comparisons with the
+previous fork across 7,689 seeds, with 38,334 strict gains and zero cases
+with a higher measured counter. These generated results are separate
+from the application measurements and are not a workload forecast.
