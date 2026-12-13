@@ -89,6 +89,10 @@ structure State (α : Type) where
   frames : List (Nat × Stack α) := []
   checks : Stack α := []
   probes : List (Nat × Bool × α) := []
+  -- Optional zero-test obligations, separate from the comparison hints.
+  -- Each trace must consume every obligation at the stated instruction
+  -- and match the exact symbolic operand before branching.
+  guards : List (Nat × α × Bool) := []
   direction : Bool := false
   log : Option (Cell α) := none
   error : Option (Cell α) := none
@@ -131,6 +135,7 @@ def store [Scalars α] (word : Int) (s : State α) : Option (State α) := do
   else if word = instr 18472 0 a b then return put s (← add (← ap s a) (← fp s b))
   else if word = instr 18472 d 0 b then return put s (← sub (← ap s d) (← fp s b))
   else if word = instr 18473 d 0 b then return put s (← sub (← fp s d) (← fp s b))
+  else if word = instr 18482 0 a b then return put s (← add (← fp s a) (← ap s b))
   else if word = instr 18481 d 0 b then return put s (← sub (← fp s d) (← ap s b))
   else if word = instr 18480 0 a b then return put s (← add (← ap s a) (← ap s b))
   else if word = instr 18480 d 0 b then return put s (← sub (← ap s d) (← ap s b))
@@ -149,7 +154,7 @@ def store [Scalars α] (word : Int) (s : State α) : Option (State α) := do
     return {s with log:=some (← ap s d)}
   else none
 
-def run [Scalars α] (words : Words) (size logSite payload : Nat) :
+def run [Scalars α] [DecidableEq α] (words : Words) (size logSite payload : Nat) :
     Nat → Nat → State α → Option (Outcome α)
   | 0, _, _ => none
   | fuel+1, pc, s => do
@@ -160,7 +165,7 @@ def run [Scalars α] (words : Words) (size logSite payload : Nat) :
     if w = ret then
       match s.frames with
       | [] =>
-        guard (s.bits.isEmpty && !s.direction && s.logged==s.log.isSome && s.allocated==s.error.isSome)
+        guard (s.guards.isEmpty && s.bits.isEmpty && !s.direction && s.logged==s.log.isSome && s.allocated==s.error.isSome)
         return ⟨(s.stk.take size).reverse,s.checks.reverse,s.probes.reverse,s.log,s.error⟩
       | (back,saved)::rest => step back {s with fp:=saved,frames:=rest}
     else if w = instr 4356 0 1 1 then
@@ -183,6 +188,9 @@ def run [Scalars α] (words : Words) (size logSite payload : Nat) :
     else if w = instr 18470 0 a 1 then
       let n::_ := tail | none
       step (pc+2) (put s (← add (← fp s a) (num n)))
+    else if w = instr 18469 d 0 1 then
+      let n::_ := tail | none
+      step (pc+2) (put s (← sub (← fp s d) (num n)))
     else if w = instr 18468 0 a 1 then
       let n::_ := tail | none
       step (pc+2) (put s (← add (← ap s a) (num n)))
@@ -201,10 +209,15 @@ def run [Scalars α] (words : Words) (size logSite payload : Nat) :
       step (pc+(if v=0 then 2 else t.toNat)) s
     else if w = instr 518 (-1) (-1) 1 then
       let t::_ := tail | none
-      let .lin length ← ap s (-1) | none
-      let 1 ← Scalars.asInt length | none
-      guard (2≤t ∧ s.log.isSome=true)
-      step (pc+t.toNat) s
+      let .lin operand ← ap s (-1) | none
+      guard (2≤t)
+      if s.log.isSome then
+        let 1 ← Scalars.asInt operand | none
+        step (pc+t.toNat) s
+      else
+        let (site,value,nonzero)::rest := s.guards | none
+        guard (site = pc ∧ value = operand)
+        step (pc+(if nonzero then t.toNat else 2)) {s with guards:=rest}
     else if w = instr 2566 0 (-1) 1 then
       let t::_ := tail | none
       let ok::rest := s.bits | none
