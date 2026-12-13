@@ -68,3 +68,11 @@ Append `--rebuild` to repeat A B B A using `workspace/residual` and
 `workspace/drift` with the pinned release artifacts. Measurements used
 Apple M4 Max, macOS 15.3.1, Rust 1.97.1, Python 3.14.6 and Lean 4.36.0.
 An independent second A B B A capture reproduced every artifact.
+
+The extended replay `python3 rounds/driftcheck/long_paths.py` also
+passed. It adds 392 Lean kernel evaluations of original 16- and
+32-term paths. Each theorem starts from PC zero and covers a full
+return, including each possible first high or low branch. Only the
+generated theorem files are split to bound memory. Together the two
+gates cover 1,044 symbolic paths including every original through 32
+terms. A syntactic branch need not be reachable for typed arguments.
