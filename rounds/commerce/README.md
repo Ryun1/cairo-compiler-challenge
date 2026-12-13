@@ -94,3 +94,23 @@ integration. Core and serialized class checks use one ABBA cycle.
 Run stress.py with `control` or `experiment` followed by a new output
 directory. replay.py reviews the independent randomized experiment
 once archived. Keep the original binaries pinned during sampling.
+
+## Independent mixed-program run
+
+The archived 1,024 seeds cover 65,536 generated tests. The two
+compilers agree with the integer oracle including 33,132 exact
+expected panics. Each seed ran in ABBA order. On the 32,404
+returning cases, total steps fell 5,142,388 → 3,960,243 and gas
+565,725,190 → 442,681,990. On failure paths steps fell
+3,429,603 → 2,992,407 and gas 476,257,020 → 355,350,190.
+These totals depend on this generator's case mix.
+
+There were 18,912 faster and 2,798 slower returning cases by steps,
+with 17,776 cheaper and 4,712 more expensive by gas. Among panics,
+9,063 used more steps and 7,513 more range checks. Interruptible
+debits regressed on panic steps in aggregate (210,452 → 226,922).
+Inspect seed 214419 case 25 for a success regression of 43 → 61
+steps and 213899 case 1 for a panic from 63 → 105. Signed controls
+were flat. Run `python3 rounds/commerce/replay.py` to independently
+regenerate sources and review the archived counters. This tests the
+commerce revision only, before later signed and cursor work.
