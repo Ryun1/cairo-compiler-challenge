@@ -1,0 +1,1129 @@
+{
+  "application": false,
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "34fe323d681c78755beb8f72f9b939b974ed1d05dcb69fb72a9853fdc9e4d9ca",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "af2058f56c179ff71c60c061ea736c0134499f9f",
+      "tree": "79f413ebae4f6eff52546589e79bfdfbd6eb733e"
+    },
+    "B": {
+      "binary": "df01e01f261f3eac0015e491b9b2dfe029c112777dc25b90a7f9cae2873931fe",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "4f3c798bef2334b0ac4aa55304fb4784889fb63e",
+      "tree": "e608b1a86bd3f3edd6c2abea3736e33e32bc5aee"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "vm": {
+        "cases::cases::coefficient_limit": {
+          "builtin.range_check_builtin": 1,
+          "gas": 10910,
+          "holes": 14,
+          "steps": 91
+        },
+        "cases::cases::coefficient_panic": {
+          "builtin.range_check_builtin": 3,
+          "gas": 10510,
+          "holes": 1,
+          "steps": 103
+        },
+        "cases::cases::differing_inputs": {
+          "builtin.range_check_builtin": 4,
+          "gas": 8280,
+          "holes": 17,
+          "steps": 62
+        },
+        "cases::cases::early_u128": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3910,
+          "holes": 5,
+          "steps": 32
+        },
+        "cases::cases::early_u16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::early_u32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::early_u64": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::early_u8": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u128": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3910,
+          "holes": 3,
+          "steps": 36
+        },
+        "cases::cases::late_u16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u64": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u8": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::nondominating_u128": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3840,
+          "holes": 3,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u64": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u8": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::order": {
+          "builtin.range_check_builtin": 8,
+          "gas": 15760,
+          "holes": 8,
+          "steps": 149
+        },
+        "cases::cases::overdraw_u128": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3910,
+          "holes": 4,
+          "steps": 34
+        },
+        "cases::cases::overdraw_u16": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::overdraw_u32": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::overdraw_u64": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::overdraw_u8": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::test_branch_u128": {
+          "builtin.range_check_builtin": 24,
+          "gas": 70540,
+          "holes": 177,
+          "steps": 484
+        },
+        "cases::cases::test_branch_u16": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_branch_u32": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_branch_u64": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_branch_u8": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_cancel_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 61060,
+          "holes": 161,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u16": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u64": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u8": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_regroup_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 68460,
+          "holes": 161,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u16": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65740,
+          "holes": 145,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65740,
+          "holes": 145,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u64": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65740,
+          "holes": 145,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u8": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65540,
+          "holes": 145,
+          "steps": 458
+        },
+        "cases::cases::test_roundtrip_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 61260,
+          "holes": 161,
+          "steps": 388
+        },
+        "cases::cases::test_roundtrip_u16": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::test_roundtrip_u32": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::test_roundtrip_u64": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::test_roundtrip_u8": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::unrelated": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3740,
+          "holes": 9,
+          "steps": 28
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::cases::coefficient_limit": {
+          "builtin.range_check_builtin": 1,
+          "gas": 10910,
+          "holes": 14,
+          "steps": 91
+        },
+        "cases::cases::coefficient_panic": {
+          "builtin.range_check_builtin": 3,
+          "gas": 10510,
+          "holes": 1,
+          "steps": 103
+        },
+        "cases::cases::differing_inputs": {
+          "builtin.range_check_builtin": 4,
+          "gas": 8280,
+          "holes": 17,
+          "steps": 62
+        },
+        "cases::cases::early_u128": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3910,
+          "holes": 5,
+          "steps": 32
+        },
+        "cases::cases::early_u16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::early_u32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::early_u64": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::early_u8": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u128": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3910,
+          "holes": 3,
+          "steps": 36
+        },
+        "cases::cases::late_u16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u64": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u8": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::nondominating_u128": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3840,
+          "holes": 3,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u64": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u8": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::order": {
+          "builtin.range_check_builtin": 8,
+          "gas": 15760,
+          "holes": 8,
+          "steps": 149
+        },
+        "cases::cases::overdraw_u128": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3910,
+          "holes": 4,
+          "steps": 34
+        },
+        "cases::cases::overdraw_u16": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::overdraw_u32": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::overdraw_u64": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::overdraw_u8": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::test_branch_u128": {
+          "builtin.range_check_builtin": 24,
+          "gas": 70540,
+          "holes": 177,
+          "steps": 484
+        },
+        "cases::cases::test_branch_u16": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_branch_u32": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_branch_u64": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_branch_u8": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_cancel_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 61060,
+          "holes": 161,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u16": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u64": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u8": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_regroup_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 68460,
+          "holes": 161,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u16": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65740,
+          "holes": 145,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65740,
+          "holes": 145,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u64": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65740,
+          "holes": 145,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u8": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65540,
+          "holes": 145,
+          "steps": 458
+        },
+        "cases::cases::test_roundtrip_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 61260,
+          "holes": 161,
+          "steps": 388
+        },
+        "cases::cases::test_roundtrip_u16": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::test_roundtrip_u32": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::test_roundtrip_u64": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::test_roundtrip_u8": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::unrelated": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3740,
+          "holes": 9,
+          "steps": 28
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::cases::coefficient_limit": {
+          "builtin.range_check_builtin": 1,
+          "gas": 10910,
+          "holes": 14,
+          "steps": 91
+        },
+        "cases::cases::coefficient_panic": {
+          "builtin.range_check_builtin": 3,
+          "gas": 10510,
+          "holes": 1,
+          "steps": 103
+        },
+        "cases::cases::differing_inputs": {
+          "builtin.range_check_builtin": 4,
+          "gas": 8280,
+          "holes": 17,
+          "steps": 62
+        },
+        "cases::cases::early_u128": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3910,
+          "holes": 5,
+          "steps": 32
+        },
+        "cases::cases::early_u16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::early_u32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::early_u64": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::early_u8": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u128": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3910,
+          "holes": 3,
+          "steps": 36
+        },
+        "cases::cases::late_u16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u64": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u8": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::nondominating_u128": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3840,
+          "holes": 3,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u64": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u8": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::order": {
+          "builtin.range_check_builtin": 8,
+          "gas": 15760,
+          "holes": 8,
+          "steps": 149
+        },
+        "cases::cases::overdraw_u128": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3910,
+          "holes": 4,
+          "steps": 34
+        },
+        "cases::cases::overdraw_u16": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::overdraw_u32": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::overdraw_u64": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::overdraw_u8": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::test_branch_u128": {
+          "builtin.range_check_builtin": 24,
+          "gas": 70540,
+          "holes": 177,
+          "steps": 484
+        },
+        "cases::cases::test_branch_u16": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_branch_u32": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_branch_u64": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_branch_u8": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_cancel_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 61060,
+          "holes": 161,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u16": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u64": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u8": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_regroup_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 68460,
+          "holes": 161,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u16": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65740,
+          "holes": 145,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65740,
+          "holes": 145,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u64": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65740,
+          "holes": 145,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u8": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65540,
+          "holes": 145,
+          "steps": 458
+        },
+        "cases::cases::test_roundtrip_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 61260,
+          "holes": 161,
+          "steps": 388
+        },
+        "cases::cases::test_roundtrip_u16": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::test_roundtrip_u32": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::test_roundtrip_u64": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::test_roundtrip_u8": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::unrelated": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3740,
+          "holes": 9,
+          "steps": 28
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "vm": {
+        "cases::cases::coefficient_limit": {
+          "builtin.range_check_builtin": 1,
+          "gas": 10910,
+          "holes": 14,
+          "steps": 91
+        },
+        "cases::cases::coefficient_panic": {
+          "builtin.range_check_builtin": 3,
+          "gas": 10510,
+          "holes": 1,
+          "steps": 103
+        },
+        "cases::cases::differing_inputs": {
+          "builtin.range_check_builtin": 4,
+          "gas": 8280,
+          "holes": 17,
+          "steps": 62
+        },
+        "cases::cases::early_u128": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3910,
+          "holes": 5,
+          "steps": 32
+        },
+        "cases::cases::early_u16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::early_u32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::early_u64": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::early_u8": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u128": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3910,
+          "holes": 3,
+          "steps": 36
+        },
+        "cases::cases::late_u16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u64": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::late_u8": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3740,
+          "holes": 4,
+          "steps": 33
+        },
+        "cases::cases::nondominating_u128": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3840,
+          "holes": 3,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u64": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::nondominating_u8": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3940,
+          "holes": 4,
+          "steps": 37
+        },
+        "cases::cases::order": {
+          "builtin.range_check_builtin": 8,
+          "gas": 15760,
+          "holes": 8,
+          "steps": 149
+        },
+        "cases::cases::overdraw_u128": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3910,
+          "holes": 4,
+          "steps": 34
+        },
+        "cases::cases::overdraw_u16": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::overdraw_u32": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::overdraw_u64": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::overdraw_u8": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4010,
+          "holes": 4,
+          "steps": 35
+        },
+        "cases::cases::test_branch_u128": {
+          "builtin.range_check_builtin": 24,
+          "gas": 70540,
+          "holes": 177,
+          "steps": 484
+        },
+        "cases::cases::test_branch_u16": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_branch_u32": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_branch_u64": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_branch_u8": {
+          "builtin.range_check_builtin": 24,
+          "gas": 72140,
+          "holes": 169,
+          "steps": 508
+        },
+        "cases::cases::test_cancel_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 61060,
+          "holes": 161,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u16": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u64": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_cancel_u8": {
+          "builtin.range_check_builtin": 32,
+          "gas": 58340,
+          "holes": 145,
+          "steps": 386
+        },
+        "cases::cases::test_regroup_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 68460,
+          "holes": 161,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u16": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65740,
+          "holes": 145,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65740,
+          "holes": 145,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u64": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65740,
+          "holes": 145,
+          "steps": 460
+        },
+        "cases::cases::test_regroup_u8": {
+          "builtin.range_check_builtin": 32,
+          "gas": 65540,
+          "holes": 145,
+          "steps": 458
+        },
+        "cases::cases::test_roundtrip_u128": {
+          "builtin.range_check_builtin": 48,
+          "gas": 61260,
+          "holes": 161,
+          "steps": 388
+        },
+        "cases::cases::test_roundtrip_u16": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::test_roundtrip_u32": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::test_roundtrip_u64": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::test_roundtrip_u8": {
+          "builtin.range_check_builtin": 48,
+          "gas": 62860,
+          "holes": 145,
+          "steps": 420
+        },
+        "cases::cases::unrelated": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3740,
+          "holes": 9,
+          "steps": 28
+        }
+      }
+    }
+  ],
+  "source": "fe8b446b0e7e5b3c1b91d1d6c3c386f5a70f00053a80e4eb198a483980967dbf"
+}
