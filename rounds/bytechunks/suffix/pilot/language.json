@@ -1,0 +1,4229 @@
+{
+  "application": true,
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "529542f9e48bba324a25391dc673839f843edcd6efe4374a53b6eae86b8a6089",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "5548d5c042df06c10d34b6b8baf169a8be3a14da",
+      "tree": "3d8bac41cdc214dccb460f064ee136b4af3a4dc9"
+    },
+    "B": {
+      "binary": "529542f9e48bba324a25391dc673839f843edcd6efe4374a53b6eae86b8a6089",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "fd7eef9251cc947c4f37c4d0a4ef57d5ae732393",
+      "tree": "7bdf77ba88b630be3073dc3e0ef0af18c04c6a26"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "vm": {
+        "cairo_level_tests::abi_dispatchers_tests::test_dispatcher_serialization": {
+          "builtin.range_check_builtin": 7,
+          "gas": 42090,
+          "holes": 1,
+          "steps": 117,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::abi_dispatchers_tests::test_library_dispatcher_serialization": {
+          "builtin.range_check_builtin": 7,
+          "gas": 42090,
+          "holes": 1,
+          "steps": 117,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::abi_dispatchers_tests::test_validate_gas_cost": {
+          "builtin.range_check_builtin": 44,
+          "gas": 57000,
+          "holes": 5,
+          "steps": 534
+        },
+        "cairo_level_tests::collections_test::test_mut_vec_iter": {
+          "builtin.pedersen_builtin": 21,
+          "builtin.range_check_builtin": 210,
+          "gas": 1101590,
+          "holes": 160,
+          "steps": 2204,
+          "syscall.StorageRead": 34,
+          "syscall.StorageWrite": 18
+        },
+        "cairo_level_tests::collections_test::test_nested_member_write_to_map": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 15,
+          "gas": 115310,
+          "holes": 7,
+          "steps": 162,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::collections_test::test_nested_member_write_to_vec": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 15,
+          "gas": 115310,
+          "holes": 7,
+          "steps": 162,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::collections_test::test_simple_member_pop_from_vec": {
+          "builtin.pedersen_builtin": 6,
+          "builtin.range_check_builtin": 64,
+          "gas": 440910,
+          "holes": 99,
+          "steps": 663,
+          "syscall.StorageRead": 11,
+          "syscall.StorageWrite": 12
+        },
+        "cairo_level_tests::collections_test::test_simple_member_push_to_vec": {
+          "builtin.pedersen_builtin": 6,
+          "builtin.range_check_builtin": 50,
+          "gas": 314140,
+          "holes": 15,
+          "steps": 463,
+          "syscall.StorageRead": 10,
+          "syscall.StorageWrite": 6
+        },
+        "cairo_level_tests::collections_test::test_simple_member_write_to_map": {
+          "builtin.pedersen_builtin": 1,
+          "builtin.range_check_builtin": 7,
+          "gas": 74180,
+          "holes": 5,
+          "steps": 97,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::collections_test::test_simple_member_write_to_vec": {
+          "builtin.pedersen_builtin": 1,
+          "builtin.range_check_builtin": 7,
+          "gas": 74180,
+          "holes": 5,
+          "steps": 97,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::collections_test::test_vec_iter": {
+          "builtin.pedersen_builtin": 21,
+          "builtin.range_check_builtin": 210,
+          "gas": 1101590,
+          "holes": 160,
+          "steps": 2204,
+          "syscall.StorageRead": 34,
+          "syscall.StorageWrite": 18
+        },
+        "cairo_level_tests::component_usage_test::contract_new_write_v0_read_test": {
+          "gas": 33300,
+          "holes": 1,
+          "steps": 34,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::component_usage_test::contract_v0_write_new_read_test": {
+          "gas": 33300,
+          "holes": 1,
+          "steps": 34,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::contract_address_test::test_contract_address_ordering": {
+          "gas": 3000,
+          "holes": 1,
+          "steps": 31
+        },
+        "cairo_level_tests::contract_tests::contains_added": {
+          "builtin.pedersen_builtin": 3,
+          "builtin.range_check_builtin": 16,
+          "gas": 88690,
+          "holes": 8,
+          "steps": 305,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::contract_tests::empty_start": {
+          "builtin.pedersen_builtin": 1,
+          "builtin.range_check_builtin": 6,
+          "gas": 32070,
+          "holes": 6,
+          "steps": 127,
+          "syscall.StorageRead": 1
+        },
+        "cairo_level_tests::contract_tests::not_contains_removed": {
+          "builtin.pedersen_builtin": 3,
+          "builtin.range_check_builtin": 14,
+          "gas": 82730,
+          "holes": 6,
+          "steps": 247,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::contract_tests::read_first_value": {
+          "builtin.range_check_builtin": 3,
+          "gas": 22310,
+          "holes": 1,
+          "steps": 72,
+          "syscall.StorageRead": 1
+        },
+        "cairo_level_tests::contract_tests::read_large_first_value": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 9,
+          "gas": 57090,
+          "holes": 22,
+          "steps": 183,
+          "syscall.StorageRead": 2
+        },
+        "cairo_level_tests::contract_tests::test_dispatcher_serde": {
+          "builtin.range_check_builtin": 4,
+          "gas": 11480,
+          "holes": 1,
+          "steps": 113
+        },
+        "cairo_level_tests::contract_tests::test_event_serde": {
+          "builtin.range_check_builtin": 2,
+          "gas": 10110,
+          "holes": 6,
+          "steps": 93
+        },
+        "cairo_level_tests::contract_tests::test_get_account_contract_address": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_block_hash": {
+          "builtin.range_check_builtin": 4,
+          "gas": 62290,
+          "holes": 4,
+          "steps": 171,
+          "syscall.GetBlockHash": 3
+        },
+        "cairo_level_tests::contract_tests::test_get_block_info": {
+          "gas": 28010,
+          "holes": 54,
+          "steps": 61,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_caller_address": {
+          "gas": 25300,
+          "holes": 55,
+          "steps": 34,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_chain_id": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_contract_address": {
+          "gas": 25300,
+          "holes": 55,
+          "steps": 34,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_max_fee": {
+          "gas": 25710,
+          "holes": 54,
+          "steps": 38,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_nonce": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_signature": {
+          "builtin.range_check_builtin": 1,
+          "gas": 27870,
+          "holes": 51,
+          "steps": 59,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_transaction_hash": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_version": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_out_of_range_storage_address_from_felt252": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2510,
+          "holes": 1,
+          "steps": 24
+        },
+        "cairo_level_tests::contract_tests::test_pop_l2_to_l1_message_empty_messages": {
+          "gas": 6250,
+          "holes": 22,
+          "steps": 32
+        },
+        "cairo_level_tests::contract_tests::test_pop_log_empty_logs": {
+          "gas": 8900,
+          "holes": 39,
+          "steps": 33
+        },
+        "cairo_level_tests::contract_tests::test_storage_address": {
+          "builtin.range_check_builtin": 7,
+          "gas": 5090,
+          "holes": 1,
+          "steps": 47
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_array_arg_and_output": {
+          "builtin.range_check_builtin": 15,
+          "gas": 31650,
+          "holes": 1,
+          "steps": 307
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_not_enough_args": {
+          "builtin.range_check_builtin": 1,
+          "gas": 1970,
+          "holes": 1,
+          "steps": 19
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_too_many_args": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3170,
+          "holes": 1,
+          "steps": 32
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_valid_args": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6710,
+          "holes": 1,
+          "steps": 66
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_valid_args_out_of_gas": {
+          "builtin.range_check_builtin": 23,
+          "gas": 19410,
+          "holes": 1,
+          "steps": 179
+        },
+        "cairo_level_tests::contract_tests::write_read_large_value": {
+          "builtin.pedersen_builtin": 4,
+          "builtin.range_check_builtin": 13,
+          "gas": 105070,
+          "holes": 22,
+          "steps": 279,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::contract_tests::write_read_value": {
+          "builtin.range_check_builtin": 4,
+          "gas": 39780,
+          "holes": 1,
+          "steps": 96,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_deploy_for_test_reserved_ctor_arg_names": {
+          "builtin.range_check_builtin": 10,
+          "gas": 197900,
+          "holes": 5,
+          "steps": 265,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_deploy_in_construct": {
+          "builtin.range_check_builtin": 3,
+          "gas": 256510,
+          "holes": 34,
+          "steps": 137,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_redeploy_in_construct": {
+          "builtin.range_check_builtin": 4,
+          "gas": 275490,
+          "holes": 32,
+          "steps": 185,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_typed_deploy_default_with_complex_args": {
+          "builtin.range_check_builtin": 48,
+          "gas": 266980,
+          "holes": 32,
+          "steps": 921,
+          "syscall.Deploy": 2
+        },
+        "cairo_level_tests::deployment::test_typed_redeploy_default": {
+          "builtin.range_check_builtin": 4,
+          "gas": 275590,
+          "holes": 32,
+          "steps": 186,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_typed_redeploy_with_params": {
+          "builtin.range_check_builtin": 4,
+          "gas": 275290,
+          "holes": 32,
+          "steps": 183,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::embeddable_name_collision_test::test_same_named_embeddables": {
+          "builtin.range_check_builtin": 2,
+          "gas": 221250,
+          "holes": 6,
+          "steps": 94,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::erc20_test::test_erc20_transfer": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 20,
+          "gas": 243350,
+          "holes": 72,
+          "steps": 307,
+          "syscall.EmitEvent": 1,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 4,
+          "syscall.StorageWrite": 4
+        },
+        "cairo_level_tests::events::test_events": {
+          "builtin.range_check_builtin": 112,
+          "gas": 1127380,
+          "holes": 258,
+          "steps": 1752,
+          "syscall.CallContract": 9,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 9,
+          "syscall.StorageRead": 8,
+          "syscall.StorageWrite": 5
+        },
+        "cairo_level_tests::events::test_pop_log": {
+          "builtin.range_check_builtin": 28,
+          "gas": 62660,
+          "holes": 5,
+          "steps": 382,
+          "syscall.EmitEvent": 2
+        },
+        "cairo_level_tests::flat_storage_test::with_ignored_write_without_ignored_read_test": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 6,
+          "gas": 44720,
+          "holes": 1,
+          "steps": 63,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::flat_storage_test::without_ignored_write_with_ignored_read_test": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 6,
+          "gas": 44720,
+          "holes": 1,
+          "steps": 63,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::interoperability::test_class_hash_not_found": {
+          "builtin.range_check_builtin": 2,
+          "gas": 100440,
+          "holes": 1,
+          "steps": 104,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::interoperability::test_contract_not_deployed": {
+          "gas": 76310,
+          "holes": 22,
+          "steps": 24,
+          "syscall.CallContract": 1
+        },
+        "cairo_level_tests::interoperability::test_entry_point_selector_is_set": {
+          "builtin.range_check_builtin": 7,
+          "gas": 406600,
+          "holes": 137,
+          "steps": 277,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1,
+          "syscall.GetExecutionInfo": 5,
+          "syscall.LibraryCall": 2
+        },
+        "cairo_level_tests::interoperability::test_entrypoint_failed": {
+          "builtin.range_check_builtin": 2,
+          "gas": 167810,
+          "holes": 25,
+          "steps": 68,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::interoperability::test_failed_constructor": {
+          "builtin.range_check_builtin": 2,
+          "gas": 94100,
+          "holes": 2,
+          "steps": 71,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::interoperability::test_flow": {
+          "builtin.range_check_builtin": 24,
+          "gas": 693390,
+          "holes": 13,
+          "steps": 475,
+          "syscall.CallContract": 4,
+          "syscall.Deploy": 2,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 5,
+          "syscall.StorageWrite": 7
+        },
+        "cairo_level_tests::interoperability::test_flow_out_of_gas": {
+          "builtin.range_check_builtin": 21,
+          "gas": 744560,
+          "holes": 16,
+          "steps": 444,
+          "syscall.CallContract": 4,
+          "syscall.Deploy": 2,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 4,
+          "syscall.StorageWrite": 6
+        },
+        "cairo_level_tests::interoperability::test_flow_safe_dispatcher": {
+          "builtin.range_check_builtin": 10,
+          "gas": 300030,
+          "holes": 9,
+          "steps": 227,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::interoperability::test_get_block_hash": {
+          "gas": 16310,
+          "holes": 2,
+          "steps": 14,
+          "syscall.GetBlockHash": 1
+        },
+        "cairo_level_tests::interoperability::test_internal_func": {
+          "gas": 0,
+          "holes": 1,
+          "steps": 1
+        },
+        "cairo_level_tests::interoperability::test_non_empty_calldata_nonexistent_constructor": {
+          "gas": 93400,
+          "holes": 1,
+          "steps": 35,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::keccak::test_keccak_byte_array": {
+          "builtin.bitwise_builtin": 27,
+          "builtin.range_check_builtin": 186,
+          "gas": 850541,
+          "holes": 826,
+          "steps": 2313,
+          "syscall.Keccak": 3
+        },
+        "cairo_level_tests::l2_to_l1_messages::test_l2_to_l1_messages": {
+          "builtin.range_check_builtin": 42,
+          "gas": 218740,
+          "holes": 48,
+          "steps": 737,
+          "syscall.SendMessageToL1": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::l2_to_l1_messages::test_pop_l2_to_l1_message": {
+          "builtin.range_check_builtin": 14,
+          "gas": 55780,
+          "holes": 5,
+          "steps": 243,
+          "syscall.SendMessageToL1": 2
+        },
+        "cairo_level_tests::multi_component_test::test_flow": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 44,
+          "gas": 704490,
+          "holes": 148,
+          "steps": 818,
+          "syscall.CallContract": 3,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageRead": 9,
+          "syscall.StorageWrite": 12
+        },
+        "cairo_level_tests::proxy_test::test_forward_impl_as_trait": {
+          "builtin.range_check_builtin": 36,
+          "gas": 632780,
+          "holes": 71,
+          "steps": 504,
+          "syscall.Deploy": 1,
+          "syscall.LibraryCall": 5,
+          "syscall.StorageRead": 10,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::proxy_test::test_proxy_entry_points": {
+          "builtin.range_check_builtin": 41,
+          "gas": 944180,
+          "holes": 49,
+          "steps": 572,
+          "syscall.CallContract": 5,
+          "syscall.Deploy": 1,
+          "syscall.LibraryCall": 5,
+          "syscall.StorageRead": 10,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::renamed_storage_test::rename_test": {
+          "gas": 147410,
+          "holes": 2,
+          "steps": 125,
+          "syscall.StorageRead": 5,
+          "syscall.StorageWrite": 4
+        },
+        "cairo_level_tests::replace_class_test::test_cannot_replace_with_non_existing_class_hash": {
+          "builtin.range_check_builtin": 6,
+          "gas": 181830,
+          "holes": 6,
+          "steps": 105,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.ReplaceClass": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::replace_class_test::test_class_hash_at_syscall": {
+          "builtin.range_check_builtin": 6,
+          "gas": 215940,
+          "holes": 9,
+          "steps": 148,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.GetClassHashAt": 2,
+          "syscall.ReplaceClass": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::replace_class_test::test_class_hash_at_syscall_undeployed_contract": {
+          "gas": 17500,
+          "holes": 1,
+          "steps": 26,
+          "syscall.GetClassHashAt": 1
+        },
+        "cairo_level_tests::replace_class_test::test_replace_flow": {
+          "builtin.range_check_builtin": 9,
+          "gas": 263230,
+          "holes": 8,
+          "steps": 160,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1,
+          "syscall.ReplaceClass": 1,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::storage_access::test_enum_sub_pointers": {
+          "builtin.range_check_builtin": 5,
+          "gas": 299260,
+          "holes": 2,
+          "steps": 290,
+          "syscall.StorageRead": 9,
+          "syscall.StorageWrite": 9
+        },
+        "cairo_level_tests::storage_access::test_option_and_result_base_access": {
+          "builtin.range_check_builtin": 12,
+          "gas": 605460,
+          "holes": 133,
+          "steps": 634,
+          "syscall.StorageRead": 18,
+          "syscall.StorageWrite": 18
+        },
+        "cairo_level_tests::storage_access::test_option_sub_pointers": {
+          "builtin.range_check_builtin": 6,
+          "gas": 169060,
+          "holes": 15,
+          "steps": 186,
+          "syscall.StorageRead": 7,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::storage_access::test_read_write_non_zero": {
+          "builtin.range_check_builtin": 7,
+          "gas": 137180,
+          "holes": 10,
+          "steps": 166,
+          "syscall.StorageRead": 4,
+          "syscall.StorageWrite": 4
+        },
+        "cairo_level_tests::storage_access::test_scrub_clears_memory": {
+          "builtin.range_check_builtin": 1041,
+          "gas": 9975440,
+          "holes": 8,
+          "steps": 20576,
+          "syscall.StorageRead": 256,
+          "syscall.StorageWrite": 267
+        },
+        "cairo_level_tests::storage_access::test_scrub_up_to_last_offset": {
+          "builtin.range_check_builtin": 1039,
+          "gas": 9790480,
+          "holes": 6,
+          "steps": 18728,
+          "syscall.StorageRead": 256,
+          "syscall.StorageWrite": 267
+        },
+        "cairo_level_tests::storage_access::test_storage_array": {
+          "builtin.pedersen_builtin": 6,
+          "builtin.range_check_builtin": 76,
+          "gas": 388700,
+          "holes": 9,
+          "steps": 591,
+          "syscall.StorageRead": 14,
+          "syscall.StorageWrite": 6
+        },
+        "cairo_level_tests::storage_access::test_storage_vec_of_vecs": {
+          "builtin.pedersen_builtin": 24,
+          "builtin.range_check_builtin": 210,
+          "gas": 933460,
+          "holes": 17,
+          "steps": 1615,
+          "syscall.StorageRead": 32,
+          "syscall.StorageWrite": 12
+        },
+        "cairo_level_tests::storage_access::write_read_byte_arrays": {
+          "builtin.poseidon_builtin": 13,
+          "builtin.range_check_builtin": 9546,
+          "gas": 27359613,
+          "holes": 5167,
+          "steps": 103067,
+          "syscall.StorageRead": 543,
+          "syscall.StorageWrite": 536
+        },
+        "cairo_level_tests::storage_access::write_read_struct": {
+          "builtin.range_check_builtin": 37,
+          "gas": 757930,
+          "holes": 77,
+          "steps": 944,
+          "syscall.StorageRead": 23,
+          "syscall.StorageWrite": 21
+        },
+        "cases::cases::bad_code": {
+          "builtin.range_check_builtin": 4,
+          "gas": 6680,
+          "holes": 1,
+          "steps": 65
+        },
+        "cases::cases::batch_transfer_0": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6110,
+          "holes": 1,
+          "steps": 60
+        },
+        "cases::cases::batch_transfer_32": {
+          "builtin.range_check_builtin": 67,
+          "gas": 72290,
+          "holes": 1,
+          "steps": 677
+        },
+        "cases::cases::batch_transfer_8": {
+          "builtin.range_check_builtin": 19,
+          "gas": 23330,
+          "holes": 1,
+          "steps": 221
+        },
+        "cases::cases::batch_transfer_96": {
+          "builtin.range_check_builtin": 195,
+          "gas": 202850,
+          "holes": 1,
+          "steps": 1893
+        },
+        "cases::cases::bin_search_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4640,
+          "holes": 1,
+          "steps": 46
+        },
+        "cases::cases::bin_search_32": {
+          "builtin.range_check_builtin": 33,
+          "gas": 28010,
+          "holes": 1,
+          "steps": 258
+        },
+        "cases::cases::bin_search_8": {
+          "builtin.range_check_builtin": 33,
+          "gas": 23010,
+          "holes": 1,
+          "steps": 208
+        },
+        "cases::cases::bin_search_96": {
+          "builtin.range_check_builtin": 33,
+          "gas": 40810,
+          "holes": 1,
+          "steps": 386
+        },
+        "cases::cases::checksum_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 15910,
+          "holes": 47,
+          "steps": 92
+        },
+        "cases::cases::checksum_32": {
+          "builtin.range_check_builtin": 200,
+          "gas": 181360,
+          "holes": 31,
+          "steps": 1622
+        },
+        "cases::cases::checksum_8": {
+          "builtin.range_check_builtin": 54,
+          "gas": 56270,
+          "holes": 14,
+          "steps": 500
+        },
+        "cases::cases::checksum_96": {
+          "builtin.range_check_builtin": 590,
+          "gas": 512660,
+          "holes": 31,
+          "steps": 4596
+        },
+        "cases::cases::filter_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 7110,
+          "holes": 8,
+          "steps": 70
+        },
+        "cases::cases::filter_32": {
+          "builtin.range_check_builtin": 111,
+          "gas": 151270,
+          "holes": 1,
+          "steps": 1436
+        },
+        "cases::cases::filter_8": {
+          "builtin.range_check_builtin": 33,
+          "gas": 49610,
+          "holes": 1,
+          "steps": 474
+        },
+        "cases::cases::filter_96": {
+          "builtin.range_check_builtin": 328,
+          "gas": 435460,
+          "holes": 1,
+          "steps": 4126
+        },
+        "cases::cases::histogram_0": {
+          "builtin.range_check_builtin": 3,
+          "gas": 13900,
+          "holes": 5,
+          "steps": 115
+        },
+        "cases::cases::histogram_32": {
+          "builtin.range_check_builtin": 241,
+          "gas": 231570,
+          "holes": 68,
+          "steps": 1998
+        },
+        "cases::cases::histogram_8": {
+          "builtin.range_check_builtin": 73,
+          "gas": 89730,
+          "holes": 20,
+          "steps": 702
+        },
+        "cases::cases::histogram_96": {
+          "builtin.range_check_builtin": 689,
+          "gas": 609810,
+          "holes": 196,
+          "steps": 5454
+        },
+        "cases::cases::indexed_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3770,
+          "holes": 1,
+          "steps": 38
+        },
+        "cases::cases::indexed_32": {
+          "builtin.range_check_builtin": 35,
+          "gas": 64050,
+          "holes": 1,
+          "steps": 617
+        },
+        "cases::cases::indexed_8": {
+          "builtin.range_check_builtin": 11,
+          "gas": 19170,
+          "holes": 1,
+          "steps": 185
+        },
+        "cases::cases::indexed_96": {
+          "builtin.range_check_builtin": 99,
+          "gas": 183730,
+          "holes": 1,
+          "steps": 1769
+        },
+        "cases::cases::invoice_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4070,
+          "holes": 1,
+          "steps": 41
+        },
+        "cases::cases::invoice_32": {
+          "builtin.range_check_builtin": 160,
+          "gas": 104600,
+          "holes": 1,
+          "steps": 935
+        },
+        "cases::cases::invoice_8": {
+          "builtin.range_check_builtin": 40,
+          "gas": 29000,
+          "holes": 1,
+          "steps": 263
+        },
+        "cases::cases::invoice_96": {
+          "builtin.range_check_builtin": 480,
+          "gas": 306200,
+          "holes": 1,
+          "steps": 2727
+        },
+        "cases::cases::iterated_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3870,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::iterated_32": {
+          "builtin.range_check_builtin": 64,
+          "gas": 68780,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::iterated_8": {
+          "builtin.range_check_builtin": 16,
+          "gas": 19820,
+          "holes": 1,
+          "steps": 188
+        },
+        "cases::cases::iterated_96": {
+          "builtin.range_check_builtin": 192,
+          "gas": 199340,
+          "holes": 1,
+          "steps": 1860
+        },
+        "cases::cases::nonzero_flag": {
+          "builtin.range_check_builtin": 7,
+          "gas": 8590,
+          "holes": 1,
+          "steps": 82
+        },
+        "cases::cases::polynomial_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4170,
+          "holes": 1,
+          "steps": 42
+        },
+        "cases::cases::polynomial_32": {
+          "builtin.range_check_builtin": 33,
+          "gas": 60910,
+          "holes": 1,
+          "steps": 587
+        },
+        "cases::cases::polynomial_8": {
+          "builtin.range_check_builtin": 9,
+          "gas": 18430,
+          "holes": 1,
+          "steps": 179
+        },
+        "cases::cases::polynomial_96": {
+          "builtin.range_check_builtin": 97,
+          "gas": 174190,
+          "holes": 1,
+          "steps": 1675
+        },
+        "cases::cases::prefix_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6810,
+          "holes": 8,
+          "steps": 67
+        },
+        "cases::cases::prefix_32": {
+          "builtin.range_check_builtin": 97,
+          "gas": 154090,
+          "holes": 1,
+          "steps": 1474
+        },
+        "cases::cases::prefix_8": {
+          "builtin.range_check_builtin": 25,
+          "gas": 43450,
+          "holes": 1,
+          "steps": 418
+        },
+        "cases::cases::prefix_96": {
+          "builtin.range_check_builtin": 289,
+          "gas": 449130,
+          "holes": 1,
+          "steps": 4290
+        },
+        "cases::cases::records_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::records_32": {
+          "builtin.range_check_builtin": 177,
+          "gas": 141790,
+          "holes": 1,
+          "steps": 1295
+        },
+        "cases::cases::records_8": {
+          "builtin.range_check_builtin": 45,
+          "gas": 38050,
+          "holes": 1,
+          "steps": 350
+        },
+        "cases::cases::records_96": {
+          "builtin.range_check_builtin": 529,
+          "gas": 418830,
+          "holes": 1,
+          "steps": 3819
+        },
+        "cases::cases::signed_change_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3870,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::signed_change_32": {
+          "builtin.range_check_builtin": 95,
+          "gas": 77150,
+          "holes": 1,
+          "steps": 706
+        },
+        "cases::cases::signed_change_8": {
+          "builtin.range_check_builtin": 23,
+          "gas": 21710,
+          "holes": 1,
+          "steps": 202
+        },
+        "cases::cases::signed_change_96": {
+          "builtin.range_check_builtin": 287,
+          "gas": 224990,
+          "holes": 1,
+          "steps": 2050
+        },
+        "cases::cases::streaming_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3870,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::streaming_32": {
+          "builtin.range_check_builtin": 64,
+          "gas": 68780,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::streaming_8": {
+          "builtin.range_check_builtin": 16,
+          "gas": 19820,
+          "holes": 1,
+          "steps": 188
+        },
+        "cases::cases::streaming_96": {
+          "builtin.range_check_builtin": 192,
+          "gas": 199340,
+          "holes": 1,
+          "steps": 1860
+        },
+        "cases::cases::truncated": {
+          "builtin.range_check_builtin": 10,
+          "gas": 11700,
+          "holes": 1,
+          "steps": 111
+        },
+        "cases::cases::unpack_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::unpack_32": {
+          "builtin.range_check_builtin": 257,
+          "gas": 127690,
+          "holes": 1,
+          "steps": 1098
+        },
+        "cases::cases::unpack_8": {
+          "builtin.range_check_builtin": 65,
+          "gas": 35050,
+          "holes": 1,
+          "steps": 306
+        },
+        "cases::cases::unpack_96": {
+          "builtin.range_check_builtin": 769,
+          "gas": 374730,
+          "holes": 1,
+          "steps": 3210
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cairo_level_tests::abi_dispatchers_tests::test_dispatcher_serialization": {
+          "builtin.range_check_builtin": 7,
+          "gas": 42090,
+          "holes": 1,
+          "steps": 117,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::abi_dispatchers_tests::test_library_dispatcher_serialization": {
+          "builtin.range_check_builtin": 7,
+          "gas": 42090,
+          "holes": 1,
+          "steps": 117,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::abi_dispatchers_tests::test_validate_gas_cost": {
+          "builtin.range_check_builtin": 44,
+          "gas": 57000,
+          "holes": 5,
+          "steps": 534
+        },
+        "cairo_level_tests::collections_test::test_mut_vec_iter": {
+          "builtin.pedersen_builtin": 21,
+          "builtin.range_check_builtin": 210,
+          "gas": 1101590,
+          "holes": 160,
+          "steps": 2204,
+          "syscall.StorageRead": 34,
+          "syscall.StorageWrite": 18
+        },
+        "cairo_level_tests::collections_test::test_nested_member_write_to_map": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 15,
+          "gas": 115310,
+          "holes": 7,
+          "steps": 162,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::collections_test::test_nested_member_write_to_vec": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 15,
+          "gas": 115310,
+          "holes": 7,
+          "steps": 162,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::collections_test::test_simple_member_pop_from_vec": {
+          "builtin.pedersen_builtin": 6,
+          "builtin.range_check_builtin": 64,
+          "gas": 440910,
+          "holes": 99,
+          "steps": 663,
+          "syscall.StorageRead": 11,
+          "syscall.StorageWrite": 12
+        },
+        "cairo_level_tests::collections_test::test_simple_member_push_to_vec": {
+          "builtin.pedersen_builtin": 6,
+          "builtin.range_check_builtin": 50,
+          "gas": 314140,
+          "holes": 15,
+          "steps": 463,
+          "syscall.StorageRead": 10,
+          "syscall.StorageWrite": 6
+        },
+        "cairo_level_tests::collections_test::test_simple_member_write_to_map": {
+          "builtin.pedersen_builtin": 1,
+          "builtin.range_check_builtin": 7,
+          "gas": 74180,
+          "holes": 5,
+          "steps": 97,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::collections_test::test_simple_member_write_to_vec": {
+          "builtin.pedersen_builtin": 1,
+          "builtin.range_check_builtin": 7,
+          "gas": 74180,
+          "holes": 5,
+          "steps": 97,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::collections_test::test_vec_iter": {
+          "builtin.pedersen_builtin": 21,
+          "builtin.range_check_builtin": 210,
+          "gas": 1101590,
+          "holes": 160,
+          "steps": 2204,
+          "syscall.StorageRead": 34,
+          "syscall.StorageWrite": 18
+        },
+        "cairo_level_tests::component_usage_test::contract_new_write_v0_read_test": {
+          "gas": 33300,
+          "holes": 1,
+          "steps": 34,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::component_usage_test::contract_v0_write_new_read_test": {
+          "gas": 33300,
+          "holes": 1,
+          "steps": 34,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::contract_address_test::test_contract_address_ordering": {
+          "gas": 3000,
+          "holes": 1,
+          "steps": 31
+        },
+        "cairo_level_tests::contract_tests::contains_added": {
+          "builtin.pedersen_builtin": 3,
+          "builtin.range_check_builtin": 16,
+          "gas": 88690,
+          "holes": 8,
+          "steps": 305,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::contract_tests::empty_start": {
+          "builtin.pedersen_builtin": 1,
+          "builtin.range_check_builtin": 6,
+          "gas": 32070,
+          "holes": 6,
+          "steps": 127,
+          "syscall.StorageRead": 1
+        },
+        "cairo_level_tests::contract_tests::not_contains_removed": {
+          "builtin.pedersen_builtin": 3,
+          "builtin.range_check_builtin": 14,
+          "gas": 82730,
+          "holes": 6,
+          "steps": 247,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::contract_tests::read_first_value": {
+          "builtin.range_check_builtin": 3,
+          "gas": 22310,
+          "holes": 1,
+          "steps": 72,
+          "syscall.StorageRead": 1
+        },
+        "cairo_level_tests::contract_tests::read_large_first_value": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 9,
+          "gas": 57090,
+          "holes": 22,
+          "steps": 183,
+          "syscall.StorageRead": 2
+        },
+        "cairo_level_tests::contract_tests::test_dispatcher_serde": {
+          "builtin.range_check_builtin": 4,
+          "gas": 11480,
+          "holes": 1,
+          "steps": 113
+        },
+        "cairo_level_tests::contract_tests::test_event_serde": {
+          "builtin.range_check_builtin": 2,
+          "gas": 10110,
+          "holes": 6,
+          "steps": 93
+        },
+        "cairo_level_tests::contract_tests::test_get_account_contract_address": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_block_hash": {
+          "builtin.range_check_builtin": 4,
+          "gas": 62290,
+          "holes": 4,
+          "steps": 171,
+          "syscall.GetBlockHash": 3
+        },
+        "cairo_level_tests::contract_tests::test_get_block_info": {
+          "gas": 28010,
+          "holes": 54,
+          "steps": 61,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_caller_address": {
+          "gas": 25300,
+          "holes": 55,
+          "steps": 34,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_chain_id": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_contract_address": {
+          "gas": 25300,
+          "holes": 55,
+          "steps": 34,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_max_fee": {
+          "gas": 25710,
+          "holes": 54,
+          "steps": 38,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_nonce": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_signature": {
+          "builtin.range_check_builtin": 1,
+          "gas": 27870,
+          "holes": 51,
+          "steps": 59,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_transaction_hash": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_version": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_out_of_range_storage_address_from_felt252": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2510,
+          "holes": 1,
+          "steps": 24
+        },
+        "cairo_level_tests::contract_tests::test_pop_l2_to_l1_message_empty_messages": {
+          "gas": 6250,
+          "holes": 22,
+          "steps": 32
+        },
+        "cairo_level_tests::contract_tests::test_pop_log_empty_logs": {
+          "gas": 8900,
+          "holes": 39,
+          "steps": 33
+        },
+        "cairo_level_tests::contract_tests::test_storage_address": {
+          "builtin.range_check_builtin": 7,
+          "gas": 5090,
+          "holes": 1,
+          "steps": 47
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_array_arg_and_output": {
+          "builtin.range_check_builtin": 15,
+          "gas": 31650,
+          "holes": 1,
+          "steps": 307
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_not_enough_args": {
+          "builtin.range_check_builtin": 1,
+          "gas": 1970,
+          "holes": 1,
+          "steps": 19
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_too_many_args": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3170,
+          "holes": 1,
+          "steps": 32
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_valid_args": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6710,
+          "holes": 1,
+          "steps": 66
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_valid_args_out_of_gas": {
+          "builtin.range_check_builtin": 23,
+          "gas": 19410,
+          "holes": 1,
+          "steps": 179
+        },
+        "cairo_level_tests::contract_tests::write_read_large_value": {
+          "builtin.pedersen_builtin": 4,
+          "builtin.range_check_builtin": 13,
+          "gas": 105070,
+          "holes": 22,
+          "steps": 279,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::contract_tests::write_read_value": {
+          "builtin.range_check_builtin": 4,
+          "gas": 39780,
+          "holes": 1,
+          "steps": 96,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_deploy_for_test_reserved_ctor_arg_names": {
+          "builtin.range_check_builtin": 10,
+          "gas": 197900,
+          "holes": 5,
+          "steps": 265,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_deploy_in_construct": {
+          "builtin.range_check_builtin": 3,
+          "gas": 256510,
+          "holes": 34,
+          "steps": 137,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_redeploy_in_construct": {
+          "builtin.range_check_builtin": 4,
+          "gas": 275490,
+          "holes": 32,
+          "steps": 185,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_typed_deploy_default_with_complex_args": {
+          "builtin.range_check_builtin": 48,
+          "gas": 266980,
+          "holes": 32,
+          "steps": 921,
+          "syscall.Deploy": 2
+        },
+        "cairo_level_tests::deployment::test_typed_redeploy_default": {
+          "builtin.range_check_builtin": 4,
+          "gas": 275590,
+          "holes": 32,
+          "steps": 186,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_typed_redeploy_with_params": {
+          "builtin.range_check_builtin": 4,
+          "gas": 275290,
+          "holes": 32,
+          "steps": 183,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::embeddable_name_collision_test::test_same_named_embeddables": {
+          "builtin.range_check_builtin": 2,
+          "gas": 221250,
+          "holes": 6,
+          "steps": 94,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::erc20_test::test_erc20_transfer": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 20,
+          "gas": 243350,
+          "holes": 72,
+          "steps": 307,
+          "syscall.EmitEvent": 1,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 4,
+          "syscall.StorageWrite": 4
+        },
+        "cairo_level_tests::events::test_events": {
+          "builtin.range_check_builtin": 112,
+          "gas": 1127380,
+          "holes": 258,
+          "steps": 1752,
+          "syscall.CallContract": 9,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 9,
+          "syscall.StorageRead": 8,
+          "syscall.StorageWrite": 5
+        },
+        "cairo_level_tests::events::test_pop_log": {
+          "builtin.range_check_builtin": 28,
+          "gas": 62660,
+          "holes": 5,
+          "steps": 382,
+          "syscall.EmitEvent": 2
+        },
+        "cairo_level_tests::flat_storage_test::with_ignored_write_without_ignored_read_test": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 6,
+          "gas": 44720,
+          "holes": 1,
+          "steps": 63,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::flat_storage_test::without_ignored_write_with_ignored_read_test": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 6,
+          "gas": 44720,
+          "holes": 1,
+          "steps": 63,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::interoperability::test_class_hash_not_found": {
+          "builtin.range_check_builtin": 2,
+          "gas": 100440,
+          "holes": 1,
+          "steps": 104,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::interoperability::test_contract_not_deployed": {
+          "gas": 76310,
+          "holes": 22,
+          "steps": 24,
+          "syscall.CallContract": 1
+        },
+        "cairo_level_tests::interoperability::test_entry_point_selector_is_set": {
+          "builtin.range_check_builtin": 7,
+          "gas": 406600,
+          "holes": 137,
+          "steps": 277,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1,
+          "syscall.GetExecutionInfo": 5,
+          "syscall.LibraryCall": 2
+        },
+        "cairo_level_tests::interoperability::test_entrypoint_failed": {
+          "builtin.range_check_builtin": 2,
+          "gas": 167810,
+          "holes": 25,
+          "steps": 68,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::interoperability::test_failed_constructor": {
+          "builtin.range_check_builtin": 2,
+          "gas": 94100,
+          "holes": 2,
+          "steps": 71,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::interoperability::test_flow": {
+          "builtin.range_check_builtin": 24,
+          "gas": 693390,
+          "holes": 13,
+          "steps": 475,
+          "syscall.CallContract": 4,
+          "syscall.Deploy": 2,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 5,
+          "syscall.StorageWrite": 7
+        },
+        "cairo_level_tests::interoperability::test_flow_out_of_gas": {
+          "builtin.range_check_builtin": 21,
+          "gas": 744560,
+          "holes": 16,
+          "steps": 444,
+          "syscall.CallContract": 4,
+          "syscall.Deploy": 2,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 4,
+          "syscall.StorageWrite": 6
+        },
+        "cairo_level_tests::interoperability::test_flow_safe_dispatcher": {
+          "builtin.range_check_builtin": 10,
+          "gas": 300030,
+          "holes": 9,
+          "steps": 227,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::interoperability::test_get_block_hash": {
+          "gas": 16310,
+          "holes": 2,
+          "steps": 14,
+          "syscall.GetBlockHash": 1
+        },
+        "cairo_level_tests::interoperability::test_internal_func": {
+          "gas": 0,
+          "holes": 1,
+          "steps": 1
+        },
+        "cairo_level_tests::interoperability::test_non_empty_calldata_nonexistent_constructor": {
+          "gas": 93400,
+          "holes": 1,
+          "steps": 35,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::keccak::test_keccak_byte_array": {
+          "builtin.bitwise_builtin": 27,
+          "builtin.range_check_builtin": 186,
+          "gas": 850541,
+          "holes": 826,
+          "steps": 2313,
+          "syscall.Keccak": 3
+        },
+        "cairo_level_tests::l2_to_l1_messages::test_l2_to_l1_messages": {
+          "builtin.range_check_builtin": 42,
+          "gas": 218740,
+          "holes": 48,
+          "steps": 737,
+          "syscall.SendMessageToL1": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::l2_to_l1_messages::test_pop_l2_to_l1_message": {
+          "builtin.range_check_builtin": 14,
+          "gas": 55780,
+          "holes": 5,
+          "steps": 243,
+          "syscall.SendMessageToL1": 2
+        },
+        "cairo_level_tests::multi_component_test::test_flow": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 44,
+          "gas": 704490,
+          "holes": 148,
+          "steps": 818,
+          "syscall.CallContract": 3,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageRead": 9,
+          "syscall.StorageWrite": 12
+        },
+        "cairo_level_tests::proxy_test::test_forward_impl_as_trait": {
+          "builtin.range_check_builtin": 36,
+          "gas": 632780,
+          "holes": 71,
+          "steps": 504,
+          "syscall.Deploy": 1,
+          "syscall.LibraryCall": 5,
+          "syscall.StorageRead": 10,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::proxy_test::test_proxy_entry_points": {
+          "builtin.range_check_builtin": 41,
+          "gas": 944180,
+          "holes": 49,
+          "steps": 572,
+          "syscall.CallContract": 5,
+          "syscall.Deploy": 1,
+          "syscall.LibraryCall": 5,
+          "syscall.StorageRead": 10,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::renamed_storage_test::rename_test": {
+          "gas": 147410,
+          "holes": 2,
+          "steps": 125,
+          "syscall.StorageRead": 5,
+          "syscall.StorageWrite": 4
+        },
+        "cairo_level_tests::replace_class_test::test_cannot_replace_with_non_existing_class_hash": {
+          "builtin.range_check_builtin": 6,
+          "gas": 181830,
+          "holes": 6,
+          "steps": 105,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.ReplaceClass": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::replace_class_test::test_class_hash_at_syscall": {
+          "builtin.range_check_builtin": 6,
+          "gas": 215940,
+          "holes": 9,
+          "steps": 148,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.GetClassHashAt": 2,
+          "syscall.ReplaceClass": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::replace_class_test::test_class_hash_at_syscall_undeployed_contract": {
+          "gas": 17500,
+          "holes": 1,
+          "steps": 26,
+          "syscall.GetClassHashAt": 1
+        },
+        "cairo_level_tests::replace_class_test::test_replace_flow": {
+          "builtin.range_check_builtin": 9,
+          "gas": 263230,
+          "holes": 8,
+          "steps": 160,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1,
+          "syscall.ReplaceClass": 1,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::storage_access::test_enum_sub_pointers": {
+          "builtin.range_check_builtin": 5,
+          "gas": 299260,
+          "holes": 2,
+          "steps": 290,
+          "syscall.StorageRead": 9,
+          "syscall.StorageWrite": 9
+        },
+        "cairo_level_tests::storage_access::test_option_and_result_base_access": {
+          "builtin.range_check_builtin": 12,
+          "gas": 605460,
+          "holes": 133,
+          "steps": 634,
+          "syscall.StorageRead": 18,
+          "syscall.StorageWrite": 18
+        },
+        "cairo_level_tests::storage_access::test_option_sub_pointers": {
+          "builtin.range_check_builtin": 6,
+          "gas": 169060,
+          "holes": 15,
+          "steps": 186,
+          "syscall.StorageRead": 7,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::storage_access::test_read_write_non_zero": {
+          "builtin.range_check_builtin": 7,
+          "gas": 137180,
+          "holes": 10,
+          "steps": 166,
+          "syscall.StorageRead": 4,
+          "syscall.StorageWrite": 4
+        },
+        "cairo_level_tests::storage_access::test_scrub_clears_memory": {
+          "builtin.range_check_builtin": 1041,
+          "gas": 9975440,
+          "holes": 8,
+          "steps": 20576,
+          "syscall.StorageRead": 256,
+          "syscall.StorageWrite": 267
+        },
+        "cairo_level_tests::storage_access::test_scrub_up_to_last_offset": {
+          "builtin.range_check_builtin": 1039,
+          "gas": 9790480,
+          "holes": 6,
+          "steps": 18728,
+          "syscall.StorageRead": 256,
+          "syscall.StorageWrite": 267
+        },
+        "cairo_level_tests::storage_access::test_storage_array": {
+          "builtin.pedersen_builtin": 6,
+          "builtin.range_check_builtin": 76,
+          "gas": 388700,
+          "holes": 9,
+          "steps": 591,
+          "syscall.StorageRead": 14,
+          "syscall.StorageWrite": 6
+        },
+        "cairo_level_tests::storage_access::test_storage_vec_of_vecs": {
+          "builtin.pedersen_builtin": 24,
+          "builtin.range_check_builtin": 210,
+          "gas": 933460,
+          "holes": 17,
+          "steps": 1615,
+          "syscall.StorageRead": 32,
+          "syscall.StorageWrite": 12
+        },
+        "cairo_level_tests::storage_access::write_read_byte_arrays": {
+          "builtin.poseidon_builtin": 13,
+          "builtin.range_check_builtin": 9546,
+          "gas": 27359613,
+          "holes": 5167,
+          "steps": 103067,
+          "syscall.StorageRead": 543,
+          "syscall.StorageWrite": 536
+        },
+        "cairo_level_tests::storage_access::write_read_struct": {
+          "builtin.range_check_builtin": 37,
+          "gas": 757930,
+          "holes": 77,
+          "steps": 944,
+          "syscall.StorageRead": 23,
+          "syscall.StorageWrite": 21
+        },
+        "cases::cases::bad_code": {
+          "builtin.range_check_builtin": 4,
+          "gas": 6680,
+          "holes": 1,
+          "steps": 65
+        },
+        "cases::cases::batch_transfer_0": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6110,
+          "holes": 1,
+          "steps": 60
+        },
+        "cases::cases::batch_transfer_32": {
+          "builtin.range_check_builtin": 67,
+          "gas": 72290,
+          "holes": 1,
+          "steps": 677
+        },
+        "cases::cases::batch_transfer_8": {
+          "builtin.range_check_builtin": 19,
+          "gas": 23330,
+          "holes": 1,
+          "steps": 221
+        },
+        "cases::cases::batch_transfer_96": {
+          "builtin.range_check_builtin": 195,
+          "gas": 202850,
+          "holes": 1,
+          "steps": 1893
+        },
+        "cases::cases::bin_search_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4640,
+          "holes": 1,
+          "steps": 46
+        },
+        "cases::cases::bin_search_32": {
+          "builtin.range_check_builtin": 33,
+          "gas": 28010,
+          "holes": 1,
+          "steps": 258
+        },
+        "cases::cases::bin_search_8": {
+          "builtin.range_check_builtin": 33,
+          "gas": 23010,
+          "holes": 1,
+          "steps": 208
+        },
+        "cases::cases::bin_search_96": {
+          "builtin.range_check_builtin": 33,
+          "gas": 40810,
+          "holes": 1,
+          "steps": 386
+        },
+        "cases::cases::checksum_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 15910,
+          "holes": 47,
+          "steps": 92
+        },
+        "cases::cases::checksum_32": {
+          "builtin.range_check_builtin": 200,
+          "gas": 181360,
+          "holes": 31,
+          "steps": 1622
+        },
+        "cases::cases::checksum_8": {
+          "builtin.range_check_builtin": 54,
+          "gas": 56270,
+          "holes": 14,
+          "steps": 500
+        },
+        "cases::cases::checksum_96": {
+          "builtin.range_check_builtin": 590,
+          "gas": 512660,
+          "holes": 31,
+          "steps": 4596
+        },
+        "cases::cases::filter_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 7110,
+          "holes": 8,
+          "steps": 70
+        },
+        "cases::cases::filter_32": {
+          "builtin.range_check_builtin": 111,
+          "gas": 151270,
+          "holes": 1,
+          "steps": 1436
+        },
+        "cases::cases::filter_8": {
+          "builtin.range_check_builtin": 33,
+          "gas": 49610,
+          "holes": 1,
+          "steps": 474
+        },
+        "cases::cases::filter_96": {
+          "builtin.range_check_builtin": 328,
+          "gas": 435460,
+          "holes": 1,
+          "steps": 4126
+        },
+        "cases::cases::histogram_0": {
+          "builtin.range_check_builtin": 3,
+          "gas": 13900,
+          "holes": 5,
+          "steps": 115
+        },
+        "cases::cases::histogram_32": {
+          "builtin.range_check_builtin": 241,
+          "gas": 231570,
+          "holes": 68,
+          "steps": 1998
+        },
+        "cases::cases::histogram_8": {
+          "builtin.range_check_builtin": 73,
+          "gas": 89730,
+          "holes": 20,
+          "steps": 702
+        },
+        "cases::cases::histogram_96": {
+          "builtin.range_check_builtin": 689,
+          "gas": 609810,
+          "holes": 196,
+          "steps": 5454
+        },
+        "cases::cases::indexed_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3770,
+          "holes": 1,
+          "steps": 38
+        },
+        "cases::cases::indexed_32": {
+          "builtin.range_check_builtin": 35,
+          "gas": 64050,
+          "holes": 1,
+          "steps": 617
+        },
+        "cases::cases::indexed_8": {
+          "builtin.range_check_builtin": 11,
+          "gas": 19170,
+          "holes": 1,
+          "steps": 185
+        },
+        "cases::cases::indexed_96": {
+          "builtin.range_check_builtin": 99,
+          "gas": 183730,
+          "holes": 1,
+          "steps": 1769
+        },
+        "cases::cases::invoice_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4070,
+          "holes": 1,
+          "steps": 41
+        },
+        "cases::cases::invoice_32": {
+          "builtin.range_check_builtin": 160,
+          "gas": 104600,
+          "holes": 1,
+          "steps": 935
+        },
+        "cases::cases::invoice_8": {
+          "builtin.range_check_builtin": 40,
+          "gas": 29000,
+          "holes": 1,
+          "steps": 263
+        },
+        "cases::cases::invoice_96": {
+          "builtin.range_check_builtin": 480,
+          "gas": 306200,
+          "holes": 1,
+          "steps": 2727
+        },
+        "cases::cases::iterated_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3870,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::iterated_32": {
+          "builtin.range_check_builtin": 64,
+          "gas": 68780,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::iterated_8": {
+          "builtin.range_check_builtin": 16,
+          "gas": 19820,
+          "holes": 1,
+          "steps": 188
+        },
+        "cases::cases::iterated_96": {
+          "builtin.range_check_builtin": 192,
+          "gas": 199340,
+          "holes": 1,
+          "steps": 1860
+        },
+        "cases::cases::nonzero_flag": {
+          "builtin.range_check_builtin": 7,
+          "gas": 8590,
+          "holes": 1,
+          "steps": 82
+        },
+        "cases::cases::polynomial_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4170,
+          "holes": 1,
+          "steps": 42
+        },
+        "cases::cases::polynomial_32": {
+          "builtin.range_check_builtin": 33,
+          "gas": 60910,
+          "holes": 1,
+          "steps": 587
+        },
+        "cases::cases::polynomial_8": {
+          "builtin.range_check_builtin": 9,
+          "gas": 18430,
+          "holes": 1,
+          "steps": 179
+        },
+        "cases::cases::polynomial_96": {
+          "builtin.range_check_builtin": 97,
+          "gas": 174190,
+          "holes": 1,
+          "steps": 1675
+        },
+        "cases::cases::prefix_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6810,
+          "holes": 8,
+          "steps": 67
+        },
+        "cases::cases::prefix_32": {
+          "builtin.range_check_builtin": 97,
+          "gas": 154090,
+          "holes": 1,
+          "steps": 1474
+        },
+        "cases::cases::prefix_8": {
+          "builtin.range_check_builtin": 25,
+          "gas": 43450,
+          "holes": 1,
+          "steps": 418
+        },
+        "cases::cases::prefix_96": {
+          "builtin.range_check_builtin": 289,
+          "gas": 449130,
+          "holes": 1,
+          "steps": 4290
+        },
+        "cases::cases::records_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::records_32": {
+          "builtin.range_check_builtin": 177,
+          "gas": 141790,
+          "holes": 1,
+          "steps": 1295
+        },
+        "cases::cases::records_8": {
+          "builtin.range_check_builtin": 45,
+          "gas": 38050,
+          "holes": 1,
+          "steps": 350
+        },
+        "cases::cases::records_96": {
+          "builtin.range_check_builtin": 529,
+          "gas": 418830,
+          "holes": 1,
+          "steps": 3819
+        },
+        "cases::cases::signed_change_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3870,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::signed_change_32": {
+          "builtin.range_check_builtin": 95,
+          "gas": 77150,
+          "holes": 1,
+          "steps": 706
+        },
+        "cases::cases::signed_change_8": {
+          "builtin.range_check_builtin": 23,
+          "gas": 21710,
+          "holes": 1,
+          "steps": 202
+        },
+        "cases::cases::signed_change_96": {
+          "builtin.range_check_builtin": 287,
+          "gas": 224990,
+          "holes": 1,
+          "steps": 2050
+        },
+        "cases::cases::streaming_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3870,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::streaming_32": {
+          "builtin.range_check_builtin": 64,
+          "gas": 68780,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::streaming_8": {
+          "builtin.range_check_builtin": 16,
+          "gas": 19820,
+          "holes": 1,
+          "steps": 188
+        },
+        "cases::cases::streaming_96": {
+          "builtin.range_check_builtin": 192,
+          "gas": 199340,
+          "holes": 1,
+          "steps": 1860
+        },
+        "cases::cases::truncated": {
+          "builtin.range_check_builtin": 10,
+          "gas": 11700,
+          "holes": 1,
+          "steps": 111
+        },
+        "cases::cases::unpack_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::unpack_32": {
+          "builtin.range_check_builtin": 257,
+          "gas": 127690,
+          "holes": 1,
+          "steps": 1098
+        },
+        "cases::cases::unpack_8": {
+          "builtin.range_check_builtin": 65,
+          "gas": 35050,
+          "holes": 1,
+          "steps": 306
+        },
+        "cases::cases::unpack_96": {
+          "builtin.range_check_builtin": 769,
+          "gas": 374730,
+          "holes": 1,
+          "steps": 3210
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cairo_level_tests::abi_dispatchers_tests::test_dispatcher_serialization": {
+          "builtin.range_check_builtin": 7,
+          "gas": 42090,
+          "holes": 1,
+          "steps": 117,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::abi_dispatchers_tests::test_library_dispatcher_serialization": {
+          "builtin.range_check_builtin": 7,
+          "gas": 42090,
+          "holes": 1,
+          "steps": 117,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::abi_dispatchers_tests::test_validate_gas_cost": {
+          "builtin.range_check_builtin": 44,
+          "gas": 57000,
+          "holes": 5,
+          "steps": 534
+        },
+        "cairo_level_tests::collections_test::test_mut_vec_iter": {
+          "builtin.pedersen_builtin": 21,
+          "builtin.range_check_builtin": 210,
+          "gas": 1101590,
+          "holes": 160,
+          "steps": 2204,
+          "syscall.StorageRead": 34,
+          "syscall.StorageWrite": 18
+        },
+        "cairo_level_tests::collections_test::test_nested_member_write_to_map": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 15,
+          "gas": 115310,
+          "holes": 7,
+          "steps": 162,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::collections_test::test_nested_member_write_to_vec": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 15,
+          "gas": 115310,
+          "holes": 7,
+          "steps": 162,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::collections_test::test_simple_member_pop_from_vec": {
+          "builtin.pedersen_builtin": 6,
+          "builtin.range_check_builtin": 64,
+          "gas": 440910,
+          "holes": 99,
+          "steps": 663,
+          "syscall.StorageRead": 11,
+          "syscall.StorageWrite": 12
+        },
+        "cairo_level_tests::collections_test::test_simple_member_push_to_vec": {
+          "builtin.pedersen_builtin": 6,
+          "builtin.range_check_builtin": 50,
+          "gas": 314140,
+          "holes": 15,
+          "steps": 463,
+          "syscall.StorageRead": 10,
+          "syscall.StorageWrite": 6
+        },
+        "cairo_level_tests::collections_test::test_simple_member_write_to_map": {
+          "builtin.pedersen_builtin": 1,
+          "builtin.range_check_builtin": 7,
+          "gas": 74180,
+          "holes": 5,
+          "steps": 97,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::collections_test::test_simple_member_write_to_vec": {
+          "builtin.pedersen_builtin": 1,
+          "builtin.range_check_builtin": 7,
+          "gas": 74180,
+          "holes": 5,
+          "steps": 97,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::collections_test::test_vec_iter": {
+          "builtin.pedersen_builtin": 21,
+          "builtin.range_check_builtin": 210,
+          "gas": 1101590,
+          "holes": 160,
+          "steps": 2204,
+          "syscall.StorageRead": 34,
+          "syscall.StorageWrite": 18
+        },
+        "cairo_level_tests::component_usage_test::contract_new_write_v0_read_test": {
+          "gas": 33300,
+          "holes": 1,
+          "steps": 34,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::component_usage_test::contract_v0_write_new_read_test": {
+          "gas": 33300,
+          "holes": 1,
+          "steps": 34,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::contract_address_test::test_contract_address_ordering": {
+          "gas": 3000,
+          "holes": 1,
+          "steps": 31
+        },
+        "cairo_level_tests::contract_tests::contains_added": {
+          "builtin.pedersen_builtin": 3,
+          "builtin.range_check_builtin": 16,
+          "gas": 88690,
+          "holes": 8,
+          "steps": 305,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::contract_tests::empty_start": {
+          "builtin.pedersen_builtin": 1,
+          "builtin.range_check_builtin": 6,
+          "gas": 32070,
+          "holes": 6,
+          "steps": 127,
+          "syscall.StorageRead": 1
+        },
+        "cairo_level_tests::contract_tests::not_contains_removed": {
+          "builtin.pedersen_builtin": 3,
+          "builtin.range_check_builtin": 14,
+          "gas": 82730,
+          "holes": 6,
+          "steps": 247,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::contract_tests::read_first_value": {
+          "builtin.range_check_builtin": 3,
+          "gas": 22310,
+          "holes": 1,
+          "steps": 72,
+          "syscall.StorageRead": 1
+        },
+        "cairo_level_tests::contract_tests::read_large_first_value": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 9,
+          "gas": 57090,
+          "holes": 22,
+          "steps": 183,
+          "syscall.StorageRead": 2
+        },
+        "cairo_level_tests::contract_tests::test_dispatcher_serde": {
+          "builtin.range_check_builtin": 4,
+          "gas": 11480,
+          "holes": 1,
+          "steps": 113
+        },
+        "cairo_level_tests::contract_tests::test_event_serde": {
+          "builtin.range_check_builtin": 2,
+          "gas": 10110,
+          "holes": 6,
+          "steps": 93
+        },
+        "cairo_level_tests::contract_tests::test_get_account_contract_address": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_block_hash": {
+          "builtin.range_check_builtin": 4,
+          "gas": 62290,
+          "holes": 4,
+          "steps": 171,
+          "syscall.GetBlockHash": 3
+        },
+        "cairo_level_tests::contract_tests::test_get_block_info": {
+          "gas": 28010,
+          "holes": 54,
+          "steps": 61,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_caller_address": {
+          "gas": 25300,
+          "holes": 55,
+          "steps": 34,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_chain_id": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_contract_address": {
+          "gas": 25300,
+          "holes": 55,
+          "steps": 34,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_max_fee": {
+          "gas": 25710,
+          "holes": 54,
+          "steps": 38,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_nonce": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_signature": {
+          "builtin.range_check_builtin": 1,
+          "gas": 27870,
+          "holes": 51,
+          "steps": 59,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_transaction_hash": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_version": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_out_of_range_storage_address_from_felt252": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2510,
+          "holes": 1,
+          "steps": 24
+        },
+        "cairo_level_tests::contract_tests::test_pop_l2_to_l1_message_empty_messages": {
+          "gas": 6250,
+          "holes": 22,
+          "steps": 32
+        },
+        "cairo_level_tests::contract_tests::test_pop_log_empty_logs": {
+          "gas": 8900,
+          "holes": 39,
+          "steps": 33
+        },
+        "cairo_level_tests::contract_tests::test_storage_address": {
+          "builtin.range_check_builtin": 7,
+          "gas": 5090,
+          "holes": 1,
+          "steps": 47
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_array_arg_and_output": {
+          "builtin.range_check_builtin": 15,
+          "gas": 31650,
+          "holes": 1,
+          "steps": 307
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_not_enough_args": {
+          "builtin.range_check_builtin": 1,
+          "gas": 1970,
+          "holes": 1,
+          "steps": 19
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_too_many_args": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3170,
+          "holes": 1,
+          "steps": 32
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_valid_args": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6710,
+          "holes": 1,
+          "steps": 66
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_valid_args_out_of_gas": {
+          "builtin.range_check_builtin": 23,
+          "gas": 19410,
+          "holes": 1,
+          "steps": 179
+        },
+        "cairo_level_tests::contract_tests::write_read_large_value": {
+          "builtin.pedersen_builtin": 4,
+          "builtin.range_check_builtin": 13,
+          "gas": 105070,
+          "holes": 22,
+          "steps": 279,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::contract_tests::write_read_value": {
+          "builtin.range_check_builtin": 4,
+          "gas": 39780,
+          "holes": 1,
+          "steps": 96,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_deploy_for_test_reserved_ctor_arg_names": {
+          "builtin.range_check_builtin": 10,
+          "gas": 197900,
+          "holes": 5,
+          "steps": 265,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_deploy_in_construct": {
+          "builtin.range_check_builtin": 3,
+          "gas": 256510,
+          "holes": 34,
+          "steps": 137,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_redeploy_in_construct": {
+          "builtin.range_check_builtin": 4,
+          "gas": 275490,
+          "holes": 32,
+          "steps": 185,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_typed_deploy_default_with_complex_args": {
+          "builtin.range_check_builtin": 48,
+          "gas": 266980,
+          "holes": 32,
+          "steps": 921,
+          "syscall.Deploy": 2
+        },
+        "cairo_level_tests::deployment::test_typed_redeploy_default": {
+          "builtin.range_check_builtin": 4,
+          "gas": 275590,
+          "holes": 32,
+          "steps": 186,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_typed_redeploy_with_params": {
+          "builtin.range_check_builtin": 4,
+          "gas": 275290,
+          "holes": 32,
+          "steps": 183,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::embeddable_name_collision_test::test_same_named_embeddables": {
+          "builtin.range_check_builtin": 2,
+          "gas": 221250,
+          "holes": 6,
+          "steps": 94,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::erc20_test::test_erc20_transfer": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 20,
+          "gas": 243350,
+          "holes": 72,
+          "steps": 307,
+          "syscall.EmitEvent": 1,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 4,
+          "syscall.StorageWrite": 4
+        },
+        "cairo_level_tests::events::test_events": {
+          "builtin.range_check_builtin": 112,
+          "gas": 1127380,
+          "holes": 258,
+          "steps": 1752,
+          "syscall.CallContract": 9,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 9,
+          "syscall.StorageRead": 8,
+          "syscall.StorageWrite": 5
+        },
+        "cairo_level_tests::events::test_pop_log": {
+          "builtin.range_check_builtin": 28,
+          "gas": 62660,
+          "holes": 5,
+          "steps": 382,
+          "syscall.EmitEvent": 2
+        },
+        "cairo_level_tests::flat_storage_test::with_ignored_write_without_ignored_read_test": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 6,
+          "gas": 44720,
+          "holes": 1,
+          "steps": 63,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::flat_storage_test::without_ignored_write_with_ignored_read_test": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 6,
+          "gas": 44720,
+          "holes": 1,
+          "steps": 63,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::interoperability::test_class_hash_not_found": {
+          "builtin.range_check_builtin": 2,
+          "gas": 100440,
+          "holes": 1,
+          "steps": 104,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::interoperability::test_contract_not_deployed": {
+          "gas": 76310,
+          "holes": 22,
+          "steps": 24,
+          "syscall.CallContract": 1
+        },
+        "cairo_level_tests::interoperability::test_entry_point_selector_is_set": {
+          "builtin.range_check_builtin": 7,
+          "gas": 406600,
+          "holes": 137,
+          "steps": 277,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1,
+          "syscall.GetExecutionInfo": 5,
+          "syscall.LibraryCall": 2
+        },
+        "cairo_level_tests::interoperability::test_entrypoint_failed": {
+          "builtin.range_check_builtin": 2,
+          "gas": 167810,
+          "holes": 25,
+          "steps": 68,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::interoperability::test_failed_constructor": {
+          "builtin.range_check_builtin": 2,
+          "gas": 94100,
+          "holes": 2,
+          "steps": 71,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::interoperability::test_flow": {
+          "builtin.range_check_builtin": 24,
+          "gas": 693390,
+          "holes": 13,
+          "steps": 475,
+          "syscall.CallContract": 4,
+          "syscall.Deploy": 2,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 5,
+          "syscall.StorageWrite": 7
+        },
+        "cairo_level_tests::interoperability::test_flow_out_of_gas": {
+          "builtin.range_check_builtin": 21,
+          "gas": 744560,
+          "holes": 16,
+          "steps": 444,
+          "syscall.CallContract": 4,
+          "syscall.Deploy": 2,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 4,
+          "syscall.StorageWrite": 6
+        },
+        "cairo_level_tests::interoperability::test_flow_safe_dispatcher": {
+          "builtin.range_check_builtin": 10,
+          "gas": 300030,
+          "holes": 9,
+          "steps": 227,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::interoperability::test_get_block_hash": {
+          "gas": 16310,
+          "holes": 2,
+          "steps": 14,
+          "syscall.GetBlockHash": 1
+        },
+        "cairo_level_tests::interoperability::test_internal_func": {
+          "gas": 0,
+          "holes": 1,
+          "steps": 1
+        },
+        "cairo_level_tests::interoperability::test_non_empty_calldata_nonexistent_constructor": {
+          "gas": 93400,
+          "holes": 1,
+          "steps": 35,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::keccak::test_keccak_byte_array": {
+          "builtin.bitwise_builtin": 27,
+          "builtin.range_check_builtin": 186,
+          "gas": 850541,
+          "holes": 826,
+          "steps": 2313,
+          "syscall.Keccak": 3
+        },
+        "cairo_level_tests::l2_to_l1_messages::test_l2_to_l1_messages": {
+          "builtin.range_check_builtin": 42,
+          "gas": 218740,
+          "holes": 48,
+          "steps": 737,
+          "syscall.SendMessageToL1": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::l2_to_l1_messages::test_pop_l2_to_l1_message": {
+          "builtin.range_check_builtin": 14,
+          "gas": 55780,
+          "holes": 5,
+          "steps": 243,
+          "syscall.SendMessageToL1": 2
+        },
+        "cairo_level_tests::multi_component_test::test_flow": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 44,
+          "gas": 704490,
+          "holes": 148,
+          "steps": 818,
+          "syscall.CallContract": 3,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageRead": 9,
+          "syscall.StorageWrite": 12
+        },
+        "cairo_level_tests::proxy_test::test_forward_impl_as_trait": {
+          "builtin.range_check_builtin": 36,
+          "gas": 632780,
+          "holes": 71,
+          "steps": 504,
+          "syscall.Deploy": 1,
+          "syscall.LibraryCall": 5,
+          "syscall.StorageRead": 10,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::proxy_test::test_proxy_entry_points": {
+          "builtin.range_check_builtin": 41,
+          "gas": 944180,
+          "holes": 49,
+          "steps": 572,
+          "syscall.CallContract": 5,
+          "syscall.Deploy": 1,
+          "syscall.LibraryCall": 5,
+          "syscall.StorageRead": 10,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::renamed_storage_test::rename_test": {
+          "gas": 147410,
+          "holes": 2,
+          "steps": 125,
+          "syscall.StorageRead": 5,
+          "syscall.StorageWrite": 4
+        },
+        "cairo_level_tests::replace_class_test::test_cannot_replace_with_non_existing_class_hash": {
+          "builtin.range_check_builtin": 6,
+          "gas": 181830,
+          "holes": 6,
+          "steps": 105,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.ReplaceClass": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::replace_class_test::test_class_hash_at_syscall": {
+          "builtin.range_check_builtin": 6,
+          "gas": 215940,
+          "holes": 9,
+          "steps": 148,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.GetClassHashAt": 2,
+          "syscall.ReplaceClass": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::replace_class_test::test_class_hash_at_syscall_undeployed_contract": {
+          "gas": 17500,
+          "holes": 1,
+          "steps": 26,
+          "syscall.GetClassHashAt": 1
+        },
+        "cairo_level_tests::replace_class_test::test_replace_flow": {
+          "builtin.range_check_builtin": 9,
+          "gas": 263230,
+          "holes": 8,
+          "steps": 160,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1,
+          "syscall.ReplaceClass": 1,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::storage_access::test_enum_sub_pointers": {
+          "builtin.range_check_builtin": 5,
+          "gas": 299260,
+          "holes": 2,
+          "steps": 290,
+          "syscall.StorageRead": 9,
+          "syscall.StorageWrite": 9
+        },
+        "cairo_level_tests::storage_access::test_option_and_result_base_access": {
+          "builtin.range_check_builtin": 12,
+          "gas": 605460,
+          "holes": 133,
+          "steps": 634,
+          "syscall.StorageRead": 18,
+          "syscall.StorageWrite": 18
+        },
+        "cairo_level_tests::storage_access::test_option_sub_pointers": {
+          "builtin.range_check_builtin": 6,
+          "gas": 169060,
+          "holes": 15,
+          "steps": 186,
+          "syscall.StorageRead": 7,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::storage_access::test_read_write_non_zero": {
+          "builtin.range_check_builtin": 7,
+          "gas": 137180,
+          "holes": 10,
+          "steps": 166,
+          "syscall.StorageRead": 4,
+          "syscall.StorageWrite": 4
+        },
+        "cairo_level_tests::storage_access::test_scrub_clears_memory": {
+          "builtin.range_check_builtin": 1041,
+          "gas": 9975440,
+          "holes": 8,
+          "steps": 20576,
+          "syscall.StorageRead": 256,
+          "syscall.StorageWrite": 267
+        },
+        "cairo_level_tests::storage_access::test_scrub_up_to_last_offset": {
+          "builtin.range_check_builtin": 1039,
+          "gas": 9790480,
+          "holes": 6,
+          "steps": 18728,
+          "syscall.StorageRead": 256,
+          "syscall.StorageWrite": 267
+        },
+        "cairo_level_tests::storage_access::test_storage_array": {
+          "builtin.pedersen_builtin": 6,
+          "builtin.range_check_builtin": 76,
+          "gas": 388700,
+          "holes": 9,
+          "steps": 591,
+          "syscall.StorageRead": 14,
+          "syscall.StorageWrite": 6
+        },
+        "cairo_level_tests::storage_access::test_storage_vec_of_vecs": {
+          "builtin.pedersen_builtin": 24,
+          "builtin.range_check_builtin": 210,
+          "gas": 933460,
+          "holes": 17,
+          "steps": 1615,
+          "syscall.StorageRead": 32,
+          "syscall.StorageWrite": 12
+        },
+        "cairo_level_tests::storage_access::write_read_byte_arrays": {
+          "builtin.poseidon_builtin": 13,
+          "builtin.range_check_builtin": 9546,
+          "gas": 27359613,
+          "holes": 5167,
+          "steps": 103067,
+          "syscall.StorageRead": 543,
+          "syscall.StorageWrite": 536
+        },
+        "cairo_level_tests::storage_access::write_read_struct": {
+          "builtin.range_check_builtin": 37,
+          "gas": 757930,
+          "holes": 77,
+          "steps": 944,
+          "syscall.StorageRead": 23,
+          "syscall.StorageWrite": 21
+        },
+        "cases::cases::bad_code": {
+          "builtin.range_check_builtin": 4,
+          "gas": 6680,
+          "holes": 1,
+          "steps": 65
+        },
+        "cases::cases::batch_transfer_0": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6110,
+          "holes": 1,
+          "steps": 60
+        },
+        "cases::cases::batch_transfer_32": {
+          "builtin.range_check_builtin": 67,
+          "gas": 72290,
+          "holes": 1,
+          "steps": 677
+        },
+        "cases::cases::batch_transfer_8": {
+          "builtin.range_check_builtin": 19,
+          "gas": 23330,
+          "holes": 1,
+          "steps": 221
+        },
+        "cases::cases::batch_transfer_96": {
+          "builtin.range_check_builtin": 195,
+          "gas": 202850,
+          "holes": 1,
+          "steps": 1893
+        },
+        "cases::cases::bin_search_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4640,
+          "holes": 1,
+          "steps": 46
+        },
+        "cases::cases::bin_search_32": {
+          "builtin.range_check_builtin": 33,
+          "gas": 28010,
+          "holes": 1,
+          "steps": 258
+        },
+        "cases::cases::bin_search_8": {
+          "builtin.range_check_builtin": 33,
+          "gas": 23010,
+          "holes": 1,
+          "steps": 208
+        },
+        "cases::cases::bin_search_96": {
+          "builtin.range_check_builtin": 33,
+          "gas": 40810,
+          "holes": 1,
+          "steps": 386
+        },
+        "cases::cases::checksum_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 15910,
+          "holes": 47,
+          "steps": 92
+        },
+        "cases::cases::checksum_32": {
+          "builtin.range_check_builtin": 200,
+          "gas": 181360,
+          "holes": 31,
+          "steps": 1622
+        },
+        "cases::cases::checksum_8": {
+          "builtin.range_check_builtin": 54,
+          "gas": 56270,
+          "holes": 14,
+          "steps": 500
+        },
+        "cases::cases::checksum_96": {
+          "builtin.range_check_builtin": 590,
+          "gas": 512660,
+          "holes": 31,
+          "steps": 4596
+        },
+        "cases::cases::filter_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 7110,
+          "holes": 8,
+          "steps": 70
+        },
+        "cases::cases::filter_32": {
+          "builtin.range_check_builtin": 111,
+          "gas": 151270,
+          "holes": 1,
+          "steps": 1436
+        },
+        "cases::cases::filter_8": {
+          "builtin.range_check_builtin": 33,
+          "gas": 49610,
+          "holes": 1,
+          "steps": 474
+        },
+        "cases::cases::filter_96": {
+          "builtin.range_check_builtin": 328,
+          "gas": 435460,
+          "holes": 1,
+          "steps": 4126
+        },
+        "cases::cases::histogram_0": {
+          "builtin.range_check_builtin": 3,
+          "gas": 13900,
+          "holes": 5,
+          "steps": 115
+        },
+        "cases::cases::histogram_32": {
+          "builtin.range_check_builtin": 241,
+          "gas": 231570,
+          "holes": 68,
+          "steps": 1998
+        },
+        "cases::cases::histogram_8": {
+          "builtin.range_check_builtin": 73,
+          "gas": 89730,
+          "holes": 20,
+          "steps": 702
+        },
+        "cases::cases::histogram_96": {
+          "builtin.range_check_builtin": 689,
+          "gas": 609810,
+          "holes": 196,
+          "steps": 5454
+        },
+        "cases::cases::indexed_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3770,
+          "holes": 1,
+          "steps": 38
+        },
+        "cases::cases::indexed_32": {
+          "builtin.range_check_builtin": 35,
+          "gas": 64050,
+          "holes": 1,
+          "steps": 617
+        },
+        "cases::cases::indexed_8": {
+          "builtin.range_check_builtin": 11,
+          "gas": 19170,
+          "holes": 1,
+          "steps": 185
+        },
+        "cases::cases::indexed_96": {
+          "builtin.range_check_builtin": 99,
+          "gas": 183730,
+          "holes": 1,
+          "steps": 1769
+        },
+        "cases::cases::invoice_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4070,
+          "holes": 1,
+          "steps": 41
+        },
+        "cases::cases::invoice_32": {
+          "builtin.range_check_builtin": 160,
+          "gas": 104600,
+          "holes": 1,
+          "steps": 935
+        },
+        "cases::cases::invoice_8": {
+          "builtin.range_check_builtin": 40,
+          "gas": 29000,
+          "holes": 1,
+          "steps": 263
+        },
+        "cases::cases::invoice_96": {
+          "builtin.range_check_builtin": 480,
+          "gas": 306200,
+          "holes": 1,
+          "steps": 2727
+        },
+        "cases::cases::iterated_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3870,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::iterated_32": {
+          "builtin.range_check_builtin": 64,
+          "gas": 68780,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::iterated_8": {
+          "builtin.range_check_builtin": 16,
+          "gas": 19820,
+          "holes": 1,
+          "steps": 188
+        },
+        "cases::cases::iterated_96": {
+          "builtin.range_check_builtin": 192,
+          "gas": 199340,
+          "holes": 1,
+          "steps": 1860
+        },
+        "cases::cases::nonzero_flag": {
+          "builtin.range_check_builtin": 7,
+          "gas": 8590,
+          "holes": 1,
+          "steps": 82
+        },
+        "cases::cases::polynomial_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4170,
+          "holes": 1,
+          "steps": 42
+        },
+        "cases::cases::polynomial_32": {
+          "builtin.range_check_builtin": 33,
+          "gas": 60910,
+          "holes": 1,
+          "steps": 587
+        },
+        "cases::cases::polynomial_8": {
+          "builtin.range_check_builtin": 9,
+          "gas": 18430,
+          "holes": 1,
+          "steps": 179
+        },
+        "cases::cases::polynomial_96": {
+          "builtin.range_check_builtin": 97,
+          "gas": 174190,
+          "holes": 1,
+          "steps": 1675
+        },
+        "cases::cases::prefix_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6810,
+          "holes": 8,
+          "steps": 67
+        },
+        "cases::cases::prefix_32": {
+          "builtin.range_check_builtin": 97,
+          "gas": 154090,
+          "holes": 1,
+          "steps": 1474
+        },
+        "cases::cases::prefix_8": {
+          "builtin.range_check_builtin": 25,
+          "gas": 43450,
+          "holes": 1,
+          "steps": 418
+        },
+        "cases::cases::prefix_96": {
+          "builtin.range_check_builtin": 289,
+          "gas": 449130,
+          "holes": 1,
+          "steps": 4290
+        },
+        "cases::cases::records_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::records_32": {
+          "builtin.range_check_builtin": 177,
+          "gas": 141790,
+          "holes": 1,
+          "steps": 1295
+        },
+        "cases::cases::records_8": {
+          "builtin.range_check_builtin": 45,
+          "gas": 38050,
+          "holes": 1,
+          "steps": 350
+        },
+        "cases::cases::records_96": {
+          "builtin.range_check_builtin": 529,
+          "gas": 418830,
+          "holes": 1,
+          "steps": 3819
+        },
+        "cases::cases::signed_change_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3870,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::signed_change_32": {
+          "builtin.range_check_builtin": 95,
+          "gas": 77150,
+          "holes": 1,
+          "steps": 706
+        },
+        "cases::cases::signed_change_8": {
+          "builtin.range_check_builtin": 23,
+          "gas": 21710,
+          "holes": 1,
+          "steps": 202
+        },
+        "cases::cases::signed_change_96": {
+          "builtin.range_check_builtin": 287,
+          "gas": 224990,
+          "holes": 1,
+          "steps": 2050
+        },
+        "cases::cases::streaming_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3870,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::streaming_32": {
+          "builtin.range_check_builtin": 64,
+          "gas": 68780,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::streaming_8": {
+          "builtin.range_check_builtin": 16,
+          "gas": 19820,
+          "holes": 1,
+          "steps": 188
+        },
+        "cases::cases::streaming_96": {
+          "builtin.range_check_builtin": 192,
+          "gas": 199340,
+          "holes": 1,
+          "steps": 1860
+        },
+        "cases::cases::truncated": {
+          "builtin.range_check_builtin": 10,
+          "gas": 11700,
+          "holes": 1,
+          "steps": 111
+        },
+        "cases::cases::unpack_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::unpack_32": {
+          "builtin.range_check_builtin": 257,
+          "gas": 127690,
+          "holes": 1,
+          "steps": 1098
+        },
+        "cases::cases::unpack_8": {
+          "builtin.range_check_builtin": 65,
+          "gas": 35050,
+          "holes": 1,
+          "steps": 306
+        },
+        "cases::cases::unpack_96": {
+          "builtin.range_check_builtin": 769,
+          "gas": 374730,
+          "holes": 1,
+          "steps": 3210
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "vm": {
+        "cairo_level_tests::abi_dispatchers_tests::test_dispatcher_serialization": {
+          "builtin.range_check_builtin": 7,
+          "gas": 42090,
+          "holes": 1,
+          "steps": 117,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::abi_dispatchers_tests::test_library_dispatcher_serialization": {
+          "builtin.range_check_builtin": 7,
+          "gas": 42090,
+          "holes": 1,
+          "steps": 117,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::abi_dispatchers_tests::test_validate_gas_cost": {
+          "builtin.range_check_builtin": 44,
+          "gas": 57000,
+          "holes": 5,
+          "steps": 534
+        },
+        "cairo_level_tests::collections_test::test_mut_vec_iter": {
+          "builtin.pedersen_builtin": 21,
+          "builtin.range_check_builtin": 210,
+          "gas": 1101590,
+          "holes": 160,
+          "steps": 2204,
+          "syscall.StorageRead": 34,
+          "syscall.StorageWrite": 18
+        },
+        "cairo_level_tests::collections_test::test_nested_member_write_to_map": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 15,
+          "gas": 115310,
+          "holes": 7,
+          "steps": 162,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::collections_test::test_nested_member_write_to_vec": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 15,
+          "gas": 115310,
+          "holes": 7,
+          "steps": 162,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::collections_test::test_simple_member_pop_from_vec": {
+          "builtin.pedersen_builtin": 6,
+          "builtin.range_check_builtin": 64,
+          "gas": 440910,
+          "holes": 99,
+          "steps": 663,
+          "syscall.StorageRead": 11,
+          "syscall.StorageWrite": 12
+        },
+        "cairo_level_tests::collections_test::test_simple_member_push_to_vec": {
+          "builtin.pedersen_builtin": 6,
+          "builtin.range_check_builtin": 50,
+          "gas": 314140,
+          "holes": 15,
+          "steps": 463,
+          "syscall.StorageRead": 10,
+          "syscall.StorageWrite": 6
+        },
+        "cairo_level_tests::collections_test::test_simple_member_write_to_map": {
+          "builtin.pedersen_builtin": 1,
+          "builtin.range_check_builtin": 7,
+          "gas": 74180,
+          "holes": 5,
+          "steps": 97,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::collections_test::test_simple_member_write_to_vec": {
+          "builtin.pedersen_builtin": 1,
+          "builtin.range_check_builtin": 7,
+          "gas": 74180,
+          "holes": 5,
+          "steps": 97,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::collections_test::test_vec_iter": {
+          "builtin.pedersen_builtin": 21,
+          "builtin.range_check_builtin": 210,
+          "gas": 1101590,
+          "holes": 160,
+          "steps": 2204,
+          "syscall.StorageRead": 34,
+          "syscall.StorageWrite": 18
+        },
+        "cairo_level_tests::component_usage_test::contract_new_write_v0_read_test": {
+          "gas": 33300,
+          "holes": 1,
+          "steps": 34,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::component_usage_test::contract_v0_write_new_read_test": {
+          "gas": 33300,
+          "holes": 1,
+          "steps": 34,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::contract_address_test::test_contract_address_ordering": {
+          "gas": 3000,
+          "holes": 1,
+          "steps": 31
+        },
+        "cairo_level_tests::contract_tests::contains_added": {
+          "builtin.pedersen_builtin": 3,
+          "builtin.range_check_builtin": 16,
+          "gas": 88690,
+          "holes": 8,
+          "steps": 305,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::contract_tests::empty_start": {
+          "builtin.pedersen_builtin": 1,
+          "builtin.range_check_builtin": 6,
+          "gas": 32070,
+          "holes": 6,
+          "steps": 127,
+          "syscall.StorageRead": 1
+        },
+        "cairo_level_tests::contract_tests::not_contains_removed": {
+          "builtin.pedersen_builtin": 3,
+          "builtin.range_check_builtin": 14,
+          "gas": 82730,
+          "holes": 6,
+          "steps": 247,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::contract_tests::read_first_value": {
+          "builtin.range_check_builtin": 3,
+          "gas": 22310,
+          "holes": 1,
+          "steps": 72,
+          "syscall.StorageRead": 1
+        },
+        "cairo_level_tests::contract_tests::read_large_first_value": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 9,
+          "gas": 57090,
+          "holes": 22,
+          "steps": 183,
+          "syscall.StorageRead": 2
+        },
+        "cairo_level_tests::contract_tests::test_dispatcher_serde": {
+          "builtin.range_check_builtin": 4,
+          "gas": 11480,
+          "holes": 1,
+          "steps": 113
+        },
+        "cairo_level_tests::contract_tests::test_event_serde": {
+          "builtin.range_check_builtin": 2,
+          "gas": 10110,
+          "holes": 6,
+          "steps": 93
+        },
+        "cairo_level_tests::contract_tests::test_get_account_contract_address": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_block_hash": {
+          "builtin.range_check_builtin": 4,
+          "gas": 62290,
+          "holes": 4,
+          "steps": 171,
+          "syscall.GetBlockHash": 3
+        },
+        "cairo_level_tests::contract_tests::test_get_block_info": {
+          "gas": 28010,
+          "holes": 54,
+          "steps": 61,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_caller_address": {
+          "gas": 25300,
+          "holes": 55,
+          "steps": 34,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_chain_id": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_contract_address": {
+          "gas": 25300,
+          "holes": 55,
+          "steps": 34,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_max_fee": {
+          "gas": 25710,
+          "holes": 54,
+          "steps": 38,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_nonce": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_signature": {
+          "builtin.range_check_builtin": 1,
+          "gas": 27870,
+          "holes": 51,
+          "steps": 59,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_transaction_hash": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_get_version": {
+          "gas": 25500,
+          "holes": 53,
+          "steps": 36,
+          "syscall.GetExecutionInfo": 2
+        },
+        "cairo_level_tests::contract_tests::test_out_of_range_storage_address_from_felt252": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2510,
+          "holes": 1,
+          "steps": 24
+        },
+        "cairo_level_tests::contract_tests::test_pop_l2_to_l1_message_empty_messages": {
+          "gas": 6250,
+          "holes": 22,
+          "steps": 32
+        },
+        "cairo_level_tests::contract_tests::test_pop_log_empty_logs": {
+          "gas": 8900,
+          "holes": 39,
+          "steps": 33
+        },
+        "cairo_level_tests::contract_tests::test_storage_address": {
+          "builtin.range_check_builtin": 7,
+          "gas": 5090,
+          "holes": 1,
+          "steps": 47
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_array_arg_and_output": {
+          "builtin.range_check_builtin": 15,
+          "gas": 31650,
+          "holes": 1,
+          "steps": 307
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_not_enough_args": {
+          "builtin.range_check_builtin": 1,
+          "gas": 1970,
+          "holes": 1,
+          "steps": 19
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_too_many_args": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3170,
+          "holes": 1,
+          "steps": 32
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_valid_args": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6710,
+          "holes": 1,
+          "steps": 66
+        },
+        "cairo_level_tests::contract_tests::test_wrapper_valid_args_out_of_gas": {
+          "builtin.range_check_builtin": 23,
+          "gas": 19410,
+          "holes": 1,
+          "steps": 179
+        },
+        "cairo_level_tests::contract_tests::write_read_large_value": {
+          "builtin.pedersen_builtin": 4,
+          "builtin.range_check_builtin": 13,
+          "gas": 105070,
+          "holes": 22,
+          "steps": 279,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 2
+        },
+        "cairo_level_tests::contract_tests::write_read_value": {
+          "builtin.range_check_builtin": 4,
+          "gas": 39780,
+          "holes": 1,
+          "steps": 96,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_deploy_for_test_reserved_ctor_arg_names": {
+          "builtin.range_check_builtin": 10,
+          "gas": 197900,
+          "holes": 5,
+          "steps": 265,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_deploy_in_construct": {
+          "builtin.range_check_builtin": 3,
+          "gas": 256510,
+          "holes": 34,
+          "steps": 137,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_redeploy_in_construct": {
+          "builtin.range_check_builtin": 4,
+          "gas": 275490,
+          "holes": 32,
+          "steps": 185,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_typed_deploy_default_with_complex_args": {
+          "builtin.range_check_builtin": 48,
+          "gas": 266980,
+          "holes": 32,
+          "steps": 921,
+          "syscall.Deploy": 2
+        },
+        "cairo_level_tests::deployment::test_typed_redeploy_default": {
+          "builtin.range_check_builtin": 4,
+          "gas": 275590,
+          "holes": 32,
+          "steps": 186,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::deployment::test_typed_redeploy_with_params": {
+          "builtin.range_check_builtin": 4,
+          "gas": 275290,
+          "holes": 32,
+          "steps": 183,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::embeddable_name_collision_test::test_same_named_embeddables": {
+          "builtin.range_check_builtin": 2,
+          "gas": 221250,
+          "holes": 6,
+          "steps": 94,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::erc20_test::test_erc20_transfer": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 20,
+          "gas": 243350,
+          "holes": 72,
+          "steps": 307,
+          "syscall.EmitEvent": 1,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 4,
+          "syscall.StorageWrite": 4
+        },
+        "cairo_level_tests::events::test_events": {
+          "builtin.range_check_builtin": 112,
+          "gas": 1127380,
+          "holes": 258,
+          "steps": 1752,
+          "syscall.CallContract": 9,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 9,
+          "syscall.StorageRead": 8,
+          "syscall.StorageWrite": 5
+        },
+        "cairo_level_tests::events::test_pop_log": {
+          "builtin.range_check_builtin": 28,
+          "gas": 62660,
+          "holes": 5,
+          "steps": 382,
+          "syscall.EmitEvent": 2
+        },
+        "cairo_level_tests::flat_storage_test::with_ignored_write_without_ignored_read_test": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 6,
+          "gas": 44720,
+          "holes": 1,
+          "steps": 63,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::flat_storage_test::without_ignored_write_with_ignored_read_test": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 6,
+          "gas": 44720,
+          "holes": 1,
+          "steps": 63,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::interoperability::test_class_hash_not_found": {
+          "builtin.range_check_builtin": 2,
+          "gas": 100440,
+          "holes": 1,
+          "steps": 104,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::interoperability::test_contract_not_deployed": {
+          "gas": 76310,
+          "holes": 22,
+          "steps": 24,
+          "syscall.CallContract": 1
+        },
+        "cairo_level_tests::interoperability::test_entry_point_selector_is_set": {
+          "builtin.range_check_builtin": 7,
+          "gas": 406600,
+          "holes": 137,
+          "steps": 277,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1,
+          "syscall.GetExecutionInfo": 5,
+          "syscall.LibraryCall": 2
+        },
+        "cairo_level_tests::interoperability::test_entrypoint_failed": {
+          "builtin.range_check_builtin": 2,
+          "gas": 167810,
+          "holes": 25,
+          "steps": 68,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::interoperability::test_failed_constructor": {
+          "builtin.range_check_builtin": 2,
+          "gas": 94100,
+          "holes": 2,
+          "steps": 71,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::interoperability::test_flow": {
+          "builtin.range_check_builtin": 24,
+          "gas": 693390,
+          "holes": 13,
+          "steps": 475,
+          "syscall.CallContract": 4,
+          "syscall.Deploy": 2,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 5,
+          "syscall.StorageWrite": 7
+        },
+        "cairo_level_tests::interoperability::test_flow_out_of_gas": {
+          "builtin.range_check_builtin": 21,
+          "gas": 744560,
+          "holes": 16,
+          "steps": 444,
+          "syscall.CallContract": 4,
+          "syscall.Deploy": 2,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 4,
+          "syscall.StorageWrite": 6
+        },
+        "cairo_level_tests::interoperability::test_flow_safe_dispatcher": {
+          "builtin.range_check_builtin": 10,
+          "gas": 300030,
+          "holes": 9,
+          "steps": 227,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.LibraryCall": 1,
+          "syscall.StorageRead": 2,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::interoperability::test_get_block_hash": {
+          "gas": 16310,
+          "holes": 2,
+          "steps": 14,
+          "syscall.GetBlockHash": 1
+        },
+        "cairo_level_tests::interoperability::test_internal_func": {
+          "gas": 0,
+          "holes": 1,
+          "steps": 1
+        },
+        "cairo_level_tests::interoperability::test_non_empty_calldata_nonexistent_constructor": {
+          "gas": 93400,
+          "holes": 1,
+          "steps": 35,
+          "syscall.Deploy": 1
+        },
+        "cairo_level_tests::keccak::test_keccak_byte_array": {
+          "builtin.bitwise_builtin": 27,
+          "builtin.range_check_builtin": 186,
+          "gas": 850541,
+          "holes": 826,
+          "steps": 2313,
+          "syscall.Keccak": 3
+        },
+        "cairo_level_tests::l2_to_l1_messages::test_l2_to_l1_messages": {
+          "builtin.range_check_builtin": 42,
+          "gas": 218740,
+          "holes": 48,
+          "steps": 737,
+          "syscall.SendMessageToL1": 3,
+          "syscall.StorageRead": 3,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::l2_to_l1_messages::test_pop_l2_to_l1_message": {
+          "builtin.range_check_builtin": 14,
+          "gas": 55780,
+          "holes": 5,
+          "steps": 243,
+          "syscall.SendMessageToL1": 2
+        },
+        "cairo_level_tests::multi_component_test::test_flow": {
+          "builtin.pedersen_builtin": 2,
+          "builtin.range_check_builtin": 44,
+          "gas": 704490,
+          "holes": 148,
+          "steps": 818,
+          "syscall.CallContract": 3,
+          "syscall.Deploy": 1,
+          "syscall.EmitEvent": 2,
+          "syscall.GetExecutionInfo": 1,
+          "syscall.StorageRead": 9,
+          "syscall.StorageWrite": 12
+        },
+        "cairo_level_tests::proxy_test::test_forward_impl_as_trait": {
+          "builtin.range_check_builtin": 36,
+          "gas": 632780,
+          "holes": 71,
+          "steps": 504,
+          "syscall.Deploy": 1,
+          "syscall.LibraryCall": 5,
+          "syscall.StorageRead": 10,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::proxy_test::test_proxy_entry_points": {
+          "builtin.range_check_builtin": 41,
+          "gas": 944180,
+          "holes": 49,
+          "steps": 572,
+          "syscall.CallContract": 5,
+          "syscall.Deploy": 1,
+          "syscall.LibraryCall": 5,
+          "syscall.StorageRead": 10,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::renamed_storage_test::rename_test": {
+          "gas": 147410,
+          "holes": 2,
+          "steps": 125,
+          "syscall.StorageRead": 5,
+          "syscall.StorageWrite": 4
+        },
+        "cairo_level_tests::replace_class_test::test_cannot_replace_with_non_existing_class_hash": {
+          "builtin.range_check_builtin": 6,
+          "gas": 181830,
+          "holes": 6,
+          "steps": 105,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.ReplaceClass": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::replace_class_test::test_class_hash_at_syscall": {
+          "builtin.range_check_builtin": 6,
+          "gas": 215940,
+          "holes": 9,
+          "steps": 148,
+          "syscall.CallContract": 1,
+          "syscall.Deploy": 1,
+          "syscall.GetClassHashAt": 2,
+          "syscall.ReplaceClass": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::replace_class_test::test_class_hash_at_syscall_undeployed_contract": {
+          "gas": 17500,
+          "holes": 1,
+          "steps": 26,
+          "syscall.GetClassHashAt": 1
+        },
+        "cairo_level_tests::replace_class_test::test_replace_flow": {
+          "builtin.range_check_builtin": 9,
+          "gas": 263230,
+          "holes": 8,
+          "steps": 160,
+          "syscall.CallContract": 2,
+          "syscall.Deploy": 1,
+          "syscall.ReplaceClass": 1,
+          "syscall.StorageRead": 1,
+          "syscall.StorageWrite": 1
+        },
+        "cairo_level_tests::storage_access::test_enum_sub_pointers": {
+          "builtin.range_check_builtin": 5,
+          "gas": 299260,
+          "holes": 2,
+          "steps": 290,
+          "syscall.StorageRead": 9,
+          "syscall.StorageWrite": 9
+        },
+        "cairo_level_tests::storage_access::test_option_and_result_base_access": {
+          "builtin.range_check_builtin": 12,
+          "gas": 605460,
+          "holes": 133,
+          "steps": 634,
+          "syscall.StorageRead": 18,
+          "syscall.StorageWrite": 18
+        },
+        "cairo_level_tests::storage_access::test_option_sub_pointers": {
+          "builtin.range_check_builtin": 6,
+          "gas": 169060,
+          "holes": 15,
+          "steps": 186,
+          "syscall.StorageRead": 7,
+          "syscall.StorageWrite": 3
+        },
+        "cairo_level_tests::storage_access::test_read_write_non_zero": {
+          "builtin.range_check_builtin": 7,
+          "gas": 137180,
+          "holes": 10,
+          "steps": 166,
+          "syscall.StorageRead": 4,
+          "syscall.StorageWrite": 4
+        },
+        "cairo_level_tests::storage_access::test_scrub_clears_memory": {
+          "builtin.range_check_builtin": 1041,
+          "gas": 9975440,
+          "holes": 8,
+          "steps": 20576,
+          "syscall.StorageRead": 256,
+          "syscall.StorageWrite": 267
+        },
+        "cairo_level_tests::storage_access::test_scrub_up_to_last_offset": {
+          "builtin.range_check_builtin": 1039,
+          "gas": 9790480,
+          "holes": 6,
+          "steps": 18728,
+          "syscall.StorageRead": 256,
+          "syscall.StorageWrite": 267
+        },
+        "cairo_level_tests::storage_access::test_storage_array": {
+          "builtin.pedersen_builtin": 6,
+          "builtin.range_check_builtin": 76,
+          "gas": 388700,
+          "holes": 9,
+          "steps": 591,
+          "syscall.StorageRead": 14,
+          "syscall.StorageWrite": 6
+        },
+        "cairo_level_tests::storage_access::test_storage_vec_of_vecs": {
+          "builtin.pedersen_builtin": 24,
+          "builtin.range_check_builtin": 210,
+          "gas": 933460,
+          "holes": 17,
+          "steps": 1615,
+          "syscall.StorageRead": 32,
+          "syscall.StorageWrite": 12
+        },
+        "cairo_level_tests::storage_access::write_read_byte_arrays": {
+          "builtin.poseidon_builtin": 13,
+          "builtin.range_check_builtin": 9546,
+          "gas": 27359613,
+          "holes": 5167,
+          "steps": 103067,
+          "syscall.StorageRead": 543,
+          "syscall.StorageWrite": 536
+        },
+        "cairo_level_tests::storage_access::write_read_struct": {
+          "builtin.range_check_builtin": 37,
+          "gas": 757930,
+          "holes": 77,
+          "steps": 944,
+          "syscall.StorageRead": 23,
+          "syscall.StorageWrite": 21
+        },
+        "cases::cases::bad_code": {
+          "builtin.range_check_builtin": 4,
+          "gas": 6680,
+          "holes": 1,
+          "steps": 65
+        },
+        "cases::cases::batch_transfer_0": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6110,
+          "holes": 1,
+          "steps": 60
+        },
+        "cases::cases::batch_transfer_32": {
+          "builtin.range_check_builtin": 67,
+          "gas": 72290,
+          "holes": 1,
+          "steps": 677
+        },
+        "cases::cases::batch_transfer_8": {
+          "builtin.range_check_builtin": 19,
+          "gas": 23330,
+          "holes": 1,
+          "steps": 221
+        },
+        "cases::cases::batch_transfer_96": {
+          "builtin.range_check_builtin": 195,
+          "gas": 202850,
+          "holes": 1,
+          "steps": 1893
+        },
+        "cases::cases::bin_search_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 4640,
+          "holes": 1,
+          "steps": 46
+        },
+        "cases::cases::bin_search_32": {
+          "builtin.range_check_builtin": 33,
+          "gas": 28010,
+          "holes": 1,
+          "steps": 258
+        },
+        "cases::cases::bin_search_8": {
+          "builtin.range_check_builtin": 33,
+          "gas": 23010,
+          "holes": 1,
+          "steps": 208
+        },
+        "cases::cases::bin_search_96": {
+          "builtin.range_check_builtin": 33,
+          "gas": 40810,
+          "holes": 1,
+          "steps": 386
+        },
+        "cases::cases::checksum_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 15910,
+          "holes": 47,
+          "steps": 92
+        },
+        "cases::cases::checksum_32": {
+          "builtin.range_check_builtin": 200,
+          "gas": 181360,
+          "holes": 31,
+          "steps": 1622
+        },
+        "cases::cases::checksum_8": {
+          "builtin.range_check_builtin": 54,
+          "gas": 56270,
+          "holes": 14,
+          "steps": 500
+        },
+        "cases::cases::checksum_96": {
+          "builtin.range_check_builtin": 590,
+          "gas": 512660,
+          "holes": 31,
+          "steps": 4596
+        },
+        "cases::cases::filter_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 7110,
+          "holes": 8,
+          "steps": 70
+        },
+        "cases::cases::filter_32": {
+          "builtin.range_check_builtin": 111,
+          "gas": 151270,
+          "holes": 1,
+          "steps": 1436
+        },
+        "cases::cases::filter_8": {
+          "builtin.range_check_builtin": 33,
+          "gas": 49610,
+          "holes": 1,
+          "steps": 474
+        },
+        "cases::cases::filter_96": {
+          "builtin.range_check_builtin": 328,
+          "gas": 435460,
+          "holes": 1,
+          "steps": 4126
+        },
+        "cases::cases::histogram_0": {
+          "builtin.range_check_builtin": 3,
+          "gas": 13900,
+          "holes": 5,
+          "steps": 115
+        },
+        "cases::cases::histogram_32": {
+          "builtin.range_check_builtin": 241,
+          "gas": 231570,
+          "holes": 68,
+          "steps": 1998
+        },
+        "cases::cases::histogram_8": {
+          "builtin.range_check_builtin": 73,
+          "gas": 89730,
+          "holes": 20,
+          "steps": 702
+        },
+        "cases::cases::histogram_96": {
+          "builtin.range_check_builtin": 689,
+          "gas": 609810,
+          "holes": 196,
+          "steps": 5454
+        },
+        "cases::cases::indexed_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3770,
+          "holes": 1,
+          "steps": 38
+        },
+        "cases::cases::indexed_32": {
+          "builtin.range_check_builtin": 35,
+          "gas": 64050,
+          "holes": 1,
+          "steps": 617
+        },
+        "cases::cases::indexed_8": {
+          "builtin.range_check_builtin": 11,
+          "gas": 19170,
+          "holes": 1,
+          "steps": 185
+        },
+        "cases::cases::indexed_96": {
+          "builtin.range_check_builtin": 99,
+          "gas": 183730,
+          "holes": 1,
+          "steps": 1769
+        },
+        "cases::cases::invoice_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4070,
+          "holes": 1,
+          "steps": 41
+        },
+        "cases::cases::invoice_32": {
+          "builtin.range_check_builtin": 160,
+          "gas": 104600,
+          "holes": 1,
+          "steps": 935
+        },
+        "cases::cases::invoice_8": {
+          "builtin.range_check_builtin": 40,
+          "gas": 29000,
+          "holes": 1,
+          "steps": 263
+        },
+        "cases::cases::invoice_96": {
+          "builtin.range_check_builtin": 480,
+          "gas": 306200,
+          "holes": 1,
+          "steps": 2727
+        },
+        "cases::cases::iterated_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3870,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::iterated_32": {
+          "builtin.range_check_builtin": 64,
+          "gas": 68780,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::iterated_8": {
+          "builtin.range_check_builtin": 16,
+          "gas": 19820,
+          "holes": 1,
+          "steps": 188
+        },
+        "cases::cases::iterated_96": {
+          "builtin.range_check_builtin": 192,
+          "gas": 199340,
+          "holes": 1,
+          "steps": 1860
+        },
+        "cases::cases::nonzero_flag": {
+          "builtin.range_check_builtin": 7,
+          "gas": 8590,
+          "holes": 1,
+          "steps": 82
+        },
+        "cases::cases::polynomial_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4170,
+          "holes": 1,
+          "steps": 42
+        },
+        "cases::cases::polynomial_32": {
+          "builtin.range_check_builtin": 33,
+          "gas": 60910,
+          "holes": 1,
+          "steps": 587
+        },
+        "cases::cases::polynomial_8": {
+          "builtin.range_check_builtin": 9,
+          "gas": 18430,
+          "holes": 1,
+          "steps": 179
+        },
+        "cases::cases::polynomial_96": {
+          "builtin.range_check_builtin": 97,
+          "gas": 174190,
+          "holes": 1,
+          "steps": 1675
+        },
+        "cases::cases::prefix_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6810,
+          "holes": 8,
+          "steps": 67
+        },
+        "cases::cases::prefix_32": {
+          "builtin.range_check_builtin": 97,
+          "gas": 154090,
+          "holes": 1,
+          "steps": 1474
+        },
+        "cases::cases::prefix_8": {
+          "builtin.range_check_builtin": 25,
+          "gas": 43450,
+          "holes": 1,
+          "steps": 418
+        },
+        "cases::cases::prefix_96": {
+          "builtin.range_check_builtin": 289,
+          "gas": 449130,
+          "holes": 1,
+          "steps": 4290
+        },
+        "cases::cases::records_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::records_32": {
+          "builtin.range_check_builtin": 177,
+          "gas": 141790,
+          "holes": 1,
+          "steps": 1295
+        },
+        "cases::cases::records_8": {
+          "builtin.range_check_builtin": 45,
+          "gas": 38050,
+          "holes": 1,
+          "steps": 350
+        },
+        "cases::cases::records_96": {
+          "builtin.range_check_builtin": 529,
+          "gas": 418830,
+          "holes": 1,
+          "steps": 3819
+        },
+        "cases::cases::signed_change_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3870,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::signed_change_32": {
+          "builtin.range_check_builtin": 95,
+          "gas": 77150,
+          "holes": 1,
+          "steps": 706
+        },
+        "cases::cases::signed_change_8": {
+          "builtin.range_check_builtin": 23,
+          "gas": 21710,
+          "holes": 1,
+          "steps": 202
+        },
+        "cases::cases::signed_change_96": {
+          "builtin.range_check_builtin": 287,
+          "gas": 224990,
+          "holes": 1,
+          "steps": 2050
+        },
+        "cases::cases::streaming_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3870,
+          "holes": 1,
+          "steps": 39
+        },
+        "cases::cases::streaming_32": {
+          "builtin.range_check_builtin": 64,
+          "gas": 68780,
+          "holes": 1,
+          "steps": 644
+        },
+        "cases::cases::streaming_8": {
+          "builtin.range_check_builtin": 16,
+          "gas": 19820,
+          "holes": 1,
+          "steps": 188
+        },
+        "cases::cases::streaming_96": {
+          "builtin.range_check_builtin": 192,
+          "gas": 199340,
+          "holes": 1,
+          "steps": 1860
+        },
+        "cases::cases::truncated": {
+          "builtin.range_check_builtin": 10,
+          "gas": 11700,
+          "holes": 1,
+          "steps": 111
+        },
+        "cases::cases::unpack_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::unpack_32": {
+          "builtin.range_check_builtin": 257,
+          "gas": 127690,
+          "holes": 1,
+          "steps": 1098
+        },
+        "cases::cases::unpack_8": {
+          "builtin.range_check_builtin": 65,
+          "gas": 35050,
+          "holes": 1,
+          "steps": 306
+        },
+        "cases::cases::unpack_96": {
+          "builtin.range_check_builtin": 769,
+          "gas": 374730,
+          "holes": 1,
+          "steps": 3210
+        }
+      }
+    }
+  ],
+  "source": "714726585d5f05db5d51d84a017c91b4b5f446b60ea79add7244f4285d593912"
+}
