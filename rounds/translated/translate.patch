@@ -1,0 +1,742 @@
+From 4c02e13a8e3e4e784dbc555b6646dffab5b1f04a Mon Sep 17 00:00:00 2001
+From: Theodore Pender <teddyjfpender@gmail.com>
+Date: Mon, 14 Dec 2026 04:53:00 +0400
+Subject: [PATCH] perf(lowering): propagate order across exact checked sums and
+ differences
+
+Keep both failures and all live results. Use only unique dominating successes to compare ordered pairs of terms. Cancel a common operand in reverse only for exact equations. Reverse the order on a common minuend.
+
+Ran scripts/rust_fmt.sh, scoped Clippy, cargo test --locked --release -p cairo-lang-compiler -p cairo-lang-lowering --lib (79), Lean and 2867 pilot cases. Apple M4 Max, 256 windows use 11825 versus 12593 steps. Preserve 75 cases up one step and 170 with extra holes for review.
+---
+ .../src/optimizations/const_folding/order.rs  |  53 +-
+ .../const_folding/order_translate.rs          |  85 +++
+ .../src/optimizations/test_data/order_guards  | 511 ++++++++++++++++++
+ 3 files changed, 645 insertions(+), 4 deletions(-)
+ create mode 100644 crates/cairo-lang-lowering/src/optimizations/const_folding/order_translate.rs
+
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/order.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/order.rs
+index 56a033397..a33ec024f 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/order.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/order.rs
+@@ -16,6 +16,9 @@ use crate::{BlockEnd, BlockId, Lowered, MatchInfo, VariableId};
+ 
+ #[path = "order_join.rs"]
+ mod join;
++#[path = "order_translate.rs"]
++mod translate;
++use translate::{Equations, Exact, Pair};
+ 
+ #[derive(Clone, Copy, PartialEq, Eq, Hash)]
+ enum Relation {
+@@ -101,6 +104,7 @@ pub(crate) fn fold<'db>(db: &'db dyn Database, lowered: &mut Lowered<'db>) {
+     let lib = priv_const_folding_info(db);
+     let mut facts = Orders::default();
+     let mut changes = vec![];
++    let mut defs = Equations::default();
+     let mut predecessors = None;
+     let mut analysis = None;
+     let mut joins = None;
+@@ -111,14 +115,19 @@ pub(crate) fn fold<'db>(db: &'db dyn Database, lowered: &mut Lowered<'db>) {
+         }
+         let BlockEnd::Match { info: MatchInfo::Extern(info) } = &block.end else { continue };
+         let [a, b] = info.inputs.as_slice() else { continue };
+-        let [ok, err] = info.arms.as_slice() else { continue };
+         let Some((f, _)) = info.function.get_extern(db) else { continue };
+         let eq = lib.eq_fns.contains(&f);
+         let add = lib.uadd_fns.contains(&f);
+         let sub = lib.usub_fns.contains(&f);
+-        if !eq && !add && !sub && !lib.diff_fns.contains(&f) {
++        let signed_add = lib.iadd_fns.contains(&f);
++        let signed_sub = lib.isub_fns.contains(&f);
++        let signed = signed_add || signed_sub;
++        if info.arms.len() != (if signed { 3 } else { 2 })
++            || !(eq || add || sub || signed || lib.diff_fns.contains(&f))
++        {
+             continue;
+         }
++        let (ok, err) = (&info.arms[0], &info.arms[1]);
+         let (x, y) = (a.var_id, b.var_id);
+         let ty = lowered.variables[x].ty;
+         if [x, y].iter().any(|&v| {
+@@ -126,23 +135,50 @@ pub(crate) fn fold<'db>(db: &'db dyn Database, lowered: &mut Lowered<'db>) {
+             var.ty != ty || var.info.copyable.is_err() || var.info.droppable.is_err()
+         }) || info.arms.iter().any(|arm| {
+             arm.var_ids.len() != usize::from(!eq)
+-                || ((add || sub) && lowered.variables[arm.var_ids[0]].ty != ty)
++                || ((add || sub || signed) && lowered.variables[arm.var_ids[0]].ty != ty)
+         }) {
+             continue;
+         }
+         let preds = predecessors.get_or_insert_with(|| compute_predecessor_counts(lowered));
+         let unique = |arm: BlockId| arm.0 > id.0 && preds[arm.0] == 1;
++        if (add || sub || signed) && unique(ok.block_id) {
++            defs.insert(
++                ok.var_ids[0],
++                Exact { arm: ok.block_id, sub: sub || signed_sub, lhs: x, rhs: y },
++            );
++        }
++        if signed {
++            continue;
++        }
++        let mut cancelled = None;
++        let pair = Pair::get(&defs, x, y);
+         let merge = *has_joins.get_or_insert_with(|| preds.iter().any(|&n| n > 1));
+         if !add
+-            && (x == y
++            && (pair.is_some()
++                || x == y
+                 || facts.edges.contains_key(&x)
+                 || facts.edges.contains_key(&y)
+                 || (merge && !facts.edges.is_empty()))
+         {
+             let (dom, uses) = analysis
+                 .get_or_insert_with(|| (Dominators::analyze(lowered), UseSites::analyze(lowered)));
++            let pair = pair.filter(|p| p.dominates(dom, id));
++            cancelled = pair.and_then(Pair::cancel);
+             let xy = facts.prove(dom, id, x, y);
+             let yx = if xy == Some(Strict) { None } else { facts.prove(dom, id, y, x) };
++            let (xy, yx) = if let Some(pair) = pair
++                && select(eq, xy, yx).is_none()
++            {
++                let forward = pair.prove(&mut facts, dom, id).or(xy);
++                let reverse = if select(eq, forward, yx).is_some() {
++                    yx
++                } else {
++                    pair.reverse().prove(&mut facts, dom, id).or(yx)
++                };
++                (forward, reverse)
++            } else {
++                (xy, yx)
++            };
+             let selected = select(eq, xy, yx).or_else(|| {
+                 if !merge || facts.edges.is_empty() {
+                     return None;
+@@ -172,6 +208,15 @@ pub(crate) fn fold<'db>(db: &'db dyn Database, lowered: &mut Lowered<'db>) {
+                 facts.edges.entry(from).or_default().push((to, rel, arm));
+             }
+         };
++        if let Some((a, b)) = cancelled {
++            if eq {
++                record(a, b, Weak, err.block_id);
++                record(b, a, Weak, err.block_id);
++            } else {
++                record(b, a, Weak, ok.block_id);
++                record(a, b, Strict, err.block_id);
++            }
++        }
+         if eq {
+             record(x, y, Weak, err.block_id);
+             record(y, x, Weak, err.block_id);
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/order_translate.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/order_translate.rs
+new file mode 100644
+index 000000000..3b9e0998a
+--- /dev/null
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/order_translate.rs
+@@ -0,0 +1,85 @@
++//! Transport order proofs across checked integer translations. Only the
++//! in-range result of an operation gets a definition. No wrapping result
++//! or field operation is an equation over mathematical integers.
++use cairo_lang_utils::unordered_hash_map::UnorderedHashMap;
++
++use super::{Orders, Relation};
++use crate::analysis::dominator::Dominators;
++use crate::{BlockId, VariableId};
++
++#[derive(Clone, Copy)]
++pub(super) struct Exact {
++    pub(super) arm: BlockId,
++    pub(super) sub: bool,
++    pub(super) lhs: VariableId,
++    pub(super) rhs: VariableId,
++}
++
++pub(super) type Equations = UnorderedHashMap<VariableId, Exact>;
++
++#[derive(Clone, Copy)]
++pub(super) struct Pair(Exact, Exact);
++
++impl Pair {
++    pub(super) fn get(defs: &Equations, x: VariableId, y: VariableId) -> Option<Self> {
++        let (a, b) = (*defs.get(&x)?, *defs.get(&y)?);
++        (a.sub == b.sub).then_some(Self(a, b))
++    }
++
++    pub(super) fn dominates(self, dom: &Dominators, at: BlockId) -> bool {
++        dom.dominates(self.0.arm, at) && dom.dominates(self.1.arm, at)
++    }
++
++    /// (a + b) R (a + d) implies b R d. On a common minuend,
++    /// (a - b) R (a - d) instead implies d R b.
++    pub(super) fn cancel(self) -> Option<(VariableId, VariableId)> {
++        let Self(a, b) = self;
++        if a.rhs == b.rhs {
++            Some((a.lhs, b.lhs))
++        } else if a.lhs == b.lhs {
++            Some(if a.sub { (b.rhs, a.rhs) } else { (a.rhs, b.rhs) })
++        } else if !a.sub && a.lhs == b.rhs {
++            Some((a.rhs, b.lhs))
++        } else if !a.sub && a.rhs == b.lhs {
++            Some((a.lhs, b.rhs))
++        } else {
++            None
++        }
++    }
++
++    /// Product order is sufficient in the forward direction only. Try
++    /// both assignments for addition. Do not expand the expression DAG.
++    pub(super) fn prove(
++        self,
++        facts: &mut Orders,
++        dom: &Dominators,
++        at: BlockId,
++    ) -> Option<Relation> {
++        if let Some((x, y)) = self.cancel() {
++            return facts.prove(dom, at, x, y);
++        }
++        let Self(a, b) = self;
++        let mut combine = |c, d| {
++            let left = facts.prove(dom, at, a.lhs, c)?;
++            let right = if a.sub {
++                facts.prove(dom, at, d, a.rhs)?
++            } else {
++                facts.prove(dom, at, a.rhs, d)?
++            };
++            Some(if left == Relation::Strict || right == Relation::Strict {
++                Relation::Strict
++            } else {
++                Relation::Weak
++            })
++        };
++        let first = combine(b.lhs, b.rhs);
++        if a.sub || first == Some(Relation::Strict) {
++            return first;
++        }
++        combine(b.rhs, b.lhs).or(first)
++    }
++
++    pub(super) fn reverse(self) -> Self {
++        Self(self.1, self.0)
++    }
++}
+diff --git a/crates/cairo-lang-lowering/src/optimizations/test_data/order_guards b/crates/cairo-lang-lowering/src/optimizations/test_data/order_guards
+index 74eee37f7..f30674dd2 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/test_data/order_guards
++++ b/crates/cairo-lang-lowering/src/optimizations/test_data/order_guards
+@@ -662,3 +662,514 @@ Statements:
+   (v18: core::panics::PanicResult::<(core::integer::u64,)>) <- PanicResult::Ok(v17)
+ End:
+   Return(v18)
++
++//! > ==========================================================================
++
++//! > Transport a bound only after both checked sums succeed.
++
++//! > test_runner_name
++test_order
++
++//! > cairo_code
++#[feature("corelib-internal-use")]
++#[target_function]
++fn windows(start: u64, a: u64, b: u64) -> bool {
++    if a > b {
++        return false;
++    }
++    let x = match core::integer::u64_overflowing_add(start, a) {
++        Result::Ok(x) => x,
++        Result::Err(_) => { return false; },
++    };
++    let y = match core::integer::u64_overflowing_add(b, start) {
++        Result::Ok(y) => y,
++        Result::Err(_) => { return false; },
++    };
++    x <= y
++}
++
++//! > semantic_diagnostics
++
++//! > lowering_diagnostics
++
++//! > before
++Parameters: v0: core::integer::u64, v1: core::integer::u64, v2: core::integer::u64
++blk0 (root):
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v2, v1) {
++    Result::Ok(v3) => blk1,
++    Result::Err(v4) => blk9,
++  })
++
++blk1:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_add(v0, v1) {
++    Result::Ok(v5) => blk2,
++    Result::Err(v6) => blk8,
++  })
++
++blk2:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_add(v2, v0) {
++    Result::Ok(v7) => blk3,
++    Result::Err(v8) => blk7,
++  })
++
++blk3:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v7, v5) {
++    Result::Ok(v9) => blk4,
++    Result::Err(v10) => blk5,
++  })
++
++blk4:
++Statements:
++  (v11: ()) <- struct_construct()
++  (v12: core::bool) <- bool::True(v11)
++End:
++  Goto(blk6, {v12 -> v13})
++
++blk5:
++Statements:
++  (v14: ()) <- struct_construct()
++  (v15: core::bool) <- bool::False(v14)
++End:
++  Goto(blk6, {v15 -> v13})
++
++blk6:
++Statements:
++End:
++  Return(v13)
++
++blk7:
++Statements:
++  (v16: ()) <- struct_construct()
++  (v17: core::bool) <- bool::False(v16)
++End:
++  Return(v17)
++
++blk8:
++Statements:
++  (v18: ()) <- struct_construct()
++  (v19: core::bool) <- bool::False(v18)
++End:
++  Return(v19)
++
++blk9:
++Statements:
++  (v20: ()) <- struct_construct()
++  (v21: core::bool) <- bool::False(v20)
++End:
++  Return(v21)
++
++//! > after
++Parameters: v0: core::integer::u64, v1: core::integer::u64, v2: core::integer::u64
++blk0 (root):
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v2, v1) {
++    Result::Ok(v3) => blk1,
++    Result::Err(v4) => blk6,
++  })
++
++blk1:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_add(v0, v1) {
++    Result::Ok(v5) => blk2,
++    Result::Err(v6) => blk5,
++  })
++
++blk2:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_add(v2, v0) {
++    Result::Ok(v7) => blk3,
++    Result::Err(v8) => blk4,
++  })
++
++blk3:
++Statements:
++  (v9: ()) <- struct_construct()
++  (v10: core::bool) <- bool::True(v9)
++End:
++  Return(v10)
++
++blk4:
++Statements:
++  (v11: ()) <- struct_construct()
++  (v12: core::bool) <- bool::False(v11)
++End:
++  Return(v12)
++
++blk5:
++Statements:
++  (v13: ()) <- struct_construct()
++  (v14: core::bool) <- bool::False(v13)
++End:
++  Return(v14)
++
++blk6:
++Statements:
++  (v15: ()) <- struct_construct()
++  (v16: core::bool) <- bool::False(v15)
++End:
++  Return(v16)
++
++//! > ==========================================================================
++
++//! > Cancellation reverses order for two deductions from the same balance.
++
++//! > test_runner_name
++test_order
++
++//! > cairo_code
++#[feature("corelib-internal-use")]
++#[target_function]
++fn charges(base: u64, a: u64, b: u64) -> bool {
++    let x = match core::integer::u64_overflowing_sub(base, a) {
++        Result::Ok(x) => x,
++        Result::Err(_) => { return false; },
++    };
++    let y = match core::integer::u64_overflowing_sub(base, b) {
++        Result::Ok(y) => y,
++        Result::Err(_) => { return false; },
++    };
++    if x < y {
++        a > b
++    } else {
++        a <= b
++    }
++}
++
++//! > semantic_diagnostics
++
++//! > lowering_diagnostics
++
++//! > before
++Parameters: v0: core::integer::u64, v1: core::integer::u64, v2: core::integer::u64
++blk0 (root):
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v0, v1) {
++    Result::Ok(v3) => blk1,
++    Result::Err(v4) => blk13,
++  })
++
++blk1:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v0, v2) {
++    Result::Ok(v5) => blk2,
++    Result::Err(v6) => blk12,
++  })
++
++blk2:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v3, v5) {
++    Result::Ok(v7) => blk3,
++    Result::Err(v8) => blk7,
++  })
++
++blk3:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v2, v1) {
++    Result::Ok(v9) => blk4,
++    Result::Err(v10) => blk5,
++  })
++
++blk4:
++Statements:
++  (v11: ()) <- struct_construct()
++  (v12: core::bool) <- bool::True(v11)
++End:
++  Goto(blk6, {v12 -> v13})
++
++blk5:
++Statements:
++  (v14: ()) <- struct_construct()
++  (v15: core::bool) <- bool::False(v14)
++End:
++  Goto(blk6, {v15 -> v13})
++
++blk6:
++Statements:
++End:
++  Goto(blk11, {v13 -> v16})
++
++blk7:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v2, v1) {
++    Result::Ok(v17) => blk8,
++    Result::Err(v18) => blk9,
++  })
++
++blk8:
++Statements:
++  (v19: ()) <- struct_construct()
++  (v20: core::bool) <- bool::False(v19)
++End:
++  Goto(blk10, {v20 -> v21})
++
++blk9:
++Statements:
++  (v22: ()) <- struct_construct()
++  (v23: core::bool) <- bool::True(v22)
++End:
++  Goto(blk10, {v23 -> v21})
++
++blk10:
++Statements:
++End:
++  Goto(blk11, {v21 -> v16})
++
++blk11:
++Statements:
++End:
++  Return(v16)
++
++blk12:
++Statements:
++  (v24: ()) <- struct_construct()
++  (v25: core::bool) <- bool::False(v24)
++End:
++  Return(v25)
++
++blk13:
++Statements:
++  (v26: ()) <- struct_construct()
++  (v27: core::bool) <- bool::False(v26)
++End:
++  Return(v27)
++
++//! > after
++Parameters: v0: core::integer::u64, v1: core::integer::u64, v2: core::integer::u64
++blk0 (root):
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v0, v1) {
++    Result::Ok(v3) => blk1,
++    Result::Err(v4) => blk7,
++  })
++
++blk1:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v0, v2) {
++    Result::Ok(v5) => blk2,
++    Result::Err(v6) => blk6,
++  })
++
++blk2:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v3, v5) {
++    Result::Ok(v7) => blk3,
++    Result::Err(v8) => blk4,
++  })
++
++blk3:
++Statements:
++  (v9: ()) <- struct_construct()
++  (v10: core::bool) <- bool::True(v9)
++End:
++  Goto(blk5, {v10 -> v11})
++
++blk4:
++Statements:
++  (v12: ()) <- struct_construct()
++  (v13: core::bool) <- bool::True(v12)
++End:
++  Goto(blk5, {v13 -> v11})
++
++blk5:
++Statements:
++End:
++  Return(v11)
++
++blk6:
++Statements:
++  (v14: ()) <- struct_construct()
++  (v15: core::bool) <- bool::False(v14)
++End:
++  Return(v15)
++
++blk7:
++Statements:
++  (v16: ()) <- struct_construct()
++  (v17: core::bool) <- bool::False(v16)
++End:
++  Return(v17)
++
++//! > ==========================================================================
++
++//! > The wrapped arm of an overflowing addition is not an exact translation.
++
++//! > test_runner_name
++test_order
++
++//! > cairo_code
++#[feature("corelib-internal-use")]
++#[target_function]
++fn wrapped(start: u64, a: u64, b: u64) -> bool {
++    if a > b {
++        return false;
++    }
++    let x = match core::integer::u64_overflowing_add(start, a) {
++        Result::Ok(x) => x,
++        Result::Err(_) => { return false; },
++    };
++    match core::integer::u64_overflowing_add(start, b) {
++        Result::Ok(_) => true,
++        Result::Err(y) => x <= y,
++    }
++}
++
++//! > semantic_diagnostics
++
++//! > lowering_diagnostics
++
++//! > before
++Parameters: v0: core::integer::u64, v1: core::integer::u64, v2: core::integer::u64
++blk0 (root):
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v2, v1) {
++    Result::Ok(v3) => blk1,
++    Result::Err(v4) => blk10,
++  })
++
++blk1:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_add(v0, v1) {
++    Result::Ok(v5) => blk2,
++    Result::Err(v6) => blk9,
++  })
++
++blk2:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_add(v0, v2) {
++    Result::Ok(v7) => blk3,
++    Result::Err(v8) => blk4,
++  })
++
++blk3:
++Statements:
++  (v9: ()) <- struct_construct()
++  (v10: core::bool) <- bool::True(v9)
++End:
++  Goto(blk8, {v10 -> v11})
++
++blk4:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v8, v5) {
++    Result::Ok(v12) => blk5,
++    Result::Err(v13) => blk6,
++  })
++
++blk5:
++Statements:
++  (v14: ()) <- struct_construct()
++  (v15: core::bool) <- bool::True(v14)
++End:
++  Goto(blk7, {v15 -> v16})
++
++blk6:
++Statements:
++  (v17: ()) <- struct_construct()
++  (v18: core::bool) <- bool::False(v17)
++End:
++  Goto(blk7, {v18 -> v16})
++
++blk7:
++Statements:
++End:
++  Goto(blk8, {v16 -> v11})
++
++blk8:
++Statements:
++End:
++  Return(v11)
++
++blk9:
++Statements:
++  (v19: ()) <- struct_construct()
++  (v20: core::bool) <- bool::False(v19)
++End:
++  Return(v20)
++
++blk10:
++Statements:
++  (v21: ()) <- struct_construct()
++  (v22: core::bool) <- bool::False(v21)
++End:
++  Return(v22)
++
++//! > after
++Parameters: v0: core::integer::u64, v1: core::integer::u64, v2: core::integer::u64
++blk0 (root):
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v2, v1) {
++    Result::Ok(v3) => blk1,
++    Result::Err(v4) => blk7,
++  })
++
++blk1:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_add(v0, v1) {
++    Result::Ok(v5) => blk2,
++    Result::Err(v6) => blk6,
++  })
++
++blk2:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_add(v0, v2) {
++    Result::Ok(v7) => blk3,
++    Result::Err(v8) => blk4,
++  })
++
++blk3:
++Statements:
++  (v9: ()) <- struct_construct()
++  (v10: core::bool) <- bool::True(v9)
++End:
++  Goto(blk5, {v10 -> v11})
++
++blk4:
++Statements:
++  (v12: ()) <- struct_construct()
++  (v13: core::bool) <- bool::False(v12)
++End:
++  Goto(blk5, {v13 -> v11})
++
++blk5:
++Statements:
++End:
++  Return(v11)
++
++blk6:
++Statements:
++  (v14: ()) <- struct_construct()
++  (v15: core::bool) <- bool::False(v14)
++End:
++  Return(v15)
++
++blk7:
++Statements:
++  (v16: ()) <- struct_construct()
++  (v17: core::bool) <- bool::False(v16)
++End:
++  Return(v17)
+-- 
+2.52.0
+

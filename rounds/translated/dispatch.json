@@ -1,0 +1,1798 @@
+{
+  "libraries": {
+    "A": {
+      "cairo_lang_compiler": "67abad14c27aa85df1cc50279bd230502e31fe4edf3c9889c9f258584651b1c0",
+      "cairo_lang_filesystem": "dca5eaae573001d24ee4026329db4e8ce6444f5d9750d25ca4febcdbd5e8ed3d",
+      "cairo_lang_lowering": "47bf39ae0fb723e687a66099f947116d5dac9a64417febc522f82cbdead6cf88",
+      "cairo_lang_starknet": "224c19159366e9dcf5ef5e5ab5cf691ee818b147772826d8fd810065aca5a911",
+      "cairo_lang_starknet_classes": "c530541d5d0334e2f9c64099eb612b53c267a19eeaaf6cbb802caaf5709a1a2c",
+      "serde_json": "60fbd3c3d5f2ca3a4c049bac59e21cebf8a9af688c48793a869af9d6aa91456b"
+    },
+    "B": {
+      "cairo_lang_compiler": "4f49a714478cb68b9dc8c5491c1876a38969f7175f9d1ad8618fde7f580a10b9",
+      "cairo_lang_filesystem": "5ed4d6c8b2c9ebd9e41941b61411009654cbf0d46dd3f93d579928c41cb92108",
+      "cairo_lang_lowering": "802c1ccd83412c2a75dfb949a90f1510a30550ce00205c4fc0dbc03050afa6ed",
+      "cairo_lang_starknet": "e61e3a974c6077423fb34736c683037553d45daf862fa18bf23f58c6e32434e2",
+      "cairo_lang_starknet_classes": "e45c1783127ae00e20008b78d74385c913addd990f3d0d809f9124910a6cb599",
+      "serde_json": "60fbd3c3d5f2ca3a4c049bac59e21cebf8a9af688c48793a869af9d6aa91456b"
+    }
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "8111a8e7f157b41ea0c311825cbf46425d1341583aed8de7572ebaa418938d95",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "172685f8e95b18e93fcb2f56ea1741b6d0eaebe6",
+      "driver": "205ebd6573b6403d6acb367841bd13111dbce30266e8239db6809073fc042279",
+      "tree": "fc80aa6977552f58cc2e4a53f229627315700110"
+    },
+    "B": {
+      "binary": "b38f803869c831c603ab8f7572bf56a56db0d97c4d5942f5b7480b7e7a69a0c6",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "4c02e13a8e3e4e784dbc555b6646dffab5b1f04a",
+      "driver": "f29fa5828cf32d2b1549134296fd46e824760465fa19507f077f9e968da0c07e",
+      "tree": "d58b3ef49f8b14584405dcc4fc4fd01520c018c5"
+    }
+  },
+  "sources": {
+    "../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "../linearmul/deployed.py": "3bdf4633e9d5bfc9484368a78b49c58b57a233f94df9e8fff445d2f1d0b15986",
+    "contract.py": "44749e0b5fc5b6ad40bb6bd1450caee4e9d1b0a4fe1f62b0c90d27813a3fc08b",
+    "pricing/cairo_project.toml": "a7a684ea4f01bf9987000b223160c1a5202ef7aa7c50897bd4eeb5dc85e5f7e2",
+    "pricing/lib.cairo": "0406e3c17dd879cf76969079c49d53f7eabe4a8781bfbbbfccf419a445362d84"
+  },
+  "trials": [
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "pricing::IPricing",
+                "name": "Pricing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quote",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "cap",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "limit",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "pricing::Order",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<pricing::Order>"
+                  }
+                ],
+                "name": "core::array::Span::<pricing::Order>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<pricing::Order>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "pricing::IPricing",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "pricing::pricing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 838,
+            "compiled_hash": "0x147c2b53508c528289729dfa29935fa1dbe7c1d0f4e2cd3fcdfa64aebcef038",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 527,
+            "unsupported": null
+          },
+          "vm": {
+            "pricing::tests::batch": {
+              "builtin.range_check_builtin": 1119,
+              "gas": 1284400,
+              "holes": 331,
+              "steps": 9049,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::empty": {
+              "builtin.range_check_builtin": 31,
+              "gas": 307760,
+              "holes": 11,
+              "steps": 473,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::large": {
+              "builtin.range_check_builtin": 3871,
+              "gas": 4059440,
+              "holes": 2187,
+              "steps": 33497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::one": {
+              "builtin.range_check_builtin": 48,
+              "gas": 323020,
+              "holes": 16,
+              "steps": 607,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::single": {
+              "builtin.range_check_builtin": 23,
+              "gas": 199090,
+              "holes": 9,
+              "steps": 301,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "pricing::IPricing",
+                "name": "Pricing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quote",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "cap",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "limit",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "pricing::Order",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<pricing::Order>"
+                  }
+                ],
+                "name": "core::array::Span::<pricing::Order>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<pricing::Order>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "pricing::IPricing",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "pricing::pricing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 838,
+            "compiled_hash": "0x147c2b53508c528289729dfa29935fa1dbe7c1d0f4e2cd3fcdfa64aebcef038",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 527,
+            "unsupported": null
+          },
+          "vm": {
+            "pricing::tests::batch": {
+              "builtin.range_check_builtin": 1119,
+              "gas": 1284400,
+              "holes": 331,
+              "steps": 9049,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::empty": {
+              "builtin.range_check_builtin": 31,
+              "gas": 307760,
+              "holes": 11,
+              "steps": 473,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::large": {
+              "builtin.range_check_builtin": 3871,
+              "gas": 4059440,
+              "holes": 2187,
+              "steps": 33497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::one": {
+              "builtin.range_check_builtin": 48,
+              "gas": 323020,
+              "holes": 16,
+              "steps": 607,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::single": {
+              "builtin.range_check_builtin": 23,
+              "gas": 199090,
+              "holes": 9,
+              "steps": 301,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "pricing::IPricing",
+                "name": "Pricing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quote",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "cap",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "limit",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "pricing::Order",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<pricing::Order>"
+                  }
+                ],
+                "name": "core::array::Span::<pricing::Order>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<pricing::Order>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "pricing::IPricing",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "pricing::pricing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 838,
+            "compiled_hash": "0x147c2b53508c528289729dfa29935fa1dbe7c1d0f4e2cd3fcdfa64aebcef038",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 527,
+            "unsupported": null
+          },
+          "vm": {
+            "pricing::tests::batch": {
+              "builtin.range_check_builtin": 1119,
+              "gas": 1284400,
+              "holes": 331,
+              "steps": 9049,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::empty": {
+              "builtin.range_check_builtin": 31,
+              "gas": 307760,
+              "holes": 11,
+              "steps": 473,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::large": {
+              "builtin.range_check_builtin": 3871,
+              "gas": 4059440,
+              "holes": 2187,
+              "steps": 33497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::one": {
+              "builtin.range_check_builtin": 48,
+              "gas": 323020,
+              "holes": 16,
+              "steps": 607,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::single": {
+              "builtin.range_check_builtin": 23,
+              "gas": 199090,
+              "holes": 9,
+              "steps": 301,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "pricing::IPricing",
+                "name": "Pricing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quote",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "cap",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "limit",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "pricing::Order",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<pricing::Order>"
+                  }
+                ],
+                "name": "core::array::Span::<pricing::Order>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<pricing::Order>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "pricing::IPricing",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "pricing::pricing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 838,
+            "compiled_hash": "0x147c2b53508c528289729dfa29935fa1dbe7c1d0f4e2cd3fcdfa64aebcef038",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 527,
+            "unsupported": null
+          },
+          "vm": {
+            "pricing::tests::batch": {
+              "builtin.range_check_builtin": 1119,
+              "gas": 1284400,
+              "holes": 331,
+              "steps": 9049,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::empty": {
+              "builtin.range_check_builtin": 31,
+              "gas": 307760,
+              "holes": 11,
+              "steps": 473,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::large": {
+              "builtin.range_check_builtin": 3871,
+              "gas": 4059440,
+              "holes": 2187,
+              "steps": 33497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::one": {
+              "builtin.range_check_builtin": 48,
+              "gas": 323020,
+              "holes": 16,
+              "steps": 607,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::single": {
+              "builtin.range_check_builtin": 23,
+              "gas": 199090,
+              "holes": 9,
+              "steps": 301,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "A"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "pricing::IPricing",
+                "name": "Pricing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quote",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "cap",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "limit",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "pricing::Order",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<pricing::Order>"
+                  }
+                ],
+                "name": "core::array::Span::<pricing::Order>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<pricing::Order>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "pricing::IPricing",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "pricing::pricing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 838,
+            "compiled_hash": "0x147c2b53508c528289729dfa29935fa1dbe7c1d0f4e2cd3fcdfa64aebcef038",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 527,
+            "unsupported": null
+          },
+          "vm": {
+            "pricing::tests::batch": {
+              "builtin.range_check_builtin": 1119,
+              "gas": 1284400,
+              "holes": 331,
+              "steps": 9049,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::empty": {
+              "builtin.range_check_builtin": 31,
+              "gas": 307760,
+              "holes": 11,
+              "steps": 473,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::large": {
+              "builtin.range_check_builtin": 3871,
+              "gas": 4059440,
+              "holes": 2187,
+              "steps": 33497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::one": {
+              "builtin.range_check_builtin": 48,
+              "gas": 323020,
+              "holes": 16,
+              "steps": 607,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::single": {
+              "builtin.range_check_builtin": 23,
+              "gas": 199090,
+              "holes": 9,
+              "steps": 301,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "pricing::IPricing",
+                "name": "Pricing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quote",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "cap",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "limit",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "pricing::Order",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<pricing::Order>"
+                  }
+                ],
+                "name": "core::array::Span::<pricing::Order>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<pricing::Order>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "pricing::IPricing",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "pricing::pricing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 706,
+            "compiled_hash": "0x10c028e4327e559a60f01e04f0e4531597438aaf0dfb52741d85e43ef46d0ea",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 406,
+            "unsupported": null
+          },
+          "vm": {
+            "pricing::tests::batch": {
+              "builtin.range_check_builtin": 1054,
+              "gas": 1260350,
+              "holes": 331,
+              "steps": 8854,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::empty": {
+              "builtin.range_check_builtin": 30,
+              "gas": 307390,
+              "holes": 11,
+              "steps": 470,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::large": {
+              "builtin.range_check_builtin": 3742,
+              "gas": 4009150,
+              "holes": 1931,
+              "steps": 33110,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::one": {
+              "builtin.range_check_builtin": 46,
+              "gas": 322280,
+              "holes": 16,
+              "steps": 601,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::single": {
+              "builtin.range_check_builtin": 22,
+              "gas": 198720,
+              "holes": 9,
+              "steps": 298,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "pricing::IPricing",
+                "name": "Pricing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quote",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "cap",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "limit",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "pricing::Order",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<pricing::Order>"
+                  }
+                ],
+                "name": "core::array::Span::<pricing::Order>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<pricing::Order>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "pricing::IPricing",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "pricing::pricing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 706,
+            "compiled_hash": "0x10c028e4327e559a60f01e04f0e4531597438aaf0dfb52741d85e43ef46d0ea",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 406,
+            "unsupported": null
+          },
+          "vm": {
+            "pricing::tests::batch": {
+              "builtin.range_check_builtin": 1054,
+              "gas": 1260350,
+              "holes": 331,
+              "steps": 8854,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::empty": {
+              "builtin.range_check_builtin": 30,
+              "gas": 307390,
+              "holes": 11,
+              "steps": 470,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::large": {
+              "builtin.range_check_builtin": 3742,
+              "gas": 4009150,
+              "holes": 1931,
+              "steps": 33110,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::one": {
+              "builtin.range_check_builtin": 46,
+              "gas": 322280,
+              "holes": 16,
+              "steps": 601,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::single": {
+              "builtin.range_check_builtin": 22,
+              "gas": 198720,
+              "holes": 9,
+              "steps": 298,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "pricing::IPricing",
+                "name": "Pricing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quote",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "cap",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "limit",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "pricing::Order",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<pricing::Order>"
+                  }
+                ],
+                "name": "core::array::Span::<pricing::Order>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<pricing::Order>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "pricing::IPricing",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "pricing::pricing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 838,
+            "compiled_hash": "0x147c2b53508c528289729dfa29935fa1dbe7c1d0f4e2cd3fcdfa64aebcef038",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 527,
+            "unsupported": null
+          },
+          "vm": {
+            "pricing::tests::batch": {
+              "builtin.range_check_builtin": 1119,
+              "gas": 1284400,
+              "holes": 331,
+              "steps": 9049,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::empty": {
+              "builtin.range_check_builtin": 31,
+              "gas": 307760,
+              "holes": 11,
+              "steps": 473,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::large": {
+              "builtin.range_check_builtin": 3871,
+              "gas": 4059440,
+              "holes": 2187,
+              "steps": 33497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::one": {
+              "builtin.range_check_builtin": 48,
+              "gas": 323020,
+              "holes": 16,
+              "steps": 607,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::single": {
+              "builtin.range_check_builtin": 23,
+              "gas": 199090,
+              "holes": 9,
+              "steps": 301,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "B"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "pricing::IPricing",
+                "name": "Pricing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quote",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "cap",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "limit",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "pricing::Order",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<pricing::Order>"
+                  }
+                ],
+                "name": "core::array::Span::<pricing::Order>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<pricing::Order>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "pricing::IPricing",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "pricing::pricing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 838,
+            "compiled_hash": "0x147c2b53508c528289729dfa29935fa1dbe7c1d0f4e2cd3fcdfa64aebcef038",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 527,
+            "unsupported": null
+          },
+          "vm": {
+            "pricing::tests::batch": {
+              "builtin.range_check_builtin": 1119,
+              "gas": 1284400,
+              "holes": 331,
+              "steps": 9049,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::empty": {
+              "builtin.range_check_builtin": 31,
+              "gas": 307760,
+              "holes": 11,
+              "steps": 473,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::large": {
+              "builtin.range_check_builtin": 3871,
+              "gas": 4059440,
+              "holes": 2187,
+              "steps": 33497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::one": {
+              "builtin.range_check_builtin": 48,
+              "gas": 323020,
+              "holes": 16,
+              "steps": 607,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::single": {
+              "builtin.range_check_builtin": 23,
+              "gas": 199090,
+              "holes": 9,
+              "steps": 301,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "pricing::IPricing",
+                "name": "Pricing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quote",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "cap",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "limit",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "pricing::Order",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<pricing::Order>"
+                  }
+                ],
+                "name": "core::array::Span::<pricing::Order>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<pricing::Order>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "pricing::IPricing",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "pricing::pricing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 706,
+            "compiled_hash": "0x10c028e4327e559a60f01e04f0e4531597438aaf0dfb52741d85e43ef46d0ea",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 406,
+            "unsupported": null
+          },
+          "vm": {
+            "pricing::tests::batch": {
+              "builtin.range_check_builtin": 1054,
+              "gas": 1260350,
+              "holes": 331,
+              "steps": 8854,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::empty": {
+              "builtin.range_check_builtin": 30,
+              "gas": 307390,
+              "holes": 11,
+              "steps": 470,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::large": {
+              "builtin.range_check_builtin": 3742,
+              "gas": 4009150,
+              "holes": 1931,
+              "steps": 33110,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::one": {
+              "builtin.range_check_builtin": 46,
+              "gas": 322280,
+              "holes": 16,
+              "steps": 601,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::single": {
+              "builtin.range_check_builtin": 22,
+              "gas": 198720,
+              "holes": 9,
+              "steps": 298,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "pricing::IPricing",
+                "name": "Pricing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quote",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "cap",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "limit",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "pricing::Order",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<pricing::Order>"
+                  }
+                ],
+                "name": "core::array::Span::<pricing::Order>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<pricing::Order>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "pricing::IPricing",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "pricing::pricing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 706,
+            "compiled_hash": "0x10c028e4327e559a60f01e04f0e4531597438aaf0dfb52741d85e43ef46d0ea",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 406,
+            "unsupported": null
+          },
+          "vm": {
+            "pricing::tests::batch": {
+              "builtin.range_check_builtin": 1054,
+              "gas": 1260350,
+              "holes": 331,
+              "steps": 8854,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::empty": {
+              "builtin.range_check_builtin": 30,
+              "gas": 307390,
+              "holes": 11,
+              "steps": 470,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::large": {
+              "builtin.range_check_builtin": 3742,
+              "gas": 4009150,
+              "holes": 1931,
+              "steps": 33110,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::one": {
+              "builtin.range_check_builtin": 46,
+              "gas": 322280,
+              "holes": 16,
+              "steps": 601,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::single": {
+              "builtin.range_check_builtin": 22,
+              "gas": 198720,
+              "holes": 9,
+              "steps": 298,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "pricing::IPricing",
+                "name": "Pricing",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quote",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "cap",
+                    "type": "core::integer::u8"
+                  },
+                  {
+                    "name": "limit",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "pricing::Order",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<pricing::Order>"
+                  }
+                ],
+                "name": "core::array::Span::<pricing::Order>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<pricing::Order>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "pricing::IPricing",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "pricing::pricing::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 838,
+            "compiled_hash": "0x147c2b53508c528289729dfa29935fa1dbe7c1d0f4e2cd3fcdfa64aebcef038",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 527,
+            "unsupported": null
+          },
+          "vm": {
+            "pricing::tests::batch": {
+              "builtin.range_check_builtin": 1119,
+              "gas": 1284400,
+              "holes": 331,
+              "steps": 9049,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::empty": {
+              "builtin.range_check_builtin": 31,
+              "gas": 307760,
+              "holes": 11,
+              "steps": 473,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::large": {
+              "builtin.range_check_builtin": 3871,
+              "gas": 4059440,
+              "holes": 2187,
+              "steps": 33497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::one": {
+              "builtin.range_check_builtin": 48,
+              "gas": 323020,
+              "holes": 16,
+              "steps": 607,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "pricing::tests::single": {
+              "builtin.range_check_builtin": 23,
+              "gas": 199090,
+              "holes": 9,
+              "steps": 301,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "B"
+    }
+  ]
+}
