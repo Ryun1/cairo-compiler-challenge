@@ -1,0 +1,1591 @@
+{
+  "drivers": {
+    "A": "7309946d42775ea9aed7682ca0691658a09b82f8da5851de5263df0e46d8f2f8",
+    "B": "5d79b78b8023d49912a769018c4d34ae899bff6dfee26fbe723761832c13217e"
+  },
+  "hashes": [
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70",
+    "29e20321b7de818b963eb976a4a715b860ee48f79c9297c9fcb52041cbaebf70"
+  ],
+  "libraries": {
+    "A": {
+      "cairo_lang_compiler": "cabc248078e064a09932f47f63d484fd779f4e54de2ac03cd9c8a628d43349d6",
+      "cairo_lang_filesystem": "46f9d6d7da862615b18a103ecc362aab84dff304b5dac2fc55c9f33424d2a107",
+      "cairo_lang_lowering": "298343863fa20ef3bc0e3e0150448e11c29cf2a279db48c2e3fdd0fec809d332",
+      "cairo_lang_starknet": "dee17cdabb95cc5e7b60c7ab6caa39afa6b2cdca5c98051b53305a2610757cd8",
+      "cairo_lang_starknet_classes": "6e0e0ec52ed630c1256fee57b76e486edd411a8144d94d561d0de47c3b9efa23",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    },
+    "B": {
+      "cairo_lang_compiler": "99cd06579fb4cfea083f3de17bc0206d30c05433a19ae98c69ce328220321dee",
+      "cairo_lang_filesystem": "ba53d74d92b90f3872b408e04f1a283fa44ad98580caa7b0b4eb13a6f36d9ba7",
+      "cairo_lang_lowering": "e11bf3ffcb55ad0807c6a6f3552c0883e2c8b37e98e96e8f7f7bb6e18ae8b793",
+      "cairo_lang_starknet": "faedcb97eedd8fe94018e145bd30936357c10ea49c35577f5c454d19a4efe82b",
+      "cairo_lang_starknet_classes": "dbc8ee0fc90d8d70cebd3238d7c559cc5492e20d7855b943015bb66cd0a69159",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    }
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "order": "AAAAABBAABBA",
+  "revisions": {
+    "A": {
+      "binary": "80384eb8a4dfa8516cc7804bef82de728dbe2a804e0cc97c9d21f886595e5c1d",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "c3f906e732490ca24d428932a6f84f23cef27417",
+      "tree": "10699bb00392ee8b3d559e0ca1a667e8e45019c0"
+    },
+    "B": {
+      "binary": "aeaab6b39dce746fb0f97eca217cd8d2e8f374a4dc01d1119c6450835da8d92f",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "a34e53e08846f0c69c2657983905ac0af464baf0",
+      "tree": "e6e29aae714a2deac4f1274b1dd9bd92e4bfcb8c"
+    }
+  },
+  "samples": {
+    "A": {
+      "contract": {
+        "abi": [
+          {
+            "interface_name": "preview::IPreview",
+            "name": "Preview",
+            "type": "impl"
+          },
+          {
+            "members": [
+              {
+                "name": "low",
+                "type": "core::integer::u128"
+              },
+              {
+                "name": "high",
+                "type": "core::integer::u128"
+              }
+            ],
+            "name": "core::integer::u256",
+            "type": "struct"
+          },
+          {
+            "members": [
+              {
+                "name": "recipient",
+                "type": "core::starknet::contract_address::ContractAddress"
+              },
+              {
+                "name": "amount",
+                "type": "core::integer::u256"
+              }
+            ],
+            "name": "preview::Transfer",
+            "type": "struct"
+          },
+          {
+            "members": [
+              {
+                "name": "snapshot",
+                "type": "@core::array::Array::<preview::Transfer>"
+              }
+            ],
+            "name": "core::array::Span::<preview::Transfer>",
+            "type": "struct"
+          },
+          {
+            "members": [
+              {
+                "name": "snapshot",
+                "type": "@core::array::Array::<core::felt252>"
+              }
+            ],
+            "name": "core::array::Span::<core::felt252>",
+            "type": "struct"
+          },
+          {
+            "members": [
+              {
+                "name": "to",
+                "type": "core::starknet::contract_address::ContractAddress"
+              },
+              {
+                "name": "selector",
+                "type": "core::felt252"
+              },
+              {
+                "name": "calldata",
+                "type": "core::array::Span::<core::felt252>"
+              }
+            ],
+            "name": "core::starknet::account::Call",
+            "type": "struct"
+          },
+          {
+            "name": "core::option::Option::<core::array::Array::<core::starknet::account::Call>>",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "Some",
+                "type": "core::array::Array::<core::starknet::account::Call>"
+              },
+              {
+                "name": "None",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "inputs": [
+                  {
+                    "name": "token",
+                    "type": "core::starknet::contract_address::ContractAddress"
+                  },
+                  {
+                    "name": "entries",
+                    "type": "core::array::Span::<preview::Transfer>"
+                  },
+                  {
+                    "name": "denied",
+                    "type": "core::starknet::contract_address::ContractAddress"
+                  }
+                ],
+                "name": "preview",
+                "outputs": [
+                  {
+                    "type": "core::option::Option::<core::array::Array::<core::starknet::account::Call>>"
+                  }
+                ],
+                "state_mutability": "view",
+                "type": "function"
+              },
+              {
+                "inputs": [
+                  {
+                    "name": "call",
+                    "type": "core::starknet::account::Call"
+                  },
+                  {
+                    "name": "denied",
+                    "type": "core::starknet::contract_address::ContractAddress"
+                  }
+                ],
+                "name": "accepts",
+                "outputs": [
+                  {
+                    "type": "core::bool"
+                  }
+                ],
+                "state_mutability": "view",
+                "type": "function"
+              }
+            ],
+            "name": "preview::IPreview",
+            "type": "interface"
+          },
+          {
+            "kind": "enum",
+            "name": "preview::wallet::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1319,
+        "compiled_hash": "0x46b93855994e6ea24a72dc9ed2675837712ab58f36b09d7449b6f12648d4fb6",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x277ac1699ea4fbcffbe82bf94e436b88364a3e238c39d0e07f47f9b4749eeed"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x39e7864828d95caed34da911dccb2150d61d57d48b86fcedc7ae659dd987d32"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 673,
+        "unsupported": null
+      },
+      "vm": {
+        "codec::codec::batch": {
+          "builtin.range_check_builtin": 292,
+          "gas": 1040050,
+          "holes": 2,
+          "steps": 10197
+        },
+        "codec::codec::compact_256": {
+          "builtin.range_check_builtin": 1540,
+          "gas": 2039210,
+          "holes": 2,
+          "steps": 19315
+        },
+        "codec::codec::compact_96": {
+          "builtin.range_check_builtin": 580,
+          "gas": 772010,
+          "holes": 2,
+          "steps": 7315
+        },
+        "codec::codec::empty": {
+          "builtin.range_check_builtin": 4,
+          "gas": 11890,
+          "holes": 2,
+          "steps": 117
+        },
+        "codec::codec::extrema": {
+          "gas": 5100,
+          "holes": 1,
+          "steps": 52
+        },
+        "codec::codec::large": {
+          "builtin.range_check_builtin": 772,
+          "gas": 2753650,
+          "holes": 2,
+          "steps": 26997
+        },
+        "codec::codec::single": {
+          "builtin.range_check_builtin": 7,
+          "gas": 22600,
+          "holes": 2,
+          "steps": 222
+        },
+        "grid::grid::case_read_0_bbbb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bbbf": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bbfb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bbff": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bfbb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bfbf": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bffb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bfff": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_fbbb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_fbbf": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_fbfb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_fbff": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_ffbb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_ffbf": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_fffb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_ffff": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_1_bbbb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bbbf": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bbfb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bbff": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bfbb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bfbf": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bffb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bfff": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_fbbb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_fbbf": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_fbfb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_fbff": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_ffbb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_ffbf": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_fffb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_ffff": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_3_bbbb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bbbf": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bbfb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bbff": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bfbb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bfbf": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bffb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bfff": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_fbbb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_fbbf": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_fbfb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_fbff": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_ffbb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_ffbf": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_fffb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_ffff": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_4_bbbb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bbbf": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bbfb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bbff": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bfbb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bfbf": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bffb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bfff": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_fbbb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_fbbf": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_fbfb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_fbff": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_ffbb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_ffbf": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_fffb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_ffff": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_6_bbbb": {
+          "gas": 2900,
+          "holes": 1,
+          "steps": 30
+        },
+        "grid::grid::case_read_6_bbbf": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_bbfb": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_bbff": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_bfbb": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_bfbf": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_bffb": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_bfff": {
+          "gas": 2900,
+          "holes": 1,
+          "steps": 30
+        },
+        "grid::grid::case_read_6_fbbb": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_fbbf": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_fbfb": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_fbff": {
+          "gas": 2900,
+          "holes": 1,
+          "steps": 30
+        },
+        "grid::grid::case_read_6_ffbb": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_ffbf": {
+          "gas": 2900,
+          "holes": 1,
+          "steps": 30
+        },
+        "grid::grid::case_read_6_fffb": {
+          "gas": 2900,
+          "holes": 1,
+          "steps": 30
+        },
+        "grid::grid::case_read_6_ffff": {
+          "gas": 2900,
+          "holes": 1,
+          "steps": 30
+        },
+        "guards::guards::custom_cursor": {
+          "builtin.range_check_builtin": 2,
+          "gas": 12760,
+          "holes": 5,
+          "steps": 119
+        },
+        "guards::guards::escaping_cursor": {
+          "builtin.range_check_builtin": 2,
+          "gas": 7740,
+          "holes": 1,
+          "steps": 76
+        },
+        "guards::guards::merged_lengths": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6080,
+          "holes": 3,
+          "steps": 58
+        },
+        "guards::guards::ordered": {
+          "gas": 3300,
+          "holes": 9,
+          "steps": 26
+        },
+        "guards::guards::partial_failure": {
+          "builtin.range_check_builtin": 19,
+          "gas": 32640,
+          "holes": 13,
+          "steps": 297
+        },
+        "guards::guards::preserve_aliases": {
+          "builtin.range_check_builtin": 5,
+          "gas": 15350,
+          "holes": 1,
+          "steps": 151
+        },
+        "guards::guards::rejected": {
+          "gas": 1900,
+          "holes": 1,
+          "steps": 20
+        },
+        "guards::guards::runtime_position": {
+          "builtin.range_check_builtin": 4,
+          "gas": 9860,
+          "holes": 5,
+          "steps": 96
+        },
+        "guards::guards::unused_effect": {
+          "gas": 2800,
+          "holes": 1,
+          "steps": 29
+        },
+        "preview::tests::batch": {
+          "builtin.range_check_builtin": 2253,
+          "gas": 3032690,
+          "holes": 391,
+          "steps": 27230,
+          "syscall.LibraryCall": 2
+        },
+        "preview::tests::denied": {
+          "builtin.range_check_builtin": 17,
+          "gas": 88390,
+          "holes": 2,
+          "steps": 264,
+          "syscall.LibraryCall": 1
+        },
+        "preview::tests::empty": {
+          "builtin.range_check_builtin": 14,
+          "gas": 89810,
+          "holes": 5,
+          "steps": 280,
+          "syscall.LibraryCall": 1
+        },
+        "preview::tests::external": {
+          "builtin.range_check_builtin": 84,
+          "gas": 357950,
+          "holes": 39,
+          "steps": 1021,
+          "syscall.LibraryCall": 4
+        },
+        "preview::tests::large": {
+          "builtin.range_check_builtin": 5933,
+          "gas": 7754290,
+          "holes": 1031,
+          "steps": 71390,
+          "syscall.LibraryCall": 2
+        },
+        "preview::tests::one": {
+          "builtin.range_check_builtin": 68,
+          "gas": 229240,
+          "holes": 14,
+          "steps": 1010,
+          "syscall.LibraryCall": 2
+        },
+        "relay::relay::batch": {
+          "builtin.range_check_builtin": 205,
+          "gas": 550200,
+          "holes": 7,
+          "steps": 5348
+        },
+        "relay::relay::blocked": {
+          "builtin.range_check_builtin": 1,
+          "gas": 6370,
+          "holes": 1,
+          "steps": 64
+        },
+        "relay::relay::empty": {
+          "builtin.range_check_builtin": 3,
+          "gas": 9020,
+          "holes": 2,
+          "steps": 89
+        },
+        "relay::relay::hostile": {
+          "builtin.range_check_builtin": 18,
+          "gas": 32860,
+          "holes": 39,
+          "steps": 247
+        },
+        "relay::relay::large": {
+          "builtin.range_check_builtin": 525,
+          "gas": 1420600,
+          "holes": 7,
+          "steps": 13828
+        },
+        "relay::relay::one": {
+          "builtin.range_check_builtin": 15,
+          "gas": 33400,
+          "holes": 7,
+          "steps": 313
+        },
+        "relay::relay::too_large": {
+          "builtin.range_check_builtin": 1,
+          "gas": 6370,
+          "holes": 1,
+          "steps": 64
+        }
+      }
+    },
+    "B": {
+      "contract": {
+        "abi": [
+          {
+            "interface_name": "preview::IPreview",
+            "name": "Preview",
+            "type": "impl"
+          },
+          {
+            "members": [
+              {
+                "name": "low",
+                "type": "core::integer::u128"
+              },
+              {
+                "name": "high",
+                "type": "core::integer::u128"
+              }
+            ],
+            "name": "core::integer::u256",
+            "type": "struct"
+          },
+          {
+            "members": [
+              {
+                "name": "recipient",
+                "type": "core::starknet::contract_address::ContractAddress"
+              },
+              {
+                "name": "amount",
+                "type": "core::integer::u256"
+              }
+            ],
+            "name": "preview::Transfer",
+            "type": "struct"
+          },
+          {
+            "members": [
+              {
+                "name": "snapshot",
+                "type": "@core::array::Array::<preview::Transfer>"
+              }
+            ],
+            "name": "core::array::Span::<preview::Transfer>",
+            "type": "struct"
+          },
+          {
+            "members": [
+              {
+                "name": "snapshot",
+                "type": "@core::array::Array::<core::felt252>"
+              }
+            ],
+            "name": "core::array::Span::<core::felt252>",
+            "type": "struct"
+          },
+          {
+            "members": [
+              {
+                "name": "to",
+                "type": "core::starknet::contract_address::ContractAddress"
+              },
+              {
+                "name": "selector",
+                "type": "core::felt252"
+              },
+              {
+                "name": "calldata",
+                "type": "core::array::Span::<core::felt252>"
+              }
+            ],
+            "name": "core::starknet::account::Call",
+            "type": "struct"
+          },
+          {
+            "name": "core::option::Option::<core::array::Array::<core::starknet::account::Call>>",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "Some",
+                "type": "core::array::Array::<core::starknet::account::Call>"
+              },
+              {
+                "name": "None",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "name": "core::bool",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "False",
+                "type": "()"
+              },
+              {
+                "name": "True",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "items": [
+              {
+                "inputs": [
+                  {
+                    "name": "token",
+                    "type": "core::starknet::contract_address::ContractAddress"
+                  },
+                  {
+                    "name": "entries",
+                    "type": "core::array::Span::<preview::Transfer>"
+                  },
+                  {
+                    "name": "denied",
+                    "type": "core::starknet::contract_address::ContractAddress"
+                  }
+                ],
+                "name": "preview",
+                "outputs": [
+                  {
+                    "type": "core::option::Option::<core::array::Array::<core::starknet::account::Call>>"
+                  }
+                ],
+                "state_mutability": "view",
+                "type": "function"
+              },
+              {
+                "inputs": [
+                  {
+                    "name": "call",
+                    "type": "core::starknet::account::Call"
+                  },
+                  {
+                    "name": "denied",
+                    "type": "core::starknet::contract_address::ContractAddress"
+                  }
+                ],
+                "name": "accepts",
+                "outputs": [
+                  {
+                    "type": "core::bool"
+                  }
+                ],
+                "state_mutability": "view",
+                "type": "function"
+              }
+            ],
+            "name": "preview::IPreview",
+            "type": "interface"
+          },
+          {
+            "kind": "enum",
+            "name": "preview::wallet::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1319,
+        "compiled_hash": "0x46b93855994e6ea24a72dc9ed2675837712ab58f36b09d7449b6f12648d4fb6",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 0,
+              "selector": "0x277ac1699ea4fbcffbe82bf94e436b88364a3e238c39d0e07f47f9b4749eeed"
+            },
+            {
+              "function_idx": 1,
+              "selector": "0x39e7864828d95caed34da911dccb2150d61d57d48b86fcedc7ae659dd987d32"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 673,
+        "unsupported": null
+      },
+      "vm": {
+        "codec::codec::batch": {
+          "builtin.range_check_builtin": 292,
+          "gas": 1040050,
+          "holes": 2,
+          "steps": 10197
+        },
+        "codec::codec::compact_256": {
+          "builtin.range_check_builtin": 1540,
+          "gas": 2039210,
+          "holes": 2,
+          "steps": 19315
+        },
+        "codec::codec::compact_96": {
+          "builtin.range_check_builtin": 580,
+          "gas": 772010,
+          "holes": 2,
+          "steps": 7315
+        },
+        "codec::codec::empty": {
+          "builtin.range_check_builtin": 4,
+          "gas": 11890,
+          "holes": 2,
+          "steps": 117
+        },
+        "codec::codec::extrema": {
+          "gas": 5100,
+          "holes": 1,
+          "steps": 52
+        },
+        "codec::codec::large": {
+          "builtin.range_check_builtin": 772,
+          "gas": 2753650,
+          "holes": 2,
+          "steps": 26997
+        },
+        "codec::codec::single": {
+          "builtin.range_check_builtin": 7,
+          "gas": 22600,
+          "holes": 2,
+          "steps": 222
+        },
+        "grid::grid::case_read_0_bbbb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bbbf": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bbfb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bbff": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bfbb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bfbf": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bffb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_bfff": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_fbbb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_fbbf": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_fbfb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_fbff": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_ffbb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_ffbf": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_fffb": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_0_ffff": {
+          "gas": 1300,
+          "holes": 1,
+          "steps": 14
+        },
+        "grid::grid::case_read_1_bbbb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bbbf": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bbfb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bbff": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bfbb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bfbf": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bffb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_bfff": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_fbbb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_fbbf": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_fbfb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_fbff": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_ffbb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_ffbf": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_fffb": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_1_ffff": {
+          "gas": 1400,
+          "holes": 1,
+          "steps": 15
+        },
+        "grid::grid::case_read_3_bbbb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bbbf": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bbfb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bbff": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bfbb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bfbf": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bffb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_bfff": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_fbbb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_fbbf": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_fbfb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_fbff": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_ffbb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_ffbf": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_fffb": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_3_ffff": {
+          "gas": 1600,
+          "holes": 1,
+          "steps": 17
+        },
+        "grid::grid::case_read_4_bbbb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bbbf": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bbfb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bbff": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bfbb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bfbf": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bffb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_bfff": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_fbbb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_fbbf": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_fbfb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_fbff": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_ffbb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_ffbf": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_fffb": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_4_ffff": {
+          "gas": 2700,
+          "holes": 1,
+          "steps": 28
+        },
+        "grid::grid::case_read_6_bbbb": {
+          "gas": 2900,
+          "holes": 1,
+          "steps": 30
+        },
+        "grid::grid::case_read_6_bbbf": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_bbfb": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_bbff": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_bfbb": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_bfbf": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_bffb": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_bfff": {
+          "gas": 2900,
+          "holes": 1,
+          "steps": 30
+        },
+        "grid::grid::case_read_6_fbbb": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_fbbf": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_fbfb": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_fbff": {
+          "gas": 2900,
+          "holes": 1,
+          "steps": 30
+        },
+        "grid::grid::case_read_6_ffbb": {
+          "gas": 3100,
+          "holes": 1,
+          "steps": 32
+        },
+        "grid::grid::case_read_6_ffbf": {
+          "gas": 2900,
+          "holes": 1,
+          "steps": 30
+        },
+        "grid::grid::case_read_6_fffb": {
+          "gas": 2900,
+          "holes": 1,
+          "steps": 30
+        },
+        "grid::grid::case_read_6_ffff": {
+          "gas": 2900,
+          "holes": 1,
+          "steps": 30
+        },
+        "guards::guards::custom_cursor": {
+          "builtin.range_check_builtin": 2,
+          "gas": 12760,
+          "holes": 5,
+          "steps": 119
+        },
+        "guards::guards::escaping_cursor": {
+          "builtin.range_check_builtin": 2,
+          "gas": 7740,
+          "holes": 1,
+          "steps": 76
+        },
+        "guards::guards::merged_lengths": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6080,
+          "holes": 3,
+          "steps": 58
+        },
+        "guards::guards::ordered": {
+          "gas": 3300,
+          "holes": 9,
+          "steps": 26
+        },
+        "guards::guards::partial_failure": {
+          "builtin.range_check_builtin": 19,
+          "gas": 32640,
+          "holes": 13,
+          "steps": 297
+        },
+        "guards::guards::preserve_aliases": {
+          "builtin.range_check_builtin": 5,
+          "gas": 15350,
+          "holes": 1,
+          "steps": 151
+        },
+        "guards::guards::rejected": {
+          "gas": 1900,
+          "holes": 1,
+          "steps": 20
+        },
+        "guards::guards::runtime_position": {
+          "builtin.range_check_builtin": 4,
+          "gas": 9860,
+          "holes": 5,
+          "steps": 96
+        },
+        "guards::guards::unused_effect": {
+          "gas": 2800,
+          "holes": 1,
+          "steps": 29
+        },
+        "preview::tests::batch": {
+          "builtin.range_check_builtin": 2253,
+          "gas": 3032690,
+          "holes": 391,
+          "steps": 27230,
+          "syscall.LibraryCall": 2
+        },
+        "preview::tests::denied": {
+          "builtin.range_check_builtin": 17,
+          "gas": 88390,
+          "holes": 2,
+          "steps": 264,
+          "syscall.LibraryCall": 1
+        },
+        "preview::tests::empty": {
+          "builtin.range_check_builtin": 14,
+          "gas": 89810,
+          "holes": 5,
+          "steps": 280,
+          "syscall.LibraryCall": 1
+        },
+        "preview::tests::external": {
+          "builtin.range_check_builtin": 84,
+          "gas": 357950,
+          "holes": 39,
+          "steps": 1021,
+          "syscall.LibraryCall": 4
+        },
+        "preview::tests::large": {
+          "builtin.range_check_builtin": 5933,
+          "gas": 7754290,
+          "holes": 1031,
+          "steps": 71390,
+          "syscall.LibraryCall": 2
+        },
+        "preview::tests::one": {
+          "builtin.range_check_builtin": 68,
+          "gas": 229240,
+          "holes": 14,
+          "steps": 1010,
+          "syscall.LibraryCall": 2
+        },
+        "relay::relay::batch": {
+          "builtin.range_check_builtin": 205,
+          "gas": 550200,
+          "holes": 7,
+          "steps": 5348
+        },
+        "relay::relay::blocked": {
+          "builtin.range_check_builtin": 1,
+          "gas": 6370,
+          "holes": 1,
+          "steps": 64
+        },
+        "relay::relay::empty": {
+          "builtin.range_check_builtin": 3,
+          "gas": 9020,
+          "holes": 2,
+          "steps": 89
+        },
+        "relay::relay::hostile": {
+          "builtin.range_check_builtin": 18,
+          "gas": 32860,
+          "holes": 39,
+          "steps": 247
+        },
+        "relay::relay::large": {
+          "builtin.range_check_builtin": 525,
+          "gas": 1420600,
+          "holes": 7,
+          "steps": 13828
+        },
+        "relay::relay::one": {
+          "builtin.range_check_builtin": 15,
+          "gas": 33400,
+          "holes": 7,
+          "steps": 313
+        },
+        "relay::relay::too_large": {
+          "builtin.range_check_builtin": 1,
+          "gas": 6370,
+          "holes": 1,
+          "steps": 64
+        }
+      }
+    }
+  },
+  "sources": {
+    "../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "../linearmul/deployed.py": "3bdf4633e9d5bfc9484368a78b49c58b57a233f94df9e8fff445d2f1d0b15986",
+    "codec.cairo": "327b02a594f662f6b8e7634f8973027a53b6b2eca8fd59dab904830dd06f404c",
+    "grid": "68bc2ccfacae1b9e83d58e1066ee4226c10b5fcd7647617143a13843f2ce055c",
+    "guards.cairo": "00c294dc81239a913a84a185b6d755fce7d6805bead0c37f382f79b07b9c62e8",
+    "manifest": "fc8d0840979710d227428f28035093861571944fef8551ae29b73ace3111aef1",
+    "preview.cairo": "7a38f16e877dd3922b4a6cea09686535bf30475983f56dc8766ed5e60424bf0c",
+    "project": "015c44170eef1b5356a1fd2102267cc49fcd4c4bf62eb48a50e58d9ff7335ae0",
+    "relay.cairo": "06432f5bb3690f4cca8bbfb6e3670d682b498ffcd02f84258eaa3ea7dd3409a6",
+    "run.py": "a600c5ff56e021d5ef498dfd351c23054998adb01a8f77e3fd02a009c429d86b"
+  }
+}
