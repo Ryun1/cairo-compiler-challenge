@@ -1,0 +1,380 @@
+{
+  "allowlist": {
+    "M": {
+      "get_available_gas": "Error: Libfunc get_available_gas is not allowed in the libfuncs list 'Default libfunc list'.",
+      "get_unspent_gas": "Error: Libfunc get_unspent_gas is not allowed in the libfuncs list 'Default libfunc list'."
+    },
+    "N": {
+      "get_available_gas": "Error: Libfunc get_available_gas is not allowed in the libfuncs list 'Default libfunc list'.",
+      "get_unspent_gas": "Error: Libfunc get_unspent_gas is not allowed in the libfuncs list 'Default libfunc list'."
+    },
+    "O": {
+      "get_available_gas": "Error: Libfunc get_available_gas is not allowed in the libfuncs list 'Default libfunc list'.",
+      "get_unspent_gas": "Error: Libfunc get_unspent_gas is not allowed in the libfuncs list 'Default libfunc list'."
+    }
+  },
+  "fixtures": {
+    "derived.cairo": "977ed81703fda2baf675a7c86dc98fe1c355671a8226d1271668da16a9118667",
+    "direct.cairo": "0529476ef5bbdcead49bdd59a27a548b66a328b64c2ff808a2ddfa6842e057de",
+    "multi.cairo": "655af5146563bff29e2dbfa3a28319da3256fff863e345c22f28823b1adce8c4",
+    "observation.cairo": "2b80df9030d29b48eebe4013633fb74f6956560c9195e76db7f9ebb8fbf22eeb",
+    "ordinary.cairo": "f2543cecd168739456bcc416a036c5d458244e28417302c2bb6633ecf735d091",
+    "probe.cairo": "74dd000edec9c911376568b3c517f7570c7a45f9726626c756dd2ce629a29339",
+    "read.cairo": "8acfbdfe8e38aad1b9a05320e9aba31c93d8523b3f1e9dac36d022e4a0480c77",
+    "threshold.cairo": "cca44cf3a814e2e5e6d5001a967912610ec69f491ae7406fbb5773807337932f",
+    "withdraw.cairo": "19697eac2632cc0f43ab6d052e1ee5640c0035cfc1b7ec90b14e55d8a3948f3d"
+  },
+  "tests": {
+    "derived": {
+      "N": {
+        "high": {
+          "builtins": {
+            "range_check_builtin": 23
+          },
+          "gas": 88350,
+          "memory holes": 7,
+          "result": "ok",
+          "steps": 238,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        },
+        "low": {
+          "builtins": {
+            "range_check_builtin": 23
+          },
+          "gas": 88250,
+          "memory holes": 7,
+          "result": "ok",
+          "steps": 237,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        },
+        "observe": {
+          "builtins": {
+            "range_check_builtin": 23
+          },
+          "gas": 86580,
+          "memory holes": 7,
+          "result": "ok",
+          "steps": 233,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        },
+        "value": {
+          "builtins": {
+            "range_check_builtin": 23
+          },
+          "gas": 88350,
+          "memory holes": 7,
+          "result": "ok",
+          "steps": 238,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        }
+      },
+      "O": {
+        "high": {
+          "builtins": {
+            "range_check_builtin": 20
+          },
+          "gas": 85740,
+          "memory holes": 7,
+          "result": "ok",
+          "steps": 216,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        },
+        "low": {
+          "builtins": {
+            "range_check_builtin": 20
+          },
+          "gas": 85640,
+          "memory holes": 7,
+          "result": "ok",
+          "steps": 215,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        },
+        "observe": {
+          "builtins": {
+            "range_check_builtin": 20
+          },
+          "gas": 85640,
+          "memory holes": 7,
+          "panic": "0x9 ('\t')",
+          "result": "fail",
+          "steps": 216,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        },
+        "value": {
+          "builtins": {
+            "range_check_builtin": 20
+          },
+          "gas": 85640,
+          "memory holes": 7,
+          "panic": "0x9 ('\t')",
+          "result": "fail",
+          "steps": 215,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        }
+      }
+    },
+    "observation": {
+      "N": {
+        "read": {
+          "builtins": {
+            "range_check_builtin": 9
+          },
+          "gas": 10400,
+          "memory holes": 6,
+          "result": "ok",
+          "steps": 92
+        }
+      },
+      "O": {
+        "read": {
+          "builtins": {
+            "range_check_builtin": 60
+          },
+          "gas": 58470,
+          "memory holes": 68,
+          "panic": "\"977550\"",
+          "result": "fail",
+          "steps": 531
+        }
+      }
+    },
+    "ordinary": {
+      "M": {
+        "observe": {
+          "builtins": {
+            "range_check_builtin": 22
+          },
+          "gas": 84040,
+          "memory holes": 2,
+          "result": "ok",
+          "steps": 214,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        }
+      },
+      "N": {
+        "observe": {
+          "builtins": {
+            "range_check_builtin": 19
+          },
+          "gas": 83500,
+          "memory holes": 7,
+          "result": "ok",
+          "steps": 206,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        }
+      }
+    },
+    "read": {
+      "M": {
+        "boundary": {
+          "builtins": {
+            "range_check_builtin": 10
+          },
+          "gas": 25890,
+          "memory holes": 9,
+          "result": "ok",
+          "steps": 91
+        },
+        "local": {
+          "builtins": {
+            "range_check_builtin": 9
+          },
+          "gas": 26710,
+          "memory holes": 1,
+          "result": "ok",
+          "steps": 77
+        }
+      },
+      "N": {
+        "boundary": {
+          "builtins": {
+            "range_check_builtin": 7
+          },
+          "gas": 25350,
+          "memory holes": 14,
+          "panic": "0xedc06",
+          "result": "fail",
+          "steps": 83
+        },
+        "local": {
+          "builtins": {
+            "range_check_builtin": 6
+          },
+          "gas": 26170,
+          "memory holes": 6,
+          "panic": "0xee0b6",
+          "result": "fail",
+          "steps": 69
+        }
+      }
+    },
+    "threshold": {
+      "M": {
+        "high": {
+          "builtins": {
+            "range_check_builtin": 23
+          },
+          "gas": 86280,
+          "memory holes": 2,
+          "result": "ok",
+          "steps": 224,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        },
+        "low": {
+          "builtins": {
+            "range_check_builtin": 23
+          },
+          "gas": 86180,
+          "memory holes": 2,
+          "result": "ok",
+          "steps": 223,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        },
+        "observe": {
+          "builtins": {
+            "range_check_builtin": 23
+          },
+          "gas": 84510,
+          "memory holes": 2,
+          "result": "ok",
+          "steps": 219,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        },
+        "value": {
+          "builtins": {
+            "range_check_builtin": 23
+          },
+          "gas": 86280,
+          "memory holes": 2,
+          "result": "ok",
+          "steps": 224,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        }
+      },
+      "N": {
+        "high": {
+          "builtins": {
+            "range_check_builtin": 20
+          },
+          "gas": 85740,
+          "memory holes": 7,
+          "result": "ok",
+          "steps": 216,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        },
+        "low": {
+          "builtins": {
+            "range_check_builtin": 20
+          },
+          "gas": 85640,
+          "memory holes": 7,
+          "result": "ok",
+          "steps": 215,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        },
+        "observe": {
+          "builtins": {
+            "range_check_builtin": 20
+          },
+          "gas": 85640,
+          "memory holes": 7,
+          "panic": "0x9 ('\t')",
+          "result": "fail",
+          "steps": 216,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        },
+        "value": {
+          "builtins": {
+            "range_check_builtin": 20
+          },
+          "gas": 85640,
+          "memory holes": 7,
+          "panic": "0x9 ('\t')",
+          "result": "fail",
+          "steps": 215,
+          "syscalls": {
+            "LibraryCall": 1
+          }
+        }
+      }
+    }
+  },
+  "tools": {
+    "M": {
+      "binaries": {
+        "cairo-test": "e08e2b9156067d20fa0f4ab18d70fcba09c6aa0865f908aae86f12d6afabc214",
+        "starknet-compile": "c8bff38c4e5766e269cb734d97fff9dcc1deb3d1fa109edf8b3b268830e24ec5"
+      },
+      "revision": "887a6b9a7754def709d4648ef0759691272f92bf",
+      "sources": {
+        "corelib/src/gas.cairo": "01b259b95e02cbbc2ac6364b4ff848d25fbcf7aefbaa210574b8e6a4d1c87ffd",
+        "corelib/src/testing.cairo": "e53ec81bc1b9adc2137a47034e41f14f79bd59a432bcc05b05dade0c20810913",
+        "crates/cairo-lang-starknet-classes/src/allowed_libfuncs_lists/audited.json": "d647d60c7e395d5b2d5de4a3e52e22f8f1cbd873904cdc3e5198af0c25011c25",
+        "crates/cairo-lang-starknet-classes/src/felt252_serde.rs": "0bec0a7982b3ce446463c4829d53ee3f2769ff5d97adbda321b4135c07ef488c",
+        "crates/cairo-lang-starknet-classes/src/felt252_vec_compression.rs": "6cded5b864fd2c8d87b6f811f90c0e40061c5613279b2d30ae210768ca74f85c"
+      }
+    },
+    "N": {
+      "binaries": {
+        "cairo-test": "25c0bb859cee2e10e6eb8fb569b16ad102871ea04e6534955f80a9a39cac943e",
+        "starknet-compile": "adc6ba3d7da9a445fc3a69e304ce7af6d8e0cd3ffb19f64b92ba000b00790c5b"
+      },
+      "revision": "e7cdd95e74e0a938e307aa14aace31d69890d495",
+      "sources": {
+        "corelib/src/gas.cairo": "01b259b95e02cbbc2ac6364b4ff848d25fbcf7aefbaa210574b8e6a4d1c87ffd",
+        "corelib/src/testing.cairo": "e53ec81bc1b9adc2137a47034e41f14f79bd59a432bcc05b05dade0c20810913",
+        "crates/cairo-lang-starknet-classes/src/allowed_libfuncs_lists/audited.json": "d647d60c7e395d5b2d5de4a3e52e22f8f1cbd873904cdc3e5198af0c25011c25",
+        "crates/cairo-lang-starknet-classes/src/felt252_serde.rs": "0bec0a7982b3ce446463c4829d53ee3f2769ff5d97adbda321b4135c07ef488c",
+        "crates/cairo-lang-starknet-classes/src/felt252_vec_compression.rs": "6cded5b864fd2c8d87b6f811f90c0e40061c5613279b2d30ae210768ca74f85c"
+      }
+    },
+    "O": {
+      "binaries": {
+        "cairo-test": "74524611515c6328077a3e89f66eb8ff78fdbe769e535b1f2ff58be6a6ecf018",
+        "starknet-compile": "a14ff7ccd47113c36c75dee68ff0d961c1f37769c0ec51054e57fedd82c97e06"
+      },
+      "revision": "4532157416b1fed9869670589f347c314583d12b",
+      "sources": {
+        "corelib/src/gas.cairo": "01b259b95e02cbbc2ac6364b4ff848d25fbcf7aefbaa210574b8e6a4d1c87ffd",
+        "corelib/src/testing.cairo": "e53ec81bc1b9adc2137a47034e41f14f79bd59a432bcc05b05dade0c20810913",
+        "crates/cairo-lang-starknet-classes/src/allowed_libfuncs_lists/audited.json": "d647d60c7e395d5b2d5de4a3e52e22f8f1cbd873904cdc3e5198af0c25011c25",
+        "crates/cairo-lang-starknet-classes/src/felt252_serde.rs": "0bec0a7982b3ce446463c4829d53ee3f2769ff5d97adbda321b4135c07ef488c",
+        "crates/cairo-lang-starknet-classes/src/felt252_vec_compression.rs": "6cded5b864fd2c8d87b6f811f90c0e40061c5613279b2d30ae210768ca74f85c"
+      }
+    }
+  }
+}
