@@ -1,0 +1,2533 @@
+{
+  "deps": {
+    "pins": {
+      "openzeppelin": [
+        "https://github.com/OpenZeppelin/cairo-contracts",
+        "f1c15a30a44311166e0368081c5f79ab5a02c1d3"
+      ],
+      "staking": [
+        "https://github.com/starkware-libs/starknet-staking",
+        "6467407bb81862b30ad44d6028351032a5c369b8"
+      ],
+      "starkware_utils": [
+        "https://github.com/starkware-libs/starkware-starknet-utils",
+        "c19a9487eb7377a147a63189bc8dd4c126b61522"
+      ]
+    },
+    "source": "5d4b28540221f2799cc7e70adc1c15689fe258243d9b7cb20f8263d7fa57800a",
+    "template": "461407c07208df16685d44e42aa963e80470484df4365daa80b0ae1a7e7cce61"
+  },
+  "drivers": {
+    "A": {
+      "binary": "be7c747a28fbe071cc93bc3527f9123e05af688b70eaf819b9629a2916e9c2bb",
+      "libs": {
+        "cairo_lang_compiler": "a30ee7f01b388d9ccf729cc12230d7ec04e9d09d91ab8d90fa8695766161db21",
+        "cairo_lang_debug": "6ad975e3631b8ca497198e013b62cf26cd4b71d409d5e199788c930aeb21ff03",
+        "cairo_lang_diagnostics": "cdc68f65a8c407288cfc66a95f88bccf70bf056985787500111de0fecb140fe3",
+        "cairo_lang_filesystem": "184eb100a252e8a35ec6e9d45515e72af60bded016aae44b219f98de94b8610d",
+        "cairo_lang_lowering": "f92a7f6506190078b4dc728282a05e1b5f731f82c9220a6539cbfa374c950e3e",
+        "cairo_lang_runnable_utils": "e31bd10e96309ab6242e2035e87cef731fd791289e398ff161e973599045077d",
+        "cairo_lang_runner": "dff28297c5ab9f616de4e6ff7fccac7b31bb4f2571f69b730fad621a61930181",
+        "cairo_lang_sierra": "1e9409de78232da19289684605b6d44b1054adb1ec37a5797a581afb2ac2954d",
+        "cairo_lang_sierra_generator": "f61bc5dd77a5851052b5c53238bcec2084be28ce8b8c1663f3814453aa3d73d9",
+        "cairo_lang_sierra_to_casm": "34277c5cb8f93238df8b61118efe65c6c0687d5ffbc6445a07c6df07f5e8e1f3",
+        "cairo_lang_sierra_type_size": "40bf9e48ce409dadf83dd08b5222c21d0b9923d3952a0faecfd41416e4227321",
+        "cairo_lang_starknet": "02dc4191e646ba42190fcc5f0ba1b383ec25c709511dffbebd1c2a7b11a1c3c1",
+        "cairo_lang_starknet_classes": "982e82b9708e3828771d00eb3cd23618fa7cd1d1562ee42c7dd568c01b4ea9d2",
+        "cairo_lang_test_plugin": "860c4943f564f0d0b4f97e4eb45a34bbc21f8439c60158517788b4a5dd2f5a4d",
+        "cairo_lang_test_runner": "1914868a51e9ac86c2cecc2ec6643b66852d5f533f13fdfb856e58f44434af61",
+        "cairo_lang_utils": "329f93cdf9e16fd3427b1734f87ecb9a0c082ce2b90370953bf19de32667b37c",
+        "salsa": "9f193d8912cb03ae52e6a5f302349696435c74dd374b7fed3a2c88db7aa28bff",
+        "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+      }
+    },
+    "B": {
+      "binary": "71e9643aaac2cf176faf7b4dcbe81838334d084f59de4dfe4623c3fbb5c43202",
+      "libs": {
+        "cairo_lang_compiler": "f57c932ddd9f655200c7ee0e2bbc7e4a920c1228818a9975664c0b74c2d7a5d6",
+        "cairo_lang_debug": "945b8dd345878a8af7e486de27a6d74db969300026b3f754ec71f8f130841e26",
+        "cairo_lang_diagnostics": "75527fa03bad90777afe37b10a8cab6faf03496cc4ceb71052262b55a22c23de",
+        "cairo_lang_filesystem": "393a1c164d1ac4e94c4487bb9bd086dabbd3dfc49edc56d7d00932aae1f5982f",
+        "cairo_lang_lowering": "007373141843ee3d2ecfd23ff2c2abe5e3967663e35f94d2365553c30c1c67b1",
+        "cairo_lang_runnable_utils": "42d4a92f8fe50f422cff76d838b9d9a21e5996a18878a986984f9e32067a1280",
+        "cairo_lang_runner": "457f47489911f4db51fb127ff27eeba1e3753fde7fd12deb59b0829c5fcfddd5",
+        "cairo_lang_sierra": "d7ad84d3d006b4a3af25445e393a6a9a9ac73f11a099d297e491ba848adcb9f8",
+        "cairo_lang_sierra_generator": "05db465dba07c2eae9f2d4e1f54d73acefd0a40615b6ae4d7a569e11570eba9d",
+        "cairo_lang_sierra_to_casm": "02fad4e76c1bcbc2d4da25dece157ceec90cd144924f3ebfa510565bc1d53bb8",
+        "cairo_lang_sierra_type_size": "ddc318d483db8bad3d129c167fdfc9c41c48becb28d054dbae7a8961937f123f",
+        "cairo_lang_starknet": "de34f213fb29709544edfab692a1085857becdb3c5c9a77c206996fa4c90fb2a",
+        "cairo_lang_starknet_classes": "ead0c3b44c82fbee0cc8584ace04bf8577b35c0d21d63a28ecd7c93c2ceb03dd",
+        "cairo_lang_test_plugin": "9ccd6c3c021ead3574628301616614a619e288942fd4314949e08727348fbdf7",
+        "cairo_lang_test_runner": "ccec989f4d74a4b6f0226c2ae39dadb699f31d9092c202270f3666d488d3b9d8",
+        "cairo_lang_utils": "477851198a9d6555c742a09b0743ad2e57cd1b8c9a6c544e96422c7134536d27",
+        "salsa": "9f193d8912cb03ae52e6a5f302349696435c74dd374b7fed3a2c88db7aa28bff",
+        "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+      }
+    }
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "order": [
+    [
+      "A",
+      "f6ded108649f2b1624cc2b58419a787ee1e098ca81e86630c9b5c3e7cf6b3197"
+    ],
+    [
+      "B",
+      "ed1c81ceb0f908eb6efde2ad2e3a8b7c913b72bc4a8b32631d46b3ed86fb65f3"
+    ],
+    [
+      "B",
+      "ed1c81ceb0f908eb6efde2ad2e3a8b7c913b72bc4a8b32631d46b3ed86fb65f3"
+    ],
+    [
+      "A",
+      "f6ded108649f2b1624cc2b58419a787ee1e098ca81e86630c9b5c3e7cf6b3197"
+    ]
+  ],
+  "revisions": {
+    "A": {
+      "bench": "b4a54640bf7d509bea62339b0e35d55a692690950fa1b5bdf0cba2637b94fc28",
+      "binary": "8b3896d1c4154fbc30354414bd9088989a6785eb65917651b4dcff7cbe18b3d0",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "d17d6ba682ebdc48c366627e50f845f9db4aac41",
+      "tree": "c245c76e543cb0432926b93801df90627bc82278"
+    },
+    "B": {
+      "bench": "b4a54640bf7d509bea62339b0e35d55a692690950fa1b5bdf0cba2637b94fc28",
+      "binary": "a311c917fba74318c5e8447a5c5e4acabd16b42ab4bab0ec7b8cb51aad20c2d2",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "43f3f920f2e76ef99f337bf26613fdee5333e365",
+      "tree": "70a47ed30b500f046a5dfc7663d7baaddbd978fd"
+    }
+  },
+  "runs": {
+    "A": {
+      "classes": {
+        "staking::minting_curve::minting_curve::MintingCurve": {
+          "abi": "4c1b0194854f49bad2df3cd501647771c3d78fd74ad2573c55f5b628c7f17597",
+          "hash": "0x20868a13950ac7d4b0414285db8cbee0032d73444300a8dffbff5da70d77659",
+          "selectors": {
+            "CONSTRUCTOR": [
+              "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+            ],
+            "EXTERNAL": [
+              "0xb2ef42a25c95687d1a3e7c2584885fd4058d102e05c44f65cf35988451bc8",
+              "0xc30ffbeb949d3447fd4acd61251803e8ab9c8a777318abb5bd5fbf28015eb",
+              "0x1e53a2c24c5e112d587ae8e3f02e480033142d66dabc5b27f2e73aefaf4d73",
+              "0x200c1f1ffbab3779978bca9730930ba9a9e66d8a0b7bc33a5fec5aa03a3383",
+              "0x32ee1586dba78063a5bbafddcc29c1a22ea48b4c9dc956aa7912b574dedf06",
+              "0x3c85cdee48a788ed99cbbdab3fc85334045302207396ffeb9181d8538fbd7e",
+              "0x95604234097c6fe6314943092b1aa8fb6ee781cf32ac6d5b78d856f52a540f",
+              "0x13f487a4369c7172d6956afb2cf6f64608acbb24acc5f3d5aa90bd5816286d3",
+              "0x183420eb7aafd9caad318b543d9252c94857340f4768ac83cf4b6472f0bf515",
+              "0x1a2017ef5b20c5bcaaa7c75c80e1e83894db6bf57a1f0ccf934d72d20c533e2",
+              "0x1be37a8fb1dad6ee398830620c21b7709e96b1c2cc77e0bfcd118da95973e28",
+              "0x1d673cbe4f26bde9aeffa10b8f769844ed40a0fe6ff9396b658f9e3979c9c92",
+              "0x1f4c8ca7a9f4f5e12699bbe2dfdda584882a7b24c5e066bb424630c133f457c",
+              "0x1fa400a40ac35b4aa2c5383c3bb89afee2a9698b86ebb405cf25a6e63428605",
+              "0x208c00df249878f8454e5528363b3d27190a6646050e118c95896081e79b625",
+              "0x20fbcc63dd27102c239b295cd7736d3c80dd3a78ceb4d04235216cb2df6b64f",
+              "0x21b4dd49a85c82b73f138b112d5135149203ed36c1ec80c46f8c572daa7c5ec",
+              "0x225faa998b63ad3d277e950e8091f07d28a4c45ef6de7f3f7095e89be92d701",
+              "0x24643b0aa4f24549ae7cd884195db7950c3a79a96cb7f37bde40549723559d9",
+              "0x25a5317fee78a3601253266ed250be22974a6b6eb116c875a2596585df6a400",
+              "0x264fa765d67b7466415112a364906e68ec5f292eb930b452f5d4eda67a2972f",
+              "0x284a2f635301a0bf3a171bb8e4292667c6c70d23d48b0ae8ec4df336e84bccd",
+              "0x2af5b3f425ea4e43906ac80e10e592c41744c94713d9be7c0105f2fbba27533",
+              "0x2e4624c78f168ac6115cadd7f1e6fe304cb84479579b0c5b3ec352d41adc2f4",
+              "0x3228e2f6f948dd394826cef600c2a86c6e4039f65490ac709b11dcb1a895964",
+              "0x338dd2002b6f7ac6471742691de72611381e3fc4ce2b0361c29d42cb2d53a90",
+              "0x33a134bba64e4b93e527dec86c555dfe61cbaec8d30c7087fcb6077a33d3c49",
+              "0x33fe3600cdfaa48261a8c268c66363562da383d5dd26837ba63b66ebbc04e3c",
+              "0x36735aa694184cd8116c479c296d9431cc04a470e0467c07067e4586f647ece",
+              "0x36c75cf6f21b46ab99b4572cbff6717c944f48f9b08be054f572b85c8207edb",
+              "0x3757746adc3e935840a6c97d2a4c6b708c900ca1525cd978b5cbc51134f4e4f",
+              "0x37791de85f8a3be5014988a652f6cf025858f3532706c18f8cf24f2f81800d5",
+              "0x377d64fbd626e2b971d63bb5b6f98dbf10f7979ec0e3aca8b2892c017d6c3ff",
+              "0x39f1a524c3a7a49806d9c206d27143907adb648ee81bd9d294fa9b5ae65c25a",
+              "0x3a95084fb66659865a36200ffe3ec4985865d9223273c35fe42fe35502d60a9",
+              "0x3ad6b4fb1c9ef640de47f9bb6a66801663ac873a2bbb244d7286fe56937913f",
+              "0x3cdf3b95d3f3b923462f5bbc6b50a4b344a7ed0228f8c5f919389bb90acc971"
+            ],
+            "L1_HANDLER": [
+              "0x3f52d976f20d8cb65b362a5df632b87dd69039597d692d7a0c65443f0e5363"
+            ]
+          },
+          "sierra": 7608,
+          "unsupported": null,
+          "words": 16951
+        },
+        "staking::reward_supplier::reward_supplier::RewardSupplier": {
+          "abi": "ed1e8e3cce303f7fada323771757da42a7d047dbe791a8145b70e661d87344ec",
+          "hash": "0x7629c6a8652d561a145a9a7e1ad89b9dfac1c978ce03278b540976712270038",
+          "selectors": {
+            "CONSTRUCTOR": [
+              "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+            ],
+            "EXTERNAL": [
+              "0xb2ef42a25c95687d1a3e7c2584885fd4058d102e05c44f65cf35988451bc8",
+              "0xc30ffbeb949d3447fd4acd61251803e8ab9c8a777318abb5bd5fbf28015eb",
+              "0x1e53a2c24c5e112d587ae8e3f02e480033142d66dabc5b27f2e73aefaf4d73",
+              "0x200c1f1ffbab3779978bca9730930ba9a9e66d8a0b7bc33a5fec5aa03a3383",
+              "0x32ee1586dba78063a5bbafddcc29c1a22ea48b4c9dc956aa7912b574dedf06",
+              "0x3c85cdee48a788ed99cbbdab3fc85334045302207396ffeb9181d8538fbd7e",
+              "0x89c7b1cc4866e9e58d867cb66844bcc9c17cfdabb8ab640b05d2bc53efc556",
+              "0x95604234097c6fe6314943092b1aa8fb6ee781cf32ac6d5b78d856f52a540f",
+              "0x1101afb9568fc98d91b25365fb0f498486ed49680b8d2625a0b45a850311d1e",
+              "0x11dca1310d16c2a605bc96fdf52c9a8c9391fddc84bb7bb8278fc414abac227",
+              "0x13f487a4369c7172d6956afb2cf6f64608acbb24acc5f3d5aa90bd5816286d3",
+              "0x183420eb7aafd9caad318b543d9252c94857340f4768ac83cf4b6472f0bf515",
+              "0x1a2017ef5b20c5bcaaa7c75c80e1e83894db6bf57a1f0ccf934d72d20c533e2",
+              "0x1bbe983762bed00ab1fb31234611c56f8561e3cdcc963d7b5eb3875517a7435",
+              "0x1be37a8fb1dad6ee398830620c21b7709e96b1c2cc77e0bfcd118da95973e28",
+              "0x1d673cbe4f26bde9aeffa10b8f769844ed40a0fe6ff9396b658f9e3979c9c92",
+              "0x1f4c8ca7a9f4f5e12699bbe2dfdda584882a7b24c5e066bb424630c133f457c",
+              "0x1fa400a40ac35b4aa2c5383c3bb89afee2a9698b86ebb405cf25a6e63428605",
+              "0x208c00df249878f8454e5528363b3d27190a6646050e118c95896081e79b625",
+              "0x20fbcc63dd27102c239b295cd7736d3c80dd3a78ceb4d04235216cb2df6b64f",
+              "0x21b4dd49a85c82b73f138b112d5135149203ed36c1ec80c46f8c572daa7c5ec",
+              "0x225faa998b63ad3d277e950e8091f07d28a4c45ef6de7f3f7095e89be92d701",
+              "0x24643b0aa4f24549ae7cd884195db7950c3a79a96cb7f37bde40549723559d9",
+              "0x25a5317fee78a3601253266ed250be22974a6b6eb116c875a2596585df6a400",
+              "0x26939d45550ce65e4175c311b84e47bc33662066c593824f9c61fab259d7700",
+              "0x284a2f635301a0bf3a171bb8e4292667c6c70d23d48b0ae8ec4df336e84bccd",
+              "0x28e40f9ca652dd3d88e10f80e876dc8363c85b4e2d08d96f8aaab3a44f52887",
+              "0x2af5b3f425ea4e43906ac80e10e592c41744c94713d9be7c0105f2fbba27533",
+              "0x3228e2f6f948dd394826cef600c2a86c6e4039f65490ac709b11dcb1a895964",
+              "0x338dd2002b6f7ac6471742691de72611381e3fc4ce2b0361c29d42cb2d53a90",
+              "0x33a134bba64e4b93e527dec86c555dfe61cbaec8d30c7087fcb6077a33d3c49",
+              "0x33fe3600cdfaa48261a8c268c66363562da383d5dd26837ba63b66ebbc04e3c",
+              "0x36c75cf6f21b46ab99b4572cbff6717c944f48f9b08be054f572b85c8207edb",
+              "0x3757746adc3e935840a6c97d2a4c6b708c900ca1525cd978b5cbc51134f4e4f",
+              "0x37791de85f8a3be5014988a652f6cf025858f3532706c18f8cf24f2f81800d5",
+              "0x377d64fbd626e2b971d63bb5b6f98dbf10f7979ec0e3aca8b2892c017d6c3ff",
+              "0x39f1a524c3a7a49806d9c206d27143907adb648ee81bd9d294fa9b5ae65c25a",
+              "0x3a95084fb66659865a36200ffe3ec4985865d9223273c35fe42fe35502d60a9",
+              "0x3ad6b4fb1c9ef640de47f9bb6a66801663ac873a2bbb244d7286fe56937913f",
+              "0x3cdf3b95d3f3b923462f5bbc6b50a4b344a7ed0228f8c5f919389bb90acc971"
+            ],
+            "L1_HANDLER": []
+          },
+          "sierra": 7449,
+          "unsupported": null,
+          "words": 17903
+        },
+        "staking::staking::staking::Staking": {
+          "abi": "ce7c6398074a70d68dd42598b841cc2066ad6e2c0d447184b7832d361c667478",
+          "hash": "0xad7a49fb39e00b4eb71db1763054708ebdad1499bb6d2c32ffe4792f88ceaf",
+          "selectors": {
+            "CONSTRUCTOR": [
+              "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+            ],
+            "EXTERNAL": [
+              "0x6b27c1dcafa873369b570fa9d1d92df2849bb58d9aafb779b9aac07dd3c6f",
+              "0x799ee09286ee2bdf336592e2712faabd6460efa21074eac74f09124497ed6",
+              "0xb2ef42a25c95687d1a3e7c2584885fd4058d102e05c44f65cf35988451bc8",
+              "0xc30ffbeb949d3447fd4acd61251803e8ab9c8a777318abb5bd5fbf28015eb",
+              "0x1e53a2c24c5e112d587ae8e3f02e480033142d66dabc5b27f2e73aefaf4d73",
+              "0x200c1f1ffbab3779978bca9730930ba9a9e66d8a0b7bc33a5fec5aa03a3383",
+              "0x32ee1586dba78063a5bbafddcc29c1a22ea48b4c9dc956aa7912b574dedf06",
+              "0x3c85cdee48a788ed99cbbdab3fc85334045302207396ffeb9181d8538fbd7e",
+              "0x45163f6ec2a68b34414a3012b27260081f8ffff47d8ff9c584fd5ea33b640d",
+              "0x647e6925fff727302f9b4d5744de4233c6f9bba2b4abe128d0962101b7a797",
+              "0x6da57434e6062b8b66e2ef610b0e9c92af1b87e2b343e32e2ffb2cbc2eb74a",
+              "0x89c7b1cc4866e9e58d867cb66844bcc9c17cfdabb8ab640b05d2bc53efc556",
+              "0x95604234097c6fe6314943092b1aa8fb6ee781cf32ac6d5b78d856f52a540f",
+              "0xc148ef471f6869f253bc8f5eaf00f651d0c021e8cb747704211d110d5e9b00",
+              "0xd3454d5e7ce09fb891059fcbe5060e84ca82c476d85f2be01c0ed2f5b656f0",
+              "0xd500c7b7e259de28533843ae610dd0047f9ec77e5b3e11e657593fb9454ecb",
+              "0x12f2c391358260f0b9365b150a7cd7711fa1efc2e4b9dcaec0da158afbd2ba0",
+              "0x13f487a4369c7172d6956afb2cf6f64608acbb24acc5f3d5aa90bd5816286d3",
+              "0x1429d246e9b479df91c91c107bd2b0d56fb9440fb0a05b31cdf18e1901bd18f",
+              "0x14a0077d4491fce70d12b48355d4a095ead38b4658c9ea2b1a34af114f4165f",
+              "0x164b265ed773b08183bb5b218a989990e573a83e03e994edf3d8de1ab05513b",
+              "0x172b481b04bae5fa5a77efcc44b1aca0a47c83397a952d3dd1c42357575db9f",
+              "0x176a8635700dc88038a0257dda52c3a5b40d0909ab74b6b813012eb416c2486",
+              "0x183420eb7aafd9caad318b543d9252c94857340f4768ac83cf4b6472f0bf515",
+              "0x198670d47df343ccfc03fafcd58b6964219b48034d291295195b228e7415f65",
+              "0x1a2017ef5b20c5bcaaa7c75c80e1e83894db6bf57a1f0ccf934d72d20c533e2",
+              "0x1a6848c1c58f47dda92679a27ddfcb13544f586d915fd7989d9ebfcb10533c7",
+              "0x1bbe983762bed00ab1fb31234611c56f8561e3cdcc963d7b5eb3875517a7435",
+              "0x1bce7eb49c3de7ad94478dd49629ddeac6566c3f69ac5d4f692237b5bf2c0ff",
+              "0x1be37a8fb1dad6ee398830620c21b7709e96b1c2cc77e0bfcd118da95973e28",
+              "0x1d673cbe4f26bde9aeffa10b8f769844ed40a0fe6ff9396b658f9e3979c9c92",
+              "0x1ed75ee3cadc1b29daa705d8ee1d7604dcf040a247452bf6a02fd4bbeda2b0b",
+              "0x1edc21ed291b949f271c28d51cb6e9acfa41a577b092eec73cc7b0b14d2ea07",
+              "0x1f4c8ca7a9f4f5e12699bbe2dfdda584882a7b24c5e066bb424630c133f457c",
+              "0x1fa400a40ac35b4aa2c5383c3bb89afee2a9698b86ebb405cf25a6e63428605",
+              "0x1ffac027da63178bc6dfbc131df9716162b4369e8e023533c792bbfa5ae2b22",
+              "0x208c00df249878f8454e5528363b3d27190a6646050e118c95896081e79b625",
+              "0x20c38a2b2de7802c76bbabac36e3ad722b378a9bc5ee878b8035a795d307677",
+              "0x20fbcc63dd27102c239b295cd7736d3c80dd3a78ceb4d04235216cb2df6b64f",
+              "0x21713327fe100128327e0b24ea098e4413c043993f93c15e96697fb5b063e66",
+              "0x2186a8af18a520a11771c438b8785cf45a0e9e8ae429146a0fe3d2b8c177257",
+              "0x21b4dd49a85c82b73f138b112d5135149203ed36c1ec80c46f8c572daa7c5ec",
+              "0x225faa998b63ad3d277e950e8091f07d28a4c45ef6de7f3f7095e89be92d701",
+              "0x226ffc5db8f68325947f4c4fcbea7117624ed26d4a1354693f63de203c453c8",
+              "0x23347ab7b17ee804eda596d70114bbf67ed7039a5286090fa77eac48a810dc7",
+              "0x238d7ea31550fece8f0a8a601e3ae1a7c59cb3b6cc976ceb721e31ebd9c36f9",
+              "0x241bc2742c87be2361558c0fe1f3f7b1392f07ef76610440c0bbe3874ed4a68",
+              "0x24643b0aa4f24549ae7cd884195db7950c3a79a96cb7f37bde40549723559d9",
+              "0x25a5317fee78a3601253266ed250be22974a6b6eb116c875a2596585df6a400",
+              "0x27aca223b48bc87a94edf580fbe4ad386c81bb31f6810b3dcfa60bf65f8f7f8",
+              "0x284a2f635301a0bf3a171bb8e4292667c6c70d23d48b0ae8ec4df336e84bccd",
+              "0x2af5b3f425ea4e43906ac80e10e592c41744c94713d9be7c0105f2fbba27533",
+              "0x2ca3b920f95277dba1fffab23b28aa0fe612c2630cba5640bd569b608d96c65",
+              "0x2e3e21ff5952b2531241e37999d9c4c8b3034cccc89a202a6bf019bdf5294f9",
+              "0x3022a72ba0b7b213a6880479a04f5b0829402909afd140f62af9e6585ac2efa",
+              "0x30e15d92e5eefa441d334e87e43851f89fd69413df3711c1739e883a1e66ea8",
+              "0x3228e2f6f948dd394826cef600c2a86c6e4039f65490ac709b11dcb1a895964",
+              "0x327679332c51f98cb92343f01b5b6d2ac31273f63451d6e51f97b6ec66b5b4f",
+              "0x338dd2002b6f7ac6471742691de72611381e3fc4ce2b0361c29d42cb2d53a90",
+              "0x33a134bba64e4b93e527dec86c555dfe61cbaec8d30c7087fcb6077a33d3c49",
+              "0x33be87d6e762044fa1809dbbcf7ae111d419dae69a4ac13a64175474504ac9c",
+              "0x33fe3600cdfaa48261a8c268c66363562da383d5dd26837ba63b66ebbc04e3c",
+              "0x34061af9d59229d49a50aaf37deef938c9c33da4eaa6948921c6cd741336d40",
+              "0x3626969908c9ba99a394d427c82aeead3f30b3fb81a0298c5c13da77926ca61",
+              "0x3641fddb660f018600cd4a569b560532a7ca983cad2f0d2ed6f3c4d93052323",
+              "0x36c75cf6f21b46ab99b4572cbff6717c944f48f9b08be054f572b85c8207edb",
+              "0x3757746adc3e935840a6c97d2a4c6b708c900ca1525cd978b5cbc51134f4e4f",
+              "0x37791de85f8a3be5014988a652f6cf025858f3532706c18f8cf24f2f81800d5",
+              "0x377d64fbd626e2b971d63bb5b6f98dbf10f7979ec0e3aca8b2892c017d6c3ff",
+              "0x39f1a524c3a7a49806d9c206d27143907adb648ee81bd9d294fa9b5ae65c25a",
+              "0x3a04795accb4b73d12f13b05a1e0e240cefeb9a89d008676730867a819d2f79",
+              "0x3a95084fb66659865a36200ffe3ec4985865d9223273c35fe42fe35502d60a9",
+              "0x3ad6b4fb1c9ef640de47f9bb6a66801663ac873a2bbb244d7286fe56937913f",
+              "0x3b797211e905c5be366d5b79ed09987241c3548ec9b9f990e76d24cd9aafbdc",
+              "0x3ba66dd860fa428a14d416faf4449fe2bc0ebd3f8e6b573aa299d47bb7a10a8",
+              "0x3beab8392e2cc92168265cc5aa060880965965816c1cbaf14549912838c9896",
+              "0x3c99c1f6d62f7b9ed5afeb5718f28138b4bbe2da93286cee6e737d8c1af9d55",
+              "0x3cdf3b95d3f3b923462f5bbc6b50a4b344a7ed0228f8c5f919389bb90acc971",
+              "0x3e8e31dbd1f95e6abc6a6d4f3d38d96dd2ffea47b4a2603225ca20ebc1ce7b1",
+              "0x3ec1f1eac73c59903240410f0d63cdb02db22bd481335707344a8751f276a7f",
+              "0x3f3cf5e475189c2cec4d370647dc1c1e0ef821e68b827a66c21b3ceb538db4d",
+              "0x3f618718f1cde37d9c527a9237b04e6ac0489a8647d0517bb15827758ece720",
+              "0x3f652de4754ee954fb62dba154be7e85175ada893720910e7594bc3a7245574"
+            ],
+            "L1_HANDLER": []
+          },
+          "sierra": 33232,
+          "unsupported": null,
+          "words": 71188
+        }
+      },
+      "exports": {
+        "staking::utils::compute_commission_amount_rounded_down": {
+          "casm": [
+            "[ap + 0] = [fp + -4] * [fp + -3], ap++",
+            "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[ap + -1], 184467440737095516160000) %}\n[ap + 1] = [[fp + -5] + 0], ap++",
+            "[ap + 1] = [ap + 0] + 340282366920938278995933870336252051456, ap++",
+            "[ap + 0] = [[fp + -5] + 1], ap++",
+            "[ap + -3] = [[fp + -5] + 2], ap++",
+            "[ap + -1] = [ap + -4] * 184467440737095516160000",
+            "[ap + -5] = [ap + -1] + [ap + -3]",
+            "%{ memory[ap + 0] = 340282366920938463463374607431768211456 <= (memory[ap + -4] + -18446744073709551616) % PRIME %}\njmp rel 7 if [ap + 0] != 0, ap++",
+            "[ap + -5] = [ap + 0] + 18446744073709551616, ap++",
+            "[ap + -1] = [[fp + -5] + 3]",
+            "jmp rel 25",
+            "[ap + 0] = [ap + -5] + 340282366920938463444927863358058659840, ap++",
+            "[ap + -1] = [[fp + -5] + 3]",
+            "ap += 1",
+            "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[ap + -6], 10000) %}\n[ap + 1] = [[fp + -5] + 4], ap++",
+            "[ap + 1] = [ap + 0] + 340282366920938463463374607431768201456, ap++",
+            "[ap + 0] = [[fp + -5] + 5], ap++",
+            "[ap + -3] = [[fp + -5] + 6], ap++",
+            "[ap + -1] = [ap + -4] * 10000",
+            "[ap + -10] = [ap + -1] + [ap + -3]",
+            "[ap + 0] = [ap + -11] * 18446744073709551616, ap++",
+            "[ap + 0] = [fp + -5] + 7, ap++",
+            "[ap + 0] = 0, ap++",
+            "[ap + 0] = 0, ap++",
+            "[ap + 0] = [ap + -4] + [ap + -8], ap++",
+            "ret",
+            "%{ memory[ap + 0] = segments.add() %}\nap += 1",
+            "[ap + 0] = 1997209042069643135709344952807065910992472029923670688473712229447419591075, ap++",
+            "[ap + -1] = [[ap + -2] + 0]",
+            "[ap + 0] = 1, ap++",
+            "[ap + -1] = [[ap + -3] + 1]",
+            "[ap + 0] = 119147797341252030911693570910362363504331294097629612569421333118555874164, ap++",
+            "[ap + -1] = [[ap + -4] + 2]",
+            "[ap + 0] = 34501610373656616902990961950489207452216, ap++",
+            "[ap + -1] = [[ap + -5] + 3]",
+            "[ap + 0] = 17, ap++",
+            "[ap + -1] = [[ap + -6] + 4]",
+            "[ap + 0] = [fp + -5] + 4, ap++",
+            "[ap + 0] = 1, ap++",
+            "[ap + 0] = [ap + -8], ap++",
+            "[ap + 0] = [ap + -9] + 5, ap++",
+            "ret"
+          ],
+          "hints": [
+            [
+              1,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              21,
+              1
+            ],
+            [
+              39,
+              1
+            ]
+          ],
+          "sierra": [
+            "bounded_int_mul<u128, u16>([1], [2]) -> ([3])",
+            "const_as_immediate<Const<NonZero<BoundedInt<184467440737095516160000, 184467440737095516160000>>, Const<BoundedInt<184467440737095516160000, 184467440737095516160000>, 184467440737095516160000>>>() -> ([4])",
+            "store_temp<BoundedInt<0, 22300404916163702203072254898040929737703425>>([3]) -> ([3])",
+            "bounded_int_div_rem<BoundedInt<0, 22300404916163702203072254898040929737703425>, BoundedInt<184467440737095516160000, 184467440737095516160000>>([0], [3], [4]) -> ([5], [6], [7])",
+            "downcast<BoundedInt<0, 120890737287055546515>, u64>([5], [6]) { fallthrough([8], [9]) 12431([10]) }",
+            "branch_align() -> ()",
+            "const_as_immediate<Const<NonZero<BoundedInt<10000, 10000>>, Const<BoundedInt<10000, 10000>, 10000>>>() -> ([11])",
+            "bounded_int_div_rem<BoundedInt<0, 184467440737095516159999>, BoundedInt<10000, 10000>>([8], [7], [11]) -> ([12], [13], [14])",
+            "drop<BoundedInt<0, 9999>>([14]) -> ()",
+            "const_as_immediate<Const<BoundedInt<18446744073709551616, 18446744073709551616>, 18446744073709551616>>() -> ([15])",
+            "bounded_int_mul<u64, BoundedInt<18446744073709551616, 18446744073709551616>>([9], [15]) -> ([16])",
+            "store_temp<BoundedInt<0, 340282366920938463444927863358058659840>>([16]) -> ([16])",
+            "bounded_int_add<BoundedInt<0, 340282366920938463444927863358058659840>, BoundedInt<0, 18446744073709551615>>([16], [13]) -> ([17])",
+            "upcast<BoundedInt<0, 340282366920938463463374607431768211455>, u128>([17]) -> ([18])",
+            "struct_construct<Tuple<u128>>([18]) -> ([19])",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 0>([19]) -> ([20])",
+            "store_temp<RangeCheck>([12]) -> ([12])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([20]) -> ([20])",
+            "return([12], [20])",
+            "branch_align() -> ()",
+            "drop<BoundedInt<0, 184467440737095516159999>>([7]) -> ()",
+            "array_new<felt252>() -> ([21])",
+            "const_as_immediate<Const<felt252, 1997209042069643135709344952807065910992472029923670688473712229447419591075>>() -> ([22])",
+            "store_temp<felt252>([22]) -> ([22])",
+            "array_append<felt252>([21], [22]) -> ([23])",
+            "const_as_immediate<Const<felt252, 1>>() -> ([24])",
+            "store_temp<felt252>([24]) -> ([24])",
+            "array_append<felt252>([23], [24]) -> ([25])",
+            "const_as_immediate<Const<felt252, 119147797341252030911693570910362363504331294097629612569421333118555874164>>() -> ([26])",
+            "store_temp<felt252>([26]) -> ([26])",
+            "array_append<felt252>([25], [26]) -> ([27])",
+            "const_as_immediate<Const<felt252, 34501610373656616902990961950489207452216>>() -> ([28])",
+            "store_temp<felt252>([28]) -> ([28])",
+            "array_append<felt252>([27], [28]) -> ([29])",
+            "const_as_immediate<Const<felt252, 17>>() -> ([30])",
+            "store_temp<felt252>([30]) -> ([30])",
+            "array_append<felt252>([29], [30]) -> ([31])",
+            "struct_construct<core::panics::Panic>() -> ([32])",
+            "struct_construct<Tuple<core::panics::Panic, Array<felt252>>>([32], [31]) -> ([33])",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 1>([33]) -> ([34])",
+            "store_temp<RangeCheck>([10]) -> ([10])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([34]) -> ([34])",
+            "return([10], [34])"
+          ],
+          "words": [
+            "5209116645758107648",
+            "5188850460319776769",
+            "5198420613823234049",
+            "340282366920938278995933870336252051456",
+            "5188850464614744064",
+            "5188850468909711357",
+            "4630967060774289407",
+            "184467440737095516160000",
+            "4625337544060403707",
+            "722405534170316800",
+            "7",
+            "5198420613823234043",
+            "18446744073709551616",
+            "4612389720901255167",
+            "74168662805676031",
+            "25",
+            "5198420613822906368",
+            "340282366920938463444927863358058659840",
+            "4612389720901255167",
+            "290341444919459839",
+            "1",
+            "5188850477499645953",
+            "5198420613823234049",
+            "340282366920938463463374607431768201456",
+            "5188850481794613248",
+            "5188850486089580541",
+            "4630967060774289407",
+            "10000",
+            "4625337544060403702",
+            "5207427813077254144",
+            "18446744073709551616",
+            "5198983563776327680",
+            "7",
+            "5189976364521848832",
+            "0",
+            "5189976364521848832",
+            "0",
+            "5201798274888794112",
+            "2345108766317314046",
+            "290341444919459839",
+            "1",
+            "5189976364521848832",
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "4611826758063128575",
+            "5189976364521848832",
+            "1",
+            "4611826762358030335",
+            "5189976364521848832",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "4611826766652932095",
+            "5189976364521848832",
+            "34501610373656616902990961950489207452216",
+            "4611826770947833855",
+            "5189976364521848832",
+            "17",
+            "4611826775242735615",
+            "5198983563776327680",
+            "4",
+            "5189976364521848832",
+            "1",
+            "5193354025587671040",
+            "5198420613822644224",
+            "5",
+            "2345108766317314046"
+          ]
+        },
+        "staking::utils::compute_commission_amount_rounded_up": {
+          "casm": [
+            "[ap + 0] = [fp + -4] * [fp + -3], ap++",
+            "[ap + 0] = [ap + -1] + 9999, ap++",
+            "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[ap + -1], 184467440737095516160000) %}\n[ap + 1] = [[fp + -5] + 0], ap++",
+            "[ap + 1] = [ap + 0] + 340282366920938278995933870336252051456, ap++",
+            "[ap + 0] = [[fp + -5] + 1], ap++",
+            "[ap + -3] = [[fp + -5] + 2], ap++",
+            "[ap + -1] = [ap + -4] * 184467440737095516160000",
+            "[ap + -5] = [ap + -1] + [ap + -3]",
+            "%{ memory[ap + 0] = 340282366920938463463374607431768211456 <= (memory[ap + -4] + -18446744073709551616) % PRIME %}\njmp rel 7 if [ap + 0] != 0, ap++",
+            "[ap + -5] = [ap + 0] + 18446744073709551616, ap++",
+            "[ap + -1] = [[fp + -5] + 3]",
+            "jmp rel 25",
+            "[ap + 0] = [ap + -5] + 340282366920938463444927863358058659840, ap++",
+            "[ap + -1] = [[fp + -5] + 3]",
+            "ap += 1",
+            "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[ap + -6], 10000) %}\n[ap + 1] = [[fp + -5] + 4], ap++",
+            "[ap + 1] = [ap + 0] + 340282366920938463463374607431768201456, ap++",
+            "[ap + 0] = [[fp + -5] + 5], ap++",
+            "[ap + -3] = [[fp + -5] + 6], ap++",
+            "[ap + -1] = [ap + -4] * 10000",
+            "[ap + -10] = [ap + -1] + [ap + -3]",
+            "[ap + 0] = [ap + -11] * 18446744073709551616, ap++",
+            "[ap + 0] = [fp + -5] + 7, ap++",
+            "[ap + 0] = 0, ap++",
+            "[ap + 0] = 0, ap++",
+            "[ap + 0] = [ap + -4] + [ap + -8], ap++",
+            "ret",
+            "%{ memory[ap + 0] = segments.add() %}\nap += 1",
+            "[ap + 0] = 1997209042069643135709344952807065910992472029923670688473712229447419591075, ap++",
+            "[ap + -1] = [[ap + -2] + 0]",
+            "[ap + 0] = 1, ap++",
+            "[ap + -1] = [[ap + -3] + 1]",
+            "[ap + 0] = 119147797341252030911693570910362363504331294097629612569421333118555874164, ap++",
+            "[ap + -1] = [[ap + -4] + 2]",
+            "[ap + 0] = 34501610373656616902990961950489207452216, ap++",
+            "[ap + -1] = [[ap + -5] + 3]",
+            "[ap + 0] = 17, ap++",
+            "[ap + -1] = [[ap + -6] + 4]",
+            "[ap + 0] = [fp + -5] + 4, ap++",
+            "[ap + 0] = 1, ap++",
+            "[ap + 0] = [ap + -8], ap++",
+            "[ap + 0] = [ap + -9] + 5, ap++",
+            "ret"
+          ],
+          "hints": [
+            [
+              3,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              23,
+              1
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "sierra": [
+            "bounded_int_mul<u128, u16>([1], [2]) -> ([3])",
+            "const_as_immediate<Const<BoundedInt<9999, 9999>, 9999>>() -> ([4])",
+            "store_temp<BoundedInt<0, 22300404916163702203072254898040929737703425>>([3]) -> ([3])",
+            "bounded_int_add<BoundedInt<0, 22300404916163702203072254898040929737703425>, BoundedInt<9999, 9999>>([3], [4]) -> ([5])",
+            "const_as_immediate<Const<NonZero<BoundedInt<184467440737095516160000, 184467440737095516160000>>, Const<BoundedInt<184467440737095516160000, 184467440737095516160000>, 184467440737095516160000>>>() -> ([6])",
+            "store_temp<BoundedInt<9999, 22300404916163702203072254898040929737713424>>([5]) -> ([5])",
+            "bounded_int_div_rem<BoundedInt<9999, 22300404916163702203072254898040929737713424>, BoundedInt<184467440737095516160000, 184467440737095516160000>>([0], [5], [6]) -> ([7], [8], [9])",
+            "downcast<BoundedInt<0, 120890737287055546515>, u64>([7], [8]) { fallthrough([10], [11]) 12477([12]) }",
+            "branch_align() -> ()",
+            "const_as_immediate<Const<NonZero<BoundedInt<10000, 10000>>, Const<BoundedInt<10000, 10000>, 10000>>>() -> ([13])",
+            "bounded_int_div_rem<BoundedInt<0, 184467440737095516159999>, BoundedInt<10000, 10000>>([10], [9], [13]) -> ([14], [15], [16])",
+            "drop<BoundedInt<0, 9999>>([16]) -> ()",
+            "const_as_immediate<Const<BoundedInt<18446744073709551616, 18446744073709551616>, 18446744073709551616>>() -> ([17])",
+            "bounded_int_mul<u64, BoundedInt<18446744073709551616, 18446744073709551616>>([11], [17]) -> ([18])",
+            "store_temp<BoundedInt<0, 340282366920938463444927863358058659840>>([18]) -> ([18])",
+            "bounded_int_add<BoundedInt<0, 340282366920938463444927863358058659840>, BoundedInt<0, 18446744073709551615>>([18], [15]) -> ([19])",
+            "upcast<BoundedInt<0, 340282366920938463463374607431768211455>, u128>([19]) -> ([20])",
+            "struct_construct<Tuple<u128>>([20]) -> ([21])",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 0>([21]) -> ([22])",
+            "store_temp<RangeCheck>([14]) -> ([14])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([22]) -> ([22])",
+            "return([14], [22])",
+            "branch_align() -> ()",
+            "drop<BoundedInt<0, 184467440737095516159999>>([9]) -> ()",
+            "array_new<felt252>() -> ([23])",
+            "const_as_immediate<Const<felt252, 1997209042069643135709344952807065910992472029923670688473712229447419591075>>() -> ([24])",
+            "store_temp<felt252>([24]) -> ([24])",
+            "array_append<felt252>([23], [24]) -> ([25])",
+            "const_as_immediate<Const<felt252, 1>>() -> ([26])",
+            "store_temp<felt252>([26]) -> ([26])",
+            "array_append<felt252>([25], [26]) -> ([27])",
+            "const_as_immediate<Const<felt252, 119147797341252030911693570910362363504331294097629612569421333118555874164>>() -> ([28])",
+            "store_temp<felt252>([28]) -> ([28])",
+            "array_append<felt252>([27], [28]) -> ([29])",
+            "const_as_immediate<Const<felt252, 34501610373656616902990961950489207452216>>() -> ([30])",
+            "store_temp<felt252>([30]) -> ([30])",
+            "array_append<felt252>([29], [30]) -> ([31])",
+            "const_as_immediate<Const<felt252, 17>>() -> ([32])",
+            "store_temp<felt252>([32]) -> ([32])",
+            "array_append<felt252>([31], [32]) -> ([33])",
+            "struct_construct<core::panics::Panic>() -> ([34])",
+            "struct_construct<Tuple<core::panics::Panic, Array<felt252>>>([34], [33]) -> ([35])",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 1>([35]) -> ([36])",
+            "store_temp<RangeCheck>([12]) -> ([12])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([36]) -> ([36])",
+            "return([12], [36])"
+          ],
+          "words": [
+            "5209116645758107648",
+            "5198420613823168512",
+            "9999",
+            "5188850460319776769",
+            "5198420613823234049",
+            "340282366920938278995933870336252051456",
+            "5188850464614744064",
+            "5188850468909711357",
+            "4630967060774289407",
+            "184467440737095516160000",
+            "4625337544060403707",
+            "722405534170316800",
+            "7",
+            "5198420613823234043",
+            "18446744073709551616",
+            "4612389720901255167",
+            "74168662805676031",
+            "25",
+            "5198420613822906368",
+            "340282366920938463444927863358058659840",
+            "4612389720901255167",
+            "290341444919459839",
+            "1",
+            "5188850477499645953",
+            "5198420613823234049",
+            "340282366920938463463374607431768201456",
+            "5188850481794613248",
+            "5188850486089580541",
+            "4630967060774289407",
+            "10000",
+            "4625337544060403702",
+            "5207427813077254144",
+            "18446744073709551616",
+            "5198983563776327680",
+            "7",
+            "5189976364521848832",
+            "0",
+            "5189976364521848832",
+            "0",
+            "5201798274888794112",
+            "2345108766317314046",
+            "290341444919459839",
+            "1",
+            "5189976364521848832",
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "4611826758063128575",
+            "5189976364521848832",
+            "1",
+            "4611826762358030335",
+            "5189976364521848832",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "4611826766652932095",
+            "5189976364521848832",
+            "34501610373656616902990961950489207452216",
+            "4611826770947833855",
+            "5189976364521848832",
+            "17",
+            "4611826775242735615",
+            "5198983563776327680",
+            "4",
+            "5189976364521848832",
+            "1",
+            "5193354025587671040",
+            "5198420613822644224",
+            "5",
+            "2345108766317314046"
+          ]
+        },
+        "staking::utils::compute_rewards_rounded_down": {
+          "casm": [
+            "[ap + 0] = [fp + -6], ap++",
+            "[ap + 0] = [fp + -5], ap++",
+            "[ap + 0] = [fp + -4], ap++",
+            "[ap + 0] = [fp + -3], ap++",
+            "call rel 34496",
+            "jmp rel 37 if [ap + -3] != 0",
+            "jmp rel 11 if [ap + -2] != 0",
+            "ap += 6",
+            "[ap + 0] = [ap + -10], ap++",
+            "[ap + 0] = 0, ap++",
+            "[ap + 0] = 0, ap++",
+            "[ap + 0] = [ap + -10], ap++",
+            "ret",
+            "%{ memory[ap + 0] = segments.add() %}\nap += 1",
+            "[ap + 0] = 1997209042069643135709344952807065910992472029923670688473712229447419591075, ap++",
+            "[ap + -1] = [[ap + -2] + 0]",
+            "[ap + 0] = 1, ap++",
+            "[ap + -1] = [[ap + -3] + 1]",
+            "[ap + 0] = 140398059188762896193873788609060774933407218766438982167331775124589405559, ap++",
+            "[ap + -1] = [[ap + -4] + 2]",
+            "[ap + 0] = 1634886771, ap++",
+            "[ap + -1] = [[ap + -5] + 3]",
+            "[ap + 0] = 4, ap++",
+            "[ap + -1] = [[ap + -6] + 4]",
+            "[ap + 0] = [ap + -10], ap++",
+            "[ap + 0] = 1, ap++",
+            "[ap + 0] = [ap + -8], ap++",
+            "[ap + 0] = [ap + -9] + 5, ap++",
+            "ret",
+            "ap += 6",
+            "[ap + 0] = [ap + -10], ap++",
+            "[ap + 0] = 1, ap++",
+            "[ap + 0] = [ap + -10], ap++",
+            "[ap + 0] = [ap + -10], ap++",
+            "ret"
+          ],
+          "hints": [
+            [
+              19,
+              1
+            ]
+          ],
+          "sierra": [
+            "store_temp<RangeCheck>([0]) -> ([0])",
+            "store_temp<u128>([1]) -> ([1])",
+            "store_temp<u128>([2]) -> ([2])",
+            "store_temp<u128>([3]) -> ([3])",
+            "function_call<user@starkware_utils::math::utils::mul_wide_and_div::<core::integer::u128, core::num::traits::ops::widemul::WideMulU128, core::integer::U128IntoU256, core::integer::U128Zero, core::integer::by_div_rem::DivImpl::<core::integer::u256, core::integer::U256DivRem, core::integer::U256TryIntoNonZero, core::integer::u256Drop>, core::integer::U256TryIntoU128, core::integer::u128Drop, core::integer::u256Drop>>([0], [1], [2], [3]) -> ([4], [5])",
+            "enum_match_v2<core::panics::PanicResult::<(core::option::Option::<core::integer::u128>,)>>([5]) { fallthrough([6]) 12540([7]) }",
+            "branch_align() -> ()",
+            "struct_deconstruct<Tuple<core::option::Option::<core::integer::u128>>>([6]) -> ([8])",
+            "enum_match_v2<core::option::Option::<core::integer::u128>>([8]) { fallthrough([9]) 12516([10]) }",
+            "branch_align() -> ()",
+            "struct_construct<Tuple<u128>>([9]) -> ([11])",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 0>([11]) -> ([12])",
+            "store_temp<RangeCheck>([4]) -> ([4])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([12]) -> ([12])",
+            "return([4], [12])",
+            "branch_align() -> ()",
+            "drop<Unit>([10]) -> ()",
+            "array_new<felt252>() -> ([13])",
+            "const_as_immediate<Const<felt252, 1997209042069643135709344952807065910992472029923670688473712229447419591075>>() -> ([14])",
+            "store_temp<felt252>([14]) -> ([14])",
+            "array_append<felt252>([13], [14]) -> ([15])",
+            "const_as_immediate<Const<felt252, 1>>() -> ([16])",
+            "store_temp<felt252>([16]) -> ([16])",
+            "array_append<felt252>([15], [16]) -> ([17])",
+            "const_as_immediate<Const<felt252, 140398059188762896193873788609060774933407218766438982167331775124589405559>>() -> ([18])",
+            "store_temp<felt252>([18]) -> ([18])",
+            "array_append<felt252>([17], [18]) -> ([19])",
+            "const_as_immediate<Const<felt252, 1634886771>>() -> ([20])",
+            "store_temp<felt252>([20]) -> ([20])",
+            "array_append<felt252>([19], [20]) -> ([21])",
+            "const_as_immediate<Const<felt252, 4>>() -> ([22])",
+            "store_temp<felt252>([22]) -> ([22])",
+            "array_append<felt252>([21], [22]) -> ([23])",
+            "struct_construct<core::panics::Panic>() -> ([24])",
+            "struct_construct<Tuple<core::panics::Panic, Array<felt252>>>([24], [23]) -> ([25])",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 1>([25]) -> ([26])",
+            "store_temp<RangeCheck>([4]) -> ([4])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([26]) -> ([26])",
+            "return([4], [26])",
+            "branch_align() -> ()",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 1>([7]) -> ([27])",
+            "store_temp<RangeCheck>([4]) -> ([4])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([27]) -> ([27])",
+            "return([4], [27])"
+          ],
+          "words": [
+            "5191102234363920384",
+            "5191102238658887680",
+            "5191102242953854976",
+            "5191102247248822272",
+            "1226245742482522112",
+            "34496",
+            "145944781866893309",
+            "37",
+            "145944781866893310",
+            "11",
+            "290341444919459839",
+            "6",
+            "5193354016997736448",
+            "5189976364521848832",
+            "0",
+            "5189976364521848832",
+            "0",
+            "5193354016997736448",
+            "2345108766317314046",
+            "290341444919459839",
+            "1",
+            "5189976364521848832",
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "4611826758063128575",
+            "5189976364521848832",
+            "1",
+            "4611826762358030335",
+            "5189976364521848832",
+            "140398059188762896193873788609060774933407218766438982167331775124589405559",
+            "4611826766652932095",
+            "5189976364521848832",
+            "1634886771",
+            "4611826770947833855",
+            "5189976364521848832",
+            "4",
+            "4611826775242735615",
+            "5193354016997736448",
+            "5189976364521848832",
+            "1",
+            "5193354025587671040",
+            "5198420613822644224",
+            "5",
+            "2345108766317314046",
+            "290341444919459839",
+            "6",
+            "5193354016997736448",
+            "5189976364521848832",
+            "1",
+            "5193354016997736448",
+            "5193354016997736448",
+            "2345108766317314046"
+          ]
+        }
+      },
+      "functions": 533,
+      "ir": {
+        "staking::utils::compute_commission_amount_rounded_down": {
+          "Final": "98c2346549470b773deb6595fef7225ba9fb384f375066d321e39918751302e8",
+          "PostBaseline": "fc7b3232bc657e9c00b57a3ab1acc991278efd7651ae7cd0aed9b4413188b080",
+          "PreOptimizations": "50bda7daf0a8d57ca2fd5ee2159ceaa6a1870819733c94786609302223d307a6"
+        },
+        "staking::utils::compute_commission_amount_rounded_up": {
+          "Final": "c9c6647b6e92d3f857067c3fc884b6def771378b690b426e5726bf189c356310",
+          "PostBaseline": "0a3fdda70728b4ee38fdda5e8eb460e9357c2924cda5765ef8b130f107187bca",
+          "PreOptimizations": "69a1bff90656e0d40918267265de32d1ba4b918c75a062ceff6d16b0c1b0ef8b"
+        },
+        "staking::utils::compute_rewards_rounded_down": {
+          "Final": "a5eaf3bd1f6f15753e48338947a8b189d99ed07dca1e6a4d93bf810a775459e8",
+          "PostBaseline": "02e2b591d6219a56188a96be7ab5a35e3b649c005c88fc8bb3ea0c94209f2ac6",
+          "PreOptimizations": "ce1972ce86b3f534b7ce05dcbe2ec0e787cbb73d5834b0b0ef47ecf3d5d4e8b4"
+        }
+      },
+      "project": "997a3c4972df1daef6803d9f86673b6097e95d11618af6f7d243f04345414300",
+      "samples": [
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 0 0",
+          "result": [
+            "0"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 1 1",
+          "result": [
+            "0"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 1024 5000",
+          "result": [
+            "512"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 2001 5000",
+          "result": [
+            "1000"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 100000000000000000000000000 145",
+          "result": [
+            "1450000000000000000000000"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 340282366920938463463374607431768211455 0",
+          "result": [
+            "0"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 340282366920938463463374607431768211455 1",
+          "result": [
+            "34028236692093846346337460743176821"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 340282366920938463463374607431768211455 9999",
+          "result": [
+            "340248338684246369617028269971025034633"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 340282366920938463463374607431768211455 10000",
+          "result": [
+            "340282366920938463463374607431768211455"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_down 340282366920938463463374607431768211455 10001",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 27
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_down 340282366920938463463374607431768211455 65535",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 27
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 51923760879062861595082720291717130000 65535",
+          "result": [
+            "340282366920938463463374607431768211455"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_down 51923760879062861595082720291717130001 65535",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 27
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_down 51923760879062861595082720291717130001 65535",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 27
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 0 0",
+          "result": [
+            "0"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 1 1",
+          "result": [
+            "1"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 1024 5000",
+          "result": [
+            "512"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 2001 5000",
+          "result": [
+            "1001"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 100000000000000000000000000 145",
+          "result": [
+            "1450000000000000000000000"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 340282366920938463463374607431768211455 0",
+          "result": [
+            "0"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 340282366920938463463374607431768211455 1",
+          "result": [
+            "34028236692093846346337460743176822"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 340282366920938463463374607431768211455 9999",
+          "result": [
+            "340248338684246369617028269971025034634"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 340282366920938463463374607431768211455 10000",
+          "result": [
+            "340282366920938463463374607431768211455"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_up 340282366920938463463374607431768211455 10001",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 28
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_up 340282366920938463463374607431768211455 65535",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 28
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 51923760879062861595082720291717130000 65535",
+          "result": [
+            "340282366920938463463374607431768211455"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_up 51923760879062861595082720291717130001 65535",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 28
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_up 51923760879062861595082720291717130001 65535",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 28
+        },
+        {
+          "builtins": {
+            "range_check": 24
+          },
+          "function": "staking::utils::compute_rewards_rounded_down",
+          "gas": 12380,
+          "holes": 7,
+          "input": "compute_rewards_rounded_down 1024 5000 8192",
+          "result": [
+            "625"
+          ],
+          "status": "ok",
+          "steps": 96
+        },
+        {
+          "builtins": {
+            "range_check": 24
+          },
+          "function": "staking::utils::compute_rewards_rounded_down",
+          "gas": 12380,
+          "holes": 7,
+          "input": "compute_rewards_rounded_down 340282366920938463463374607431768211455 340282366920938463463374607431768211455 340282366920938463463374607431768211455",
+          "result": [
+            "340282366920938463463374607431768211455"
+          ],
+          "status": "ok",
+          "steps": 96
+        },
+        {
+          "builtins": {
+            "range_check": 24
+          },
+          "function": "staking::utils::compute_rewards_rounded_down",
+          "gas": 12380,
+          "holes": 1,
+          "input": "compute_rewards_rounded_down 340282366920938463463374607431768211455 340282366920938463463374607431768211455 1",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "140398059188762896193873788609060774933407218766438982167331775124589405559",
+            "1634886771",
+            "4"
+          ],
+          "status": "panic",
+          "steps": 107
+        }
+      ],
+      "statements": 84237
+    },
+    "B": {
+      "classes": {
+        "staking::minting_curve::minting_curve::MintingCurve": {
+          "abi": "4c1b0194854f49bad2df3cd501647771c3d78fd74ad2573c55f5b628c7f17597",
+          "hash": "0x61d7ffe6ea582640fe55d401e8a49d76c000c35e828e488bfb705736039914d",
+          "selectors": {
+            "CONSTRUCTOR": [
+              "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+            ],
+            "EXTERNAL": [
+              "0xb2ef42a25c95687d1a3e7c2584885fd4058d102e05c44f65cf35988451bc8",
+              "0xc30ffbeb949d3447fd4acd61251803e8ab9c8a777318abb5bd5fbf28015eb",
+              "0x1e53a2c24c5e112d587ae8e3f02e480033142d66dabc5b27f2e73aefaf4d73",
+              "0x200c1f1ffbab3779978bca9730930ba9a9e66d8a0b7bc33a5fec5aa03a3383",
+              "0x32ee1586dba78063a5bbafddcc29c1a22ea48b4c9dc956aa7912b574dedf06",
+              "0x3c85cdee48a788ed99cbbdab3fc85334045302207396ffeb9181d8538fbd7e",
+              "0x95604234097c6fe6314943092b1aa8fb6ee781cf32ac6d5b78d856f52a540f",
+              "0x13f487a4369c7172d6956afb2cf6f64608acbb24acc5f3d5aa90bd5816286d3",
+              "0x183420eb7aafd9caad318b543d9252c94857340f4768ac83cf4b6472f0bf515",
+              "0x1a2017ef5b20c5bcaaa7c75c80e1e83894db6bf57a1f0ccf934d72d20c533e2",
+              "0x1be37a8fb1dad6ee398830620c21b7709e96b1c2cc77e0bfcd118da95973e28",
+              "0x1d673cbe4f26bde9aeffa10b8f769844ed40a0fe6ff9396b658f9e3979c9c92",
+              "0x1f4c8ca7a9f4f5e12699bbe2dfdda584882a7b24c5e066bb424630c133f457c",
+              "0x1fa400a40ac35b4aa2c5383c3bb89afee2a9698b86ebb405cf25a6e63428605",
+              "0x208c00df249878f8454e5528363b3d27190a6646050e118c95896081e79b625",
+              "0x20fbcc63dd27102c239b295cd7736d3c80dd3a78ceb4d04235216cb2df6b64f",
+              "0x21b4dd49a85c82b73f138b112d5135149203ed36c1ec80c46f8c572daa7c5ec",
+              "0x225faa998b63ad3d277e950e8091f07d28a4c45ef6de7f3f7095e89be92d701",
+              "0x24643b0aa4f24549ae7cd884195db7950c3a79a96cb7f37bde40549723559d9",
+              "0x25a5317fee78a3601253266ed250be22974a6b6eb116c875a2596585df6a400",
+              "0x264fa765d67b7466415112a364906e68ec5f292eb930b452f5d4eda67a2972f",
+              "0x284a2f635301a0bf3a171bb8e4292667c6c70d23d48b0ae8ec4df336e84bccd",
+              "0x2af5b3f425ea4e43906ac80e10e592c41744c94713d9be7c0105f2fbba27533",
+              "0x2e4624c78f168ac6115cadd7f1e6fe304cb84479579b0c5b3ec352d41adc2f4",
+              "0x3228e2f6f948dd394826cef600c2a86c6e4039f65490ac709b11dcb1a895964",
+              "0x338dd2002b6f7ac6471742691de72611381e3fc4ce2b0361c29d42cb2d53a90",
+              "0x33a134bba64e4b93e527dec86c555dfe61cbaec8d30c7087fcb6077a33d3c49",
+              "0x33fe3600cdfaa48261a8c268c66363562da383d5dd26837ba63b66ebbc04e3c",
+              "0x36735aa694184cd8116c479c296d9431cc04a470e0467c07067e4586f647ece",
+              "0x36c75cf6f21b46ab99b4572cbff6717c944f48f9b08be054f572b85c8207edb",
+              "0x3757746adc3e935840a6c97d2a4c6b708c900ca1525cd978b5cbc51134f4e4f",
+              "0x37791de85f8a3be5014988a652f6cf025858f3532706c18f8cf24f2f81800d5",
+              "0x377d64fbd626e2b971d63bb5b6f98dbf10f7979ec0e3aca8b2892c017d6c3ff",
+              "0x39f1a524c3a7a49806d9c206d27143907adb648ee81bd9d294fa9b5ae65c25a",
+              "0x3a95084fb66659865a36200ffe3ec4985865d9223273c35fe42fe35502d60a9",
+              "0x3ad6b4fb1c9ef640de47f9bb6a66801663ac873a2bbb244d7286fe56937913f",
+              "0x3cdf3b95d3f3b923462f5bbc6b50a4b344a7ed0228f8c5f919389bb90acc971"
+            ],
+            "L1_HANDLER": [
+              "0x3f52d976f20d8cb65b362a5df632b87dd69039597d692d7a0c65443f0e5363"
+            ]
+          },
+          "sierra": 7618,
+          "unsupported": null,
+          "words": 16959
+        },
+        "staking::reward_supplier::reward_supplier::RewardSupplier": {
+          "abi": "ed1e8e3cce303f7fada323771757da42a7d047dbe791a8145b70e661d87344ec",
+          "hash": "0x7629c6a8652d561a145a9a7e1ad89b9dfac1c978ce03278b540976712270038",
+          "selectors": {
+            "CONSTRUCTOR": [
+              "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+            ],
+            "EXTERNAL": [
+              "0xb2ef42a25c95687d1a3e7c2584885fd4058d102e05c44f65cf35988451bc8",
+              "0xc30ffbeb949d3447fd4acd61251803e8ab9c8a777318abb5bd5fbf28015eb",
+              "0x1e53a2c24c5e112d587ae8e3f02e480033142d66dabc5b27f2e73aefaf4d73",
+              "0x200c1f1ffbab3779978bca9730930ba9a9e66d8a0b7bc33a5fec5aa03a3383",
+              "0x32ee1586dba78063a5bbafddcc29c1a22ea48b4c9dc956aa7912b574dedf06",
+              "0x3c85cdee48a788ed99cbbdab3fc85334045302207396ffeb9181d8538fbd7e",
+              "0x89c7b1cc4866e9e58d867cb66844bcc9c17cfdabb8ab640b05d2bc53efc556",
+              "0x95604234097c6fe6314943092b1aa8fb6ee781cf32ac6d5b78d856f52a540f",
+              "0x1101afb9568fc98d91b25365fb0f498486ed49680b8d2625a0b45a850311d1e",
+              "0x11dca1310d16c2a605bc96fdf52c9a8c9391fddc84bb7bb8278fc414abac227",
+              "0x13f487a4369c7172d6956afb2cf6f64608acbb24acc5f3d5aa90bd5816286d3",
+              "0x183420eb7aafd9caad318b543d9252c94857340f4768ac83cf4b6472f0bf515",
+              "0x1a2017ef5b20c5bcaaa7c75c80e1e83894db6bf57a1f0ccf934d72d20c533e2",
+              "0x1bbe983762bed00ab1fb31234611c56f8561e3cdcc963d7b5eb3875517a7435",
+              "0x1be37a8fb1dad6ee398830620c21b7709e96b1c2cc77e0bfcd118da95973e28",
+              "0x1d673cbe4f26bde9aeffa10b8f769844ed40a0fe6ff9396b658f9e3979c9c92",
+              "0x1f4c8ca7a9f4f5e12699bbe2dfdda584882a7b24c5e066bb424630c133f457c",
+              "0x1fa400a40ac35b4aa2c5383c3bb89afee2a9698b86ebb405cf25a6e63428605",
+              "0x208c00df249878f8454e5528363b3d27190a6646050e118c95896081e79b625",
+              "0x20fbcc63dd27102c239b295cd7736d3c80dd3a78ceb4d04235216cb2df6b64f",
+              "0x21b4dd49a85c82b73f138b112d5135149203ed36c1ec80c46f8c572daa7c5ec",
+              "0x225faa998b63ad3d277e950e8091f07d28a4c45ef6de7f3f7095e89be92d701",
+              "0x24643b0aa4f24549ae7cd884195db7950c3a79a96cb7f37bde40549723559d9",
+              "0x25a5317fee78a3601253266ed250be22974a6b6eb116c875a2596585df6a400",
+              "0x26939d45550ce65e4175c311b84e47bc33662066c593824f9c61fab259d7700",
+              "0x284a2f635301a0bf3a171bb8e4292667c6c70d23d48b0ae8ec4df336e84bccd",
+              "0x28e40f9ca652dd3d88e10f80e876dc8363c85b4e2d08d96f8aaab3a44f52887",
+              "0x2af5b3f425ea4e43906ac80e10e592c41744c94713d9be7c0105f2fbba27533",
+              "0x3228e2f6f948dd394826cef600c2a86c6e4039f65490ac709b11dcb1a895964",
+              "0x338dd2002b6f7ac6471742691de72611381e3fc4ce2b0361c29d42cb2d53a90",
+              "0x33a134bba64e4b93e527dec86c555dfe61cbaec8d30c7087fcb6077a33d3c49",
+              "0x33fe3600cdfaa48261a8c268c66363562da383d5dd26837ba63b66ebbc04e3c",
+              "0x36c75cf6f21b46ab99b4572cbff6717c944f48f9b08be054f572b85c8207edb",
+              "0x3757746adc3e935840a6c97d2a4c6b708c900ca1525cd978b5cbc51134f4e4f",
+              "0x37791de85f8a3be5014988a652f6cf025858f3532706c18f8cf24f2f81800d5",
+              "0x377d64fbd626e2b971d63bb5b6f98dbf10f7979ec0e3aca8b2892c017d6c3ff",
+              "0x39f1a524c3a7a49806d9c206d27143907adb648ee81bd9d294fa9b5ae65c25a",
+              "0x3a95084fb66659865a36200ffe3ec4985865d9223273c35fe42fe35502d60a9",
+              "0x3ad6b4fb1c9ef640de47f9bb6a66801663ac873a2bbb244d7286fe56937913f",
+              "0x3cdf3b95d3f3b923462f5bbc6b50a4b344a7ed0228f8c5f919389bb90acc971"
+            ],
+            "L1_HANDLER": []
+          },
+          "sierra": 7449,
+          "unsupported": null,
+          "words": 17903
+        },
+        "staking::staking::staking::Staking": {
+          "abi": "ce7c6398074a70d68dd42598b841cc2066ad6e2c0d447184b7832d361c667478",
+          "hash": "0xad7a49fb39e00b4eb71db1763054708ebdad1499bb6d2c32ffe4792f88ceaf",
+          "selectors": {
+            "CONSTRUCTOR": [
+              "0x28ffe4ff0f226a9107253e17a904099aa4f63a02a5621de0576e5aa71bc5194"
+            ],
+            "EXTERNAL": [
+              "0x6b27c1dcafa873369b570fa9d1d92df2849bb58d9aafb779b9aac07dd3c6f",
+              "0x799ee09286ee2bdf336592e2712faabd6460efa21074eac74f09124497ed6",
+              "0xb2ef42a25c95687d1a3e7c2584885fd4058d102e05c44f65cf35988451bc8",
+              "0xc30ffbeb949d3447fd4acd61251803e8ab9c8a777318abb5bd5fbf28015eb",
+              "0x1e53a2c24c5e112d587ae8e3f02e480033142d66dabc5b27f2e73aefaf4d73",
+              "0x200c1f1ffbab3779978bca9730930ba9a9e66d8a0b7bc33a5fec5aa03a3383",
+              "0x32ee1586dba78063a5bbafddcc29c1a22ea48b4c9dc956aa7912b574dedf06",
+              "0x3c85cdee48a788ed99cbbdab3fc85334045302207396ffeb9181d8538fbd7e",
+              "0x45163f6ec2a68b34414a3012b27260081f8ffff47d8ff9c584fd5ea33b640d",
+              "0x647e6925fff727302f9b4d5744de4233c6f9bba2b4abe128d0962101b7a797",
+              "0x6da57434e6062b8b66e2ef610b0e9c92af1b87e2b343e32e2ffb2cbc2eb74a",
+              "0x89c7b1cc4866e9e58d867cb66844bcc9c17cfdabb8ab640b05d2bc53efc556",
+              "0x95604234097c6fe6314943092b1aa8fb6ee781cf32ac6d5b78d856f52a540f",
+              "0xc148ef471f6869f253bc8f5eaf00f651d0c021e8cb747704211d110d5e9b00",
+              "0xd3454d5e7ce09fb891059fcbe5060e84ca82c476d85f2be01c0ed2f5b656f0",
+              "0xd500c7b7e259de28533843ae610dd0047f9ec77e5b3e11e657593fb9454ecb",
+              "0x12f2c391358260f0b9365b150a7cd7711fa1efc2e4b9dcaec0da158afbd2ba0",
+              "0x13f487a4369c7172d6956afb2cf6f64608acbb24acc5f3d5aa90bd5816286d3",
+              "0x1429d246e9b479df91c91c107bd2b0d56fb9440fb0a05b31cdf18e1901bd18f",
+              "0x14a0077d4491fce70d12b48355d4a095ead38b4658c9ea2b1a34af114f4165f",
+              "0x164b265ed773b08183bb5b218a989990e573a83e03e994edf3d8de1ab05513b",
+              "0x172b481b04bae5fa5a77efcc44b1aca0a47c83397a952d3dd1c42357575db9f",
+              "0x176a8635700dc88038a0257dda52c3a5b40d0909ab74b6b813012eb416c2486",
+              "0x183420eb7aafd9caad318b543d9252c94857340f4768ac83cf4b6472f0bf515",
+              "0x198670d47df343ccfc03fafcd58b6964219b48034d291295195b228e7415f65",
+              "0x1a2017ef5b20c5bcaaa7c75c80e1e83894db6bf57a1f0ccf934d72d20c533e2",
+              "0x1a6848c1c58f47dda92679a27ddfcb13544f586d915fd7989d9ebfcb10533c7",
+              "0x1bbe983762bed00ab1fb31234611c56f8561e3cdcc963d7b5eb3875517a7435",
+              "0x1bce7eb49c3de7ad94478dd49629ddeac6566c3f69ac5d4f692237b5bf2c0ff",
+              "0x1be37a8fb1dad6ee398830620c21b7709e96b1c2cc77e0bfcd118da95973e28",
+              "0x1d673cbe4f26bde9aeffa10b8f769844ed40a0fe6ff9396b658f9e3979c9c92",
+              "0x1ed75ee3cadc1b29daa705d8ee1d7604dcf040a247452bf6a02fd4bbeda2b0b",
+              "0x1edc21ed291b949f271c28d51cb6e9acfa41a577b092eec73cc7b0b14d2ea07",
+              "0x1f4c8ca7a9f4f5e12699bbe2dfdda584882a7b24c5e066bb424630c133f457c",
+              "0x1fa400a40ac35b4aa2c5383c3bb89afee2a9698b86ebb405cf25a6e63428605",
+              "0x1ffac027da63178bc6dfbc131df9716162b4369e8e023533c792bbfa5ae2b22",
+              "0x208c00df249878f8454e5528363b3d27190a6646050e118c95896081e79b625",
+              "0x20c38a2b2de7802c76bbabac36e3ad722b378a9bc5ee878b8035a795d307677",
+              "0x20fbcc63dd27102c239b295cd7736d3c80dd3a78ceb4d04235216cb2df6b64f",
+              "0x21713327fe100128327e0b24ea098e4413c043993f93c15e96697fb5b063e66",
+              "0x2186a8af18a520a11771c438b8785cf45a0e9e8ae429146a0fe3d2b8c177257",
+              "0x21b4dd49a85c82b73f138b112d5135149203ed36c1ec80c46f8c572daa7c5ec",
+              "0x225faa998b63ad3d277e950e8091f07d28a4c45ef6de7f3f7095e89be92d701",
+              "0x226ffc5db8f68325947f4c4fcbea7117624ed26d4a1354693f63de203c453c8",
+              "0x23347ab7b17ee804eda596d70114bbf67ed7039a5286090fa77eac48a810dc7",
+              "0x238d7ea31550fece8f0a8a601e3ae1a7c59cb3b6cc976ceb721e31ebd9c36f9",
+              "0x241bc2742c87be2361558c0fe1f3f7b1392f07ef76610440c0bbe3874ed4a68",
+              "0x24643b0aa4f24549ae7cd884195db7950c3a79a96cb7f37bde40549723559d9",
+              "0x25a5317fee78a3601253266ed250be22974a6b6eb116c875a2596585df6a400",
+              "0x27aca223b48bc87a94edf580fbe4ad386c81bb31f6810b3dcfa60bf65f8f7f8",
+              "0x284a2f635301a0bf3a171bb8e4292667c6c70d23d48b0ae8ec4df336e84bccd",
+              "0x2af5b3f425ea4e43906ac80e10e592c41744c94713d9be7c0105f2fbba27533",
+              "0x2ca3b920f95277dba1fffab23b28aa0fe612c2630cba5640bd569b608d96c65",
+              "0x2e3e21ff5952b2531241e37999d9c4c8b3034cccc89a202a6bf019bdf5294f9",
+              "0x3022a72ba0b7b213a6880479a04f5b0829402909afd140f62af9e6585ac2efa",
+              "0x30e15d92e5eefa441d334e87e43851f89fd69413df3711c1739e883a1e66ea8",
+              "0x3228e2f6f948dd394826cef600c2a86c6e4039f65490ac709b11dcb1a895964",
+              "0x327679332c51f98cb92343f01b5b6d2ac31273f63451d6e51f97b6ec66b5b4f",
+              "0x338dd2002b6f7ac6471742691de72611381e3fc4ce2b0361c29d42cb2d53a90",
+              "0x33a134bba64e4b93e527dec86c555dfe61cbaec8d30c7087fcb6077a33d3c49",
+              "0x33be87d6e762044fa1809dbbcf7ae111d419dae69a4ac13a64175474504ac9c",
+              "0x33fe3600cdfaa48261a8c268c66363562da383d5dd26837ba63b66ebbc04e3c",
+              "0x34061af9d59229d49a50aaf37deef938c9c33da4eaa6948921c6cd741336d40",
+              "0x3626969908c9ba99a394d427c82aeead3f30b3fb81a0298c5c13da77926ca61",
+              "0x3641fddb660f018600cd4a569b560532a7ca983cad2f0d2ed6f3c4d93052323",
+              "0x36c75cf6f21b46ab99b4572cbff6717c944f48f9b08be054f572b85c8207edb",
+              "0x3757746adc3e935840a6c97d2a4c6b708c900ca1525cd978b5cbc51134f4e4f",
+              "0x37791de85f8a3be5014988a652f6cf025858f3532706c18f8cf24f2f81800d5",
+              "0x377d64fbd626e2b971d63bb5b6f98dbf10f7979ec0e3aca8b2892c017d6c3ff",
+              "0x39f1a524c3a7a49806d9c206d27143907adb648ee81bd9d294fa9b5ae65c25a",
+              "0x3a04795accb4b73d12f13b05a1e0e240cefeb9a89d008676730867a819d2f79",
+              "0x3a95084fb66659865a36200ffe3ec4985865d9223273c35fe42fe35502d60a9",
+              "0x3ad6b4fb1c9ef640de47f9bb6a66801663ac873a2bbb244d7286fe56937913f",
+              "0x3b797211e905c5be366d5b79ed09987241c3548ec9b9f990e76d24cd9aafbdc",
+              "0x3ba66dd860fa428a14d416faf4449fe2bc0ebd3f8e6b573aa299d47bb7a10a8",
+              "0x3beab8392e2cc92168265cc5aa060880965965816c1cbaf14549912838c9896",
+              "0x3c99c1f6d62f7b9ed5afeb5718f28138b4bbe2da93286cee6e737d8c1af9d55",
+              "0x3cdf3b95d3f3b923462f5bbc6b50a4b344a7ed0228f8c5f919389bb90acc971",
+              "0x3e8e31dbd1f95e6abc6a6d4f3d38d96dd2ffea47b4a2603225ca20ebc1ce7b1",
+              "0x3ec1f1eac73c59903240410f0d63cdb02db22bd481335707344a8751f276a7f",
+              "0x3f3cf5e475189c2cec4d370647dc1c1e0ef821e68b827a66c21b3ceb538db4d",
+              "0x3f618718f1cde37d9c527a9237b04e6ac0489a8647d0517bb15827758ece720",
+              "0x3f652de4754ee954fb62dba154be7e85175ada893720910e7594bc3a7245574"
+            ],
+            "L1_HANDLER": []
+          },
+          "sierra": 33232,
+          "unsupported": null,
+          "words": 71188
+        }
+      },
+      "exports": {
+        "staking::utils::compute_commission_amount_rounded_down": {
+          "casm": [
+            "[ap + 0] = [fp + -4] * [fp + -3], ap++",
+            "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[ap + -1], 184467440737095516160000) %}\n[ap + 1] = [[fp + -5] + 0], ap++",
+            "[ap + 1] = [ap + 0] + 340282366920938278995933870336252051456, ap++",
+            "[ap + 0] = [[fp + -5] + 1], ap++",
+            "[ap + -3] = [[fp + -5] + 2], ap++",
+            "[ap + -1] = [ap + -4] * 184467440737095516160000",
+            "[ap + -5] = [ap + -1] + [ap + -3]",
+            "%{ memory[ap + 0] = 340282366920938463463374607431768211456 <= (memory[ap + -4] + -18446744073709551616) % PRIME %}\njmp rel 7 if [ap + 0] != 0, ap++",
+            "[ap + -5] = [ap + 0] + 18446744073709551616, ap++",
+            "[ap + -1] = [[fp + -5] + 3]",
+            "jmp rel 25",
+            "[ap + 0] = [ap + -5] + 340282366920938463444927863358058659840, ap++",
+            "[ap + -1] = [[fp + -5] + 3]",
+            "ap += 1",
+            "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[ap + -6], 10000) %}\n[ap + 1] = [[fp + -5] + 4], ap++",
+            "[ap + 1] = [ap + 0] + 340282366920938463463374607431768201456, ap++",
+            "[ap + 0] = [[fp + -5] + 5], ap++",
+            "[ap + -3] = [[fp + -5] + 6], ap++",
+            "[ap + -1] = [ap + -4] * 10000",
+            "[ap + -10] = [ap + -1] + [ap + -3]",
+            "[ap + 0] = [ap + -11] * 18446744073709551616, ap++",
+            "[ap + 0] = [fp + -5] + 7, ap++",
+            "[ap + 0] = 0, ap++",
+            "[ap + 0] = 0, ap++",
+            "[ap + 0] = [ap + -4] + [ap + -8], ap++",
+            "ret",
+            "%{ memory[ap + 0] = segments.add() %}\nap += 1",
+            "[ap + 0] = 1997209042069643135709344952807065910992472029923670688473712229447419591075, ap++",
+            "[ap + -1] = [[ap + -2] + 0]",
+            "[ap + 0] = 1, ap++",
+            "[ap + -1] = [[ap + -3] + 1]",
+            "[ap + 0] = 119147797341252030911693570910362363504331294097629612569421333118555874164, ap++",
+            "[ap + -1] = [[ap + -4] + 2]",
+            "[ap + 0] = 34501610373656616902990961950489207452216, ap++",
+            "[ap + -1] = [[ap + -5] + 3]",
+            "[ap + 0] = 17, ap++",
+            "[ap + -1] = [[ap + -6] + 4]",
+            "[ap + 0] = [fp + -5] + 4, ap++",
+            "[ap + 0] = 1, ap++",
+            "[ap + 0] = [ap + -8], ap++",
+            "[ap + 0] = [ap + -9] + 5, ap++",
+            "ret"
+          ],
+          "hints": [
+            [
+              1,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              21,
+              1
+            ],
+            [
+              39,
+              1
+            ]
+          ],
+          "sierra": [
+            "bounded_int_mul<u128, u16>([1], [2]) -> ([3])",
+            "const_as_immediate<Const<NonZero<BoundedInt<184467440737095516160000, 184467440737095516160000>>, Const<BoundedInt<184467440737095516160000, 184467440737095516160000>, 184467440737095516160000>>>() -> ([4])",
+            "store_temp<BoundedInt<0, 22300404916163702203072254898040929737703425>>([3]) -> ([3])",
+            "bounded_int_div_rem<BoundedInt<0, 22300404916163702203072254898040929737703425>, BoundedInt<184467440737095516160000, 184467440737095516160000>>([0], [3], [4]) -> ([5], [6], [7])",
+            "downcast<BoundedInt<0, 120890737287055546515>, u64>([5], [6]) { fallthrough([8], [9]) 12431([10]) }",
+            "branch_align() -> ()",
+            "const_as_immediate<Const<NonZero<BoundedInt<10000, 10000>>, Const<BoundedInt<10000, 10000>, 10000>>>() -> ([11])",
+            "bounded_int_div_rem<BoundedInt<0, 184467440737095516159999>, BoundedInt<10000, 10000>>([8], [7], [11]) -> ([12], [13], [14])",
+            "drop<BoundedInt<0, 9999>>([14]) -> ()",
+            "const_as_immediate<Const<BoundedInt<18446744073709551616, 18446744073709551616>, 18446744073709551616>>() -> ([15])",
+            "bounded_int_mul<u64, BoundedInt<18446744073709551616, 18446744073709551616>>([9], [15]) -> ([16])",
+            "store_temp<BoundedInt<0, 340282366920938463444927863358058659840>>([16]) -> ([16])",
+            "bounded_int_add<BoundedInt<0, 340282366920938463444927863358058659840>, BoundedInt<0, 18446744073709551615>>([16], [13]) -> ([17])",
+            "upcast<BoundedInt<0, 340282366920938463463374607431768211455>, u128>([17]) -> ([18])",
+            "struct_construct<Tuple<u128>>([18]) -> ([19])",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 0>([19]) -> ([20])",
+            "store_temp<RangeCheck>([12]) -> ([12])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([20]) -> ([20])",
+            "return([12], [20])",
+            "branch_align() -> ()",
+            "drop<BoundedInt<0, 184467440737095516159999>>([7]) -> ()",
+            "array_new<felt252>() -> ([21])",
+            "const_as_immediate<Const<felt252, 1997209042069643135709344952807065910992472029923670688473712229447419591075>>() -> ([22])",
+            "store_temp<felt252>([22]) -> ([22])",
+            "array_append<felt252>([21], [22]) -> ([23])",
+            "const_as_immediate<Const<felt252, 1>>() -> ([24])",
+            "store_temp<felt252>([24]) -> ([24])",
+            "array_append<felt252>([23], [24]) -> ([25])",
+            "const_as_immediate<Const<felt252, 119147797341252030911693570910362363504331294097629612569421333118555874164>>() -> ([26])",
+            "store_temp<felt252>([26]) -> ([26])",
+            "array_append<felt252>([25], [26]) -> ([27])",
+            "const_as_immediate<Const<felt252, 34501610373656616902990961950489207452216>>() -> ([28])",
+            "store_temp<felt252>([28]) -> ([28])",
+            "array_append<felt252>([27], [28]) -> ([29])",
+            "const_as_immediate<Const<felt252, 17>>() -> ([30])",
+            "store_temp<felt252>([30]) -> ([30])",
+            "array_append<felt252>([29], [30]) -> ([31])",
+            "struct_construct<core::panics::Panic>() -> ([32])",
+            "struct_construct<Tuple<core::panics::Panic, Array<felt252>>>([32], [31]) -> ([33])",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 1>([33]) -> ([34])",
+            "store_temp<RangeCheck>([10]) -> ([10])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([34]) -> ([34])",
+            "return([10], [34])"
+          ],
+          "words": [
+            "5209116645758107648",
+            "5188850460319776769",
+            "5198420613823234049",
+            "340282366920938278995933870336252051456",
+            "5188850464614744064",
+            "5188850468909711357",
+            "4630967060774289407",
+            "184467440737095516160000",
+            "4625337544060403707",
+            "722405534170316800",
+            "7",
+            "5198420613823234043",
+            "18446744073709551616",
+            "4612389720901255167",
+            "74168662805676031",
+            "25",
+            "5198420613822906368",
+            "340282366920938463444927863358058659840",
+            "4612389720901255167",
+            "290341444919459839",
+            "1",
+            "5188850477499645953",
+            "5198420613823234049",
+            "340282366920938463463374607431768201456",
+            "5188850481794613248",
+            "5188850486089580541",
+            "4630967060774289407",
+            "10000",
+            "4625337544060403702",
+            "5207427813077254144",
+            "18446744073709551616",
+            "5198983563776327680",
+            "7",
+            "5189976364521848832",
+            "0",
+            "5189976364521848832",
+            "0",
+            "5201798274888794112",
+            "2345108766317314046",
+            "290341444919459839",
+            "1",
+            "5189976364521848832",
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "4611826758063128575",
+            "5189976364521848832",
+            "1",
+            "4611826762358030335",
+            "5189976364521848832",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "4611826766652932095",
+            "5189976364521848832",
+            "34501610373656616902990961950489207452216",
+            "4611826770947833855",
+            "5189976364521848832",
+            "17",
+            "4611826775242735615",
+            "5198983563776327680",
+            "4",
+            "5189976364521848832",
+            "1",
+            "5193354025587671040",
+            "5198420613822644224",
+            "5",
+            "2345108766317314046"
+          ]
+        },
+        "staking::utils::compute_commission_amount_rounded_up": {
+          "casm": [
+            "[ap + 0] = [fp + -4] * [fp + -3], ap++",
+            "[ap + 0] = [ap + -1] + 9999, ap++",
+            "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[ap + -1], 184467440737095516160000) %}\n[ap + 1] = [[fp + -5] + 0], ap++",
+            "[ap + 1] = [ap + 0] + 340282366920938278995933870336252051456, ap++",
+            "[ap + 0] = [[fp + -5] + 1], ap++",
+            "[ap + -3] = [[fp + -5] + 2], ap++",
+            "[ap + -1] = [ap + -4] * 184467440737095516160000",
+            "[ap + -5] = [ap + -1] + [ap + -3]",
+            "%{ memory[ap + 0] = 340282366920938463463374607431768211456 <= (memory[ap + -4] + -18446744073709551616) % PRIME %}\njmp rel 7 if [ap + 0] != 0, ap++",
+            "[ap + -5] = [ap + 0] + 18446744073709551616, ap++",
+            "[ap + -1] = [[fp + -5] + 3]",
+            "jmp rel 25",
+            "[ap + 0] = [ap + -5] + 340282366920938463444927863358058659840, ap++",
+            "[ap + -1] = [[fp + -5] + 3]",
+            "ap += 1",
+            "%{ (memory[ap + 0], memory[ap + 1]) = divmod(memory[ap + -6], 10000) %}\n[ap + 1] = [[fp + -5] + 4], ap++",
+            "[ap + 1] = [ap + 0] + 340282366920938463463374607431768201456, ap++",
+            "[ap + 0] = [[fp + -5] + 5], ap++",
+            "[ap + -3] = [[fp + -5] + 6], ap++",
+            "[ap + -1] = [ap + -4] * 10000",
+            "[ap + -10] = [ap + -1] + [ap + -3]",
+            "[ap + 0] = [ap + -11] * 18446744073709551616, ap++",
+            "[ap + 0] = [fp + -5] + 7, ap++",
+            "[ap + 0] = 0, ap++",
+            "[ap + 0] = 0, ap++",
+            "[ap + 0] = [ap + -4] + [ap + -8], ap++",
+            "ret",
+            "%{ memory[ap + 0] = segments.add() %}\nap += 1",
+            "[ap + 0] = 1997209042069643135709344952807065910992472029923670688473712229447419591075, ap++",
+            "[ap + -1] = [[ap + -2] + 0]",
+            "[ap + 0] = 1, ap++",
+            "[ap + -1] = [[ap + -3] + 1]",
+            "[ap + 0] = 119147797341252030911693570910362363504331294097629612569421333118555874164, ap++",
+            "[ap + -1] = [[ap + -4] + 2]",
+            "[ap + 0] = 34501610373656616902990961950489207452216, ap++",
+            "[ap + -1] = [[ap + -5] + 3]",
+            "[ap + 0] = 17, ap++",
+            "[ap + -1] = [[ap + -6] + 4]",
+            "[ap + 0] = [fp + -5] + 4, ap++",
+            "[ap + 0] = 1, ap++",
+            "[ap + 0] = [ap + -8], ap++",
+            "[ap + 0] = [ap + -9] + 5, ap++",
+            "ret"
+          ],
+          "hints": [
+            [
+              3,
+              1
+            ],
+            [
+              11,
+              1
+            ],
+            [
+              23,
+              1
+            ],
+            [
+              41,
+              1
+            ]
+          ],
+          "sierra": [
+            "bounded_int_mul<u128, u16>([1], [2]) -> ([3])",
+            "const_as_immediate<Const<BoundedInt<9999, 9999>, 9999>>() -> ([4])",
+            "store_temp<BoundedInt<0, 22300404916163702203072254898040929737703425>>([3]) -> ([3])",
+            "bounded_int_add<BoundedInt<0, 22300404916163702203072254898040929737703425>, BoundedInt<9999, 9999>>([3], [4]) -> ([5])",
+            "const_as_immediate<Const<NonZero<BoundedInt<184467440737095516160000, 184467440737095516160000>>, Const<BoundedInt<184467440737095516160000, 184467440737095516160000>, 184467440737095516160000>>>() -> ([6])",
+            "store_temp<BoundedInt<9999, 22300404916163702203072254898040929737713424>>([5]) -> ([5])",
+            "bounded_int_div_rem<BoundedInt<9999, 22300404916163702203072254898040929737713424>, BoundedInt<184467440737095516160000, 184467440737095516160000>>([0], [5], [6]) -> ([7], [8], [9])",
+            "downcast<BoundedInt<0, 120890737287055546515>, u64>([7], [8]) { fallthrough([10], [11]) 12477([12]) }",
+            "branch_align() -> ()",
+            "const_as_immediate<Const<NonZero<BoundedInt<10000, 10000>>, Const<BoundedInt<10000, 10000>, 10000>>>() -> ([13])",
+            "bounded_int_div_rem<BoundedInt<0, 184467440737095516159999>, BoundedInt<10000, 10000>>([10], [9], [13]) -> ([14], [15], [16])",
+            "drop<BoundedInt<0, 9999>>([16]) -> ()",
+            "const_as_immediate<Const<BoundedInt<18446744073709551616, 18446744073709551616>, 18446744073709551616>>() -> ([17])",
+            "bounded_int_mul<u64, BoundedInt<18446744073709551616, 18446744073709551616>>([11], [17]) -> ([18])",
+            "store_temp<BoundedInt<0, 340282366920938463444927863358058659840>>([18]) -> ([18])",
+            "bounded_int_add<BoundedInt<0, 340282366920938463444927863358058659840>, BoundedInt<0, 18446744073709551615>>([18], [15]) -> ([19])",
+            "upcast<BoundedInt<0, 340282366920938463463374607431768211455>, u128>([19]) -> ([20])",
+            "struct_construct<Tuple<u128>>([20]) -> ([21])",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 0>([21]) -> ([22])",
+            "store_temp<RangeCheck>([14]) -> ([14])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([22]) -> ([22])",
+            "return([14], [22])",
+            "branch_align() -> ()",
+            "drop<BoundedInt<0, 184467440737095516159999>>([9]) -> ()",
+            "array_new<felt252>() -> ([23])",
+            "const_as_immediate<Const<felt252, 1997209042069643135709344952807065910992472029923670688473712229447419591075>>() -> ([24])",
+            "store_temp<felt252>([24]) -> ([24])",
+            "array_append<felt252>([23], [24]) -> ([25])",
+            "const_as_immediate<Const<felt252, 1>>() -> ([26])",
+            "store_temp<felt252>([26]) -> ([26])",
+            "array_append<felt252>([25], [26]) -> ([27])",
+            "const_as_immediate<Const<felt252, 119147797341252030911693570910362363504331294097629612569421333118555874164>>() -> ([28])",
+            "store_temp<felt252>([28]) -> ([28])",
+            "array_append<felt252>([27], [28]) -> ([29])",
+            "const_as_immediate<Const<felt252, 34501610373656616902990961950489207452216>>() -> ([30])",
+            "store_temp<felt252>([30]) -> ([30])",
+            "array_append<felt252>([29], [30]) -> ([31])",
+            "const_as_immediate<Const<felt252, 17>>() -> ([32])",
+            "store_temp<felt252>([32]) -> ([32])",
+            "array_append<felt252>([31], [32]) -> ([33])",
+            "struct_construct<core::panics::Panic>() -> ([34])",
+            "struct_construct<Tuple<core::panics::Panic, Array<felt252>>>([34], [33]) -> ([35])",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 1>([35]) -> ([36])",
+            "store_temp<RangeCheck>([12]) -> ([12])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([36]) -> ([36])",
+            "return([12], [36])"
+          ],
+          "words": [
+            "5209116645758107648",
+            "5198420613823168512",
+            "9999",
+            "5188850460319776769",
+            "5198420613823234049",
+            "340282366920938278995933870336252051456",
+            "5188850464614744064",
+            "5188850468909711357",
+            "4630967060774289407",
+            "184467440737095516160000",
+            "4625337544060403707",
+            "722405534170316800",
+            "7",
+            "5198420613823234043",
+            "18446744073709551616",
+            "4612389720901255167",
+            "74168662805676031",
+            "25",
+            "5198420613822906368",
+            "340282366920938463444927863358058659840",
+            "4612389720901255167",
+            "290341444919459839",
+            "1",
+            "5188850477499645953",
+            "5198420613823234049",
+            "340282366920938463463374607431768201456",
+            "5188850481794613248",
+            "5188850486089580541",
+            "4630967060774289407",
+            "10000",
+            "4625337544060403702",
+            "5207427813077254144",
+            "18446744073709551616",
+            "5198983563776327680",
+            "7",
+            "5189976364521848832",
+            "0",
+            "5189976364521848832",
+            "0",
+            "5201798274888794112",
+            "2345108766317314046",
+            "290341444919459839",
+            "1",
+            "5189976364521848832",
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "4611826758063128575",
+            "5189976364521848832",
+            "1",
+            "4611826762358030335",
+            "5189976364521848832",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "4611826766652932095",
+            "5189976364521848832",
+            "34501610373656616902990961950489207452216",
+            "4611826770947833855",
+            "5189976364521848832",
+            "17",
+            "4611826775242735615",
+            "5198983563776327680",
+            "4",
+            "5189976364521848832",
+            "1",
+            "5193354025587671040",
+            "5198420613822644224",
+            "5",
+            "2345108766317314046"
+          ]
+        },
+        "staking::utils::compute_rewards_rounded_down": {
+          "casm": [
+            "[ap + 0] = [fp + -6], ap++",
+            "[ap + 0] = [fp + -5], ap++",
+            "[ap + 0] = [fp + -4], ap++",
+            "[ap + 0] = [fp + -3], ap++",
+            "call rel 34496",
+            "jmp rel 37 if [ap + -3] != 0",
+            "jmp rel 11 if [ap + -2] != 0",
+            "ap += 6",
+            "[ap + 0] = [ap + -10], ap++",
+            "[ap + 0] = 0, ap++",
+            "[ap + 0] = 0, ap++",
+            "[ap + 0] = [ap + -10], ap++",
+            "ret",
+            "%{ memory[ap + 0] = segments.add() %}\nap += 1",
+            "[ap + 0] = 1997209042069643135709344952807065910992472029923670688473712229447419591075, ap++",
+            "[ap + -1] = [[ap + -2] + 0]",
+            "[ap + 0] = 1, ap++",
+            "[ap + -1] = [[ap + -3] + 1]",
+            "[ap + 0] = 140398059188762896193873788609060774933407218766438982167331775124589405559, ap++",
+            "[ap + -1] = [[ap + -4] + 2]",
+            "[ap + 0] = 1634886771, ap++",
+            "[ap + -1] = [[ap + -5] + 3]",
+            "[ap + 0] = 4, ap++",
+            "[ap + -1] = [[ap + -6] + 4]",
+            "[ap + 0] = [ap + -10], ap++",
+            "[ap + 0] = 1, ap++",
+            "[ap + 0] = [ap + -8], ap++",
+            "[ap + 0] = [ap + -9] + 5, ap++",
+            "ret",
+            "ap += 6",
+            "[ap + 0] = [ap + -10], ap++",
+            "[ap + 0] = 1, ap++",
+            "[ap + 0] = [ap + -10], ap++",
+            "[ap + 0] = [ap + -10], ap++",
+            "ret"
+          ],
+          "hints": [
+            [
+              19,
+              1
+            ]
+          ],
+          "sierra": [
+            "store_temp<RangeCheck>([0]) -> ([0])",
+            "store_temp<u128>([1]) -> ([1])",
+            "store_temp<u128>([2]) -> ([2])",
+            "store_temp<u128>([3]) -> ([3])",
+            "function_call<user@starkware_utils::math::utils::mul_wide_and_div::<core::integer::u128, core::num::traits::ops::widemul::WideMulU128, core::integer::U128IntoU256, core::integer::U128Zero, core::integer::by_div_rem::DivImpl::<core::integer::u256, core::integer::U256DivRem, core::integer::U256TryIntoNonZero, core::integer::u256Drop>, core::integer::U256TryIntoU128, core::integer::u128Drop, core::integer::u256Drop>>([0], [1], [2], [3]) -> ([4], [5])",
+            "enum_match_v2<core::panics::PanicResult::<(core::option::Option::<core::integer::u128>,)>>([5]) { fallthrough([6]) 12540([7]) }",
+            "branch_align() -> ()",
+            "struct_deconstruct<Tuple<core::option::Option::<core::integer::u128>>>([6]) -> ([8])",
+            "enum_match_v2<core::option::Option::<core::integer::u128>>([8]) { fallthrough([9]) 12516([10]) }",
+            "branch_align() -> ()",
+            "struct_construct<Tuple<u128>>([9]) -> ([11])",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 0>([11]) -> ([12])",
+            "store_temp<RangeCheck>([4]) -> ([4])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([12]) -> ([12])",
+            "return([4], [12])",
+            "branch_align() -> ()",
+            "drop<Unit>([10]) -> ()",
+            "array_new<felt252>() -> ([13])",
+            "const_as_immediate<Const<felt252, 1997209042069643135709344952807065910992472029923670688473712229447419591075>>() -> ([14])",
+            "store_temp<felt252>([14]) -> ([14])",
+            "array_append<felt252>([13], [14]) -> ([15])",
+            "const_as_immediate<Const<felt252, 1>>() -> ([16])",
+            "store_temp<felt252>([16]) -> ([16])",
+            "array_append<felt252>([15], [16]) -> ([17])",
+            "const_as_immediate<Const<felt252, 140398059188762896193873788609060774933407218766438982167331775124589405559>>() -> ([18])",
+            "store_temp<felt252>([18]) -> ([18])",
+            "array_append<felt252>([17], [18]) -> ([19])",
+            "const_as_immediate<Const<felt252, 1634886771>>() -> ([20])",
+            "store_temp<felt252>([20]) -> ([20])",
+            "array_append<felt252>([19], [20]) -> ([21])",
+            "const_as_immediate<Const<felt252, 4>>() -> ([22])",
+            "store_temp<felt252>([22]) -> ([22])",
+            "array_append<felt252>([21], [22]) -> ([23])",
+            "struct_construct<core::panics::Panic>() -> ([24])",
+            "struct_construct<Tuple<core::panics::Panic, Array<felt252>>>([24], [23]) -> ([25])",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 1>([25]) -> ([26])",
+            "store_temp<RangeCheck>([4]) -> ([4])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([26]) -> ([26])",
+            "return([4], [26])",
+            "branch_align() -> ()",
+            "enum_init<core::panics::PanicResult::<(core::integer::u128,)>, 1>([7]) -> ([27])",
+            "store_temp<RangeCheck>([4]) -> ([4])",
+            "store_temp<core::panics::PanicResult::<(core::integer::u128,)>>([27]) -> ([27])",
+            "return([4], [27])"
+          ],
+          "words": [
+            "5191102234363920384",
+            "5191102238658887680",
+            "5191102242953854976",
+            "5191102247248822272",
+            "1226245742482522112",
+            "34496",
+            "145944781866893309",
+            "37",
+            "145944781866893310",
+            "11",
+            "290341444919459839",
+            "6",
+            "5193354016997736448",
+            "5189976364521848832",
+            "0",
+            "5189976364521848832",
+            "0",
+            "5193354016997736448",
+            "2345108766317314046",
+            "290341444919459839",
+            "1",
+            "5189976364521848832",
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "4611826758063128575",
+            "5189976364521848832",
+            "1",
+            "4611826762358030335",
+            "5189976364521848832",
+            "140398059188762896193873788609060774933407218766438982167331775124589405559",
+            "4611826766652932095",
+            "5189976364521848832",
+            "1634886771",
+            "4611826770947833855",
+            "5189976364521848832",
+            "4",
+            "4611826775242735615",
+            "5193354016997736448",
+            "5189976364521848832",
+            "1",
+            "5193354025587671040",
+            "5198420613822644224",
+            "5",
+            "2345108766317314046",
+            "290341444919459839",
+            "6",
+            "5193354016997736448",
+            "5189976364521848832",
+            "1",
+            "5193354016997736448",
+            "5193354016997736448",
+            "2345108766317314046"
+          ]
+        }
+      },
+      "functions": 533,
+      "ir": {
+        "staking::utils::compute_commission_amount_rounded_down": {
+          "Final": "98c2346549470b773deb6595fef7225ba9fb384f375066d321e39918751302e8",
+          "PostBaseline": "fc7b3232bc657e9c00b57a3ab1acc991278efd7651ae7cd0aed9b4413188b080",
+          "PreOptimizations": "50bda7daf0a8d57ca2fd5ee2159ceaa6a1870819733c94786609302223d307a6"
+        },
+        "staking::utils::compute_commission_amount_rounded_up": {
+          "Final": "c9c6647b6e92d3f857067c3fc884b6def771378b690b426e5726bf189c356310",
+          "PostBaseline": "0a3fdda70728b4ee38fdda5e8eb460e9357c2924cda5765ef8b130f107187bca",
+          "PreOptimizations": "69a1bff90656e0d40918267265de32d1ba4b918c75a062ceff6d16b0c1b0ef8b"
+        },
+        "staking::utils::compute_rewards_rounded_down": {
+          "Final": "a5eaf3bd1f6f15753e48338947a8b189d99ed07dca1e6a4d93bf810a775459e8",
+          "PostBaseline": "02e2b591d6219a56188a96be7ab5a35e3b649c005c88fc8bb3ea0c94209f2ac6",
+          "PreOptimizations": "ce1972ce86b3f534b7ce05dcbe2ec0e787cbb73d5834b0b0ef47ecf3d5d4e8b4"
+        }
+      },
+      "project": "7ca742e181b82ad3b1d167a0555a1dd0438f84243aac7ea5cfb9aceaa5276c7a",
+      "samples": [
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 0 0",
+          "result": [
+            "0"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 1 1",
+          "result": [
+            "0"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 1024 5000",
+          "result": [
+            "512"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 2001 5000",
+          "result": [
+            "1000"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 100000000000000000000000000 145",
+          "result": [
+            "1450000000000000000000000"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 340282366920938463463374607431768211455 0",
+          "result": [
+            "0"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 340282366920938463463374607431768211455 1",
+          "result": [
+            "34028236692093846346337460743176821"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 340282366920938463463374607431768211455 9999",
+          "result": [
+            "340248338684246369617028269971025034633"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 340282366920938463463374607431768211455 10000",
+          "result": [
+            "340282366920938463463374607431768211455"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_down 340282366920938463463374607431768211455 10001",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 27
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_down 340282366920938463463374607431768211455 65535",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 27
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_down 51923760879062861595082720291717130000 65535",
+          "result": [
+            "340282366920938463463374607431768211455"
+          ],
+          "status": "ok",
+          "steps": 23
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_down 51923760879062861595082720291717130001 65535",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 27
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_down",
+          "gas": 2880,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_down 51923760879062861595082720291717130001 65535",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 27
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 0 0",
+          "result": [
+            "0"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 1 1",
+          "result": [
+            "1"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 1024 5000",
+          "result": [
+            "512"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 2001 5000",
+          "result": [
+            "1001"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 100000000000000000000000000 145",
+          "result": [
+            "1450000000000000000000000"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 340282366920938463463374607431768211455 0",
+          "result": [
+            "0"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 340282366920938463463374607431768211455 1",
+          "result": [
+            "34028236692093846346337460743176822"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 340282366920938463463374607431768211455 9999",
+          "result": [
+            "340248338684246369617028269971025034634"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 340282366920938463463374607431768211455 10000",
+          "result": [
+            "340282366920938463463374607431768211455"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_up 340282366920938463463374607431768211455 10001",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 28
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_up 340282366920938463463374607431768211455 65535",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 28
+        },
+        {
+          "builtins": {
+            "range_check": 7
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 2,
+          "input": "compute_commission_amount_rounded_up 51923760879062861595082720291717130000 65535",
+          "result": [
+            "340282366920938463463374607431768211455"
+          ],
+          "status": "ok",
+          "steps": 24
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_up 51923760879062861595082720291717130001 65535",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 28
+        },
+        {
+          "builtins": {
+            "range_check": 4
+          },
+          "function": "staking::utils::compute_commission_amount_rounded_up",
+          "gas": 2980,
+          "holes": 1,
+          "input": "compute_commission_amount_rounded_up 51923760879062861595082720291717130001 65535",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "119147797341252030911693570910362363504331294097629612569421333118555874164",
+            "34501610373656616902990961950489207452216",
+            "17"
+          ],
+          "status": "panic",
+          "steps": 28
+        },
+        {
+          "builtins": {
+            "range_check": 24
+          },
+          "function": "staking::utils::compute_rewards_rounded_down",
+          "gas": 12380,
+          "holes": 7,
+          "input": "compute_rewards_rounded_down 1024 5000 8192",
+          "result": [
+            "625"
+          ],
+          "status": "ok",
+          "steps": 96
+        },
+        {
+          "builtins": {
+            "range_check": 24
+          },
+          "function": "staking::utils::compute_rewards_rounded_down",
+          "gas": 12380,
+          "holes": 7,
+          "input": "compute_rewards_rounded_down 340282366920938463463374607431768211455 340282366920938463463374607431768211455 340282366920938463463374607431768211455",
+          "result": [
+            "340282366920938463463374607431768211455"
+          ],
+          "status": "ok",
+          "steps": 96
+        },
+        {
+          "builtins": {
+            "range_check": 24
+          },
+          "function": "staking::utils::compute_rewards_rounded_down",
+          "gas": 12380,
+          "holes": 1,
+          "input": "compute_rewards_rounded_down 340282366920938463463374607431768211455 340282366920938463463374607431768211455 1",
+          "result": [
+            "1997209042069643135709344952807065910992472029923670688473712229447419591075",
+            "1",
+            "140398059188762896193873788609060774933407218766438982167331775124589405559",
+            "1634886771",
+            "4"
+          ],
+          "status": "panic",
+          "steps": 107
+        }
+      ],
+      "statements": 84255
+    }
+  },
+  "sources": {
+    "../../flow/staking_setup.py": "14c555fe9acef2a9391d3ae61ee1da024b079a6b269a47886bb62fc579274fbb",
+    "../commission/driver.rs": "b2bf71ec6690dc1a73f1472da1ed691c9d9cff6cba38470ef43976f57df5d62d",
+    "../commission/link_driver.py": "646194ded30ea5e6dd5049568eb75c2c5d5f02b0c2bb462baf1b0f58ad624653",
+    "../commission/stake.py": "09b0a26a69430df5ad7ae18efb3bc8692bd384e95cbe8f5b10f36f997349c633",
+    "../contracts/link.py": "3c1e2bce055b783a753a083e4185acf640621e7d3ca431131de9a29f41bbcdde",
+    "../weighted/project.py": "221c679cd46703ac5ca4b68c49b63846f3266e21fbeb7932023cf84e866a2a4e",
+    "project_check.py": "ec3690875b2b124ee29847d6f148f6c7a8a526e2871583f0fbec708a4a917cd2",
+    "yearly.py": "451297ea927d55d3a321e10d7419b1a20bfd80875ff1c372245bbd6a3ea3cb59"
+  }
+}
