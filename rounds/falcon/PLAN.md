@@ -46,7 +46,9 @@ For each track and entry point, both arms must produce identical outcomes on:
    on the hinted path (reject or the exact baseline panic);
 4. a signature from the other track's hash (reject).
 
-Any result or panic payload that differs from the baseline disqualifies the run. Rewrites
+Any result or panic payload that differs from the baseline disqualifies the run. In the
+pinned verifier every reject returns `false`, so each vector asserts its outcome and a
+changed outcome fails the run. Rewrites
 of Z_q arithmetic or the NTT need a Lean proof following [the proof round](../proof/README.md),
 plus exact CASM template acceptance.
 
