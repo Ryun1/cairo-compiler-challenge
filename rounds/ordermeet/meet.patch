@@ -1,0 +1,284 @@
+From 172685f8e95b18e93fcb2f56ea1741b6d0eaebe6 Mon Sep 17 00:00:00 2001
+From: Theodore Pender <teddyjfpender@gmail.com>
+Date: Mon, 14 Dec 2026 04:37:06 +0400
+Subject: [PATCH] perf(lowering): combine joined and dominating integer bounds
+ at guards
+
+A selected minimum is bounded by each operand. A later guard may independently establish the converse. Use the same decision rule for direct and merged orders, including strict versus weak facts and live differences.
+
+Ran scripts/rust_fmt.sh, scoped Clippy, cargo test --locked --release -p cairo-lang-compiler -p cairo-lang-lowering --lib (79), Lean and 1927 host oracle cases. Pilot on Apple M4 Max reduced a 256 order batch from 9097 to 8563 steps.
+---
+ .../src/optimizations/const_folding/order.rs  |  38 ++--
+ .../optimizations/const_folding/order_join.rs |  17 +-
+ .../src/optimizations/test_data/order_guards  | 168 ++++++++++++++++++
+ 3 files changed, 191 insertions(+), 32 deletions(-)
+
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/order.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/order.rs
+index ccaf2f9f4..56a033397 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/order.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/order.rs
+@@ -77,22 +77,18 @@ impl Orders {
+         }
+         result
+     }
++}
+ 
+-    fn arm(
+-        &mut self,
+-        dom: &Dominators,
+-        at: BlockId,
+-        x: VariableId,
+-        y: VariableId,
+-        eq: bool,
+-    ) -> Option<usize> {
+-        let xy = self.prove(dom, at, x, y);
+-        if xy == Some(Relation::Strict) {
+-            return Some(usize::from(!eq));
+-        }
+-        let yx = self.prove(dom, at, y, x)?;
+-        if !eq || yx == Relation::Strict { Some(0) } else { xy.map(|_| 1) }
++/// Keep the two directions independent. A weak order established
++/// along all incoming paths can meet its converse in a later block.
++fn select(eq: bool, xy: Option<Relation>, yx: Option<Relation>) -> Option<usize> {
++    if xy == Some(Relation::Strict) {
++        return Some(usize::from(!eq));
+     }
++    if !eq || yx == Some(Relation::Strict) {
++        return yx.map(|_| 0);
++    }
++    xy.and(yx).map(|_| 1)
+ }
+ 
+ pub(crate) fn fold<'db>(db: &'db dyn Database, lowered: &mut Lowered<'db>) {
+@@ -145,12 +141,22 @@ pub(crate) fn fold<'db>(db: &'db dyn Database, lowered: &mut Lowered<'db>) {
+         {
+             let (dom, uses) = analysis
+                 .get_or_insert_with(|| (Dominators::analyze(lowered), UseSites::analyze(lowered)));
+-            let selected = facts.arm(dom, id, x, y, eq).or_else(|| {
++            let xy = facts.prove(dom, id, x, y);
++            let yx = if xy == Some(Strict) { None } else { facts.prove(dom, id, y, x) };
++            let selected = select(eq, xy, yx).or_else(|| {
+                 if !merge || facts.edges.is_empty() {
+                     return None;
+                 }
+                 let joins = joins.get_or_insert_with(|| join::Joins::new(lowered, preds));
+-                join::Query { lowered, orders: &mut facts, dom, joins }.arm(id, x, y, eq)
++                let mut query = join::Query { lowered, orders: &mut facts, dom, joins };
++                // If x <= y was too weak for a difference, a strict
++                // joined proof may still discharge the negative arm.
++                let forward = query.prove(id, x, y, 0).or(xy);
++                if let Some(arm) = select(eq, forward, yx) {
++                    return Some(arm);
++                }
++                let reverse = query.prove(id, y, x, 0).or(yx);
++                select(eq, forward, reverse)
+             });
+             if let Some(i) = selected {
+                 let arm = &info.arms[i];
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/order_join.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/order_join.rs
+index 96d4c9013..c17647d97 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/order_join.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/order_join.rs
+@@ -38,22 +38,7 @@ pub(super) struct Query<'a, 'db> {
+ }
+ 
+ impl Query<'_, '_> {
+-    pub(super) fn arm(
+-        &mut self,
+-        at: BlockId,
+-        x: VariableId,
+-        y: VariableId,
+-        eq: bool,
+-    ) -> Option<usize> {
+-        let xy = self.prove(at, x, y, 0);
+-        if xy == Some(Relation::Strict) {
+-            return Some(usize::from(!eq));
+-        }
+-        let yx = self.prove(at, y, x, 0)?;
+-        if !eq || yx == Relation::Strict { Some(0) } else { xy.map(|_| 1) }
+-    }
+-
+-    fn prove(
++    pub(super) fn prove(
+         &mut self,
+         at: BlockId,
+         x: VariableId,
+diff --git a/crates/cairo-lang-lowering/src/optimizations/test_data/order_guards b/crates/cairo-lang-lowering/src/optimizations/test_data/order_guards
+index a6777ca17..74eee37f7 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/test_data/order_guards
++++ b/crates/cairo-lang-lowering/src/optimizations/test_data/order_guards
+@@ -494,3 +494,171 @@ blk6:
+ Statements:
+ End:
+   Return(v11)
++
++//! > ==========================================================================
++
++//! > A later guard proves the converse of the joined bound.
++
++//! > test_runner_name
++test_order
++
++//! > cairo_code
++#[target_function]
++fn meeting(a: u64, b: u64, c: u64) -> u64 {
++    let x = if a < b {
++        a
++    } else {
++        b
++    };
++    if x < a {
++        return c;
++    }
++    if x != a {
++        panic_with_felt252('meeting');
++    }
++    b
++}
++
++//! > semantic_diagnostics
++
++//! > lowering_diagnostics
++
++//! > before
++Parameters: v0: core::integer::u64, v1: core::integer::u64, v2: core::integer::u64
++blk0 (root):
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v0, v1) {
++    Result::Ok(v3) => blk1,
++    Result::Err(v4) => blk2,
++  })
++
++blk1:
++Statements:
++End:
++  Goto(blk3, {v1 -> v5})
++
++blk2:
++Statements:
++End:
++  Goto(blk3, {v0 -> v5})
++
++blk3:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v5, v0) {
++    Result::Ok(v6) => blk4,
++    Result::Err(v7) => blk10,
++  })
++
++blk4:
++Statements:
++End:
++  Match(match core::integer::u64_eq(v5, v0) {
++    bool::False => blk5,
++    bool::True => blk6,
++  })
++
++blk5:
++Statements:
++  (v8: ()) <- struct_construct()
++  (v9: core::bool) <- bool::False(v8)
++End:
++  Goto(blk7, {v9 -> v10})
++
++blk6:
++Statements:
++  (v11: ()) <- struct_construct()
++  (v12: core::bool) <- bool::True(v11)
++End:
++  Goto(blk7, {v12 -> v10})
++
++blk7:
++Statements:
++  (v13: core::bool) <- core::bool_not_impl(v10)
++End:
++  Match(match_enum(v13) {
++    bool::False(v14) => blk8,
++    bool::True(v15) => blk9,
++  })
++
++blk8:
++Statements:
++  (v16: (core::integer::u64,)) <- struct_construct(v1)
++  (v17: core::panics::PanicResult::<(core::integer::u64,)>) <- PanicResult::Ok(v16)
++End:
++  Return(v17)
++
++blk9:
++Statements:
++  (v18: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<30792258880630375>()
++  (v19: core::panics::PanicResult::<(core::integer::u64,)>) <- PanicResult::Err(v18)
++End:
++  Return(v19)
++
++blk10:
++Statements:
++  (v20: (core::integer::u64,)) <- struct_construct(v2)
++  (v21: core::panics::PanicResult::<(core::integer::u64,)>) <- PanicResult::Ok(v20)
++End:
++  Return(v21)
++
++//! > after
++Parameters: v0: core::integer::u64, v1: core::integer::u64, v2: core::integer::u64
++blk0 (root):
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v0, v1) {
++    Result::Ok(v3) => blk1,
++    Result::Err(v4) => blk2,
++  })
++
++blk1:
++Statements:
++End:
++  Goto(blk3, {v1 -> v5})
++
++blk2:
++Statements:
++End:
++  Goto(blk3, {v0 -> v5})
++
++blk3:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v5, v0) {
++    Result::Ok(v6) => blk4,
++    Result::Err(v7) => blk7,
++  })
++
++blk4:
++Statements:
++  (v8: ()) <- struct_construct()
++  (v9: core::bool) <- bool::True(v8)
++  (v10: core::bool) <- core::bool_not_impl(v9)
++End:
++  Match(match_enum(v10) {
++    bool::False(v11) => blk5,
++    bool::True(v12) => blk6,
++  })
++
++blk5:
++Statements:
++  (v13: (core::integer::u64,)) <- struct_construct(v1)
++  (v14: core::panics::PanicResult::<(core::integer::u64,)>) <- PanicResult::Ok(v13)
++End:
++  Return(v14)
++
++blk6:
++Statements:
++  (v15: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<30792258880630375>()
++  (v16: core::panics::PanicResult::<(core::integer::u64,)>) <- PanicResult::Err(v15)
++End:
++  Return(v16)
++
++blk7:
++Statements:
++  (v17: (core::integer::u64,)) <- struct_construct(v2)
++  (v18: core::panics::PanicResult::<(core::integer::u64,)>) <- PanicResult::Ok(v17)
++End:
++  Return(v18)
+-- 
+2.52.0
+
