@@ -1,0 +1,2646 @@
+{
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "a0278dedb64d51e85bb0de081bff21d26c15ac582f74992eb91065895e87d7a2",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "327cadb770d22cb9f88a34c65572b0ee7f9e5833",
+      "driver": "b18273e0a739aa7cc62ecd2c9f4425203833f4972d29727d85ea98c9df2b0b0d",
+      "tree": "cd08b3d7fc4b909e83912a16e937662dd59ba14e"
+    },
+    "B": {
+      "binary": "ac481f17bc1c150254ff4d2ae5fb0d5bc48356705e15c040c9afb1d38b5c8e1d",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "dd20f46a1f74c836c7eb80f96b1d883cb9836b2b",
+      "driver": "1bba86b5481225bbddd708b74bb4eda45103655e257af7fa176c6b510b06c68d",
+      "tree": "3b2fe317d1e9209bd8cd3e8ed59461507b8a2990"
+    }
+  },
+  "sources": {
+    "../../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../../flow/link.py": "766d1408f3382d4f628f1fe90974dd31a3aa0e7063d736335db652bd1a78ac60",
+    "../../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "contract.py": "d5d28cbdd1fbf93aad8493b61b2ee21b559795a84381fc9e00c5d333cde3fb14",
+    "oz": "c707381bbdbe984a5b613f7487cf4ca12d56a523c8b2425ac33a1148d5e08552",
+    "vault.py": "65b56670215f3e53b1b84ec465d08c202612c95a547eecbfc4b27a8998c4bbeb",
+    "vault/cairo_project.toml": "aae84917f5f5712ca35acfd3b47df72dbb25a4863e35bb69cd9a76e079d36729",
+    "vault/lib.cairo": "a9e94a09e8e12b02f469a3dc23082f3caf95583e7c3afb04335487879c2d0289"
+  },
+  "trials": [
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "vault::IVault",
+                "name": "Vault",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u256>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u256>",
+                "type": "struct"
+              },
+              {
+                "name": "core::bool",
+                "type": "enum",
+                "variants": [
+                  {
+                    "name": "False",
+                    "type": "()"
+                  },
+                  {
+                    "name": "True",
+                    "type": "()"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "assets",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<core::integer::u256>"
+                      },
+                      {
+                        "name": "supply",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "reserves",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "up",
+                        "type": "core::bool"
+                      }
+                    ],
+                    "name": "allocate",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "vault::IVault",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "vault::vault::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 2215,
+            "compiled_hash": "0x75c79ff087ed57c17013fd62b228e9be47a121864336a1f61a3d7af7c27b388",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x94e4fcbbb52184978683d4364d66cbc2953decfc5350c143ce1e932e65f52b"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 895,
+            "unsupported": null
+          },
+          "vm": {
+            "vault::tests::batch": {
+              "builtin.bitwise_builtin": 512,
+              "builtin.range_check_builtin": 28698,
+              "gas": 16188726,
+              "holes": 7527,
+              "steps": 128313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::cross": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 2062,
+              "steps": 32313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::dust": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 1943,
+              "steps": 32566,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::empty": {
+              "builtin.range_check_builtin": 26,
+              "gas": 391990,
+              "holes": 78,
+              "steps": 569,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::large": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 2062,
+              "steps": 32374,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::maximum": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 108,
+              "steps": 1065,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::ordinary": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 1934,
+              "steps": 32505,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::single": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 107,
+              "steps": 1068,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "vault::IVault",
+                "name": "Vault",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u256>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u256>",
+                "type": "struct"
+              },
+              {
+                "name": "core::bool",
+                "type": "enum",
+                "variants": [
+                  {
+                    "name": "False",
+                    "type": "()"
+                  },
+                  {
+                    "name": "True",
+                    "type": "()"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "assets",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<core::integer::u256>"
+                      },
+                      {
+                        "name": "supply",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "reserves",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "up",
+                        "type": "core::bool"
+                      }
+                    ],
+                    "name": "allocate",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "vault::IVault",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "vault::vault::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 2215,
+            "compiled_hash": "0x75c79ff087ed57c17013fd62b228e9be47a121864336a1f61a3d7af7c27b388",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x94e4fcbbb52184978683d4364d66cbc2953decfc5350c143ce1e932e65f52b"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 895,
+            "unsupported": null
+          },
+          "vm": {
+            "vault::tests::batch": {
+              "builtin.bitwise_builtin": 512,
+              "builtin.range_check_builtin": 28698,
+              "gas": 16188726,
+              "holes": 7527,
+              "steps": 128313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::cross": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 2062,
+              "steps": 32313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::dust": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 1943,
+              "steps": 32566,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::empty": {
+              "builtin.range_check_builtin": 26,
+              "gas": 391990,
+              "holes": 78,
+              "steps": 569,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::large": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 2062,
+              "steps": 32374,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::maximum": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 108,
+              "steps": 1065,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::ordinary": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 1934,
+              "steps": 32505,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::single": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 107,
+              "steps": 1068,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "vault::IVault",
+                "name": "Vault",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u256>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u256>",
+                "type": "struct"
+              },
+              {
+                "name": "core::bool",
+                "type": "enum",
+                "variants": [
+                  {
+                    "name": "False",
+                    "type": "()"
+                  },
+                  {
+                    "name": "True",
+                    "type": "()"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "assets",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<core::integer::u256>"
+                      },
+                      {
+                        "name": "supply",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "reserves",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "up",
+                        "type": "core::bool"
+                      }
+                    ],
+                    "name": "allocate",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "vault::IVault",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "vault::vault::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 2215,
+            "compiled_hash": "0x75c79ff087ed57c17013fd62b228e9be47a121864336a1f61a3d7af7c27b388",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x94e4fcbbb52184978683d4364d66cbc2953decfc5350c143ce1e932e65f52b"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 895,
+            "unsupported": null
+          },
+          "vm": {
+            "vault::tests::batch": {
+              "builtin.bitwise_builtin": 512,
+              "builtin.range_check_builtin": 28698,
+              "gas": 16188726,
+              "holes": 7527,
+              "steps": 128313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::cross": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 2062,
+              "steps": 32313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::dust": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 1943,
+              "steps": 32566,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::empty": {
+              "builtin.range_check_builtin": 26,
+              "gas": 391990,
+              "holes": 78,
+              "steps": 569,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::large": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 2062,
+              "steps": 32374,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::maximum": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 108,
+              "steps": 1065,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::ordinary": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 1934,
+              "steps": 32505,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::single": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 107,
+              "steps": 1068,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "vault::IVault",
+                "name": "Vault",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u256>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u256>",
+                "type": "struct"
+              },
+              {
+                "name": "core::bool",
+                "type": "enum",
+                "variants": [
+                  {
+                    "name": "False",
+                    "type": "()"
+                  },
+                  {
+                    "name": "True",
+                    "type": "()"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "assets",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<core::integer::u256>"
+                      },
+                      {
+                        "name": "supply",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "reserves",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "up",
+                        "type": "core::bool"
+                      }
+                    ],
+                    "name": "allocate",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "vault::IVault",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "vault::vault::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 2215,
+            "compiled_hash": "0x75c79ff087ed57c17013fd62b228e9be47a121864336a1f61a3d7af7c27b388",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x94e4fcbbb52184978683d4364d66cbc2953decfc5350c143ce1e932e65f52b"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 895,
+            "unsupported": null
+          },
+          "vm": {
+            "vault::tests::batch": {
+              "builtin.bitwise_builtin": 512,
+              "builtin.range_check_builtin": 28698,
+              "gas": 16188726,
+              "holes": 7527,
+              "steps": 128313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::cross": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 2062,
+              "steps": 32313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::dust": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 1943,
+              "steps": 32566,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::empty": {
+              "builtin.range_check_builtin": 26,
+              "gas": 391990,
+              "holes": 78,
+              "steps": 569,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::large": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 2062,
+              "steps": 32374,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::maximum": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 108,
+              "steps": 1065,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::ordinary": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 1934,
+              "steps": 32505,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::single": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 107,
+              "steps": 1068,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        }
+      ],
+      "second": "A"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "vault::IVault",
+                "name": "Vault",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u256>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u256>",
+                "type": "struct"
+              },
+              {
+                "name": "core::bool",
+                "type": "enum",
+                "variants": [
+                  {
+                    "name": "False",
+                    "type": "()"
+                  },
+                  {
+                    "name": "True",
+                    "type": "()"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "assets",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<core::integer::u256>"
+                      },
+                      {
+                        "name": "supply",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "reserves",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "up",
+                        "type": "core::bool"
+                      }
+                    ],
+                    "name": "allocate",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "vault::IVault",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "vault::vault::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 2215,
+            "compiled_hash": "0x75c79ff087ed57c17013fd62b228e9be47a121864336a1f61a3d7af7c27b388",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x94e4fcbbb52184978683d4364d66cbc2953decfc5350c143ce1e932e65f52b"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 895,
+            "unsupported": null
+          },
+          "vm": {
+            "vault::tests::batch": {
+              "builtin.bitwise_builtin": 512,
+              "builtin.range_check_builtin": 28698,
+              "gas": 16188726,
+              "holes": 7527,
+              "steps": 128313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::cross": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 2062,
+              "steps": 32313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::dust": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 1943,
+              "steps": 32566,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::empty": {
+              "builtin.range_check_builtin": 26,
+              "gas": 391990,
+              "holes": 78,
+              "steps": 569,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::large": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 2062,
+              "steps": 32374,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::maximum": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 108,
+              "steps": 1065,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::ordinary": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 1934,
+              "steps": 32505,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::single": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 107,
+              "steps": 1068,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "vault::IVault",
+                "name": "Vault",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u256>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u256>",
+                "type": "struct"
+              },
+              {
+                "name": "core::bool",
+                "type": "enum",
+                "variants": [
+                  {
+                    "name": "False",
+                    "type": "()"
+                  },
+                  {
+                    "name": "True",
+                    "type": "()"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "assets",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<core::integer::u256>"
+                      },
+                      {
+                        "name": "supply",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "reserves",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "up",
+                        "type": "core::bool"
+                      }
+                    ],
+                    "name": "allocate",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "vault::IVault",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "vault::vault::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 2072,
+            "compiled_hash": "0x372070b4531e35116113f98a808f01255e4d7b75a1e1effb9389a9023b71595",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x94e4fcbbb52184978683d4364d66cbc2953decfc5350c143ce1e932e65f52b"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 944,
+            "unsupported": null
+          },
+          "vm": {
+            "vault::tests::batch": {
+              "builtin.bitwise_builtin": 512,
+              "builtin.range_check_builtin": 25114,
+              "gas": 14440246,
+              "holes": 6247,
+              "steps": 113465,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::cross": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3904054,
+              "holes": 1742,
+              "steps": 28601,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::dust": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3903754,
+              "holes": 1623,
+              "steps": 28854,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::empty": {
+              "builtin.range_check_builtin": 26,
+              "gas": 391990,
+              "holes": 78,
+              "steps": 569,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::large": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3903754,
+              "holes": 1742,
+              "steps": 28662,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::maximum": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 124,
+              "gas": 446866,
+              "holes": 105,
+              "steps": 1007,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::ordinary": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3904054,
+              "holes": 1614,
+              "steps": 28793,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::single": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 124,
+              "gas": 446866,
+              "holes": 102,
+              "steps": 1010,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "vault::IVault",
+                "name": "Vault",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u256>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u256>",
+                "type": "struct"
+              },
+              {
+                "name": "core::bool",
+                "type": "enum",
+                "variants": [
+                  {
+                    "name": "False",
+                    "type": "()"
+                  },
+                  {
+                    "name": "True",
+                    "type": "()"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "assets",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<core::integer::u256>"
+                      },
+                      {
+                        "name": "supply",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "reserves",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "up",
+                        "type": "core::bool"
+                      }
+                    ],
+                    "name": "allocate",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "vault::IVault",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "vault::vault::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 2072,
+            "compiled_hash": "0x372070b4531e35116113f98a808f01255e4d7b75a1e1effb9389a9023b71595",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x94e4fcbbb52184978683d4364d66cbc2953decfc5350c143ce1e932e65f52b"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 944,
+            "unsupported": null
+          },
+          "vm": {
+            "vault::tests::batch": {
+              "builtin.bitwise_builtin": 512,
+              "builtin.range_check_builtin": 25114,
+              "gas": 14440246,
+              "holes": 6247,
+              "steps": 113465,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::cross": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3904054,
+              "holes": 1742,
+              "steps": 28601,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::dust": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3903754,
+              "holes": 1623,
+              "steps": 28854,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::empty": {
+              "builtin.range_check_builtin": 26,
+              "gas": 391990,
+              "holes": 78,
+              "steps": 569,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::large": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3903754,
+              "holes": 1742,
+              "steps": 28662,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::maximum": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 124,
+              "gas": 446866,
+              "holes": 105,
+              "steps": 1007,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::ordinary": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3904054,
+              "holes": 1614,
+              "steps": 28793,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::single": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 124,
+              "gas": 446866,
+              "holes": 102,
+              "steps": 1010,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "vault::IVault",
+                "name": "Vault",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u256>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u256>",
+                "type": "struct"
+              },
+              {
+                "name": "core::bool",
+                "type": "enum",
+                "variants": [
+                  {
+                    "name": "False",
+                    "type": "()"
+                  },
+                  {
+                    "name": "True",
+                    "type": "()"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "assets",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<core::integer::u256>"
+                      },
+                      {
+                        "name": "supply",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "reserves",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "up",
+                        "type": "core::bool"
+                      }
+                    ],
+                    "name": "allocate",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "vault::IVault",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "vault::vault::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 2215,
+            "compiled_hash": "0x75c79ff087ed57c17013fd62b228e9be47a121864336a1f61a3d7af7c27b388",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x94e4fcbbb52184978683d4364d66cbc2953decfc5350c143ce1e932e65f52b"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 895,
+            "unsupported": null
+          },
+          "vm": {
+            "vault::tests::batch": {
+              "builtin.bitwise_builtin": 512,
+              "builtin.range_check_builtin": 28698,
+              "gas": 16188726,
+              "holes": 7527,
+              "steps": 128313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::cross": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 2062,
+              "steps": 32313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::dust": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 1943,
+              "steps": 32566,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::empty": {
+              "builtin.range_check_builtin": 26,
+              "gas": 391990,
+              "holes": 78,
+              "steps": 569,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::large": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 2062,
+              "steps": 32374,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::maximum": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 108,
+              "steps": 1065,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::ordinary": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 1934,
+              "steps": 32505,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::single": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 107,
+              "steps": 1068,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        }
+      ],
+      "second": "B"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "vault::IVault",
+                "name": "Vault",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u256>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u256>",
+                "type": "struct"
+              },
+              {
+                "name": "core::bool",
+                "type": "enum",
+                "variants": [
+                  {
+                    "name": "False",
+                    "type": "()"
+                  },
+                  {
+                    "name": "True",
+                    "type": "()"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "assets",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<core::integer::u256>"
+                      },
+                      {
+                        "name": "supply",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "reserves",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "up",
+                        "type": "core::bool"
+                      }
+                    ],
+                    "name": "allocate",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "vault::IVault",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "vault::vault::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 2215,
+            "compiled_hash": "0x75c79ff087ed57c17013fd62b228e9be47a121864336a1f61a3d7af7c27b388",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x94e4fcbbb52184978683d4364d66cbc2953decfc5350c143ce1e932e65f52b"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 895,
+            "unsupported": null
+          },
+          "vm": {
+            "vault::tests::batch": {
+              "builtin.bitwise_builtin": 512,
+              "builtin.range_check_builtin": 28698,
+              "gas": 16188726,
+              "holes": 7527,
+              "steps": 128313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::cross": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 2062,
+              "steps": 32313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::dust": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 1943,
+              "steps": 32566,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::empty": {
+              "builtin.range_check_builtin": 26,
+              "gas": 391990,
+              "holes": 78,
+              "steps": 569,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::large": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 2062,
+              "steps": 32374,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::maximum": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 108,
+              "steps": 1065,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::ordinary": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 1934,
+              "steps": 32505,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::single": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 107,
+              "steps": 1068,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "vault::IVault",
+                "name": "Vault",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u256>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u256>",
+                "type": "struct"
+              },
+              {
+                "name": "core::bool",
+                "type": "enum",
+                "variants": [
+                  {
+                    "name": "False",
+                    "type": "()"
+                  },
+                  {
+                    "name": "True",
+                    "type": "()"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "assets",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<core::integer::u256>"
+                      },
+                      {
+                        "name": "supply",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "reserves",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "up",
+                        "type": "core::bool"
+                      }
+                    ],
+                    "name": "allocate",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "vault::IVault",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "vault::vault::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 2072,
+            "compiled_hash": "0x372070b4531e35116113f98a808f01255e4d7b75a1e1effb9389a9023b71595",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x94e4fcbbb52184978683d4364d66cbc2953decfc5350c143ce1e932e65f52b"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 944,
+            "unsupported": null
+          },
+          "vm": {
+            "vault::tests::batch": {
+              "builtin.bitwise_builtin": 512,
+              "builtin.range_check_builtin": 25114,
+              "gas": 14440246,
+              "holes": 6247,
+              "steps": 113465,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::cross": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3904054,
+              "holes": 1742,
+              "steps": 28601,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::dust": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3903754,
+              "holes": 1623,
+              "steps": 28854,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::empty": {
+              "builtin.range_check_builtin": 26,
+              "gas": 391990,
+              "holes": 78,
+              "steps": 569,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::large": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3903754,
+              "holes": 1742,
+              "steps": 28662,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::maximum": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 124,
+              "gas": 446866,
+              "holes": 105,
+              "steps": 1007,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::ordinary": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3904054,
+              "holes": 1614,
+              "steps": 28793,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::single": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 124,
+              "gas": 446866,
+              "holes": 102,
+              "steps": 1010,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "vault::IVault",
+                "name": "Vault",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u256>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u256>",
+                "type": "struct"
+              },
+              {
+                "name": "core::bool",
+                "type": "enum",
+                "variants": [
+                  {
+                    "name": "False",
+                    "type": "()"
+                  },
+                  {
+                    "name": "True",
+                    "type": "()"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "assets",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<core::integer::u256>"
+                      },
+                      {
+                        "name": "supply",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "reserves",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "up",
+                        "type": "core::bool"
+                      }
+                    ],
+                    "name": "allocate",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "vault::IVault",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "vault::vault::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 2072,
+            "compiled_hash": "0x372070b4531e35116113f98a808f01255e4d7b75a1e1effb9389a9023b71595",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x94e4fcbbb52184978683d4364d66cbc2953decfc5350c143ce1e932e65f52b"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 944,
+            "unsupported": null
+          },
+          "vm": {
+            "vault::tests::batch": {
+              "builtin.bitwise_builtin": 512,
+              "builtin.range_check_builtin": 25114,
+              "gas": 14440246,
+              "holes": 6247,
+              "steps": 113465,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::cross": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3904054,
+              "holes": 1742,
+              "steps": 28601,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::dust": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3903754,
+              "holes": 1623,
+              "steps": 28854,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::empty": {
+              "builtin.range_check_builtin": 26,
+              "gas": 391990,
+              "holes": 78,
+              "steps": 569,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::large": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3903754,
+              "holes": 1742,
+              "steps": 28662,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::maximum": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 124,
+              "gas": 446866,
+              "holes": 105,
+              "steps": 1007,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::ordinary": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 6298,
+              "gas": 3904054,
+              "holes": 1614,
+              "steps": 28793,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::single": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 124,
+              "gas": 446866,
+              "holes": 102,
+              "steps": 1010,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "vault::IVault",
+                "name": "Vault",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<core::integer::u256>"
+                  }
+                ],
+                "name": "core::array::Span::<core::integer::u256>",
+                "type": "struct"
+              },
+              {
+                "name": "core::bool",
+                "type": "enum",
+                "variants": [
+                  {
+                    "name": "False",
+                    "type": "()"
+                  },
+                  {
+                    "name": "True",
+                    "type": "()"
+                  }
+                ]
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "assets",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<core::integer::u256>"
+                      },
+                      {
+                        "name": "supply",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "reserves",
+                        "type": "core::integer::u256"
+                      },
+                      {
+                        "name": "up",
+                        "type": "core::bool"
+                      }
+                    ],
+                    "name": "allocate",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "balance",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "vault::IVault",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "vault::vault::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 2215,
+            "compiled_hash": "0x75c79ff087ed57c17013fd62b228e9be47a121864336a1f61a3d7af7c27b388",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 1,
+                  "selector": "0x94e4fcbbb52184978683d4364d66cbc2953decfc5350c143ce1e932e65f52b"
+                },
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x206f38f7e4f15e87567361213c28f235cccdaa1d7fd34c9db1dfe9489c6a091"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 895,
+            "unsupported": null
+          },
+          "vm": {
+            "vault::tests::batch": {
+              "builtin.bitwise_builtin": 512,
+              "builtin.range_check_builtin": 28698,
+              "gas": 16188726,
+              "holes": 7527,
+              "steps": 128313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::cross": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 2062,
+              "steps": 32313,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::dust": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 1943,
+              "steps": 32566,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::empty": {
+              "builtin.range_check_builtin": 26,
+              "gas": 391990,
+              "holes": 78,
+              "steps": 569,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::large": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4340874,
+              "holes": 2062,
+              "steps": 32374,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::maximum": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 108,
+              "steps": 1065,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::ordinary": {
+              "builtin.bitwise_builtin": 128,
+              "builtin.range_check_builtin": 7194,
+              "gas": 4341174,
+              "holes": 1934,
+              "steps": 32505,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "vault::tests::single": {
+              "builtin.bitwise_builtin": 2,
+              "builtin.range_check_builtin": 138,
+              "gas": 453696,
+              "holes": 107,
+              "steps": 1068,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        }
+      ],
+      "second": "B"
+    }
+  ]
+}
