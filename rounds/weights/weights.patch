@@ -1,0 +1,286 @@
+From fe1f47b902a1ff7b9b4000daf3b1551ba8abfd3f Mon Sep 17 00:00:00 2001
+From: Theodore Pender <teddyjfpender@gmail.com>
+Date: Mon, 14 Dec 2026 05:53:16 +0400
+Subject: [PATCH] perf(lowering): normalize field coefficients after checking
+ all recurrence prefixes
+
+Cancel and combine updates only when they use the same typed source, every original prefix is independently safe and intermediate totals are hidden. Recheck coefficients and backend support before emitting the plan.
+
+scripts/rust_fmt.sh, scripts/clippy.sh -p cairo-lang-lowering and cargo test --release --locked -p cairo-lang-compiler -p cairo-lang-lowering --lib passed. Apple M4 Max release pilot, 187 cases. 256 repeated 16-term rows cost 9270 to 6720 steps. See cairo-compiler-challenge/rounds/weights for repeated comparisons, proof and limits.
+---
+ .../const_folding/arithmetic/indexed.rs       | 60 ++++++++----
+ .../const_folding/arithmetic/weights.rs       | 98 +++++++++++++++++++
+ .../src/optimizations/proof/cost.rs           |  4 +
+ 3 files changed, 141 insertions(+), 21 deletions(-)
+ create mode 100644 crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/weights.rs
+
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/indexed.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/indexed.rs
+index dea7e1666..3a18f4c5d 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/indexed.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/indexed.rs
+@@ -9,8 +9,10 @@ use std::cell::OnceCell;
+ 
+ use cairo_lang_semantic::corelib::{self, CorelibSemantic};
+ use cairo_lang_semantic::helper::ModuleHelper;
++use cairo_lang_semantic::items::constant::ConstValue;
+ use cairo_lang_semantic::items::functions::GenericFunctionId;
+ use cairo_lang_semantic::{GenericArgumentId, MatchArmSelector, TypeId};
++use cairo_lang_utils::Intern;
+ use cairo_lang_utils::unordered_hash_map::UnorderedHashMap;
+ use cairo_lang_utils::unordered_hash_set::UnorderedHashSet;
+ use num_traits::{One, Zero};
+@@ -29,12 +31,14 @@ use crate::ids::{
+ use crate::optimizations::validate::validate;
+ use crate::reorganize_blocks::reorganize_blocks;
+ use crate::{
+-    BlockEnd, BlockId, Lowered, LoweringStage, MatchInfo, Statement, StatementCall, VarUsage,
+-    Variable, VariableArena, VariableId,
++    BlockEnd, BlockId, Lowered, LoweringStage, MatchInfo, Statement, StatementCall, StatementConst,
++    VarUsage, Variable, VariableArena, VariableId,
+ };
+ 
+ #[path = "advance.rs"]
+ pub(crate) mod advance;
++#[path = "weights.rs"]
++mod weights;
+ 
+ fn plain(c: &StatementCall<'_>) -> bool {
+     !c.with_coupon && !c.is_specialization_base_call
+@@ -290,9 +294,11 @@ struct Plan<'db> {
+     slot: usize,
+     exit: BlockId,
+     updates: Vec<Update<'db>>,
++    back: (BlockId, usize),
+ }
+ 
+ struct Update<'db> {
++    source: VariableId,
+     block: BlockId,
+     total: VarUsage<'db>,
+     term: VarUsage<'db>,
+@@ -368,7 +374,7 @@ fn plan<'db>(
+             } else {
+                 return None;
+             };
+-        if updates.len() == 16
++        if updates.len() == weights::LIMIT
+             || update.arms.len() != if signed { 3 } else { 2 }
+             || update
+                 .arms
+@@ -401,7 +407,7 @@ fn plan<'db>(
+             let amount = lib.unsigned_interval(db, source_ty)?.hi;
+             room.charge(0, amount.checked_mul(region.count)?)?
+         };
+-        updates.push(Update { block, total, term, op });
++        updates.push(Update { block, total, term, op, source: input });
+         if total.var_id == param {
+             break;
+         }
+@@ -421,7 +427,10 @@ fn plan<'db>(
+             && matches!(block.statements[i], Statement::StructConstruct(_)))
+         .then_some(id)
+     })?;
+-    Some(Plan { slot, exit, updates })
++    let DefLocation::Statement(back) = region.defs[back.outputs.first()?.index()]? else {
++        return None;
++    };
++    Some(Plan { slot, exit, updates, back })
+ }
+ 
+ /// Replace the update in place. Chain projections by moving the
+@@ -434,7 +443,7 @@ fn apply<'db>(
+     plan: Plan<'db>,
+     exit: BlockId,
+ ) -> Option<BlockId> {
+-    let Plan { slot, updates, .. } = plan;
++    let Plan { slot, updates, back, .. } = plan;
+     let first = updates.first()?;
+     let BlockEnd::Match { info: MatchInfo::Extern(cast) } = &body.blocks[first.block].end else {
+         return None;
+@@ -447,26 +456,35 @@ fn apply<'db>(
+     let field = core.felt252;
+     out.signature.params[slot] = field;
+     out.variables[total.var_id] = Variable::with_default_context(db, field, total.location);
+-    for Update { block: b, total, term, op } in updates {
++    let weights = weights::select(&updates, Target::get(db))?;
++    let mut running = total;
++    for (Update { block: b, term, .. }, weight) in updates.into_iter().zip(weights) {
+         let BlockEnd::Match { info: MatchInfo::Extern(cast) } = &body.blocks[b].end else {
+             return None;
+         };
+-        let next = cast.arms[0].var_ids[0];
+-        out.variables[next] = Variable::with_default_context(db, field, cast.location);
+-        let name = if op == Operation::Sub { "felt252_sub" } else { "felt252_add" };
+-        let update = ModuleHelper::core(db).function_id(name, vec![]).lowered(db);
+-        let site = (b, cast.location);
+-        let delta = wide::call(db, out, site, lift(db, ty), vec![term], field);
+-        out.blocks[b].statements.push(Statement::Call(StatementCall {
+-            function: update,
+-            inputs: vec![total, delta],
+-            outputs: vec![next],
+-            location: cast.location,
+-            with_coupon: false,
+-            is_specialization_base_call: false,
+-        }));
+         out.blocks[b].end = BlockEnd::Goto(cast.arms[0].block_id, Default::default());
++        if weight == 0 {
++            continue;
++        }
++        let location = cast.location;
++        let site = (b, location);
++        let function =
++            |name: &'static str| ModuleHelper::core(db).function_id(name, vec![]).lowered(db);
++        let mut delta = wide::call(db, out, site, lift(db, ty), vec![term], field);
++        if weight.unsigned_abs() > 1 {
++            let var_id = out.variables.alloc(Variable::with_default_context(db, field, location));
++            let literal = ConstValue::Int(weight.unsigned_abs().into(), field).intern(db);
++            out.blocks[b]
++                .statements
++                .push(Statement::Const(StatementConst::new_flat(literal, var_id)));
++            let scalar = VarUsage { var_id, location };
++            delta = wide::call(db, out, site, function("felt252_mul"), vec![delta, scalar], field);
++        }
++        let op = if weight < 0 { "felt252_sub" } else { "felt252_add" };
++        running = wide::call(db, out, site, function(op), vec![running, delta], field);
+     }
++    let Statement::Call(recur) = &mut out.blocks[back.0].statements[back.1] else { return None };
++    recur.inputs[slot] = running;
+     let restored = out.variables.alloc(body.variables[total.var_id].clone());
+     let mut success = std::mem::take(&mut out.blocks[exit]);
+     for stmt in &mut success.statements {
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/weights.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/weights.rs
+new file mode 100644
+index 000000000..2219da370
+--- /dev/null
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/weights.rs
+@@ -0,0 +1,98 @@
++//! Compress only after every original prefix is independently known safe.
++//! There are at most LIMIT updates, so all coefficient arithmetic fits i16.
++//! The verifier recomputes one equation per distinct source, independently
++//! of the pairing strategy. No hash table or per-variable graph is needed.
++use super::{Operation, Target, Update};
++
++pub(super) const LIMIT: usize = 16;
++
++type Schedule = [i16; LIMIT];
++
++fn valid<K: Eq>(terms: &[(K, i16)], weights: &Schedule, scale: bool) -> bool {
++    terms.len() <= LIMIT
++        && weights[terms.len()..].iter().all(|&w| w == 0)
++        && terms.iter().all(|(_, w)| matches!(w, -1 | 1))
++        && weights.iter().all(|w| w.unsigned_abs() <= if scale { LIMIT as u16 } else { 1 })
++        && terms.iter().all(|(key, _)| {
++            let mut residual = 0;
++            for ((k, original), emitted) in terms.iter().zip(weights) {
++                if key == k {
++                    residual += original - emitted;
++                }
++            }
++            residual == 0
++        })
++}
++
++fn schedule<K: Eq>(terms: &[(K, i16)], scale: bool) -> Option<Schedule> {
++    if terms.len() > LIMIT {
++        return None;
++    }
++    let mut w = [0; LIMIT];
++    for (i, (key, sign)) in terms.iter().enumerate() {
++        if let Some(j) = (0..i).find(|&j| terms[j].0 == *key && w[j] == -sign) {
++            w[j] = 0;
++        } else {
++            w[i] = *sign;
++        }
++    }
++    if scale {
++        for i in 0..terms.len() {
++            if w[i] == 0 {
++                continue;
++            }
++            let same = |j: usize| terms[j].0 == terms[i].0;
++            // With only two copies, a multiply plus an addition has no advantage.
++            if (i + 1..terms.len()).filter(|&j| same(j) && w[j] != 0).nth(1).is_none() {
++                continue;
++            }
++            for j in i + 1..terms.len() {
++                if same(j) {
++                    w[i] += w[j];
++                    w[j] = 0;
++                }
++            }
++        }
++    }
++    valid(terms, &w, scale).then_some(w)
++}
++
++pub(super) fn select(updates: &[Update<'_>], target: Target) -> Option<Schedule> {
++    let first = updates.first()?;
++    let mut terms = [(first.source, 0); LIMIT];
++    let terms = terms.get_mut(..updates.len())?;
++    for (term, u) in terms.iter_mut().zip(updates) {
++        *term = (
++            u.source,
++            match u.op {
++                Operation::Add => 1,
++                Operation::Sub => -1,
++                _ => return None,
++            },
++        );
++    }
++    schedule(terms, target.field_product && target.const_as_immediate)
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn cancellation_scaling_and_mutations() {
++        let terms = [(1, 1), (2, -1), (2, -1), (3, 1), (1, -1), (2, -1), (3, 1)];
++        let mut w = schedule(&terms, true).unwrap();
++        assert_eq!(w[..7], [0, -3, 0, 1, 0, 0, 1]);
++        assert!(!valid(&terms, &w, false));
++        for i in 0..LIMIT {
++            w[i] += 1;
++            assert!(!valid(&terms, &w, true));
++            w[i] -= 1;
++        }
++        let w = schedule(&terms, false).unwrap();
++        assert_eq!(w[..7], [0, -1, -1, 1, 0, -1, 1]);
++        assert!(schedule(&[(0, 1); LIMIT + 1], true).is_none());
++        assert_eq!(schedule(&[(0, -1); LIMIT], true).unwrap()[0], -16);
++        assert!(!Target::from_allowed(|id| id != "felt252_mul").field_product);
++    }
++}
+diff --git a/crates/cairo-lang-lowering/src/optimizations/proof/cost.rs b/crates/cairo-lang-lowering/src/optimizations/proof/cost.rs
+index 7442e0d66..75bbbb0fc 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/proof/cost.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/proof/cost.rs
+@@ -29,6 +29,8 @@ pub struct OptimizationTarget {
+     pub fold_pedersen: bool,
+     /// All existing libfuncs used for an exact u128 sum in the field.
+     pub field_sum: bool,
++    /// Scale an exact field value by a small literal in a private reduction.
++    pub field_product: bool,
+     /// Both directions of the signed conversion for a private accumulator.
+     pub signed64_cast: bool,
+     pub signed128_cast: bool,
+@@ -59,6 +61,7 @@ impl OptimizationTarget {
+         upcast: true,
+         fold_pedersen: true,
+         field_sum: true,
++        field_product: true,
+         signed64_cast: true,
+         signed128_cast: true,
+         field_debit: true,
+@@ -89,6 +92,7 @@ impl OptimizationTarget {
+             fold_pedersen: allows("pedersen"),
+             signed64_cast: allows("i64_to_felt252") && allows("i64_try_from_felt252"),
+             signed128_cast: allows("i128_to_felt252") && allows("i128_try_from_felt252"),
++            field_product: allows("felt252_mul") && allows("struct_construct"),
+             field_sum: allows("u128_to_felt252")
+                 && allows("felt252_add")
+                 && allows("u128s_from_felt252"),
+-- 
+2.52.0
+
