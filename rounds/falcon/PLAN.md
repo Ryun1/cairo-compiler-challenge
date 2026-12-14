@@ -67,14 +67,31 @@ Falcon tx/s and ECDSA tx/s are measured end to end, not inferred from gas: the s
 load against a Perseverance devnet with Falcon and with ECDSA accounts, on a named
 configuration and build. Report it as a measurement of that configuration, not of mainnet.
 
-## Steps
+## Build
 
-1. Port check: build the pinned sources with the challenge's Cairo base and cairo-test,
-   with no edits. Open risks: they target Cairo/Scarb 2.18 and depend on the registry
-   crate `corelib_imports` 0.1.2 and on `snforge_std` (tests only). If they do not build
-   unmodified, stop and decide here; patching the verifier is not allowed.
-2. Write `rounds/falcon/falcon.py` (materialize, run, review) and its reject vectors,
-   reusing `rounds/flow/measure.py`. Add an independent check in `tests/`.
-3. Record the same-build control for both tracks and ECDSA. Publish the baseline costs
-   and the cost distribution (hash-to-point, decompression, NTT, norm check).
-4. Open the round: one hypothesis per submission, per [CONTRIBUTING](../../CONTRIBUTING.md).
+Decisions: both tracks; the verifier is never edited; this round is internal to this
+repository (no Yukon listing).
+
+- Inputs, all materialized by digest, none edited: OZ `crates/falcon_512/src`,
+  `crates/ntt/src`, `crates/bench_interface/src`, `crates/ecdsa_stark/src` at the pin, and
+  the registry crate `corelib_imports` 0.1.3 (the version in the pinned `Scarb.lock`,
+  checksum `sha256:1dbf8982484a6a085a143f2352dfbc716261c50c60551eb03bff5f0167260ad9`).
+  The OZ `tests/` use `snforge_std` and are not used.
+- `rounds/falcon/vectors.cairo`: the round's own `#[test]` entry points, for plain
+  cairo-test. Per track and entry point: a paired `baseline_*` (builds inputs, no verify)
+  and `verify_*`, plus the reject vectors above. Verification cost = verify minus baseline.
+- `rounds/falcon/falcon.rs`: cairo-test driver linked against each arm, like
+  [signature.rs](../flow/signature.rs), over a generated `cairo_project.toml`.
+- `rounds/falcon/falcon.py`: materialize, run ABBA, review, write a receipt; `review.py`
+  rechecks committed receipts. `tests/test_falcon.py` checks the review logic on its own.
+
+## Steps and pull requests
+
+1. Port check: the pinned sources must compile unmodified with the challenge's Cairo base.
+   If they do not, stop; patching the verifier is not allowed.
+2. PR 1, harness: this plan, `vectors.cairo`, driver, runner, review and unit tests.
+   Judge and fixture changes only, no compiler change.
+3. PR 2, control: same-build control receipts (base against base) for both tracks and
+   ECDSA, the cost distribution (hash-to-point, unpacking, NTT, norm) and a README with
+   the baseline numbers and Falcon:ECDSA ratios.
+4. Then the round opens: one hypothesis per submission, per [CONTRIBUTING](../../CONTRIBUTING.md).
