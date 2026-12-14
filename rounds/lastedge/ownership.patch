@@ -1,0 +1,106 @@
+From 76eda24732cb0a6aa9845ef0d2411fbfc2ed6ed4 Mon Sep 17 00:00:00 2001
+From: Theodore Pender <teddyjfpender@gmail.com>
+Date: Mon, 14 Dec 2026 06:51:43 +0400
+Subject: [PATCH] perf(lowering): transfer demand ownership on final incoming
+ edges
+
+An analysis with value semantics can consume the last cached copy in a single traversal. Restrict to statement motion and compare the full ordered edit log against ordinary cloned traversals in tests.
+
+scripts/rust_fmt.sh, scripts/clippy.sh -p cairo-lang-lowering, cargo test --release --locked -p cairo-lang-compiler -p cairo-lang-lowering --lib. 176 passed. Experimental until allocation and whole-project measurements in cairo-compiler-challenge.
+---
+ .../src/analysis/backward.rs                  | 38 ++++++++++++++++++-
+ .../src/optimizations/reorder_statements.rs   | 12 ++++--
+ 2 files changed, 44 insertions(+), 6 deletions(-)
+
+diff --git a/crates/cairo-lang-lowering/src/analysis/backward.rs b/crates/cairo-lang-lowering/src/analysis/backward.rs
+index 70c4d1c37..aef29a799 100644
+--- a/crates/cairo-lang-lowering/src/analysis/backward.rs
++++ b/crates/cairo-lang-lowering/src/analysis/backward.rs
+@@ -9,11 +9,45 @@ pub struct BackAnalysis<'db, 'a, TAnalyzer: Analyzer<'db, 'a>> {
+     lowered: &'a Lowered<'db>,
+     pub analyzer: TAnalyzer,
+     block_info: Vec<Option<TAnalyzer::Info>>,
++    // Lazily populated for a single consuming traversal only.
++    goto_uses: Option<Vec<usize>>,
+ }
+ impl<'db, 'a, TAnalyzer: Analyzer<'db, 'a>> BackAnalysis<'db, 'a, TAnalyzer> {
+     /// Creates a new BackAnalysis instance.
+     pub fn new(lowered: &'a Lowered<'db>, analyzer: TAnalyzer) -> Self {
+-        Self { lowered, analyzer, block_info: vec![None; lowered.blocks.len()] }
++        Self { lowered, analyzer, block_info: vec![None; lowered.blocks.len()], goto_uses: None }
++    }
++
++    /// Runs a fresh analysis to completion. The analyzer must treat its info
++    /// as a value: moving it must be equivalent to cloning and dropping it.
++    /// Never enable this on a reusable traversal with an existing cache.
++    pub(crate) fn into_analyzer(lowered: &'a Lowered<'db>, analyzer: TAnalyzer) -> TAnalyzer {
++        let mut traversal = Self::new(lowered, analyzer);
++        traversal.goto_uses = Some(Vec::new());
++        traversal.get_root_info();
++        traversal.analyzer
++    }
++
++    fn goto_info(&mut self, target: BlockId) -> TAnalyzer::Info {
++        let cached = &mut self.block_info[target.0];
++        if let Some(remaining) = &mut self.goto_uses {
++            if remaining.is_empty() {
++                // No reachability pass. Unreachable predecessors only retain
++                // a value longer. As in get_end_info, match arms have a
++                // unique owner and cannot also be goto destinations.
++                remaining.resize(self.lowered.blocks.len(), 0);
++                for (_, block) in self.lowered.blocks.iter() {
++                    if let BlockEnd::Goto(to, _) = &block.end {
++                        remaining[to.0] += 1;
++                    }
++                }
++            }
++            remaining[target.0] -= 1;
++            if remaining[target.0] == 0 {
++                return cached.take().unwrap();
++            }
++        }
++        cached.as_ref().unwrap().clone()
+     }
+     /// Gets the analysis info for the entire function.
+     pub fn get_root_info(&mut self) -> TAnalyzer::Info {
+@@ -78,7 +112,7 @@ impl<'db, 'a, TAnalyzer: Analyzer<'db, 'a>> BackAnalysis<'db, 'a, TAnalyzer> {
+         match block_end {
+             BlockEnd::NotSet => unreachable!(),
+             BlockEnd::Goto(target_block_id, remapping) => {
+-                let mut info = self.block_info[target_block_id.0].clone().unwrap();
++                let mut info = self.goto_info(*target_block_id);
+                 self.analyzer.visit_goto(
+                     &mut info,
+                     statement_location,
+diff --git a/crates/cairo-lang-lowering/src/optimizations/reorder_statements.rs b/crates/cairo-lang-lowering/src/optimizations/reorder_statements.rs
+index 111e1be79..a46d05d69 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/reorder_statements.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/reorder_statements.rs
+@@ -35,16 +35,20 @@ pub(super) fn with_arithmetic(
+     if lowered.blocks.is_empty() {
+         return;
+     }
+-    let ctx = ReorderStatementsContext {
++    let context = || ReorderStatementsContext {
+         db,
+         lowered: &*lowered,
+         moveable_functions: db.priv_movable_function_ids(),
+         statement_to_move: vec![],
+         prune_arithmetic,
+     };
+-    let mut analysis = BackAnalysis::new(lowered, ctx);
+-    analysis.get_root_info();
+-    let ctx = analysis.analyzer;
++    let ctx = BackAnalysis::into_analyzer(lowered, context());
++    #[cfg(test)]
++    {
++        let mut original = BackAnalysis::new(lowered, context());
++        original.get_root_info();
++        assert_eq!(ctx.statement_to_move, original.analyzer.statement_to_move);
++    }
+ 
+     #[cfg(test)]
+     let expected = test::reference(lowered.clone(), &ctx.statement_to_move);
+-- 
+2.52.0
+

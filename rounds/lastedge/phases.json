@@ -1,0 +1,394 @@
+{
+  "binaries": {
+    "A": "fb63cea6a9f40ccf1a5d25cadb0d290d4622209b61a019fba1139fcfc60f1798",
+    "B": "db9bba762a4206cb644d72a2d45c30dbfa7a2093ec8ce76dd88d04e45963fd15"
+  },
+  "driver": "6570599b1fa9f951eaa2986f6a03536a593701473d3d02f3157d52570243a2d5",
+  "libs": {
+    "A": {
+      "cairo_lang_compiler": "59a2365e72445beaaf704e25e99c75679dc7877437db2c6bc9adca1b816a5310",
+      "cairo_lang_debug": "15f270d20022940a02fa6009205712eb98bff46426bcccdb5473a21e83be0ddb",
+      "cairo_lang_diagnostics": "e8b72fc0153030215949eb3adb6cefedf19f8d061de7e9374b6397c296034809",
+      "cairo_lang_filesystem": "98ddd8ccc59b653e42af8ec84f5975f6b27f572bb91ed677048406f292beb721",
+      "cairo_lang_lowering": "71bc78fa45c78b5832835ae63ac671e4c13ec01e37e77c05354ef045f37c07bc",
+      "cairo_lang_runnable_utils": "cfacfa536efc99ed84680e66b9e83f319f1d0c3fa19e9ff7f095cdec2a95a407",
+      "cairo_lang_sierra": "dcdd1d7635929958048d0dc41136b0e7bc3c07b3ad2628371307d04b8fbc2872",
+      "cairo_lang_sierra_generator": "74845b54a241fbec0f93b3bc6a581fbcda0a9ff72a546a935bf7ab5864017cac",
+      "cairo_lang_sierra_to_casm": "4c04e68cc943bc943cbdeb5d6997fb58779f79c50797eea31547557edb9df3b0",
+      "cairo_lang_sierra_type_size": "fc8ec2a5d4a45e9747014e1d1b5ee7dc6acd2285d2879fe3cd73ff10463ef0e2",
+      "cairo_lang_starknet": "cefd35b040b9ad2cb1307ddeba5c5066366cd1001348d702246ed1b91d19a1ba",
+      "cairo_lang_starknet_classes": "3cef7d18a5fececfcb8437afd0ab7cfef08b8cb62a7516cf1f754aa368fadc6c",
+      "cairo_lang_test_plugin": "a7799870e5db02bbfc02335defe8008ee315781d0ce7218454c77fded4b776f5",
+      "cairo_lang_test_runner": "bc9b1eaee2209cba412573266583c7a8295fb1cec86f138919402836cdf47b44",
+      "cairo_lang_utils": "f355ff4a23e0278d2c0c83bc17ca0e74e1ba4c34b4a3eb487728113f6f169e02",
+      "salsa": "9f193d8912cb03ae52e6a5f302349696435c74dd374b7fed3a2c88db7aa28bff",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    },
+    "B": {
+      "cairo_lang_compiler": "44e1bf335fd538f7d99d2767c6ad68a6471bc7f4e436417f7e05103711ab1b35",
+      "cairo_lang_debug": "c022e23e11a5396fe4981d5f6ec5301e768211295854baa4bf3a9a65ef35dda2",
+      "cairo_lang_diagnostics": "3b1b379a4489834c553aa962db977fffbe77c63bd23251f08256131ad8385b65",
+      "cairo_lang_filesystem": "5b2d0722fbf6fe2aca8a8a3facb41786523b761743193f6bcd710d9b7646ecc8",
+      "cairo_lang_lowering": "78cc8923483b57fec90ab2a741085acd1a287cb758ce6ecabf82d969d871d42e",
+      "cairo_lang_runnable_utils": "42ac6fc87a9db78b109fb0263d9d59b7549d5b4f139d128b6169fcbe1acceb24",
+      "cairo_lang_sierra": "f188340d0b50939c1a0f8450579ba96e6159f539d81b42418240f5d6ce7216b2",
+      "cairo_lang_sierra_generator": "cc2631d8972119b55e8a88e76fdcd8c31596dd3dc5bf29fb548fb529afff8fc1",
+      "cairo_lang_sierra_to_casm": "d2cb1e5f51e504d33a829796feeca6182d79c232ef91d772bde80b623a80b6c6",
+      "cairo_lang_sierra_type_size": "5200ef0ad05290227bcbfec5fadedb04620c9d6dc0770096577241490475d027",
+      "cairo_lang_starknet": "f081fae2791b3f517aeb88f306c7fbc9a4bb81fc98c13646a5c4cb95a5192b09",
+      "cairo_lang_starknet_classes": "e9fa95398f41845b71af0627a4ba2965ff81966d1c4c16e07a826a8f180cbfea",
+      "cairo_lang_test_plugin": "4b720e88df91521a35bb86b3ff17181c77bfb9e66ab24e860e7b2c32a01f67dc",
+      "cairo_lang_test_runner": "09eaa3b87a342030be2c90edc1b30c0096ebc3dab1d0e4c6007268b6ff9aff71",
+      "cairo_lang_utils": "4273c0b3ed92a64e531b1092b56984f771402ecca58a9792e08736618b20670c",
+      "salsa": "9f193d8912cb03ae52e6a5f302349696435c74dd374b7fed3a2c88db7aa28bff",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    }
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "phase": "movement",
+  "project": {
+    "pins": {
+      "openzeppelin": [
+        "https://github.com/OpenZeppelin/cairo-contracts",
+        "f1c15a30a44311166e0368081c5f79ab5a02c1d3"
+      ],
+      "staking": [
+        "https://github.com/starkware-libs/starknet-staking",
+        "6467407bb81862b30ad44d6028351032a5c369b8"
+      ],
+      "starkware_utils": [
+        "https://github.com/starkware-libs/starkware-starknet-utils",
+        "c19a9487eb7377a147a63189bc8dd4c126b61522"
+      ]
+    },
+    "source": "5d4b28540221f2799cc7e70adc1c15689fe258243d9b7cb20f8263d7fa57800a",
+    "template": "461407c07208df16685d44e42aa963e80470484df4365daa80b0ae1a7e7cce61"
+  },
+  "revisions": {
+    "A": {
+      "binary": "5b24a99a72edac416322794f89e06d78fd76252c23bc99b5b7eb01d952661283",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "cli": "bb535fa742d96d60eb1963db617dac38b0159f1cf9eb7ae0fdb46a9a626bb621",
+      "commit": "077c9d25b74e223da48ee043f0045641bb8dd9e6",
+      "tree": "02900be9122e297731fff4e34f3c5b232f1a2f3f"
+    },
+    "B": {
+      "binary": "8ccc99288ff8b4fc015368eec9b42456a6fa2d88320a47965390680751b83302",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "cli": "c6f8bbbb2931adc504c5e90a4aff56fefae065688e9cb2b22e598a9303b52e2e",
+      "commit": "76eda24732cb0a6aa9845ef0d2411fbfc2ed6ed4",
+      "tree": "abe670b529617488c24efc3dde8de705f23b363e"
+    }
+  },
+  "samples": {
+    "app": [
+      {
+        "arm": "A",
+        "canonical": "7522c745fb3fc1224595a9152ea57186936d98bfe1573b1242fc5087aaea0785",
+        "sierra": "e911c641c96f7801df56d809c35e123ac33a1712022c6e0bbbde597bca0d3a85",
+        "stages": {
+          "Final": {
+            "bodies": 861,
+            "calls": 45458,
+            "input": "92c497fe39c8cc1a73db231bb992cb211a696ac22b6a5c40e15703b5fdccd576",
+            "new": 14427,
+            "old": 14427,
+            "output": "8e9cf8e51328b7dd6361b678297c5aca3ce9d23ef237fa0db0dfe5db4846b054",
+            "requested": 11567968,
+            "statements": 33411
+          },
+          "PostBaseline": {
+            "bodies": 861,
+            "calls": 40423,
+            "input": "f829bbff5954687b0a14062ea7f3a0f7f718011ed206e177eb6f5b504cd6f9a6",
+            "new": 14367,
+            "old": 14367,
+            "output": "f829bbff5954687b0a14062ea7f3a0f7f718011ed206e177eb6f5b504cd6f9a6",
+            "requested": 8317744,
+            "statements": 30717
+          },
+          "PreOptimizations": {
+            "bodies": 861,
+            "calls": 47653,
+            "input": "8fb98c6c05f1132b31fedc78be29f8b2c89a3e5f2ea99d663a35fbed5a8ef6b1",
+            "new": 18163,
+            "old": 18163,
+            "output": "f046b02044ef2788272ad97289b7658c8a9936853a64ecb4ba6ce3309e4d0f93",
+            "requested": 12212512,
+            "statements": 34717
+          }
+        }
+      },
+      {
+        "arm": "B",
+        "canonical": "7522c745fb3fc1224595a9152ea57186936d98bfe1573b1242fc5087aaea0785",
+        "sierra": "e911c641c96f7801df56d809c35e123ac33a1712022c6e0bbbde597bca0d3a85",
+        "stages": {
+          "Final": {
+            "bodies": 861,
+            "calls": 44849,
+            "input": "92c497fe39c8cc1a73db231bb992cb211a696ac22b6a5c40e15703b5fdccd576",
+            "new": 14427,
+            "old": 14427,
+            "output": "8e9cf8e51328b7dd6361b678297c5aca3ce9d23ef237fa0db0dfe5db4846b054",
+            "requested": 10660956,
+            "statements": 33411
+          },
+          "PostBaseline": {
+            "bodies": 861,
+            "calls": 39795,
+            "input": "f829bbff5954687b0a14062ea7f3a0f7f718011ed206e177eb6f5b504cd6f9a6",
+            "new": 14367,
+            "old": 14367,
+            "output": "f829bbff5954687b0a14062ea7f3a0f7f718011ed206e177eb6f5b504cd6f9a6",
+            "requested": 7744452,
+            "statements": 30717
+          },
+          "PreOptimizations": {
+            "bodies": 861,
+            "calls": 42706,
+            "input": "8fb98c6c05f1132b31fedc78be29f8b2c89a3e5f2ea99d663a35fbed5a8ef6b1",
+            "new": 18163,
+            "old": 18163,
+            "output": "f046b02044ef2788272ad97289b7658c8a9936853a64ecb4ba6ce3309e4d0f93",
+            "requested": 9039204,
+            "statements": 34717
+          }
+        }
+      },
+      {
+        "arm": "B",
+        "canonical": "7522c745fb3fc1224595a9152ea57186936d98bfe1573b1242fc5087aaea0785",
+        "sierra": "e911c641c96f7801df56d809c35e123ac33a1712022c6e0bbbde597bca0d3a85",
+        "stages": {
+          "Final": {
+            "bodies": 861,
+            "calls": 44793,
+            "input": "92c497fe39c8cc1a73db231bb992cb211a696ac22b6a5c40e15703b5fdccd576",
+            "new": 14427,
+            "old": 14427,
+            "output": "8e9cf8e51328b7dd6361b678297c5aca3ce9d23ef237fa0db0dfe5db4846b054",
+            "requested": 10561244,
+            "statements": 33411
+          },
+          "PostBaseline": {
+            "bodies": 861,
+            "calls": 39803,
+            "input": "f829bbff5954687b0a14062ea7f3a0f7f718011ed206e177eb6f5b504cd6f9a6",
+            "new": 14367,
+            "old": 14367,
+            "output": "f829bbff5954687b0a14062ea7f3a0f7f718011ed206e177eb6f5b504cd6f9a6",
+            "requested": 7769332,
+            "statements": 30717
+          },
+          "PreOptimizations": {
+            "bodies": 861,
+            "calls": 42703,
+            "input": "8fb98c6c05f1132b31fedc78be29f8b2c89a3e5f2ea99d663a35fbed5a8ef6b1",
+            "new": 18163,
+            "old": 18163,
+            "output": "f046b02044ef2788272ad97289b7658c8a9936853a64ecb4ba6ce3309e4d0f93",
+            "requested": 9032316,
+            "statements": 34717
+          }
+        }
+      },
+      {
+        "arm": "A",
+        "canonical": "7522c745fb3fc1224595a9152ea57186936d98bfe1573b1242fc5087aaea0785",
+        "sierra": "e911c641c96f7801df56d809c35e123ac33a1712022c6e0bbbde597bca0d3a85",
+        "stages": {
+          "Final": {
+            "bodies": 861,
+            "calls": 45451,
+            "input": "92c497fe39c8cc1a73db231bb992cb211a696ac22b6a5c40e15703b5fdccd576",
+            "new": 14427,
+            "old": 14427,
+            "output": "8e9cf8e51328b7dd6361b678297c5aca3ce9d23ef237fa0db0dfe5db4846b054",
+            "requested": 11567384,
+            "statements": 33411
+          },
+          "PostBaseline": {
+            "bodies": 861,
+            "calls": 40420,
+            "input": "f829bbff5954687b0a14062ea7f3a0f7f718011ed206e177eb6f5b504cd6f9a6",
+            "new": 14367,
+            "old": 14367,
+            "output": "f829bbff5954687b0a14062ea7f3a0f7f718011ed206e177eb6f5b504cd6f9a6",
+            "requested": 8309272,
+            "statements": 30717
+          },
+          "PreOptimizations": {
+            "bodies": 861,
+            "calls": 47654,
+            "input": "8fb98c6c05f1132b31fedc78be29f8b2c89a3e5f2ea99d663a35fbed5a8ef6b1",
+            "new": 18163,
+            "old": 18163,
+            "output": "f046b02044ef2788272ad97289b7658c8a9936853a64ecb4ba6ce3309e4d0f93",
+            "requested": 12200904,
+            "statements": 34717
+          }
+        }
+      }
+    ],
+    "stake": [
+      {
+        "arm": "A",
+        "canonical": "c4f0d170b296a1d1e8b0ce04e4a55235fac0ca92482d6b5c4fc6b241e4fd61e6",
+        "sierra": "ebe630c6101661dc5b0b7c4dfc9e362a559176dfc63ead37eb35d5abd307f1ef",
+        "stages": {
+          "Final": {
+            "bodies": 534,
+            "calls": 28135,
+            "input": "1528e04a7152bd8d8bb200a33288239f096c05c58f2175be4df4c86e5bf1d4ea",
+            "new": 7845,
+            "old": 7845,
+            "output": "a1dce0aa0b307088d11afc00075ceeaf8d19c33647d21d87e0497ececab447dc",
+            "requested": 6260292,
+            "statements": 22422
+          },
+          "PostBaseline": {
+            "bodies": 534,
+            "calls": 25050,
+            "input": "1b8ea268da7d94b778fa28ffec2ba2d4f041e01346194165f0222605211e2360",
+            "new": 7822,
+            "old": 7822,
+            "output": "1b8ea268da7d94b778fa28ffec2ba2d4f041e01346194165f0222605211e2360",
+            "requested": 4644720,
+            "statements": 20727
+          },
+          "PreOptimizations": {
+            "bodies": 534,
+            "calls": 24009,
+            "input": "a03a5bd12e5f42e9d4a0cf1c7c14b8856c24b56e9ff27694a78bf04358f02b44",
+            "new": 8709,
+            "old": 8709,
+            "output": "e8c1df51b20ee93608c36931df9696e3e9d79d5be2d2bb75b706914ca0c8be7c",
+            "requested": 5175024,
+            "statements": 16800
+          }
+        }
+      },
+      {
+        "arm": "B",
+        "canonical": "c4f0d170b296a1d1e8b0ce04e4a55235fac0ca92482d6b5c4fc6b241e4fd61e6",
+        "sierra": "ebe630c6101661dc5b0b7c4dfc9e362a559176dfc63ead37eb35d5abd307f1ef",
+        "stages": {
+          "Final": {
+            "bodies": 534,
+            "calls": 27882,
+            "input": "1528e04a7152bd8d8bb200a33288239f096c05c58f2175be4df4c86e5bf1d4ea",
+            "new": 7845,
+            "old": 7845,
+            "output": "a1dce0aa0b307088d11afc00075ceeaf8d19c33647d21d87e0497ececab447dc",
+            "requested": 6050776,
+            "statements": 22422
+          },
+          "PostBaseline": {
+            "bodies": 534,
+            "calls": 24798,
+            "input": "1b8ea268da7d94b778fa28ffec2ba2d4f041e01346194165f0222605211e2360",
+            "new": 7822,
+            "old": 7822,
+            "output": "1b8ea268da7d94b778fa28ffec2ba2d4f041e01346194165f0222605211e2360",
+            "requested": 4561696,
+            "statements": 20727
+          },
+          "PreOptimizations": {
+            "bodies": 534,
+            "calls": 21849,
+            "input": "a03a5bd12e5f42e9d4a0cf1c7c14b8856c24b56e9ff27694a78bf04358f02b44",
+            "new": 8709,
+            "old": 8709,
+            "output": "e8c1df51b20ee93608c36931df9696e3e9d79d5be2d2bb75b706914ca0c8be7c",
+            "requested": 4162260,
+            "statements": 16800
+          }
+        }
+      },
+      {
+        "arm": "B",
+        "canonical": "c4f0d170b296a1d1e8b0ce04e4a55235fac0ca92482d6b5c4fc6b241e4fd61e6",
+        "sierra": "ebe630c6101661dc5b0b7c4dfc9e362a559176dfc63ead37eb35d5abd307f1ef",
+        "stages": {
+          "Final": {
+            "bodies": 534,
+            "calls": 27872,
+            "input": "1528e04a7152bd8d8bb200a33288239f096c05c58f2175be4df4c86e5bf1d4ea",
+            "new": 7845,
+            "old": 7845,
+            "output": "a1dce0aa0b307088d11afc00075ceeaf8d19c33647d21d87e0497ececab447dc",
+            "requested": 6037496,
+            "statements": 22422
+          },
+          "PostBaseline": {
+            "bodies": 534,
+            "calls": 24802,
+            "input": "1b8ea268da7d94b778fa28ffec2ba2d4f041e01346194165f0222605211e2360",
+            "new": 7822,
+            "old": 7822,
+            "output": "1b8ea268da7d94b778fa28ffec2ba2d4f041e01346194165f0222605211e2360",
+            "requested": 4564896,
+            "statements": 20727
+          },
+          "PreOptimizations": {
+            "bodies": 534,
+            "calls": 21845,
+            "input": "a03a5bd12e5f42e9d4a0cf1c7c14b8856c24b56e9ff27694a78bf04358f02b44",
+            "new": 8709,
+            "old": 8709,
+            "output": "e8c1df51b20ee93608c36931df9696e3e9d79d5be2d2bb75b706914ca0c8be7c",
+            "requested": 4154836,
+            "statements": 16800
+          }
+        }
+      },
+      {
+        "arm": "A",
+        "canonical": "c4f0d170b296a1d1e8b0ce04e4a55235fac0ca92482d6b5c4fc6b241e4fd61e6",
+        "sierra": "ebe630c6101661dc5b0b7c4dfc9e362a559176dfc63ead37eb35d5abd307f1ef",
+        "stages": {
+          "Final": {
+            "bodies": 534,
+            "calls": 28136,
+            "input": "1528e04a7152bd8d8bb200a33288239f096c05c58f2175be4df4c86e5bf1d4ea",
+            "new": 7845,
+            "old": 7845,
+            "output": "a1dce0aa0b307088d11afc00075ceeaf8d19c33647d21d87e0497ececab447dc",
+            "requested": 6252908,
+            "statements": 22422
+          },
+          "PostBaseline": {
+            "bodies": 534,
+            "calls": 25058,
+            "input": "1b8ea268da7d94b778fa28ffec2ba2d4f041e01346194165f0222605211e2360",
+            "new": 7822,
+            "old": 7822,
+            "output": "1b8ea268da7d94b778fa28ffec2ba2d4f041e01346194165f0222605211e2360",
+            "requested": 4651120,
+            "statements": 20727
+          },
+          "PreOptimizations": {
+            "bodies": 534,
+            "calls": 24005,
+            "input": "a03a5bd12e5f42e9d4a0cf1c7c14b8856c24b56e9ff27694a78bf04358f02b44",
+            "new": 8709,
+            "old": 8709,
+            "output": "e8c1df51b20ee93608c36931df9696e3e9d79d5be2d2bb75b706914ca0c8be7c",
+            "requested": 5173408,
+            "statements": 16800
+          }
+        }
+      }
+    ]
+  },
+  "script": "2c0ac721f9d96550ba6847721298e1fea8f7df72e8c61b0ea8b454dc85b0f513"
+}
