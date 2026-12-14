@@ -64,3 +64,26 @@ earlier comparison with --baseline previous. Run flow/core.py with
 the first comparison. Run stress.py control and stress.py experiment
 with separate output directories. The larger experiment is tracked
 and qualified separately with replay.py.
+
+## Differential results
+
+All 4,096 groups completed with the same compiler pair and machine
+as the fixed suites. The 262,144 generated checks include 57,087
+exact expected failures. Their assertions succeeded on every ABBA
+arm. Replaying the archive independently of the live files reproduced
+the same integer outcomes and counts.
+
+| Cost | Lower | Higher | Largest increase |
+|---|---:|---:|---:|
+| Steps | 184,815 | 1,157 | 4 |
+| Estimated gas | 188,601 | 0 | 0 |
+| Range checks | 182,716 | 910 | 2 |
+| Memory holes | 109,250 | 2,053 | 4 |
+
+Counting each generated case once gives 47,640,804 → 27,123,480
+steps and 5,772,026,650 → 2,967,930,320 estimated gas. Successful
+weighted reductions contributed 14,585,122 → 6,249,304 steps.
+The maximum step regression includes seed 483033 case 28, from
+28 to 32 steps. Preserve these tradeoffs even when gas improves.
+Use `python3 rounds/spectrum/replay.py` to recompute the table and
+verify generator hashes, controls, pins and outcomes from receipts.jsonl.gz.
