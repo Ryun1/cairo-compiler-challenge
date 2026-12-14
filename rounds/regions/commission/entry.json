@@ -1,0 +1,651 @@
+{
+  "config": "90c3e6087fbb7de3d08aca565c082bd47b35da2ccc7c68ec921669651487a86e",
+  "deps": {
+    "pins": {
+      "openzeppelin": [
+        "https://github.com/OpenZeppelin/cairo-contracts",
+        "f1c15a30a44311166e0368081c5f79ab5a02c1d3"
+      ],
+      "staking": [
+        "https://github.com/starkware-libs/starknet-staking",
+        "6467407bb81862b30ad44d6028351032a5c369b8"
+      ],
+      "starkware_utils": [
+        "https://github.com/starkware-libs/starkware-starknet-utils",
+        "c19a9487eb7377a147a63189bc8dd4c126b61522"
+      ]
+    },
+    "source": "5d4b28540221f2799cc7e70adc1c15689fe258243d9b7cb20f8263d7fa57800a",
+    "template": "461407c07208df16685d44e42aa963e80470484df4365daa80b0ae1a7e7cce61"
+  },
+  "drivers": {
+    "A": {
+      "binary": "56fc1bc374aae6f3ca819fc3863373ada14de6434ad08b08ff7ddbde4f3a96a4",
+      "libs": {
+        "cairo_lang_compiler": "99cd06579fb4cfea083f3de17bc0206d30c05433a19ae98c69ce328220321dee",
+        "cairo_lang_debug": "e3a43ca8813e950fa6560ec51b26e530bf54ccc151bd2418fbeea8e7112a2cc8",
+        "cairo_lang_diagnostics": "18ce8188f15a7edd12667011bda48707b8300425581e779887feaadaf4ebf7cf",
+        "cairo_lang_filesystem": "ba53d74d92b90f3872b408e04f1a283fa44ad98580caa7b0b4eb13a6f36d9ba7",
+        "cairo_lang_lowering": "e11bf3ffcb55ad0807c6a6f3552c0883e2c8b37e98e96e8f7f7bb6e18ae8b793",
+        "cairo_lang_runnable_utils": "b68b4ad431733079aa1ffdd29dc582a8b647a5ace97fff2a07bff29195b404fa",
+        "cairo_lang_runner": "23e2fa2a50a9ebf9d7f795fe705bd5726c2a1efd48bd768ddc13a435a5bbf3bd",
+        "cairo_lang_sierra": "9951f2585f673130ef08edcffd3f7526acf050211c30f070b9876045a54f52f8",
+        "cairo_lang_sierra_generator": "592bb9d9c08b8dc5584ca6fe0f9fe758eb46d1ed0c4d40dc26c98248d66e6104",
+        "cairo_lang_sierra_to_casm": "2ec8e993ce979d25acd1c54621ea8b0cb5058582dc6593d689283a5fbb13ed11",
+        "cairo_lang_sierra_type_size": "fd172ecf1380e7f6ce03948599a3543921f85ee41248c9d13d347eca42be5120",
+        "cairo_lang_starknet": "faedcb97eedd8fe94018e145bd30936357c10ea49c35577f5c454d19a4efe82b",
+        "cairo_lang_starknet_classes": "dbc8ee0fc90d8d70cebd3238d7c559cc5492e20d7855b943015bb66cd0a69159",
+        "cairo_lang_test_plugin": "dd1f3e0f8d98633d12fddb5caaf11eea43b127931226db9c15b1367057736d0e",
+        "cairo_lang_test_runner": "c9914d6d81f2359dbc17cbbd085a18c482b877317abe6d4942a0e4ce75dc160b",
+        "cairo_lang_utils": "3867a9fe2b6ce15cd3d84e6280dc02a8108b0ab993066d017b864050ef8dbdfb",
+        "salsa": "9f193d8912cb03ae52e6a5f302349696435c74dd374b7fed3a2c88db7aa28bff",
+        "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+      }
+    },
+    "B": {
+      "binary": "97284da304986250fde03eeb62824e3ce1702186d4105c85981b9f85e81d337a",
+      "libs": {
+        "cairo_lang_compiler": "387225c70f0465335011964ed5fdad783d1a1d6973a74287f768922707c42675",
+        "cairo_lang_debug": "29443865034df5ab37e4e192053a127020885bf13e37da32d30c7a3ddca1ea02",
+        "cairo_lang_diagnostics": "f7a77ffcabd6315f02eb8d53bce121fd21ca8c47d5ec80fb6832fee5903e3008",
+        "cairo_lang_filesystem": "fde2951c461266820d8fc470d60e108504be8353d57d57b85e09be0191c839ce",
+        "cairo_lang_lowering": "8659f0aa6c135e86b4270f2bbc0f4bac6a60bd4ffb0fd15f50a804854c225926",
+        "cairo_lang_runnable_utils": "149fdbc09b6a82b9ce85f89d161b3d318193e0e03bf9b22eceb307d02b4acf38",
+        "cairo_lang_runner": "aa5453e3f5b7f677f983bc036b604961b01330b58e7e312526bcf6751a56c10c",
+        "cairo_lang_sierra": "25e649c65135487faff33da524f440b10b8a847ced9ee18dbb8fcceca8fc703d",
+        "cairo_lang_sierra_generator": "130eea9f4c81be58ad1e4b72d028fa53bb1e2efe01626ff495961a846082e719",
+        "cairo_lang_sierra_to_casm": "b053bdb691c9bbeb7617161109087119f0b0edcd141d61f12888614926a91ae8",
+        "cairo_lang_sierra_type_size": "ff71067589404da6647997f7a6d974c3ae49b54a6363b22b1cc346728921f610",
+        "cairo_lang_starknet": "436331c77e24435c7abd37f25931a6841abe132fcbffca8a3b8e39db440dd8d9",
+        "cairo_lang_starknet_classes": "0ea69a4e26b1bac119e08569456d6c5519997fbc4298dff93d80870495080e7a",
+        "cairo_lang_test_plugin": "4293c6fb649a0084122f2d68593da39bff1894caa887210c989f81b86547557e",
+        "cairo_lang_test_runner": "f1b964375a85b471e6eb9d57fa9f13af93f9a1bf0562a660436f807c889e16d8",
+        "cairo_lang_utils": "9fad32962805f3ec34e1fd67f5a89ca52f8447ede6bf482a9bc5f2f9d81b1b1d",
+        "salsa": "9f193d8912cb03ae52e6a5f302349696435c74dd374b7fed3a2c88db7aa28bff",
+        "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+      }
+    }
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "order": [
+    [
+      "A",
+      "241fbcecdd1aad526e020b6611a3dbf29637dcec1709eaac45ccc9583564f0de"
+    ],
+    [
+      "B",
+      "c5ac256de5116debf7d57e750b0291d63a961285a3deb20bc14a892863041d25"
+    ],
+    [
+      "B",
+      "c5ac256de5116debf7d57e750b0291d63a961285a3deb20bc14a892863041d25"
+    ],
+    [
+      "A",
+      "241fbcecdd1aad526e020b6611a3dbf29637dcec1709eaac45ccc9583564f0de"
+    ],
+    [
+      "A",
+      "241fbcecdd1aad526e020b6611a3dbf29637dcec1709eaac45ccc9583564f0de"
+    ],
+    [
+      "B",
+      "c5ac256de5116debf7d57e750b0291d63a961285a3deb20bc14a892863041d25"
+    ],
+    [
+      "B",
+      "c5ac256de5116debf7d57e750b0291d63a961285a3deb20bc14a892863041d25"
+    ],
+    [
+      "A",
+      "241fbcecdd1aad526e020b6611a3dbf29637dcec1709eaac45ccc9583564f0de"
+    ]
+  ],
+  "revisions": {
+    "A": {
+      "bench": "b4a54640bf7d509bea62339b0e35d55a692690950fa1b5bdf0cba2637b94fc28",
+      "binary": "aeaab6b39dce746fb0f97eca217cd8d2e8f374a4dc01d1119c6450835da8d92f",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "a34e53e08846f0c69c2657983905ac0af464baf0",
+      "tree": "e6e29aae714a2deac4f1274b1dd9bd92e4bfcb8c"
+    },
+    "B": {
+      "bench": "b4a54640bf7d509bea62339b0e35d55a692690950fa1b5bdf0cba2637b94fc28",
+      "binary": "4b603c32dbb42d6fbf24b2200b7857b77ef0c91e6e712049dbe720bfd547beac",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "562c46a3c103077859b805a43e0dff6672f5030c",
+      "tree": "a01a91edc28ecddd7aeb9bee6363af9092663daa"
+    }
+  },
+  "runs": {
+    "A": {
+      "entry": "staking::reward_supplier::reward_supplier::RewardSupplier::__wrapper__RewardSupplierImpl__calculate_current_epoch_rewards",
+      "results": [
+        {
+          "builtins": {
+            "range_check": 58
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 233730,
+          "holes": 43,
+          "input": "0 3600",
+          "output": [
+            "0",
+            "0"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 359
+        },
+        {
+          "builtins": {
+            "range_check": 58
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 233730,
+          "holes": 43,
+          "input": "1 3600",
+          "output": [
+            "0",
+            "0"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 359
+        },
+        {
+          "builtins": {
+            "range_check": 58
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 233730,
+          "holes": 43,
+          "input": "8760 3600",
+          "output": [
+            "1",
+            "0"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 359
+        },
+        {
+          "builtins": {
+            "range_check": 58
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 233730,
+          "holes": 43,
+          "input": "10000000000000000000000000 3600",
+          "output": [
+            "856164383561643835617",
+            "285388127853881278538"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 360
+        },
+        {
+          "builtins": {
+            "range_check": 58
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 233730,
+          "holes": 43,
+          "input": "340282366920938463463374607431768211455 31536000",
+          "output": [
+            "255211775190703847597530955573826158592",
+            "85070591730234615865843651857942052863"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 360
+        },
+        {
+          "builtins": {
+            "range_check": 58
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 233730,
+          "holes": 43,
+          "input": "340282366920938463463374607431768211455 1",
+          "output": [
+            "8092712303104510641727896866243",
+            "2697570767701503547242632288747"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 360
+        },
+        {
+          "builtins": {
+            "range_check": 58
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 233730,
+          "holes": 43,
+          "input": "340282366920938463463374607431768211455 1200",
+          "output": [
+            "9711254763725412770073476239491102",
+            "3237084921241804256691158746497033"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 360
+        },
+        {
+          "builtins": {
+            "range_check": 58
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 233730,
+          "holes": 43,
+          "input": "103 31536000",
+          "output": [
+            "78",
+            "25"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 359
+        },
+        {
+          "builtins": {
+            "range_check": 58
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 233730,
+          "holes": 43,
+          "input": "100 31536000",
+          "output": [
+            "75",
+            "25"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 359
+        },
+        {
+          "builtins": {
+            "range_check": 26
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 234640,
+          "holes": 115,
+          "input": "4 0",
+          "output": [
+            "5420154128225384396790819266608"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "panic",
+          "steps": 253
+        },
+        {
+          "builtins": {
+            "range_check": 29
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 234640,
+          "holes": 109,
+          "input": "4 31536001",
+          "output": [
+            "5420154128225384396790819266608"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "panic",
+          "steps": 262
+        }
+      ]
+    },
+    "B": {
+      "entry": "staking::reward_supplier::reward_supplier::RewardSupplier::__wrapper__RewardSupplierImpl__calculate_current_epoch_rewards",
+      "results": [
+        {
+          "builtins": {
+            "range_check": 37
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 223760,
+          "holes": 43,
+          "input": "0 3600",
+          "output": [
+            "0",
+            "0"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 276
+        },
+        {
+          "builtins": {
+            "range_check": 37
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 223760,
+          "holes": 43,
+          "input": "1 3600",
+          "output": [
+            "0",
+            "0"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 276
+        },
+        {
+          "builtins": {
+            "range_check": 37
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 223760,
+          "holes": 43,
+          "input": "8760 3600",
+          "output": [
+            "1",
+            "0"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 276
+        },
+        {
+          "builtins": {
+            "range_check": 37
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 223760,
+          "holes": 43,
+          "input": "10000000000000000000000000 3600",
+          "output": [
+            "856164383561643835617",
+            "285388127853881278538"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 277
+        },
+        {
+          "builtins": {
+            "range_check": 37
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 223760,
+          "holes": 43,
+          "input": "340282366920938463463374607431768211455 31536000",
+          "output": [
+            "255211775190703847597530955573826158592",
+            "85070591730234615865843651857942052863"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 277
+        },
+        {
+          "builtins": {
+            "range_check": 37
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 223760,
+          "holes": 43,
+          "input": "340282366920938463463374607431768211455 1",
+          "output": [
+            "8092712303104510641727896866243",
+            "2697570767701503547242632288747"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 277
+        },
+        {
+          "builtins": {
+            "range_check": 37
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 223760,
+          "holes": 43,
+          "input": "340282366920938463463374607431768211455 1200",
+          "output": [
+            "9711254763725412770073476239491102",
+            "3237084921241804256691158746497033"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 277
+        },
+        {
+          "builtins": {
+            "range_check": 37
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 223760,
+          "holes": 43,
+          "input": "103 31536000",
+          "output": [
+            "78",
+            "25"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 276
+        },
+        {
+          "builtins": {
+            "range_check": 37
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 223760,
+          "holes": 43,
+          "input": "100 31536000",
+          "output": [
+            "75",
+            "25"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "ok",
+          "steps": 276
+        },
+        {
+          "builtins": {
+            "range_check": 26
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 224670,
+          "holes": 55,
+          "input": "4 0",
+          "output": [
+            "5420154128225384396790819266608"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "panic",
+          "steps": 253
+        },
+        {
+          "builtins": {
+            "range_check": 29
+          },
+          "calls": {
+            "CallContract": 2,
+            "GetExecutionInfo": 1,
+            "StorageRead": 4
+          },
+          "gas": 224670,
+          "holes": 49,
+          "input": "4 31536001",
+          "output": [
+            "5420154128225384396790819266608"
+          ],
+          "setup": {
+            "Deploy": 1,
+            "StorageWrite": 4
+          },
+          "status": "panic",
+          "steps": 262
+        }
+      ]
+    }
+  },
+  "sources": {
+    "../../flow/staking_setup.py": "14c555fe9acef2a9391d3ae61ee1da024b079a6b269a47886bb62fc579274fbb",
+    "../contracts/link.py": "3c1e2bce055b783a753a083e4185acf640621e7d3ca431131de9a29f41bbcdde",
+    "entry.py": "3436ff02d19c632df55a1bbd292b79081e23acf0400b3a063108dd1f55e0293e",
+    "entry.rs": "c9e3196a2883d03625c7032fd7936da05ddababded7f376199aa9fbd9d644580",
+    "feeds.cairo": "4231c01fd77969a28d615b1613f1da657a03b2da8145e5a89b0fab5e95bfbd04",
+    "link_driver.py": "646194ded30ea5e6dd5049568eb75c2c5d5f02b0c2bb462baf1b0f58ad624653",
+    "stake.py": "09b0a26a69430df5ad7ae18efb3bc8692bd384e95cbe8f5b10f36f997349c633"
+  }
+}
