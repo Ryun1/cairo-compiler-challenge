@@ -1,9 +1,10 @@
 # Cairo compiler challenge
 
 Make Cairo programs cheaper to compile, run and prove while preserving their behavior.
-This repository owns the experiment, guardrails and review evidence. The implementation
-belongs in a fork of [Cairo](https://github.com/starkware-libs/cairo). A winning change
-should be usable by upstream without a dependency on this repository.
+This repository contains the benchmarks, Lean proofs and review evidence for
+[Starknet Innovation’s Cairo compiler](https://github.com/starknet-innovation/cairo).
+Compiler changes should be usable by [upstream Cairo](https://github.com/starkware-libs/cairo)
+without a dependency on this repository.
 
 The first round covers Cairo source through Sierra and CASM, execution in the Cairo test
 runner, incremental analysis and a Scarb consumer. The long-term target is 100× on named
@@ -12,11 +13,12 @@ workloads. Each result needs a specific unit, workload and comparison boundary.
 
 ## Published compiler and results
 
-Start with the [integrated Cairo compiler](https://github.com/teddyjfpender/cairo/tree/perf/equinox)
-and [measurements against its upstream parent](rounds/stock/README.md).
-The [research checkpoint](rounds/adoption/CHECKPOINT.md) links the
-separate experiments, reproduction commands, development history and
-known limitations. The parent revision remains unchanged on the fork's main branch.
+The [compiler’s main branch](https://github.com/starknet-innovation/cairo/tree/main)
+combines Equinox with the branch arithmetic, editable buffer and mixed multiplication changes.
+The [upstream comparison](rounds/stock/README.md) measures the earlier
+[Equinox revision](https://github.com/starknet-innovation/cairo/tree/c8dca1b63e233152403504109340fd9989e9f4c2).
+The [research checkpoint](rounds/adoption/CHECKPOINT.md) links each experiment to its
+compiler revision, reproduction commands and known limitations.
 
 ## Quick start
 
