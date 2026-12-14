@@ -1,0 +1,4102 @@
+{
+  "drivers": {
+    "A": {
+      "cairo_lang_compiler": "8ed11a0a2215485fe3d80b05bef40edbfd7ec4a3240fb473dc9740bbf37053e1",
+      "cairo_lang_filesystem": "85361c6aaffd5f2bba6679bf8887ce41e7579233419ceeb1121f1403438570c4",
+      "cairo_lang_lowering": "bb2f4e680fc72f01cee2af44ee22a313319aa3eda02e3f838e095da8d5604512",
+      "cairo_lang_starknet": "f72962124dd6e6e9f4f06ef5c431bb9a4af4b172513b5665d68e4f8820f8b1f0",
+      "cairo_lang_starknet_classes": "9c43f285f1b00f55f6f6a9f8959bc8290f450fed0509c212c589c344cabe5f8f",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    },
+    "B": {
+      "cairo_lang_compiler": "1789d77a3e126ffb455074099b66809ca228122fd5b70bfaeb1f1cd0e084bd43",
+      "cairo_lang_filesystem": "da21713cb2ef11536be4df8cdafd0e1b59720e0745b965c5904042f559344247",
+      "cairo_lang_lowering": "1d23e61dfdec8e1374e52ffa73b782dd35b94cf50aaa17c4fc0064ac97f87db6",
+      "cairo_lang_starknet": "cbb2e4056b4b1fa0d38dc8399c24fae689860f7bb5fc307631c96ad4adf93fc9",
+      "cairo_lang_starknet_classes": "850bd5b9e4ebd628645fca904943487428ed025cd93fc826c662877f67905039",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    }
+  },
+  "hashes": [
+    "f6d3538057c856331fed6093adaffcf9acdddf1c4b5b94013ba9120693d097bc",
+    "f6d3538057c856331fed6093adaffcf9acdddf1c4b5b94013ba9120693d097bc",
+    "f6d3538057c856331fed6093adaffcf9acdddf1c4b5b94013ba9120693d097bc",
+    "f6d3538057c856331fed6093adaffcf9acdddf1c4b5b94013ba9120693d097bc",
+    "f6d3538057c856331fed6093adaffcf9acdddf1c4b5b94013ba9120693d097bc",
+    "ad14b28971c7d006ca3ae46bddbccdca1fe3f06e66cc0be248da3f7edb8e05a5",
+    "ad14b28971c7d006ca3ae46bddbccdca1fe3f06e66cc0be248da3f7edb8e05a5",
+    "f6d3538057c856331fed6093adaffcf9acdddf1c4b5b94013ba9120693d097bc",
+    "f6d3538057c856331fed6093adaffcf9acdddf1c4b5b94013ba9120693d097bc",
+    "ad14b28971c7d006ca3ae46bddbccdca1fe3f06e66cc0be248da3f7edb8e05a5",
+    "ad14b28971c7d006ca3ae46bddbccdca1fe3f06e66cc0be248da3f7edb8e05a5",
+    "f6d3538057c856331fed6093adaffcf9acdddf1c4b5b94013ba9120693d097bc"
+  ],
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "order": "AAAAABBAABBA",
+  "revisions": {
+    "A": {
+      "binary": "e08e2b9156067d20fa0f4ab18d70fcba09c6aa0865f908aae86f12d6afabc214",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "887a6b9a7754def709d4648ef0759691272f92bf",
+      "tree": "3030f71cd203b04014e785196a79dc27faa8bdf2"
+    },
+    "B": {
+      "binary": "25c0bb859cee2e10e6eb8fb569b16ad102871ea04e6534955f80a9a39cac943e",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "e7cdd95e74e0a938e307aa14aace31d69890d495",
+      "tree": "80c58c68696e8819a6a0abd072b54d8772e1e3f2"
+    }
+  },
+  "samples": {
+    "A": {
+      "contract": {
+        "abi": [
+          {
+            "interface_name": "feed::IEvents",
+            "name": "Ledger",
+            "type": "impl"
+          },
+          {
+            "members": [
+              {
+                "name": "snapshot",
+                "type": "@core::array::Array::<core::felt252>"
+              }
+            ],
+            "name": "core::array::Span::<core::felt252>",
+            "type": "struct"
+          },
+          {
+            "name": "core::option::Option::<core::integer::u128>",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "Some",
+                "type": "core::integer::u128"
+              },
+              {
+                "name": "None",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "members": [
+              {
+                "name": "channel",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "epoch",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "count",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "amount",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "feed::Receipt",
+            "type": "struct"
+          },
+          {
+            "name": "core::option::Option::<feed::Receipt>",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "Some",
+                "type": "feed::Receipt"
+              },
+              {
+                "name": "None",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "members": [
+              {
+                "name": "snapshot",
+                "type": "@core::array::Array::<(core::integer::u128, core::integer::u128)>"
+              }
+            ],
+            "name": "core::array::Span::<(core::integer::u128, core::integer::u128)>",
+            "type": "struct"
+          },
+          {
+            "items": [
+              {
+                "inputs": [
+                  {
+                    "name": "raw",
+                    "type": "core::array::Span::<core::felt252>"
+                  },
+                  {
+                    "name": "channel",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "total",
+                "outputs": [
+                  {
+                    "type": "core::option::Option::<core::integer::u128>"
+                  }
+                ],
+                "state_mutability": "view",
+                "type": "function"
+              },
+              {
+                "inputs": [
+                  {
+                    "name": "raw",
+                    "type": "core::array::Span::<core::felt252>"
+                  }
+                ],
+                "name": "first",
+                "outputs": [
+                  {
+                    "type": "core::option::Option::<feed::Receipt>"
+                  }
+                ],
+                "state_mutability": "view",
+                "type": "function"
+              },
+              {
+                "inputs": [
+                  {
+                    "name": "rows",
+                    "type": "core::array::Span::<(core::integer::u128, core::integer::u128)>"
+                  }
+                ],
+                "name": "invoice",
+                "outputs": [
+                  {
+                    "type": "core::option::Option::<core::integer::u128>"
+                  }
+                ],
+                "state_mutability": "view",
+                "type": "function"
+              }
+            ],
+            "name": "feed::IEvents",
+            "type": "interface"
+          },
+          {
+            "kind": "enum",
+            "name": "feed::feed::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1556,
+        "compiled_hash": "0xfad83c4d4dc75b3e7b63e87c7ee234aa73014e7842c8dbc0576fa4539cce19",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 1,
+              "selector": "0x12e3fbb06193c3a65b6ccb60c9ec6fb32af21c16d3f6ac10039258c2a5d4d2d"
+            },
+            {
+              "function_idx": 0,
+              "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+            },
+            {
+              "function_idx": 2,
+              "selector": "0x3372a4cc0002051c93b613b3773a0504f5c4bec91841fdd33ab7b1cb08ec5e4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 739,
+        "unsupported": null
+      },
+      "vm": {
+        "feed::tests::billed": {
+          "builtin.range_check_builtin": 5648,
+          "gas": 5757270,
+          "holes": 3,
+          "steps": 51985,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::channel": {
+          "builtin.range_check_builtin": 22,
+          "gas": 91650,
+          "holes": 8,
+          "steps": 283,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::disputed": {
+          "builtin.range_check_builtin": 5644,
+          "gas": 5754360,
+          "holes": 5,
+          "steps": 51958,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::empty": {
+          "builtin.range_check_builtin": 8,
+          "gas": 84340,
+          "holes": 31,
+          "steps": 180,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::hostile": {
+          "builtin.range_check_builtin": 19,
+          "gas": 91650,
+          "holes": 18,
+          "steps": 269,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::maximum": {
+          "builtin.range_check_builtin": 27,
+          "gas": 94690,
+          "holes": 2,
+          "steps": 318,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::oversized": {
+          "builtin.range_check_builtin": 25,
+          "gas": 91650,
+          "holes": 2,
+          "steps": 291,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::singleton": {
+          "builtin.range_check_builtin": 35,
+          "gas": 100830,
+          "holes": 8,
+          "steps": 367,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::totals": {
+          "builtin.range_check_builtin": 10382,
+          "gas": 9168050,
+          "holes": 3,
+          "steps": 82781,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::truncated": {
+          "builtin.range_check_builtin": 10375,
+          "gas": 9164710,
+          "holes": 13,
+          "steps": 82737,
+          "syscall.LibraryCall": 1
+        },
+        "guards::guards::consumed": {
+          "builtin.range_check_builtin": 21,
+          "gas": 33180,
+          "holes": 11,
+          "steps": 300
+        },
+        "guards::guards::distinct_panic": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3140,
+          "holes": 1,
+          "steps": 31
+        },
+        "guards::guards::high_limb": {
+          "builtin.range_check_builtin": 13,
+          "gas": 9450,
+          "holes": 7,
+          "steps": 76
+        },
+        "guards::guards::many": {
+          "builtin.range_check_builtin": 14,
+          "gas": 11450,
+          "holes": 3,
+          "steps": 101
+        },
+        "guards::guards::missing": {
+          "builtin.range_check_builtin": 11,
+          "gas": 20860,
+          "holes": 31,
+          "steps": 146
+        },
+        "guards::guards::no_panic": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3340,
+          "holes": 11,
+          "steps": 22
+        },
+        "guards::guards::observed": {
+          "builtin.range_check_builtin": 10,
+          "gas": 17140,
+          "holes": 5,
+          "steps": 155
+        },
+        "guards::guards::priority": {
+          "builtin.range_check_builtin": 9,
+          "gas": 10240,
+          "holes": 7,
+          "steps": 84
+        },
+        "guards::guards::retained": {
+          "builtin.range_check_builtin": 13,
+          "gas": 12520,
+          "holes": 7,
+          "steps": 106
+        },
+        "guards::guards::reverse": {
+          "builtin.range_check_builtin": 13,
+          "gas": 20410,
+          "holes": 11,
+          "steps": 179
+        },
+        "guards::guards::reversed_order": {
+          "builtin.range_check_builtin": 8,
+          "gas": 8030,
+          "holes": 3,
+          "steps": 71
+        },
+        "guards::guards::shifted": {
+          "builtin.range_check_builtin": 10,
+          "gas": 15010,
+          "holes": 2,
+          "steps": 142
+        },
+        "matrix::matrix::adjust_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_1": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_10": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3520,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::adjust_11": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::adjust_12": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::adjust_13": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4120,
+          "holes": 1,
+          "steps": 36
+        },
+        "matrix::matrix::adjust_14": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4120,
+          "holes": 1,
+          "steps": 36
+        },
+        "matrix::matrix::adjust_15": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4120,
+          "holes": 1,
+          "steps": 36
+        },
+        "matrix::matrix::adjust_16": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3520,
+          "holes": 3,
+          "steps": 30
+        },
+        "matrix::matrix::adjust_17": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3520,
+          "holes": 3,
+          "steps": 30
+        },
+        "matrix::matrix::adjust_18": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3520,
+          "holes": 3,
+          "steps": 30
+        },
+        "matrix::matrix::adjust_19": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_2": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::adjust_20": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_21": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_22": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_3": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::adjust_4": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3720,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::adjust_5": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3920,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::adjust_6": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3920,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::adjust_7": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3920,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::adjust_8": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3520,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::adjust_9": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3520,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::amounts_0": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3380,
+          "holes": 2,
+          "steps": 29
+        },
+        "matrix::matrix::amounts_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 2,
+          "steps": 31
+        },
+        "matrix::matrix::amounts_10": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 2,
+          "steps": 33
+        },
+        "matrix::matrix::amounts_11": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 2,
+          "steps": 33
+        },
+        "matrix::matrix::amounts_12": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::amounts_13": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::amounts_14": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::amounts_15": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 27
+        },
+        "matrix::matrix::amounts_16": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 28
+        },
+        "matrix::matrix::amounts_17": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 28
+        },
+        "matrix::matrix::amounts_18": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 28
+        },
+        "matrix::matrix::amounts_2": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 2,
+          "steps": 31
+        },
+        "matrix::matrix::amounts_3": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 2,
+          "steps": 31
+        },
+        "matrix::matrix::amounts_4": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 29
+        },
+        "matrix::matrix::amounts_5": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 29
+        },
+        "matrix::matrix::amounts_6": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 29
+        },
+        "matrix::matrix::amounts_7": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 29
+        },
+        "matrix::matrix::amounts_8": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::amounts_9": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 2,
+          "steps": 33
+        },
+        "matrix::matrix::cross_0": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3380,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::cross_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::cross_10": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::cross_11": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::cross_12": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 3,
+          "steps": 28
+        },
+        "matrix::matrix::cross_13": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 3,
+          "steps": 28
+        },
+        "matrix::matrix::cross_14": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 3,
+          "steps": 28
+        },
+        "matrix::matrix::cross_15": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::cross_16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::cross_17": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::cross_18": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::cross_2": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::cross_3": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::cross_4": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::cross_5": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::cross_6": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::cross_7": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3180,
+          "holes": 5,
+          "steps": 25
+        },
+        "matrix::matrix::cross_8": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3180,
+          "holes": 5,
+          "steps": 25
+        },
+        "matrix::matrix::cross_9": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::delta_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4090,
+          "holes": 10,
+          "steps": 22
+        },
+        "matrix::matrix::delta_1": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4090,
+          "holes": 10,
+          "steps": 22
+        },
+        "matrix::matrix::delta_10": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::delta_11": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::delta_12": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::delta_13": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::delta_14": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::delta_15": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::delta_16": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4290,
+          "holes": 1,
+          "steps": 38
+        },
+        "matrix::matrix::delta_17": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::delta_18": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::delta_19": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::delta_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::delta_20": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::delta_21": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::delta_22": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::delta_23": {
+          "builtin.range_check_builtin": 3,
+          "gas": 4090,
+          "holes": 7,
+          "steps": 28
+        },
+        "matrix::matrix::delta_24": {
+          "builtin.range_check_builtin": 3,
+          "gas": 4090,
+          "holes": 7,
+          "steps": 28
+        },
+        "matrix::matrix::delta_25": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::delta_26": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::delta_27": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::delta_28": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::delta_29": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::delta_3": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::delta_30": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::delta_31": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4090,
+          "holes": 10,
+          "steps": 22
+        },
+        "matrix::matrix::delta_32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4090,
+          "holes": 10,
+          "steps": 22
+        },
+        "matrix::matrix::delta_33": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4090,
+          "holes": 10,
+          "steps": 22
+        },
+        "matrix::matrix::delta_34": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4090,
+          "holes": 10,
+          "steps": 22
+        },
+        "matrix::matrix::delta_4": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::delta_5": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::delta_6": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::delta_7": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::delta_8": {
+          "builtin.range_check_builtin": 3,
+          "gas": 4090,
+          "holes": 7,
+          "steps": 28
+        },
+        "matrix::matrix::delta_9": {
+          "builtin.range_check_builtin": 3,
+          "gas": 4090,
+          "holes": 7,
+          "steps": 28
+        },
+        "matrix::matrix::epochs_0": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3380,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::epochs_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::epochs_10": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::epochs_11": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::epochs_12": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 3,
+          "steps": 28
+        },
+        "matrix::matrix::epochs_13": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 3,
+          "steps": 28
+        },
+        "matrix::matrix::epochs_14": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 3,
+          "steps": 28
+        },
+        "matrix::matrix::epochs_15": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::epochs_16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::epochs_17": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::epochs_18": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::epochs_2": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::epochs_3": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::epochs_4": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::epochs_5": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::epochs_6": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::epochs_7": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3180,
+          "holes": 5,
+          "steps": 25
+        },
+        "matrix::matrix::epochs_8": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3180,
+          "holes": 5,
+          "steps": 25
+        },
+        "matrix::matrix::epochs_9": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::labels_0": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3830,
+          "holes": 2,
+          "steps": 33
+        },
+        "matrix::matrix::labels_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4030,
+          "holes": 2,
+          "steps": 35
+        },
+        "matrix::matrix::labels_10": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4230,
+          "holes": 2,
+          "steps": 37
+        },
+        "matrix::matrix::labels_11": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4230,
+          "holes": 2,
+          "steps": 37
+        },
+        "matrix::matrix::labels_12": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3630,
+          "holes": 4,
+          "steps": 31
+        },
+        "matrix::matrix::labels_13": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3630,
+          "holes": 4,
+          "steps": 31
+        },
+        "matrix::matrix::labels_14": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3630,
+          "holes": 4,
+          "steps": 31
+        },
+        "matrix::matrix::labels_15": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3630,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::labels_16": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3630,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::labels_17": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3630,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::labels_18": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3630,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::labels_2": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4030,
+          "holes": 2,
+          "steps": 35
+        },
+        "matrix::matrix::labels_3": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4030,
+          "holes": 2,
+          "steps": 35
+        },
+        "matrix::matrix::labels_4": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3630,
+          "holes": 2,
+          "steps": 33
+        },
+        "matrix::matrix::labels_5": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3630,
+          "holes": 2,
+          "steps": 33
+        },
+        "matrix::matrix::labels_6": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3630,
+          "holes": 2,
+          "steps": 33
+        },
+        "matrix::matrix::labels_7": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3630,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::labels_8": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3630,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::labels_9": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4230,
+          "holes": 2,
+          "steps": 37
+        },
+        "matrix::matrix::sides_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4090,
+          "holes": 10,
+          "steps": 22
+        },
+        "matrix::matrix::sides_1": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4090,
+          "holes": 10,
+          "steps": 22
+        },
+        "matrix::matrix::sides_10": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::sides_11": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::sides_12": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::sides_13": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::sides_14": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::sides_15": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::sides_16": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4290,
+          "holes": 1,
+          "steps": 38
+        },
+        "matrix::matrix::sides_17": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::sides_18": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::sides_19": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::sides_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::sides_20": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::sides_21": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::sides_22": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::sides_23": {
+          "builtin.range_check_builtin": 3,
+          "gas": 4090,
+          "holes": 7,
+          "steps": 28
+        },
+        "matrix::matrix::sides_24": {
+          "builtin.range_check_builtin": 3,
+          "gas": 4090,
+          "holes": 7,
+          "steps": 28
+        },
+        "matrix::matrix::sides_25": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::sides_26": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::sides_27": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::sides_28": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::sides_29": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::sides_3": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::sides_30": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::sides_31": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4090,
+          "holes": 10,
+          "steps": 22
+        },
+        "matrix::matrix::sides_32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4090,
+          "holes": 10,
+          "steps": 22
+        },
+        "matrix::matrix::sides_33": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4090,
+          "holes": 10,
+          "steps": 22
+        },
+        "matrix::matrix::sides_34": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4090,
+          "holes": 10,
+          "steps": 22
+        },
+        "matrix::matrix::sides_4": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::sides_5": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::sides_6": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::sides_7": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::sides_8": {
+          "builtin.range_check_builtin": 3,
+          "gas": 4090,
+          "holes": 7,
+          "steps": 28
+        },
+        "matrix::matrix::sides_9": {
+          "builtin.range_check_builtin": 3,
+          "gas": 4090,
+          "holes": 7,
+          "steps": 28
+        },
+        "matrix::matrix::signed_0": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4290,
+          "holes": 1,
+          "steps": 38
+        },
+        "matrix::matrix::signed_1": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_10": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::signed_11": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::signed_12": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_13": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_14": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_15": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_16": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_17": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_18": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::signed_19": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::signed_2": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_20": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::signed_21": {
+          "builtin.range_check_builtin": 3,
+          "gas": 4090,
+          "holes": 6,
+          "steps": 27
+        },
+        "matrix::matrix::signed_22": {
+          "builtin.range_check_builtin": 3,
+          "gas": 4090,
+          "holes": 6,
+          "steps": 27
+        },
+        "matrix::matrix::signed_23": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::signed_24": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::signed_25": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::signed_26": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_27": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_28": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_29": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_3": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_30": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_4": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::signed_5": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::signed_6": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::signed_7": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 3,
+          "steps": 33
+        },
+        "matrix::matrix::signed_8": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 3,
+          "steps": 33
+        },
+        "matrix::matrix::signed_9": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::turn_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_1": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_10": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3720,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::turn_11": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3920,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::turn_12": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3920,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::turn_13": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3920,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::turn_14": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3520,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::turn_15": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3520,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::turn_16": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3520,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::turn_17": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::turn_18": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::turn_19": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4120,
+          "holes": 1,
+          "steps": 36
+        },
+        "matrix::matrix::turn_2": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_20": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4120,
+          "holes": 1,
+          "steps": 36
+        },
+        "matrix::matrix::turn_21": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4120,
+          "holes": 1,
+          "steps": 36
+        },
+        "matrix::matrix::turn_22": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3520,
+          "holes": 3,
+          "steps": 30
+        },
+        "matrix::matrix::turn_23": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3520,
+          "holes": 3,
+          "steps": 30
+        },
+        "matrix::matrix::turn_24": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3520,
+          "holes": 3,
+          "steps": 30
+        },
+        "matrix::matrix::turn_25": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_26": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_27": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_28": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_3": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_4": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_5": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::turn_6": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::turn_7": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::turn_8": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::turn_9": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::units_0": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3380,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::units_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::units_10": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::units_11": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::units_12": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 3,
+          "steps": 28
+        },
+        "matrix::matrix::units_13": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 3,
+          "steps": 28
+        },
+        "matrix::matrix::units_14": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 3,
+          "steps": 28
+        },
+        "matrix::matrix::units_15": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::units_16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::units_17": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::units_18": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::units_2": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::units_3": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::units_4": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::units_5": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::units_6": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::units_7": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3180,
+          "holes": 5,
+          "steps": 25
+        },
+        "matrix::matrix::units_8": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3180,
+          "holes": 5,
+          "steps": 25
+        },
+        "matrix::matrix::units_9": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::wire_0": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3920,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::wire_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4120,
+          "holes": 1,
+          "steps": 36
+        },
+        "matrix::matrix::wire_10": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3720,
+          "holes": 4,
+          "steps": 30
+        },
+        "matrix::matrix::wire_11": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3720,
+          "holes": 4,
+          "steps": 31
+        },
+        "matrix::matrix::wire_12": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4320,
+          "holes": 1,
+          "steps": 38
+        },
+        "matrix::matrix::wire_13": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4320,
+          "holes": 1,
+          "steps": 38
+        },
+        "matrix::matrix::wire_14": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4320,
+          "holes": 1,
+          "steps": 38
+        },
+        "matrix::matrix::wire_15": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3720,
+          "holes": 3,
+          "steps": 32
+        },
+        "matrix::matrix::wire_16": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3720,
+          "holes": 3,
+          "steps": 32
+        },
+        "matrix::matrix::wire_17": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3720,
+          "holes": 3,
+          "steps": 32
+        },
+        "matrix::matrix::wire_18": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3720,
+          "holes": 7,
+          "steps": 26
+        },
+        "matrix::matrix::wire_19": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3720,
+          "holes": 7,
+          "steps": 26
+        },
+        "matrix::matrix::wire_2": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4120,
+          "holes": 1,
+          "steps": 36
+        },
+        "matrix::matrix::wire_20": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3720,
+          "holes": 7,
+          "steps": 26
+        },
+        "matrix::matrix::wire_21": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3720,
+          "holes": 5,
+          "steps": 27
+        },
+        "matrix::matrix::wire_22": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3720,
+          "holes": 5,
+          "steps": 28
+        },
+        "matrix::matrix::wire_23": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3720,
+          "holes": 5,
+          "steps": 28
+        },
+        "matrix::matrix::wire_24": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3720,
+          "holes": 5,
+          "steps": 28
+        },
+        "matrix::matrix::wire_3": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4120,
+          "holes": 1,
+          "steps": 36
+        },
+        "matrix::matrix::wire_4": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3720,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::wire_5": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3720,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::wire_6": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3720,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::wire_7": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3720,
+          "holes": 5,
+          "steps": 29
+        },
+        "matrix::matrix::wire_8": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3720,
+          "holes": 5,
+          "steps": 29
+        },
+        "matrix::matrix::wire_9": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3720,
+          "holes": 5,
+          "steps": 29
+        },
+        "reader::reader::billed": {
+          "builtin.range_check_builtin": 3592,
+          "gas": 3181150,
+          "holes": 2,
+          "steps": 28272
+        },
+        "reader::reader::channel": {
+          "builtin.range_check_builtin": 9,
+          "gas": 11940,
+          "holes": 7,
+          "steps": 104
+        },
+        "reader::reader::disputed": {
+          "builtin.range_check_builtin": 3589,
+          "gas": 3179010,
+          "holes": 4,
+          "steps": 28252
+        },
+        "reader::reader::empty": {
+          "builtin.range_check_builtin": 3,
+          "gas": 13090,
+          "holes": 30,
+          "steps": 80
+        },
+        "reader::reader::hostile": {
+          "builtin.range_check_builtin": 6,
+          "gas": 11940,
+          "holes": 15,
+          "steps": 90
+        },
+        "reader::reader::maximum": {
+          "builtin.range_check_builtin": 13,
+          "gas": 14210,
+          "holes": 1,
+          "steps": 132
+        },
+        "reader::reader::oversized": {
+          "builtin.range_check_builtin": 12,
+          "gas": 11940,
+          "holes": 1,
+          "steps": 112
+        },
+        "reader::reader::singleton": {
+          "builtin.range_check_builtin": 18,
+          "gas": 16870,
+          "holes": 2,
+          "steps": 155
+        },
+        "reader::reader::totals": {
+          "builtin.range_check_builtin": 8324,
+          "gas": 5878390,
+          "holes": 2,
+          "steps": 51934
+        },
+        "reader::reader::truncated": {
+          "builtin.range_check_builtin": 8319,
+          "gas": 5877390,
+          "holes": 12,
+          "steps": 51912
+        }
+      }
+    },
+    "B": {
+      "contract": {
+        "abi": [
+          {
+            "interface_name": "feed::IEvents",
+            "name": "Ledger",
+            "type": "impl"
+          },
+          {
+            "members": [
+              {
+                "name": "snapshot",
+                "type": "@core::array::Array::<core::felt252>"
+              }
+            ],
+            "name": "core::array::Span::<core::felt252>",
+            "type": "struct"
+          },
+          {
+            "name": "core::option::Option::<core::integer::u128>",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "Some",
+                "type": "core::integer::u128"
+              },
+              {
+                "name": "None",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "members": [
+              {
+                "name": "channel",
+                "type": "core::integer::u8"
+              },
+              {
+                "name": "epoch",
+                "type": "core::integer::u32"
+              },
+              {
+                "name": "count",
+                "type": "core::integer::u16"
+              },
+              {
+                "name": "amount",
+                "type": "core::integer::u64"
+              }
+            ],
+            "name": "feed::Receipt",
+            "type": "struct"
+          },
+          {
+            "name": "core::option::Option::<feed::Receipt>",
+            "type": "enum",
+            "variants": [
+              {
+                "name": "Some",
+                "type": "feed::Receipt"
+              },
+              {
+                "name": "None",
+                "type": "()"
+              }
+            ]
+          },
+          {
+            "members": [
+              {
+                "name": "snapshot",
+                "type": "@core::array::Array::<(core::integer::u128, core::integer::u128)>"
+              }
+            ],
+            "name": "core::array::Span::<(core::integer::u128, core::integer::u128)>",
+            "type": "struct"
+          },
+          {
+            "items": [
+              {
+                "inputs": [
+                  {
+                    "name": "raw",
+                    "type": "core::array::Span::<core::felt252>"
+                  },
+                  {
+                    "name": "channel",
+                    "type": "core::integer::u8"
+                  }
+                ],
+                "name": "total",
+                "outputs": [
+                  {
+                    "type": "core::option::Option::<core::integer::u128>"
+                  }
+                ],
+                "state_mutability": "view",
+                "type": "function"
+              },
+              {
+                "inputs": [
+                  {
+                    "name": "raw",
+                    "type": "core::array::Span::<core::felt252>"
+                  }
+                ],
+                "name": "first",
+                "outputs": [
+                  {
+                    "type": "core::option::Option::<feed::Receipt>"
+                  }
+                ],
+                "state_mutability": "view",
+                "type": "function"
+              },
+              {
+                "inputs": [
+                  {
+                    "name": "rows",
+                    "type": "core::array::Span::<(core::integer::u128, core::integer::u128)>"
+                  }
+                ],
+                "name": "invoice",
+                "outputs": [
+                  {
+                    "type": "core::option::Option::<core::integer::u128>"
+                  }
+                ],
+                "state_mutability": "view",
+                "type": "function"
+              }
+            ],
+            "name": "feed::IEvents",
+            "type": "interface"
+          },
+          {
+            "kind": "enum",
+            "name": "feed::feed::Event",
+            "type": "event",
+            "variants": []
+          }
+        ],
+        "bytecode": 1476,
+        "compiled_hash": "0x630b347b157c7ec67f435118b521693a45d04d460693c099c3fd2b4cda39252",
+        "entries": {
+          "CONSTRUCTOR": [],
+          "EXTERNAL": [
+            {
+              "function_idx": 1,
+              "selector": "0x12e3fbb06193c3a65b6ccb60c9ec6fb32af21c16d3f6ac10039258c2a5d4d2d"
+            },
+            {
+              "function_idx": 0,
+              "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+            },
+            {
+              "function_idx": 2,
+              "selector": "0x3372a4cc0002051c93b613b3773a0504f5c4bec91841fdd33ab7b1cb08ec5e4"
+            }
+          ],
+          "L1_HANDLER": []
+        },
+        "sierra": 723,
+        "unsupported": null
+      },
+      "vm": {
+        "feed::tests::billed": {
+          "builtin.range_check_builtin": 4622,
+          "gas": 5377650,
+          "holes": 3,
+          "steps": 48907,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::channel": {
+          "builtin.range_check_builtin": 17,
+          "gas": 91110,
+          "holes": 22,
+          "steps": 260,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::disputed": {
+          "builtin.range_check_builtin": 4618,
+          "gas": 5374740,
+          "holes": 5,
+          "steps": 48879,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::empty": {
+          "builtin.range_check_builtin": 8,
+          "gas": 83800,
+          "holes": 28,
+          "steps": 180,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::hostile": {
+          "builtin.range_check_builtin": 19,
+          "gas": 91110,
+          "holes": 15,
+          "steps": 269,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::maximum": {
+          "builtin.range_check_builtin": 24,
+          "gas": 94150,
+          "holes": 5,
+          "steps": 310,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::oversized": {
+          "builtin.range_check_builtin": 22,
+          "gas": 91110,
+          "holes": 5,
+          "steps": 283,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::singleton": {
+          "builtin.range_check_builtin": 32,
+          "gas": 100290,
+          "holes": 11,
+          "steps": 359,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::totals": {
+          "builtin.range_check_builtin": 8846,
+          "gas": 8891570,
+          "holes": 1539,
+          "steps": 78685,
+          "syscall.LibraryCall": 1
+        },
+        "feed::tests::truncated": {
+          "builtin.range_check_builtin": 8842,
+          "gas": 8888230,
+          "holes": 1543,
+          "steps": 78649,
+          "syscall.LibraryCall": 1
+        },
+        "guards::guards::consumed": {
+          "builtin.range_check_builtin": 21,
+          "gas": 33180,
+          "holes": 11,
+          "steps": 300
+        },
+        "guards::guards::distinct_panic": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3140,
+          "holes": 1,
+          "steps": 31
+        },
+        "guards::guards::high_limb": {
+          "builtin.range_check_builtin": 13,
+          "gas": 9450,
+          "holes": 7,
+          "steps": 76
+        },
+        "guards::guards::many": {
+          "builtin.range_check_builtin": 5,
+          "gas": 8120,
+          "holes": 3,
+          "steps": 73
+        },
+        "guards::guards::missing": {
+          "builtin.range_check_builtin": 10,
+          "gas": 19740,
+          "holes": 35,
+          "steps": 139
+        },
+        "guards::guards::no_panic": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3340,
+          "holes": 11,
+          "steps": 22
+        },
+        "guards::guards::observed": {
+          "builtin.range_check_builtin": 10,
+          "gas": 17140,
+          "holes": 5,
+          "steps": 155
+        },
+        "guards::guards::priority": {
+          "builtin.range_check_builtin": 9,
+          "gas": 10240,
+          "holes": 7,
+          "steps": 84
+        },
+        "guards::guards::retained": {
+          "builtin.range_check_builtin": 7,
+          "gas": 9560,
+          "holes": 3,
+          "steps": 86
+        },
+        "guards::guards::reverse": {
+          "builtin.range_check_builtin": 11,
+          "gas": 19850,
+          "holes": 15,
+          "steps": 173
+        },
+        "guards::guards::reversed_order": {
+          "builtin.range_check_builtin": 5,
+          "gas": 6920,
+          "holes": 3,
+          "steps": 61
+        },
+        "guards::guards::shifted": {
+          "builtin.range_check_builtin": 8,
+          "gas": 14730,
+          "holes": 6,
+          "steps": 136
+        },
+        "matrix::matrix::adjust_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2710,
+          "holes": 3,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_1": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2710,
+          "holes": 3,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_10": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2710,
+          "holes": 1,
+          "steps": 26
+        },
+        "matrix::matrix::adjust_11": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2710,
+          "holes": 1,
+          "steps": 26
+        },
+        "matrix::matrix::adjust_12": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2710,
+          "holes": 1,
+          "steps": 26
+        },
+        "matrix::matrix::adjust_13": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3310,
+          "holes": 2,
+          "steps": 31
+        },
+        "matrix::matrix::adjust_14": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3310,
+          "holes": 2,
+          "steps": 31
+        },
+        "matrix::matrix::adjust_15": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3310,
+          "holes": 2,
+          "steps": 31
+        },
+        "matrix::matrix::adjust_16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2710,
+          "holes": 3,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_17": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2710,
+          "holes": 3,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_18": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2710,
+          "holes": 3,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_19": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2710,
+          "holes": 3,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_2": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2710,
+          "holes": 1,
+          "steps": 26
+        },
+        "matrix::matrix::adjust_20": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2710,
+          "holes": 3,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_21": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2710,
+          "holes": 3,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_22": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2710,
+          "holes": 3,
+          "steps": 22
+        },
+        "matrix::matrix::adjust_3": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2710,
+          "holes": 1,
+          "steps": 26
+        },
+        "matrix::matrix::adjust_4": {
+          "builtin.range_check_builtin": 4,
+          "gas": 2910,
+          "holes": 2,
+          "steps": 27
+        },
+        "matrix::matrix::adjust_5": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3110,
+          "holes": 2,
+          "steps": 29
+        },
+        "matrix::matrix::adjust_6": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3110,
+          "holes": 2,
+          "steps": 29
+        },
+        "matrix::matrix::adjust_7": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3110,
+          "holes": 2,
+          "steps": 29
+        },
+        "matrix::matrix::adjust_8": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2710,
+          "holes": 1,
+          "steps": 26
+        },
+        "matrix::matrix::adjust_9": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2710,
+          "holes": 1,
+          "steps": 26
+        },
+        "matrix::matrix::amounts_0": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3380,
+          "holes": 2,
+          "steps": 29
+        },
+        "matrix::matrix::amounts_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 2,
+          "steps": 31
+        },
+        "matrix::matrix::amounts_10": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 2,
+          "steps": 33
+        },
+        "matrix::matrix::amounts_11": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 2,
+          "steps": 33
+        },
+        "matrix::matrix::amounts_12": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::amounts_13": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::amounts_14": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::amounts_15": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 27
+        },
+        "matrix::matrix::amounts_16": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 28
+        },
+        "matrix::matrix::amounts_17": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 28
+        },
+        "matrix::matrix::amounts_18": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 28
+        },
+        "matrix::matrix::amounts_2": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 2,
+          "steps": 31
+        },
+        "matrix::matrix::amounts_3": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 2,
+          "steps": 31
+        },
+        "matrix::matrix::amounts_4": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 29
+        },
+        "matrix::matrix::amounts_5": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 29
+        },
+        "matrix::matrix::amounts_6": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 2,
+          "steps": 29
+        },
+        "matrix::matrix::amounts_7": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 29
+        },
+        "matrix::matrix::amounts_8": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::amounts_9": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 2,
+          "steps": 33
+        },
+        "matrix::matrix::cross_0": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3380,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::cross_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::cross_10": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::cross_11": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::cross_12": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 3,
+          "steps": 28
+        },
+        "matrix::matrix::cross_13": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 3,
+          "steps": 28
+        },
+        "matrix::matrix::cross_14": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3180,
+          "holes": 3,
+          "steps": 28
+        },
+        "matrix::matrix::cross_15": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::cross_16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::cross_17": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::cross_18": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3180,
+          "holes": 7,
+          "steps": 21
+        },
+        "matrix::matrix::cross_2": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::cross_3": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3580,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::cross_4": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::cross_5": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::cross_6": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3180,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::cross_7": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3180,
+          "holes": 5,
+          "steps": 25
+        },
+        "matrix::matrix::cross_8": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3180,
+          "holes": 5,
+          "steps": 25
+        },
+        "matrix::matrix::cross_9": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3780,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::delta_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::delta_1": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::delta_10": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::delta_11": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::delta_12": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::delta_13": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3210,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::delta_14": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3210,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::delta_15": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3210,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::delta_16": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3010,
+          "holes": 1,
+          "steps": 28
+        },
+        "matrix::matrix::delta_17": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3210,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::delta_18": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3210,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::delta_19": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3210,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::delta_2": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::delta_20": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::delta_21": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::delta_22": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::delta_23": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::delta_24": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::delta_25": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::delta_26": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::delta_27": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::delta_28": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::delta_29": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::delta_3": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::delta_30": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::delta_31": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::delta_32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::delta_33": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::delta_34": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::delta_4": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::delta_5": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::delta_6": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::delta_7": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::delta_8": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::delta_9": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::epochs_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2640,
+          "holes": 1,
+          "steps": 24
+        },
+        "matrix::matrix::epochs_1": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2840,
+          "holes": 1,
+          "steps": 26
+        },
+        "matrix::matrix::epochs_10": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3040,
+          "holes": 1,
+          "steps": 28
+        },
+        "matrix::matrix::epochs_11": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3040,
+          "holes": 1,
+          "steps": 28
+        },
+        "matrix::matrix::epochs_12": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::epochs_13": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::epochs_14": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::epochs_15": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::epochs_16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::epochs_17": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::epochs_18": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::epochs_2": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2840,
+          "holes": 1,
+          "steps": 26
+        },
+        "matrix::matrix::epochs_3": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2840,
+          "holes": 1,
+          "steps": 26
+        },
+        "matrix::matrix::epochs_4": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2440,
+          "holes": 1,
+          "steps": 24
+        },
+        "matrix::matrix::epochs_5": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2440,
+          "holes": 1,
+          "steps": 24
+        },
+        "matrix::matrix::epochs_6": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2440,
+          "holes": 1,
+          "steps": 24
+        },
+        "matrix::matrix::epochs_7": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2440,
+          "holes": 1,
+          "steps": 24
+        },
+        "matrix::matrix::epochs_8": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2440,
+          "holes": 1,
+          "steps": 24
+        },
+        "matrix::matrix::epochs_9": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3040,
+          "holes": 1,
+          "steps": 28
+        },
+        "matrix::matrix::labels_0": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3550,
+          "holes": 6,
+          "steps": 27
+        },
+        "matrix::matrix::labels_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3750,
+          "holes": 6,
+          "steps": 29
+        },
+        "matrix::matrix::labels_10": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3950,
+          "holes": 6,
+          "steps": 31
+        },
+        "matrix::matrix::labels_11": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3950,
+          "holes": 6,
+          "steps": 31
+        },
+        "matrix::matrix::labels_12": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::labels_13": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::labels_14": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::labels_15": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::labels_16": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::labels_17": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::labels_18": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::labels_2": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3750,
+          "holes": 6,
+          "steps": 29
+        },
+        "matrix::matrix::labels_3": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3750,
+          "holes": 6,
+          "steps": 29
+        },
+        "matrix::matrix::labels_4": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3350,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::labels_5": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3350,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::labels_6": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3350,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::labels_7": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3350,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::labels_8": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3350,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::labels_9": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3950,
+          "holes": 6,
+          "steps": 31
+        },
+        "matrix::matrix::sides_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::sides_1": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::sides_10": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::sides_11": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::sides_12": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::sides_13": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3210,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::sides_14": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3210,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::sides_15": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3210,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::sides_16": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3010,
+          "holes": 1,
+          "steps": 28
+        },
+        "matrix::matrix::sides_17": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3210,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::sides_18": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3210,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::sides_19": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3210,
+          "holes": 1,
+          "steps": 30
+        },
+        "matrix::matrix::sides_2": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::sides_20": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::sides_21": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::sides_22": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::sides_23": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::sides_24": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::sides_25": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::sides_26": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::sides_27": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::sides_28": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::sides_29": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::sides_3": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::sides_30": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::sides_31": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::sides_32": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::sides_33": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::sides_34": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::sides_4": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2810,
+          "holes": 4,
+          "steps": 22
+        },
+        "matrix::matrix::sides_5": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::sides_6": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::sides_7": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3410,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::sides_8": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::sides_9": {
+          "builtin.range_check_builtin": 3,
+          "gas": 2810,
+          "holes": 1,
+          "steps": 27
+        },
+        "matrix::matrix::signed_0": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4290,
+          "holes": 1,
+          "steps": 38
+        },
+        "matrix::matrix::signed_1": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_10": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::signed_11": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::signed_12": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_13": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_14": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_15": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_16": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_17": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_18": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::signed_19": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::signed_2": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_20": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::signed_21": {
+          "builtin.range_check_builtin": 3,
+          "gas": 4090,
+          "holes": 6,
+          "steps": 27
+        },
+        "matrix::matrix::signed_22": {
+          "builtin.range_check_builtin": 3,
+          "gas": 4090,
+          "holes": 6,
+          "steps": 27
+        },
+        "matrix::matrix::signed_23": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::signed_24": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::signed_25": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 4,
+          "steps": 33
+        },
+        "matrix::matrix::signed_26": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_27": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_28": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_29": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_3": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4490,
+          "holes": 1,
+          "steps": 40
+        },
+        "matrix::matrix::signed_30": {
+          "builtin.range_check_builtin": 8,
+          "gas": 4690,
+          "holes": 1,
+          "steps": 42
+        },
+        "matrix::matrix::signed_4": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::signed_5": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::signed_6": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::signed_7": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 3,
+          "steps": 33
+        },
+        "matrix::matrix::signed_8": {
+          "builtin.range_check_builtin": 5,
+          "gas": 4090,
+          "holes": 3,
+          "steps": 33
+        },
+        "matrix::matrix::signed_9": {
+          "builtin.range_check_builtin": 7,
+          "gas": 4090,
+          "holes": 1,
+          "steps": 37
+        },
+        "matrix::matrix::turn_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_1": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_10": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3720,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::turn_11": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3920,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::turn_12": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3920,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::turn_13": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3920,
+          "holes": 1,
+          "steps": 34
+        },
+        "matrix::matrix::turn_14": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3520,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::turn_15": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3520,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::turn_16": {
+          "builtin.range_check_builtin": 6,
+          "gas": 3520,
+          "holes": 1,
+          "steps": 32
+        },
+        "matrix::matrix::turn_17": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::turn_18": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::turn_19": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4120,
+          "holes": 1,
+          "steps": 36
+        },
+        "matrix::matrix::turn_2": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_20": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4120,
+          "holes": 1,
+          "steps": 36
+        },
+        "matrix::matrix::turn_21": {
+          "builtin.range_check_builtin": 6,
+          "gas": 4120,
+          "holes": 1,
+          "steps": 36
+        },
+        "matrix::matrix::turn_22": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3520,
+          "holes": 3,
+          "steps": 30
+        },
+        "matrix::matrix::turn_23": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3520,
+          "holes": 3,
+          "steps": 30
+        },
+        "matrix::matrix::turn_24": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3520,
+          "holes": 3,
+          "steps": 30
+        },
+        "matrix::matrix::turn_25": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_26": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_27": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_28": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_3": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_4": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3520,
+          "holes": 6,
+          "steps": 22
+        },
+        "matrix::matrix::turn_5": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::turn_6": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::turn_7": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::turn_8": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::turn_9": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3520,
+          "holes": 4,
+          "steps": 27
+        },
+        "matrix::matrix::units_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2640,
+          "holes": 1,
+          "steps": 24
+        },
+        "matrix::matrix::units_1": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2840,
+          "holes": 1,
+          "steps": 26
+        },
+        "matrix::matrix::units_10": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3040,
+          "holes": 1,
+          "steps": 28
+        },
+        "matrix::matrix::units_11": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3040,
+          "holes": 1,
+          "steps": 28
+        },
+        "matrix::matrix::units_12": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::units_13": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::units_14": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::units_15": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::units_16": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::units_17": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::units_18": {
+          "builtin.range_check_builtin": 1,
+          "gas": 2440,
+          "holes": 3,
+          "steps": 21
+        },
+        "matrix::matrix::units_2": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2840,
+          "holes": 1,
+          "steps": 26
+        },
+        "matrix::matrix::units_3": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2840,
+          "holes": 1,
+          "steps": 26
+        },
+        "matrix::matrix::units_4": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2440,
+          "holes": 1,
+          "steps": 24
+        },
+        "matrix::matrix::units_5": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2440,
+          "holes": 1,
+          "steps": 24
+        },
+        "matrix::matrix::units_6": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2440,
+          "holes": 1,
+          "steps": 24
+        },
+        "matrix::matrix::units_7": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2440,
+          "holes": 1,
+          "steps": 24
+        },
+        "matrix::matrix::units_8": {
+          "builtin.range_check_builtin": 2,
+          "gas": 2440,
+          "holes": 1,
+          "steps": 24
+        },
+        "matrix::matrix::units_9": {
+          "builtin.range_check_builtin": 2,
+          "gas": 3040,
+          "holes": 1,
+          "steps": 28
+        },
+        "matrix::matrix::wire_0": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3550,
+          "holes": 6,
+          "steps": 27
+        },
+        "matrix::matrix::wire_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3750,
+          "holes": 6,
+          "steps": 29
+        },
+        "matrix::matrix::wire_10": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3350,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::wire_11": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3350,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::wire_12": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3950,
+          "holes": 6,
+          "steps": 31
+        },
+        "matrix::matrix::wire_13": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3950,
+          "holes": 6,
+          "steps": 31
+        },
+        "matrix::matrix::wire_14": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3950,
+          "holes": 6,
+          "steps": 31
+        },
+        "matrix::matrix::wire_15": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::wire_16": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::wire_17": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::wire_18": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::wire_19": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::wire_2": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3750,
+          "holes": 6,
+          "steps": 29
+        },
+        "matrix::matrix::wire_20": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::wire_21": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::wire_22": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::wire_23": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::wire_24": {
+          "builtin.range_check_builtin": 3,
+          "gas": 3350,
+          "holes": 3,
+          "steps": 27
+        },
+        "matrix::matrix::wire_3": {
+          "builtin.range_check_builtin": 4,
+          "gas": 3750,
+          "holes": 6,
+          "steps": 29
+        },
+        "matrix::matrix::wire_4": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3350,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::wire_5": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3350,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::wire_6": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3350,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::wire_7": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3350,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::wire_8": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3350,
+          "holes": 1,
+          "steps": 31
+        },
+        "matrix::matrix::wire_9": {
+          "builtin.range_check_builtin": 5,
+          "gas": 3350,
+          "holes": 1,
+          "steps": 31
+        },
+        "reader::reader::billed": {
+          "builtin.range_check_builtin": 2566,
+          "gas": 2801530,
+          "holes": 2,
+          "steps": 25194
+        },
+        "reader::reader::channel": {
+          "builtin.range_check_builtin": 4,
+          "gas": 11400,
+          "holes": 18,
+          "steps": 81
+        },
+        "reader::reader::disputed": {
+          "builtin.range_check_builtin": 2563,
+          "gas": 2799390,
+          "holes": 4,
+          "steps": 25173
+        },
+        "reader::reader::empty": {
+          "builtin.range_check_builtin": 3,
+          "gas": 12550,
+          "holes": 27,
+          "steps": 80
+        },
+        "reader::reader::hostile": {
+          "builtin.range_check_builtin": 6,
+          "gas": 11400,
+          "holes": 12,
+          "steps": 90
+        },
+        "reader::reader::maximum": {
+          "builtin.range_check_builtin": 10,
+          "gas": 13670,
+          "holes": 4,
+          "steps": 124
+        },
+        "reader::reader::oversized": {
+          "builtin.range_check_builtin": 9,
+          "gas": 11400,
+          "holes": 4,
+          "steps": 104
+        },
+        "reader::reader::singleton": {
+          "builtin.range_check_builtin": 15,
+          "gas": 16330,
+          "holes": 5,
+          "steps": 147
+        },
+        "reader::reader::totals": {
+          "builtin.range_check_builtin": 6788,
+          "gas": 5601910,
+          "holes": 1538,
+          "steps": 47838
+        },
+        "reader::reader::truncated": {
+          "builtin.range_check_builtin": 6786,
+          "gas": 5600910,
+          "holes": 1542,
+          "steps": 47824
+        }
+      }
+    }
+  },
+  "sources": {
+    "../windows/../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../windows/../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "../windows/../identity/driver.py": "a72d2eccf6fffca28bf35ea6072f68451f1c0c16ff4e38a4dcb02c481458f846",
+    "../windows/../identity/run.py": "b5f53ea58a47585c1937470e623ecc46126ebcb0a06d218e1277bb6702af5317",
+    "../windows/../linearmul/deployed.py": "3bdf4633e9d5bfc9484368a78b49c58b57a233f94df9e8fff445d2f1d0b15986",
+    "../windows/capture_windows.py": "2c12eabe34c46260ae8f12208546e4fe421bd60fc158a46502380191fd1e9a31",
+    "../windows/dispatcher.cairo": "a989e93b0a5c21df410d3c4d5be88ca3a20d1a77c60683655f2aa760dd55acb1",
+    "../windows/feed": "5da061e4a0ab965410b99ace8c933293b5742397bf6ce1920dc5e968d119ff7f",
+    "../windows/guards.cairo": "7b98904e90c7925035f49e64818e531979d39150853ee62723d3e8c76b20afed",
+    "../windows/manifest": "92a2277c5ba9faffc21e5354c7e4ed76a6e05255fb260a721b9c0901f3c46f9b",
+    "../windows/matrix": "8faf6bed23db394480d463593f5e083eca9452a8000fe58d696fe282d3be8750",
+    "../windows/matrix.py": "2b956807d08f895937d0f6b8476e0fd2e4fe232d0754330464023bdb47495d54",
+    "../windows/reader.cairo": "5ddfcd64a0b11495a0ccc45f7efee287416c5cf1416715555bca00e5d7501dfd",
+    "../windows/score.py": "e9a047db27ca863798ca9ce7d996e2ad429ccca84b4286bc40d6e878d0e46252",
+    "benchmark.py": "6af5ae2f73210f9dcee0fd59a58c6a2f69ea6598ef637f4ec7d962095567b1a9",
+    "cases.py": "c7ae221b2212ae350de404c280c733a335b1b72a5e4673a280ccd5d30f4f6984",
+    "dispatcher.cairo": "91739f4c1740282d59452128317edfe2add030cea9b1e3ec36e9bff2b92b864d",
+    "feed": "598683f6ba90d0588df9050dcc5a746cf89b572d5d01bd542f4892bbbb4d0297",
+    "guards.cairo": "84558c0168b37ed33f97ed379499234d151afccf09e4ff012569f917607900e8",
+    "matrix": "cea7854ffdffeb8188c075e4d0a8dc8c8b6c9f726c222296c8a7ca17ba783e43",
+    "reader.cairo": "a5fb7a15ba95536878cee4af3a4e2292d3656ccab9550b52c14ff513e2c00110",
+    "trial.cairo": "e34db76ae2f53382a95ec96d32784779069c182b3e80b3964865827383dc34a6"
+  }
+}
