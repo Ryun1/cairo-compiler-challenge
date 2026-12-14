@@ -69,7 +69,7 @@ Among 82 cases, 48 improve steps and checks, 11 empty cases increase
 both, and 23 are unchanged. Gas decreases in 59 and never rises. Holes
 decrease in 26 and increase in four. Besides outgoing records, increases
 are 3 → 10 for the first local record and 7 → 9 for a tuple probe.
-The three-entry-point class shrinks from 765 to 687 Sierra statements
+The three-entry-point class shrinks from 765 to 687 serialized Sierra words
 and 1,662 to 1,396 CASM words. ABI and external selectors match.
 Each dispatcher test continues to issue exactly one LibraryCall.
 

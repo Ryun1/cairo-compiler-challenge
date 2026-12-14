@@ -60,7 +60,7 @@ generated Starknet dispatcher cases with exact asserted outcomes.
 156 and rose in seven. Range checks fell in 137 and rose in five.
 All increased step or range-check counts came from malformed input
 in the longer split chain. Holes fell in 65 and rose in 36.
-The dispatcher class shrank from 739 to 723 Sierra statements and
+The dispatcher class shrank from 739 to 723 serialized Sierra words and
 1,556 to 1,476 CASM words. Its ABI and selectors are unchanged.
 Its compiled hash differs. Measurements include data construction,
 serialization, and dispatch in the relevant tests. No statement about

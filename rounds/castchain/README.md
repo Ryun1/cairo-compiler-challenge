@@ -69,7 +69,7 @@ For five conversions of the same field, the successful zero probe
 fell from 29 to 20 steps and five to two range checks, with one
 to six holes. A single primitive check can cost more on misses
 than the original early rejection. The generated class shrank from
-655 to 643 Sierra statements and 1,334 to 1,287 CASM words, with
+655 to 643 serialized Sierra words and 1,334 to 1,287 CASM words, with
 identical ABI and selectors and a different compiled class hash.
 No deployed fee, CPU time or prover performance was measured.
 
