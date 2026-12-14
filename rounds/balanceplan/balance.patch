@@ -1,0 +1,131 @@
+From 97b23ccf0d2e194fb9db4015ea9f6df60b5d02b7 Mon Sep 17 00:00:00 2001
+From: Theodore Pender <teddyjfpender@gmail.com>
+Date: Mon, 14 Dec 2026 06:58:49 +0400
+Subject: [PATCH] perf(lowering): check full-width debit spines at the final
+ balance
+
+For nonnegative debits the first underflow is irreversible. A width below the field bound gives a canonical residue above the split threshold on every failure. Keep existing typed prefixes, early effects and observable operands.
+
+scripts/rust_fmt.sh and scripts/clippy.sh -p cairo-lang-lowering -p cairo-lang-compiler and cargo test --no-fail-fast --release --locked -p cairo-lang-compiler -p cairo-lang-lowering --lib passed. Apple M4 Max preliminary 405 cases, 32-fee success 147 to 85 steps. Early failure increased by up to 35 steps. See balanceplan evidence for repeated comparisons and Lean proof.
+---
+ crates/cairo-lang-compiler/src/test.rs        | 29 +++++++++++++++++++
+ .../const_folding/arithmetic/wide_region.rs   | 24 +++++++++++----
+ .../src/optimizations/proof/cost.rs           |  2 +-
+ 3 files changed, 48 insertions(+), 7 deletions(-)
+
+diff --git a/crates/cairo-lang-compiler/src/test.rs b/crates/cairo-lang-compiler/src/test.rs
+index c0d8124ae..ae5125646 100644
+--- a/crates/cairo-lang-compiler/src/test.rs
++++ b/crates/cairo-lang-compiler/src/test.rs
+@@ -1606,3 +1606,32 @@ fn normalize_only_existing_certified_subtotals() {
+     OptimizationTarget::SIERRA.install(&mut db);
+     assert_eq!(counts(&db, src), [1, 0, 1, 1]);
+ }
++
++#[test]
++fn full_width_debit_checks_the_terminal_difference() {
++    use cairo_lang_lowering::optimizations::OptimizationTarget;
++
++    let mut db = RootDatabase::builder().detect_corelib().build().unwrap();
++    let shape = |db: &RootDatabase, body: &str| {
++        let source = format!(
++            "pub fn f(a:u128,b:u128,c:u128,d:u128,e:u128,f:u128,g:u128,h:u128,i:u128,j:\
++             u128)->u128 {{ {body} }}"
++        );
++        let id = setup_test_crate(db, &source);
++        let p = crate::compile_prepared_db_program(db, vec![id], Default::default()).unwrap();
++        ["felt252_sub", "u128s_from_felt252", "u128_overflowing_sub"].map(|name| {
++            p.libfunc_declarations.iter().any(|d| d.long_id.generic_id.0.as_str() == name)
++        })
++    };
++    let chain = "a-b-c-d-e-f-g-h-i-j";
++    assert_eq!(shape(&db, chain), [true, true, false]);
++    for control in ["a-(b-c)-d-e-f-g-h-i-j", "a-b-c-d-e-(f-g)-h-i-j", "a-b-c-d+e-f-g-h-i-j"] {
++        assert_eq!(shape(&db, control), [false, false, true]);
++    }
++    for op in ["felt252_sub", "u128_to_felt252", "u128s_from_felt252"] {
++        OptimizationTarget::from_allowed(|name| name != op).install(&mut db);
++        assert_eq!(shape(&db, chain), [false, false, true]);
++    }
++    OptimizationTarget::SIERRA.install(&mut db);
++    assert_eq!(shape(&db, chain), [true, true, false]);
++}
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/wide_region.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/wide_region.rs
+index beaf66dd0..ef5f090c9 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/wide_region.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/wide_region.rs
+@@ -220,9 +220,15 @@ pub(super) fn fuse<'db>(
+     } else {
+         u128::try_from(priv_const_folding_info(db).signed_interval(db, ty)?.hi).ok()?
+     };
+-    let field = unsigned && op == Operation::Add && Target::get(db).prefers_field_sum(nodes.len());
++    let target = Target::get(db);
++    // The unsigned left spine admits no cancellation. If a prefix
++    // underflows, the final difference is in (-2^250, 0), so its field
++    // representative exceeds 2^128. Success is exactly the Narrow case.
++    let field = unsigned
++        && (op == Operation::Add || (op == Operation::Sub && target.field_debit))
++        && target.prefers_field_sum(nodes.len());
+     let typed = Subtotal::plan(db, lowered, nodes, op, defs, limit)
+-        .filter(|plan| plan.count == nodes.len() || !field);
++        .filter(|plan| plan.count == nodes.len() || !field || op == Operation::Sub);
+     let chosen = if let Some(plan) = &typed {
+         &nodes[..plan.count]
+     } else if field {
+@@ -235,22 +241,28 @@ pub(super) fn fuse<'db>(
+     if let Some(plan) = typed {
+         plan.emit(db, lowered, block, &mut end);
+     } else {
+-        field_sum(db, lowered, chosen, &mut end);
++        field_balance(db, lowered, chosen, op, &mut end);
+     }
+     connect(lowered, chosen, end, covered);
+     Some(())
+ }
+ 
+-fn field_sum<'db>(
++fn field_balance<'db>(
+     db: &'db dyn Database,
+     lowered: &mut Lowered<'db>,
+     nodes: &[Node<'db>],
++    op: Operation,
+     end: &mut MatchExternInfo<'db>,
+ ) {
+     let core = ModuleHelper::core(db);
+     let integer = core.submodule("integer");
+     let lift = integer.function_id("u128_to_felt252", vec![]).lowered(db);
+-    let add = core.function_id("felt252_add", vec![]).lowered(db);
++    let name = match op {
++        Operation::Add => "felt252_add",
++        Operation::Sub => "felt252_sub",
++        Operation::Mul => unreachable!(),
++    };
++    let combine = core.function_id(name, vec![]).lowered(db);
+     let field = db.core_info().felt252;
+     let mut values = Vec::with_capacity(nodes.len());
+     for node in nodes {
+@@ -262,7 +274,7 @@ fn field_sum<'db>(
+                 call(db, lowered, site, lift, vec![node.inputs[i]], field)
+             }
+         });
+-        values.push(call(db, lowered, site, add, inputs.to_vec(), field));
++        values.push(call(db, lowered, site, combine, inputs.to_vec(), field));
+     }
+     let (function, selectors) = split(db);
+     end.function = function;
+diff --git a/crates/cairo-lang-lowering/src/optimizations/proof/cost.rs b/crates/cairo-lang-lowering/src/optimizations/proof/cost.rs
+index 13e3b1105..9c2fc7b77 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/proof/cost.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/proof/cost.rs
+@@ -158,7 +158,7 @@ impl OptimizationTarget {
+             && n * u128::from(self.max_materializations) + cast <= n * checked
+     }
+ 
+-    /// A checked u128 addition costs 3 steps on success, 5 on failure,
++    /// A checked u128 addition or subtraction costs 3 steps on success, 5 on failure,
+     /// and one range check either way. The split costs 2 and 1 on success
+     /// or 11 and 3 on failure. Require a strict range-check saving on
+     /// success and no increase in either worst-case local resource.
+-- 
+2.52.0
+
