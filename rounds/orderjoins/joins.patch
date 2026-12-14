@@ -1,0 +1,433 @@
+From 72e1ca6779bb528bdc9c5fef869da64b1c6f9aa3 Mon Sep 17 00:00:00 2001
+From: Theodore Pender <teddyjfpender@gmail.com>
+Date: Mon, 14 Dec 2026 04:14:23 +0400
+Subject: [PATCH] perf(lowering): discharge integer guards across parallel
+ block arguments
+
+Translate operands back through each incoming edge, requiring a proof at every predecessor. Bound depth, fan in and visited edges. An alternate input is only an intermediate when both comparisons hold at the current predecessor.
+
+Ran scripts/rust_fmt.sh, scoped Clippy, cargo test --locked --release -p cairo-lang-compiler -p cairo-lang-lowering --lib (79), Lean and 1610 host oracle cases. Apple M4 Max 256 capped charges 12586 to 10282 steps and 1793 to 1025 range checks in pilot.
+---
+ .../src/optimizations/const_folding/order.rs  |  22 +-
+ .../optimizations/const_folding/order_join.rs | 139 ++++++++++++
+ .../src/optimizations/test_data/order_guards  | 212 ++++++++++++++++++
+ 3 files changed, 371 insertions(+), 2 deletions(-)
+ create mode 100644 crates/cairo-lang-lowering/src/optimizations/const_folding/order_join.rs
+
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/order.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/order.rs
+index a1392a6fa..ccaf2f9f4 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/order.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/order.rs
+@@ -14,6 +14,9 @@ use crate::optimizations::validate::validate;
+ use crate::reorganize_blocks::reorganize_blocks;
+ use crate::{BlockEnd, BlockId, Lowered, MatchInfo, VariableId};
+ 
++#[path = "order_join.rs"]
++mod join;
++
+ #[derive(Clone, Copy, PartialEq, Eq, Hash)]
+ enum Relation {
+     Weak,
+@@ -104,6 +107,8 @@ pub(crate) fn fold<'db>(db: &'db dyn Database, lowered: &mut Lowered<'db>) {
+     let mut changes = vec![];
+     let mut predecessors = None;
+     let mut analysis = None;
++    let mut joins = None;
++    let mut has_joins = None;
+     for (id, block) in lowered.blocks.iter() {
+         if facts.work >= 4096 {
+             break;
+@@ -131,10 +136,23 @@ pub(crate) fn fold<'db>(db: &'db dyn Database, lowered: &mut Lowered<'db>) {
+         }
+         let preds = predecessors.get_or_insert_with(|| compute_predecessor_counts(lowered));
+         let unique = |arm: BlockId| arm.0 > id.0 && preds[arm.0] == 1;
+-        if !add && (x == y || facts.edges.contains_key(&x) || facts.edges.contains_key(&y)) {
++        let merge = *has_joins.get_or_insert_with(|| preds.iter().any(|&n| n > 1));
++        if !add
++            && (x == y
++                || facts.edges.contains_key(&x)
++                || facts.edges.contains_key(&y)
++                || (merge && !facts.edges.is_empty()))
++        {
+             let (dom, uses) = analysis
+                 .get_or_insert_with(|| (Dominators::analyze(lowered), UseSites::analyze(lowered)));
+-            if let Some(i) = facts.arm(dom, id, x, y, eq) {
++            let selected = facts.arm(dom, id, x, y, eq).or_else(|| {
++                if !merge || facts.edges.is_empty() {
++                    return None;
++                }
++                let joins = joins.get_or_insert_with(|| join::Joins::new(lowered, preds));
++                join::Query { lowered, orders: &mut facts, dom, joins }.arm(id, x, y, eq)
++            });
++            if let Some(i) = selected {
+                 let arm = &info.arms[i];
+                 // Never synthesize the value of a live difference, even
+                 // when its sign is already known.
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/order_join.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/order_join.rs
+new file mode 100644
+index 000000000..96d4c9013
+--- /dev/null
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/order_join.rs
+@@ -0,0 +1,139 @@
++//! Discharge a comparison separately on every edge into a join. Map
++//! the operands in parallel. A strict conclusion needs a strict proof
++//! on *every* path, even if the values coincide on only one of them.
++use super::{Orders, Relation};
++use crate::analysis::def_site::{DefSiteAnalysis, DefSites};
++use crate::analysis::dominator::Dominators;
++use crate::{BlockEnd, BlockId, Lowered, VariableId};
++
++pub(super) struct Joins {
++    defs: DefSites,
++    incoming: Vec<Vec<BlockId>>,
++    fuel: usize,
++}
++
++impl Joins {
++    pub(super) fn new(lowered: &Lowered<'_>, preds: &[usize]) -> Self {
++        let mut incoming = vec![vec![]; preds.len()];
++        for (pred, block) in lowered.blocks.iter() {
++            if let BlockEnd::Goto(target, _) = &block.end {
++                incoming[target.0].push(pred);
++            }
++        }
++        for (edges, &n) in incoming.iter_mut().zip(preds) {
++            // Reject joins with missing or mixed incoming edge kinds.
++            if !(2..=8).contains(&n) || edges.len() != n {
++                edges.clear();
++            }
++        }
++        Self { defs: DefSiteAnalysis::analyze(lowered), incoming, fuel: 256 }
++    }
++}
++
++pub(super) struct Query<'a, 'db> {
++    pub(super) lowered: &'a Lowered<'db>,
++    pub(super) orders: &'a mut Orders,
++    pub(super) dom: &'a Dominators,
++    pub(super) joins: &'a mut Joins,
++}
++
++impl Query<'_, '_> {
++    pub(super) fn arm(
++        &mut self,
++        at: BlockId,
++        x: VariableId,
++        y: VariableId,
++        eq: bool,
++    ) -> Option<usize> {
++        let xy = self.prove(at, x, y, 0);
++        if xy == Some(Relation::Strict) {
++            return Some(usize::from(!eq));
++        }
++        let yx = self.prove(at, y, x, 0)?;
++        if !eq || yx == Relation::Strict { Some(0) } else { xy.map(|_| 1) }
++    }
++
++    fn prove(
++        &mut self,
++        at: BlockId,
++        x: VariableId,
++        y: VariableId,
++        depth: usize,
++    ) -> Option<Relation> {
++        if depth != 0
++            && let Some(rel) = self.orders.prove(self.dom, at, x, y)
++        {
++            return Some(rel);
++        }
++        // The shallower definition must be available on each incoming edge.
++        // Definitions of both operands might belong to this same join.
++        if depth == 6 || self.joins.fuel == 0 {
++            return None;
++        }
++        let dx = self.joins.defs[x.index()]?.block();
++        let dy = self.joins.defs[y.index()]?.block();
++        let join = if self.dom.dominates(dx, dy) {
++            dy
++        } else if self.dom.dominates(dy, dx) {
++            dx
++        } else {
++            return None;
++        };
++        let n = self.joins.incoming[join.0].len();
++        if n == 0 || !self.dom.dominates(join, at) {
++            return None;
++        }
++        let mut result = Relation::Strict;
++        for i in 0..n {
++            self.joins.fuel = self.joins.fuel.checked_sub(1)?;
++            let pred = self.joins.incoming[join.0][i];
++            let BlockEnd::Goto(_, map) = &self.lowered.blocks[pred].end else { return None };
++            let back = |v: VariableId, def| {
++                let src = if def == join { map.get(&v)?.var_id } else { v };
++                let site = self.joins.defs[src.index()]?.block();
++                (self.lowered.variables[src].ty == self.lowered.variables[v].ty
++                    && self.dom.dominates(site, pred))
++                .then_some(src)
++            };
++            let (a, b) = (back(x, dx)?, back(y, dy)?);
++            let edge = self.prove(pred, a, b, depth + 1).or_else(|| {
++                // For min(min(a,b),c) the second arm might only establish
++                // c <= min(a,b). Try the other operand as an intermediate,
++                // but prove BOTH inequalities at the current predecessor.
++                // Never import a fact established only on another arm.
++                for j in 0..n {
++                    if i == j {
++                        continue;
++                    }
++                    let alt = self.joins.incoming[join.0][j];
++                    let BlockEnd::Goto(_, other) = &self.lowered.blocks[alt].end else {
++                        return None;
++                    };
++                    for v in [x, y] {
++                        self.joins.fuel = self.joins.fuel.checked_sub(1)?;
++                        let Some(mid) = other.get(&v).map(|src| src.var_id) else { continue };
++                        if mid == a
++                            || mid == b
++                            || self.lowered.variables[mid].ty != self.lowered.variables[v].ty
++                            || !self.dom.dominates(self.joins.defs[mid.index()]?.block(), pred)
++                        {
++                            continue;
++                        }
++                        let Some(left) = self.prove(pred, a, mid, depth + 1) else { continue };
++                        let Some(right) = self.prove(pred, mid, b, depth + 1) else { continue };
++                        return Some(if left == Relation::Strict || right == Relation::Strict {
++                            Relation::Strict
++                        } else {
++                            Relation::Weak
++                        });
++                    }
++                }
++                None
++            })?;
++            if edge == Relation::Weak {
++                result = Relation::Weak;
++            }
++        }
++        Some(result)
++    }
++}
+diff --git a/crates/cairo-lang-lowering/src/optimizations/test_data/order_guards b/crates/cairo-lang-lowering/src/optimizations/test_data/order_guards
+index 3944d12f8..a6777ca17 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/test_data/order_guards
++++ b/crates/cairo-lang-lowering/src/optimizations/test_data/order_guards
+@@ -282,3 +282,215 @@ Statements:
+   (v22: (core::bool, core::bool)) <- struct_construct(v7, v19)
+ End:
+   Return(v22)
++
++//! > ==========================================================================
++
++//! > Ordering established by both parallel assignments.
++
++//! > test_runner_name
++test_order
++
++//! > cairo_code
++#[target_function]
++fn ordered_pair(a: i64, b: i64) -> bool {
++    let (x, y) = if a < b {
++        (a, b)
++    } else {
++        (b, a)
++    };
++    x <= y
++}
++
++//! > semantic_diagnostics
++
++//! > lowering_diagnostics
++
++//! > before
++Parameters: v0: core::integer::i64, v1: core::integer::i64
++blk0 (root):
++Statements:
++End:
++  Match(match core::integer::i64_diff(v0, v1) {
++    Result::Ok(v2) => blk1,
++    Result::Err(v3) => blk2,
++  })
++
++blk1:
++Statements:
++End:
++  Goto(blk3, {v1 -> v4, v0 -> v5})
++
++blk2:
++Statements:
++End:
++  Goto(blk3, {v0 -> v4, v1 -> v5})
++
++blk3:
++Statements:
++End:
++  Match(match core::integer::i64_diff(v5, v4) {
++    Result::Ok(v6) => blk4,
++    Result::Err(v7) => blk5,
++  })
++
++blk4:
++Statements:
++  (v8: ()) <- struct_construct()
++  (v9: core::bool) <- bool::True(v8)
++End:
++  Goto(blk6, {v9 -> v10})
++
++blk5:
++Statements:
++  (v11: ()) <- struct_construct()
++  (v12: core::bool) <- bool::False(v11)
++End:
++  Goto(blk6, {v12 -> v10})
++
++blk6:
++Statements:
++End:
++  Return(v10)
++
++//! > after
++Parameters: v0: core::integer::i64, v1: core::integer::i64
++blk0 (root):
++Statements:
++End:
++  Match(match core::integer::i64_diff(v0, v1) {
++    Result::Ok(v2) => blk1,
++    Result::Err(v3) => blk2,
++  })
++
++blk1:
++Statements:
++End:
++  Goto(blk3, {})
++
++blk2:
++Statements:
++End:
++  Goto(blk3, {})
++
++blk3:
++Statements:
++  (v4: ()) <- struct_construct()
++  (v5: core::bool) <- bool::True(v4)
++End:
++  Return(v5)
++
++//! > ==========================================================================
++
++//! > One reversed edge keeps the final comparison.
++
++//! > test_runner_name
++test_order
++
++//! > cairo_code
++#[target_function]
++fn uncertain(a: u64, b: u64, c: u64) -> bool {
++    let (x, y) = if a < b {
++        (a, b)
++    } else {
++        (c, a)
++    };
++    x <= y
++}
++
++//! > semantic_diagnostics
++
++//! > lowering_diagnostics
++
++//! > before
++Parameters: v0: core::integer::u64, v1: core::integer::u64, v2: core::integer::u64
++blk0 (root):
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v0, v1) {
++    Result::Ok(v3) => blk1,
++    Result::Err(v4) => blk2,
++  })
++
++blk1:
++Statements:
++End:
++  Goto(blk3, {v2 -> v5, v0 -> v6})
++
++blk2:
++Statements:
++End:
++  Goto(blk3, {v0 -> v5, v1 -> v6})
++
++blk3:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v6, v5) {
++    Result::Ok(v7) => blk4,
++    Result::Err(v8) => blk5,
++  })
++
++blk4:
++Statements:
++  (v9: ()) <- struct_construct()
++  (v10: core::bool) <- bool::True(v9)
++End:
++  Goto(blk6, {v10 -> v11})
++
++blk5:
++Statements:
++  (v12: ()) <- struct_construct()
++  (v13: core::bool) <- bool::False(v12)
++End:
++  Goto(blk6, {v13 -> v11})
++
++blk6:
++Statements:
++End:
++  Return(v11)
++
++//! > after
++Parameters: v0: core::integer::u64, v1: core::integer::u64, v2: core::integer::u64
++blk0 (root):
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v0, v1) {
++    Result::Ok(v3) => blk1,
++    Result::Err(v4) => blk2,
++  })
++
++blk1:
++Statements:
++End:
++  Goto(blk3, {v2 -> v5, v0 -> v6})
++
++blk2:
++Statements:
++End:
++  Goto(blk3, {v0 -> v5, v1 -> v6})
++
++blk3:
++Statements:
++End:
++  Match(match core::integer::u64_overflowing_sub(v6, v5) {
++    Result::Ok(v7) => blk4,
++    Result::Err(v8) => blk5,
++  })
++
++blk4:
++Statements:
++  (v9: ()) <- struct_construct()
++  (v10: core::bool) <- bool::True(v9)
++End:
++  Goto(blk6, {v10 -> v11})
++
++blk5:
++Statements:
++  (v12: ()) <- struct_construct()
++  (v13: core::bool) <- bool::False(v12)
++End:
++  Goto(blk6, {v13 -> v11})
++
++blk6:
++Statements:
++End:
++  Return(v11)
+-- 
+2.52.0
+
