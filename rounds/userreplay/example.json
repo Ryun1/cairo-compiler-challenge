@@ -1,0 +1,28 @@
+{
+  "programs": {
+    "invoice": "invoice.cairo"
+  },
+  "cases": [
+    {
+      "id": "accepted",
+      "module": "invoice",
+      "method": "bill",
+      "args": [[[20, 10, 30], [7, 8, 3]], 13],
+      "expect": {"ok": [[10, 3], 13]}
+    },
+    {
+      "id": "capped",
+      "module": "invoice",
+      "method": "bill",
+      "args": [[[20, 10, 30], [7, 8, 3]], 12],
+      "expect": {"panic": [108256335193460]}
+    },
+    {
+      "id": "signed",
+      "module": "invoice",
+      "method": "post",
+      "args": [[[9, -7, 4], [-1, -8, 10]]],
+      "expect": {"ok": [[9, 4], [-1, -1]]}
+    }
+  ]
+}
