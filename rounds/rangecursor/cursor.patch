@@ -1,0 +1,623 @@
+From 7c6cc792ad8e6376cd7b2fd8fdb0d2e966dc99dc Mon Sep 17 00:00:00 2001
+From: Theodore Pender <teddyjfpender@gmail.com>
+Date: Mon, 14 Dec 2026 06:06:26 +0400
+Subject: [PATCH] perf(lowering): advance indexed spans with zero-based range
+ cursors
+
+Use the exact core constructor at the parent entry and the forwarded suffix at the back edge. Preserve both continuations and keep the original range independent of the span length.
+
+scripts/rust_fmt.sh, scripts/clippy.sh -p cairo-lang-lowering, cargo test --release --locked -p cairo-lang-compiler -p cairo-lang-lowering --lib passed. Apple M4 Max release pilot paired 256 reads 11593 to 9537 steps, one short case costs 10 extra gas. Lean checks and ABBA in cairo-compiler-challenge/rounds/rangecursor.
+---
+ .../src/lower/test_data/for                   | 102 ++++++------
+ .../const_folding/arithmetic/advance.rs       |  19 ++-
+ .../const_folding/arithmetic/fusion.rs        |  37 ++++-
+ .../const_folding/arithmetic/indexed.rs       | 151 +++++++++++++-----
+ .../const_folding/arithmetic/transfers.rs     |  31 +---
+ 5 files changed, 211 insertions(+), 129 deletions(-)
+
+diff --git a/crates/cairo-lang-lowering/src/lower/test_data/for b/crates/cairo-lang-lowering/src/lower/test_data/for
+index 1a7a40697..2b5fd458b 100644
+--- a/crates/cairo-lang-lowering/src/lower/test_data/for
++++ b/crates/cairo-lang-lowering/src/lower/test_data/for
+@@ -1341,7 +1341,7 @@ blk5:
+ Statements:
+   (v20: @core::array::Array::<(core::integer::i16, core::integer::i16)>) <- struct_destructure(v3)
+ End:
+-  Match(match core::array::array_get::<(core::integer::i16, core::integer::i16)>(v5, v20, v10) {
++  Match(match core::array::array_snapshot_pop_front::<(core::integer::i16, core::integer::i16)>(v20) {
+     Option::Some(v21, v22) => blk6,
+     Option::None(v23) => blk7,
+   })
+@@ -1358,23 +1358,24 @@ Statements:
+   (v32: core::felt252) <- core::integer::i64_to_felt252(v31)
+   (v33: core::felt252) <- core::felt252_add(v4, v30)
+   (v34: core::felt252) <- core::felt252_sub(v33, v32)
+-  (v35: core::RangeCheck, v36: core::gas::GasBuiltin, v37: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- test::foo::{loop#0}(v21, v24, v9, v3, v34)
++  (v35: core::array::Span::<(core::integer::i16, core::integer::i16)>) <- struct_construct(v21)
++  (v36: core::RangeCheck, v37: core::gas::GasBuiltin, v38: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- test::foo::{loop#0}(v5, v24, v9, v35, v34)
+ End:
+-  Return(v35, v36, v37)
++  Return(v36, v37, v38)
+ 
+ blk7:
+ Statements:
+-  (v38: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>()
+-  (v39: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v38)
++  (v39: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>()
++  (v40: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v39)
+ End:
+-  Return(v23, v6, v39)
++  Return(v5, v6, v40)
+ 
+ blk8:
+ Statements:
+-  (v40: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<375233589013918064796019>()
+-  (v41: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v40)
++  (v41: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<375233589013918064796019>()
++  (v42: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v41)
+ End:
+-  Return(v7, v8, v41)
++  Return(v7, v8, v42)
+ 
+ 
+ Final lowering of specialized call "test::foo::{loop#0}{NotSpecialized, NotSpecialized, 0, }":
+@@ -1409,7 +1410,7 @@ blk3:
+ Statements:
+   (v15: @core::array::Array::<(core::integer::i16, core::integer::i16)>) <- struct_destructure(v3)
+ End:
+-  Match(match core::array::array_get::<(core::integer::i16, core::integer::i16)>(v4, v15, v9) {
++  Match(match core::array::array_snapshot_pop_front::<(core::integer::i16, core::integer::i16)>(v15) {
+     Option::Some(v16, v17) => blk4,
+     Option::None(v18) => blk5,
+   })
+@@ -1423,23 +1424,24 @@ Statements:
+   (v24: core::internal::bounded_int::BoundedInt::<-65535, 65535>) <- core::internal::bounded_int::bounded_int_sub::<core::integer::i16, core::integer::i16, Generated core::internal::bounded_int::SubHelper::<core::integer::i16, core::integer::i16>>(v22, v23)
+   (v25: core::integer::i64) <- core::internal::bounded_int::upcast::<core::internal::bounded_int::BoundedInt::<-65535, 65535>, core::integer::i64>(v24)
+   (v26: core::felt252) <- core::integer::i64_to_felt252(v25)
+-  (v27: core::RangeCheck, v28: core::gas::GasBuiltin, v29: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- test::foo::{loop#0}(v16, v19, v8, v3, v26)
++  (v27: core::array::Span::<(core::integer::i16, core::integer::i16)>) <- struct_construct(v16)
++  (v28: core::RangeCheck, v29: core::gas::GasBuiltin, v30: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- test::foo::{loop#0}(v4, v19, v8, v27, v26)
+ End:
+-  Return(v27, v28, v29)
++  Return(v28, v29, v30)
+ 
+ blk5:
+ Statements:
+-  (v30: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>()
+-  (v31: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v30)
++  (v31: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>()
++  (v32: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v31)
+ End:
+-  Return(v18, v5, v31)
++  Return(v4, v5, v32)
+ 
+ blk6:
+ Statements:
+-  (v32: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<375233589013918064796019>()
+-  (v33: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v32)
++  (v33: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<375233589013918064796019>()
++  (v34: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v33)
+ End:
+-  Return(v6, v7, v33)
++  Return(v6, v7, v34)
+ 
+ //! > ==========================================================================
+ 
+@@ -1599,7 +1601,7 @@ blk3:
+ Statements:
+   (v15: @core::array::Array::<(core::integer::i32, core::integer::i32)>) <- struct_destructure(v3)
+ End:
+-  Match(match core::array::array_get::<(core::integer::i32, core::integer::i32)>(v5, v15, v10) {
++  Match(match core::array::array_snapshot_pop_front::<(core::integer::i32, core::integer::i32)>(v15) {
+     Option::Some(v16, v17) => blk4,
+     Option::None(v18) => blk11,
+   })
+@@ -1611,7 +1613,7 @@ Statements:
+   (v21: core::integer::i32, v22: core::integer::i32) <- struct_destructure(v20)
+   (v23: core::integer::i64) <- core::internal::bounded_int::upcast::<core::integer::i32, core::integer::i64>(v21)
+ End:
+-  Match(match core::integer::i64_overflowing_add_impl(v16, v4, v23) {
++  Match(match core::integer::i64_overflowing_add_impl(v5, v4, v23) {
+     SignedIntegerResult::InRange(v24, v25) => blk5,
+     SignedIntegerResult::Underflow(v26, v27) => blk9,
+     SignedIntegerResult::Overflow(v28, v29) => blk10,
+@@ -1630,51 +1632,52 @@ End:
+ blk6:
+ Statements:
+   (v37: core::gas::GasBuiltin) <- core::gas::redeposit_gas(v6)
+-  (v38: core::RangeCheck, v39: core::gas::GasBuiltin, v40: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- test::foo::{loop#0}(v31, v37, v9, v3, v32)
++  (v38: core::array::Span::<(core::integer::i32, core::integer::i32)>) <- struct_construct(v16)
++  (v39: core::RangeCheck, v40: core::gas::GasBuiltin, v41: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- test::foo::{loop#0}(v31, v37, v9, v38, v32)
+ End:
+-  Return(v38, v39, v40)
++  Return(v39, v40, v41)
+ 
+ blk7:
+ Statements:
+-  (v41: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<35801698773884047341447986944824088227703>()
+-  (v42: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v41)
++  (v42: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<35801698773884047341447986944824088227703>()
++  (v43: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v42)
+ End:
+-  Return(v33, v6, v42)
++  Return(v33, v6, v43)
+ 
+ blk8:
+ Statements:
+-  (v43: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<139850385835484559927101106393950482295>()
+-  (v44: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v43)
++  (v44: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<139850385835484559927101106393950482295>()
++  (v45: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v44)
+ End:
+-  Return(v35, v6, v44)
++  Return(v35, v6, v45)
+ 
+ blk9:
+ Statements:
+-  (v45: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<35801698772452681588875905231230325256055>()
+-  (v46: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v45)
++  (v46: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<35801698772452681588875905231230325256055>()
++  (v47: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v46)
+ End:
+-  Return(v26, v6, v46)
++  Return(v26, v6, v47)
+ 
+ blk10:
+ Statements:
+-  (v47: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<139850385829893287456116412200224845687>()
+-  (v48: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v47)
++  (v48: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<139850385829893287456116412200224845687>()
++  (v49: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v48)
+ End:
+-  Return(v28, v6, v48)
++  Return(v28, v6, v49)
+ 
+ blk11:
+ Statements:
+-  (v49: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>()
+-  (v50: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v49)
++  (v50: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>()
++  (v51: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v50)
+ End:
+-  Return(v18, v6, v50)
++  Return(v5, v6, v51)
+ 
+ blk12:
+ Statements:
+-  (v51: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<375233589013918064796019>()
+-  (v52: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v51)
++  (v52: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<375233589013918064796019>()
++  (v53: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v52)
+ End:
+-  Return(v7, v8, v52)
++  Return(v7, v8, v53)
+ 
+ 
+ Final lowering of specialized call "test::foo::{loop#0}{NotSpecialized, NotSpecialized, 0, }":
+@@ -1709,7 +1712,7 @@ blk3:
+ Statements:
+   (v15: @core::array::Array::<(core::integer::i32, core::integer::i32)>) <- struct_destructure(v3)
+ End:
+-  Match(match core::array::array_get::<(core::integer::i32, core::integer::i32)>(v4, v15, v9) {
++  Match(match core::array::array_snapshot_pop_front::<(core::integer::i32, core::integer::i32)>(v15) {
+     Option::Some(v16, v17) => blk4,
+     Option::None(v18) => blk5,
+   })
+@@ -1722,20 +1725,21 @@ Statements:
+   (v22: core::integer::i32, v23: core::integer::i32) <- struct_destructure(v21)
+   (v24: core::internal::bounded_int::BoundedInt::<-4294967295, 4294967295>) <- core::internal::bounded_int::bounded_int_sub::<core::integer::i32, core::integer::i32, Generated core::internal::bounded_int::SubHelper::<core::integer::i32, core::integer::i32>>(v22, v23)
+   (v25: core::integer::i64) <- core::internal::bounded_int::upcast::<core::internal::bounded_int::BoundedInt::<-4294967295, 4294967295>, core::integer::i64>(v24)
+-  (v26: core::RangeCheck, v27: core::gas::GasBuiltin, v28: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- test::foo::{loop#0}(v16, v19, v8, v3, v25)
++  (v26: core::array::Span::<(core::integer::i32, core::integer::i32)>) <- struct_construct(v16)
++  (v27: core::RangeCheck, v28: core::gas::GasBuiltin, v29: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- test::foo::{loop#0}(v4, v19, v8, v26, v25)
+ End:
+-  Return(v26, v27, v28)
++  Return(v27, v28, v29)
+ 
+ blk5:
+ Statements:
+-  (v29: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>()
+-  (v30: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v29)
++  (v30: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>()
++  (v31: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v30)
+ End:
+-  Return(v18, v5, v30)
++  Return(v4, v5, v31)
+ 
+ blk6:
+ Statements:
+-  (v31: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<375233589013918064796019>()
+-  (v32: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v31)
++  (v32: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<375233589013918064796019>()
++  (v33: core::panics::PanicResult::<(core::ops::range::internal::IntRange::<core::integer::u32>, core::integer::i64, ())>) <- PanicResult::Err(v32)
+ End:
+-  Return(v6, v7, v32)
++  Return(v6, v7, v33)
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/advance.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/advance.rs
+index facb9c585..f13594824 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/advance.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/advance.rs
+@@ -13,7 +13,7 @@ use cairo_lang_semantic::helper::ModuleHelper;
+ use cairo_lang_semantic::items::functions::GenericFunctionId;
+ use salsa::Database;
+ 
+-use super::{Target, iterations, priv_const_folding_info, tail, zero_slots};
++use super::{Origin, Target, entry_slots, iterations, priv_const_folding_info, range_steps, tail};
+ use crate::analysis::DefLocation;
+ use crate::analysis::def_site::DefSiteAnalysis;
+ use crate::analysis::dominator::Dominators;
+@@ -50,13 +50,19 @@ fn rewrite<'db>(
+         .peekable();
+     reads.peek()?;
+     let back = tail(db, f, body)?;
+-    let starts = zero_slots(db, f)?;
++    let starts = entry_slots(db, f)?;
+     let defs = DefSiteAnalysis::analyze(body);
+     let DefLocation::Statement((tail_block, _)) = defs[back.outputs.first()?.index()]? else {
+         return None;
+     };
+     let uses = UseSites::analyze(body);
+     let preds = compute_predecessor_counts(body);
++    // A popped range index starts at zero only for the core range
++    // constructor proved at entry. An arbitrary IntRange can start anywhere.
++    let range_indices = range_steps(db, body, back, &defs)
++        .filter(|s| starts.get(s.slot) == Some(&Origin::ZeroRange))
++        .map(|s| s.item)
++        .collect::<Vec<_>>();
+     let mut dom = None;
+     let mut cursors = Vec::new();
+     for (read, get, args) in reads {
+@@ -75,7 +81,11 @@ fn rewrite<'db>(
+         };
+         let span = unpack.input.var_id;
+         let Some(slot) = body.parameters.iter().position(|&p| p == span) else { continue };
+-        let Some(counter) = body.parameters.iter().position(|&p| p == at.var_id) else { continue };
++        let counter = body.parameters.iter().position(|&p| p == at.var_id);
++        let advances = counter.is_some_and(|slot| {
++            starts.get(slot) == Some(&Origin::Zero)
++                && iterations(db, body, &defs, at.var_id, back.inputs[slot].var_id).is_some()
++        }) || range_indices.contains(&at.var_id);
+         let var = &body.variables[span];
+         if unpack.outputs.as_slice() != [array.var_id]
+             || back.inputs[slot].var_id != span
+@@ -83,8 +93,7 @@ fn rewrite<'db>(
+             || var.info.copyable.is_err()
+             || var.info.droppable.is_err()
+             || var.ty != ModuleHelper::core(db).submodule("array").ty("Span", args.clone())
+-            || iterations(db, body, &defs, at.var_id, back.inputs[counter].var_id).is_none()
+-            || starts.get(counter) != Some(&true)
++            || !advances
+             || !dom
+                 .get_or_insert_with(|| Dominators::analyze(body))
+                 .dominates(hit.block_id, tail_block)
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/fusion.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/fusion.rs
+index cf2bd460e..c58b42c53 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/fusion.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/fusion.rs
+@@ -3,8 +3,15 @@
+ //! has the very same continuation with the same SSA arguments.
+ use std::cell::OnceCell;
+ 
++use cairo_lang_defs::ids::{ModuleItemId, NamedLanguageElementId};
++use cairo_lang_filesystem::ids::SmolStrId;
+ use cairo_lang_semantic::corelib::{self, CorelibSemantic, bounded_int_ty};
+-use cairo_lang_semantic::items::functions::GenericFunctionWithBodyId;
++use cairo_lang_semantic::helper::ModuleHelper;
++use cairo_lang_semantic::items::functions::{
++    GenericFunctionId, GenericFunctionWithBodyId, ImplGenericFunctionId,
++};
++use cairo_lang_semantic::items::imp::ImplLongId;
++use cairo_lang_semantic::items::module::ModuleSemantic;
+ use cairo_lang_semantic::{GenericArgumentId, MatchArmSelector};
+ use cairo_lang_utils::unordered_hash_map::UnorderedHashMap;
+ use num_bigint::BigInt;
+@@ -17,7 +24,7 @@ use crate::analysis::def_site::{DefSiteAnalysis, DefSites};
+ use crate::analysis::forward::compute_predecessor_counts;
+ use crate::analysis::use_sites::UseSites;
+ use crate::db::LoweringGroup;
+-use crate::ids::SemanticFunctionIdEx;
++use crate::ids::{FunctionId, FunctionLongId, SemanticFunctionIdEx};
+ use crate::optimizations::validate::validate;
+ use crate::reorganize_blocks::reorganize_blocks;
+ use crate::{
+@@ -34,6 +41,32 @@ mod wide;
+ #[path = "word_regions.rs"]
+ pub(crate) mod words;
+ 
++/// Require the canonical core implementation and the resolved trait method.
++fn implementation<'db>(
++    db: &'db dyn Database,
++    f: FunctionId<'db>,
++    module: ModuleHelper<'db>,
++    name: &str,
++    method: &str,
++) -> bool {
++    let FunctionLongId::Semantic(id) = f.long(db) else { return false };
++    let concrete = id.get_concrete(db);
++    let GenericFunctionId::Impl(ImplGenericFunctionId { impl_id, function }) =
++        concrete.generic_function
++    else {
++        return false;
++    };
++    let ImplLongId::Concrete(imp) = impl_id.long(db) else { return false };
++    let Ok(Some(ModuleItemId::Impl(expected))) =
++        db.module_item_by_name(module.id, SmolStrId::from(db, name))
++    else {
++        return false;
++    };
++    imp.impl_def_id(db) == expected
++        && function.name(db) == SmolStrId::from(db, method)
++        && concrete.generic_args.is_empty()
++}
++
+ /// The same core panic may be inlined at several distinct source
+ /// locations. Match the complete closed handler modulo its two fresh
+ /// SSA names. The concrete function id includes the constant payload.
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/indexed.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/indexed.rs
+index d10822e17..02f12e92a 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/indexed.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/indexed.rs
+@@ -40,9 +40,19 @@ fn plain(c: &StatementCall<'_>) -> bool {
+     !c.with_coupon && !c.is_specialization_base_call
+ }
+ 
++#[derive(Clone, Copy, PartialEq, Eq)]
++enum Origin {
++    Unknown,
++    Zero,
++    ZeroRange,
++}
++
+ /// Generated functions are only addressable through the lowering of their
+ /// source function. Require one external entry and no sibling generated units.
+-fn zero_slots<'db>(db: &'db dyn Database, f: ConcreteFunctionWithBodyId<'db>) -> Option<Vec<bool>> {
++fn entry_slots<'db>(
++    db: &'db dyn Database,
++    f: ConcreteFunctionWithBodyId<'db>,
++) -> Option<Vec<Origin>> {
+     let ConcreteFunctionWithBodyLongId::Generated(GeneratedFunction {
+         parent,
+         key: GeneratedFunctionKey::Loop(_),
+@@ -76,7 +86,53 @@ fn zero_slots<'db>(db: &'db dyn Database, f: ConcreteFunctionWithBodyId<'db>) ->
+                     (!c.boxed && c.value.to_int(db).is_some_and(Zero::is_zero)).then_some(c.output)
+                 })
+                 .collect::<UnorderedHashSet<_>>();
+-            found = Some(call.inputs.iter().map(|v| zeros.contains(&v.var_id)).collect());
++            let mut starts = call
++                .inputs
++                .iter()
++                .map(|v| if zeros.contains(&v.var_id) { Origin::Zero } else { Origin::Unknown })
++                .collect::<Vec<_>>();
++            let mut ranges = UnorderedHashSet::<VariableId>::default();
++            for stmt in &block.statements[..i] {
++                let Statement::Call(c) = stmt else { continue };
++                let [result] = c.outputs.as_slice() else { continue };
++                if !plain(c) {
++                    continue;
++                }
++                match c.inputs.as_slice() {
++                    [start, end]
++                        if zeros.contains(&start.var_id)
++                            && parent.variables[start.var_id].ty == db.core_info().u32
++                            && parent.variables[end.var_id].ty == db.core_info().u32
++                            && super::implementation(
++                                db,
++                                c.function,
++                                range_module(db),
++                                "RangeOpImpl",
++                                "range",
++                            ) =>
++                    {
++                        ranges.insert(*result);
++                    }
++                    [range]
++                        if ranges.contains(&range.var_id)
++                            && super::implementation(
++                                db,
++                                c.function,
++                                range_module(db),
++                                "SierraRangeIntoIterator",
++                                "into_iter",
++                            ) =>
++                    {
++                        for (slot, arg) in call.inputs.iter().enumerate() {
++                            if arg.var_id == *result {
++                                starts[slot] = Origin::ZeroRange;
++                            }
++                        }
++                    }
++                    _ => {}
++                }
++            }
++            found = Some(starts);
+         }
+     }
+     found
+@@ -180,49 +236,58 @@ fn iterations<'db>(
+     None
+ }
+ 
++fn range_module(db: &dyn Database) -> ModuleHelper<'_> {
++    ModuleHelper::core(db).submodule("ops").submodule("range")
++}
++
++struct RangeStep {
++    slot: usize,
++    item: VariableId,
++    count: u128,
++}
++
+ /// A valid core IntRange has ordered endpoints. Its successful pop
+ /// returns the exact suffix, decreasing (end - start) by one. Count
+ /// one final visit even if the empty arm can reach a partial update.
+ /// This is a bound on visits only, not a proof of a zero-based index.
+-fn range_visits<'db>(
++fn range_steps<'a, 'db>(
+     db: &'db dyn Database,
+-    body: &Lowered<'db>,
+-    back: &StatementCall<'db>,
+-    defs: &DefSites,
+-) -> Option<u128> {
++    body: &'a Lowered<'db>,
++    back: &'a StatementCall<'db>,
++    defs: &'a DefSites,
++) -> impl Iterator<Item = RangeStep> + 'a
++where
++    'db: 'a,
++{
+     let preds = OnceCell::new();
+-    body.blocks
+-        .iter()
+-        .filter_map(|(_, block)| {
+-            let BlockEnd::Match { info: MatchInfo::Extern(pop) } = &block.end else { return None };
+-            let [cursor] = pop.inputs.as_slice() else { return None };
+-            let [empty, hit] = pop.arms.as_slice() else { return None };
+-            let [rest, item] = hit.var_ids.as_slice() else { return None };
+-            if !empty.var_ids.is_empty() {
+-                return None;
+-            }
+-            let slot = body.parameters.iter().position(|&v| v == cursor.var_id)?;
+-            if back.inputs[slot].var_id != *rest
+-                || body.variables[*rest].ty != body.variables[cursor.var_id].ty
+-                || defs[rest.index()] != Some(DefLocation::BlockEntry(hit.block_id))
+-                || preds.get_or_init(|| compute_predecessor_counts(body))[hit.block_id.0] != 1
+-            {
+-                return None;
+-            }
+-            let (id, args) = pop.function.get_extern(db)?;
+-            let range =
+-                ModuleHelper::core(db).submodule("ops").submodule("range").submodule("internal");
+-            let ty = body.variables[*item].ty;
+-            if id != range.extern_function_id("int_range_pop_front")
+-                || args.as_slice() != [GenericArgumentId::Type(ty)]
+-                || body.variables[*rest].ty != range.ty("IntRange", args)
+-            {
+-                return None;
+-            }
+-            let domain = priv_const_folding_info(db).signed_interval(db, ty)?;
+-            domain.hi.abs_diff(domain.lo).checked_add(1)
+-        })
+-        .min()
++    body.blocks.iter().filter_map(move |(_, block)| {
++        let BlockEnd::Match { info: MatchInfo::Extern(pop) } = &block.end else { return None };
++        let [cursor] = pop.inputs.as_slice() else { return None };
++        let [empty, hit] = pop.arms.as_slice() else { return None };
++        let [rest, item] = hit.var_ids.as_slice() else { return None };
++        if !empty.var_ids.is_empty() {
++            return None;
++        }
++        let slot = body.parameters.iter().position(|&v| v == cursor.var_id)?;
++        if back.inputs[slot].var_id != *rest
++            || body.variables[*rest].ty != body.variables[cursor.var_id].ty
++            || defs[rest.index()] != Some(DefLocation::BlockEntry(hit.block_id))
++            || preds.get_or_init(|| compute_predecessor_counts(body))[hit.block_id.0] != 1
++        {
++            return None;
++        }
++        let (id, args) = pop.function.get_extern(db)?;
++        let range = range_module(db).submodule("internal");
++        let ty = body.variables[*item].ty;
++        if id != range.extern_function_id("int_range_pop_front")
++            || args.as_slice() != [GenericArgumentId::Type(ty)]
++            || body.variables[*rest].ty != range.ty("IntRange", args)
++        {
++            return None;
++        }
++        let domain = priv_const_folding_info(db).signed_interval(db, ty)?;
++        Some(RangeStep { slot, item: *item, count: domain.hi.abs_diff(domain.lo).checked_add(1)? })
++    })
+ }
+ 
+ /// Reuse only a closed failure block, since its incoming edge will move
+@@ -285,7 +350,7 @@ pub(crate) fn enter<'db>(
+ struct Region {
+     defs: DefSites,
+     uses: UseSites,
+-    starts: Vec<bool>,
++    starts: Vec<Origin>,
+     origins: OnceCell<UnorderedHashMap<VariableId, BlockId>>,
+     count: u128,
+ }
+@@ -303,13 +368,13 @@ impl Region {
+             .iter()
+             .zip(&back.inputs)
+             .filter_map(|(&index, arg)| iterations(db, body, &defs, index, arg.var_id))
+-            .chain(range_visits(db, body, back, &defs))
++            .chain(range_steps(db, body, back, &defs).map(|step| step.count))
+             .min()?;
+         Some(Self {
+             defs,
+             origins: OnceCell::new(),
+             uses: UseSites::analyze(body),
+-            starts: zero_slots(db, f)?,
++            starts: entry_slots(db, f)?,
+             count,
+         })
+     }
+@@ -396,7 +461,7 @@ fn plan<'db>(
+     };
+     let region = analysis.get_or_init(|| Region::analyze(db, f, body, back)).as_ref()?;
+     let uses = &region.uses;
+-    if !*region.starts.get(slot)? || uses.use_count(param) != 2 {
++    if *region.starts.get(slot)? != Origin::Zero || uses.use_count(param) != 2 {
+         return None;
+     }
+     let mut updates = Vec::new();
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/transfers.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/transfers.rs
+index 5240f731e..ecc9dd35f 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/transfers.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/transfers.rs
+@@ -5,17 +5,13 @@
+ //! Keep each debit and recover the credit once when the loop returns.
+ //! Analysis and edits to both units share one query before metering,
+ //! inlining and specialization. The source borrow check is unchanged.
+-use cairo_lang_defs::ids::{ModuleItemId, NamedLanguageElementId};
+-use cairo_lang_filesystem::ids::SmolStrId;
+ use cairo_lang_semantic::corelib::CorelibSemantic;
+ use cairo_lang_semantic::helper::ModuleHelper;
+ use cairo_lang_semantic::items::constant::{ConstValue, ConstValueId};
+-use cairo_lang_semantic::items::functions::{GenericFunctionId, ImplGenericFunctionId};
+-use cairo_lang_semantic::items::imp::ImplLongId;
+-use cairo_lang_semantic::items::module::ModuleSemantic;
+ use num_traits::Zero;
+ use salsa::Database;
+ 
++use super::super::implementation;
+ use super::{Kind, canonical, narrow, wrapper};
+ use crate::db::LoweringGroup;
+ use crate::ids::{
+@@ -32,31 +28,6 @@ fn plain(call: &StatementCall<'_>) -> bool {
+     !call.with_coupon && !call.is_specialization_base_call
+ }
+ 
+-fn implementation<'db>(
+-    db: &'db dyn Database,
+-    f: FunctionId<'db>,
+-    module: ModuleHelper<'db>,
+-    name: &str,
+-    method: &str,
+-) -> bool {
+-    let FunctionLongId::Semantic(id) = f.long(db) else { return false };
+-    let concrete = id.get_concrete(db);
+-    let GenericFunctionId::Impl(ImplGenericFunctionId { impl_id, function }) =
+-        concrete.generic_function
+-    else {
+-        return false;
+-    };
+-    let ImplLongId::Concrete(imp) = impl_id.long(db) else { return false };
+-    let Ok(Some(ModuleItemId::Impl(expected))) =
+-        db.module_item_by_name(module.id, SmolStrId::from(db, name))
+-    else {
+-        return false;
+-    };
+-    imp.impl_def_id(db) == expected
+-        && function.name(db) == SmolStrId::from(db, method)
+-        && concrete.generic_args.is_empty()
+-}
+-
+ /// Recognize the two assignment forwarding layers by identity and body.
+ /// Confirm the resolved operator, including the installed panic wrapper.
+ fn operator<'db>(
+-- 
+2.52.0
+
