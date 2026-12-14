@@ -1,0 +1,307 @@
+From d1e8c021da4212f01f855c4bcda151f185a98dd3 Mon Sep 17 00:00:00 2001
+From: Theodore Pender <teddyjfpender@gmail.com>
+Date: Mon, 14 Dec 2026 07:05:56 +0400
+Subject: [PATCH] perf(lowering): recover multiplicities from certified balance
+ regions
+
+Propagate exact natural demands over closed SSA edges without expanding shared expressions. Keep the opening balance separate from debit weights. Price literal materialization and arithmetic before the split. The existing doubling snapshot now uses two coefficients of 256 and the same final split.
+
+scripts/rust_fmt.sh, scripts/clippy.sh -p cairo-lang-compiler -p cairo-lang-lowering and cargo test --no-fail-fast --release --locked -p cairo-lang-compiler -p cairo-lang-lowering --lib passed (178). M4 Max cumulative pilot 206 of 405 lower step counts, 39 adverse cases on early exits. See balanceform for full ABBA evidence.
+---
+ crates/cairo-lang-compiler/src/test.rs        | 22 +++++
+ .../const_folding/arithmetic/balance.rs       | 97 +++++++++++++++++++
+ .../const_folding/arithmetic/wide_region.rs   | 41 +++++---
+ .../src/optimizations/proof/cost.rs           |  7 +-
+ .../src/optimizations/test_data/wide_regions  | 30 +++---
+ 5 files changed, 164 insertions(+), 33 deletions(-)
+ create mode 100644 crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/balance.rs
+
+diff --git a/crates/cairo-lang-compiler/src/test.rs b/crates/cairo-lang-compiler/src/test.rs
+index ae5125646..68829b463 100644
+--- a/crates/cairo-lang-compiler/src/test.rs
++++ b/crates/cairo-lang-compiler/src/test.rs
+@@ -1635,3 +1635,25 @@ fn full_width_debit_checks_the_terminal_difference() {
+     OptimizationTarget::SIERRA.install(&mut db);
+     assert_eq!(shape(&db, chain), [true, true, false]);
+ }
++
++#[test]
++fn compress_only_profitable_repetitions_with_an_exact_product() {
++    use cairo_lang_lowering::optimizations::OptimizationTarget;
++    let mut db = RootDatabase::builder().detect_corelib().build().unwrap();
++    let shape = |db: &RootDatabase, expr: &str| {
++        let source = format!("pub fn balance(a:u128,b:u128)->u128 {{ {expr} }}");
++        let id = setup_test_crate(db, &source);
++        let p = crate::compile_prepared_db_program(db, vec![id], Default::default()).unwrap();
++        ["felt252_mul", "u128s_from_felt252"].map(|name| {
++            p.libfunc_declarations.iter().any(|d| d.long_id.generic_id.0.as_str() == name)
++        })
++    };
++    let debit = "a-b-b-b-b-b";
++    assert_eq!(shape(&db, debit), [true, true]);
++    assert_eq!(shape(&db, "a-b-b-b-b"), [false, false]);
++    assert_eq!(shape(&db, "a+b+b+b+b+b"), [true, true]);
++    for id in ["felt252_mul", "const_as_immediate", "u128s_from_felt252"] {
++        OptimizationTarget::from_allowed(|name| name != id).install(&mut db);
++        assert_eq!(shape(&db, debit), [false, false]);
++    }
++}
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/balance.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/balance.rs
+new file mode 100644
+index 000000000..27d98bf3e
+--- /dev/null
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/balance.rs
+@@ -0,0 +1,97 @@
++//! Compute a linear form without expanding shared expressions. Inputs
++//! have already passed monotonicity, closure and common-failure checks.
++use cairo_lang_semantic::corelib::CorelibSemantic;
++use cairo_lang_semantic::helper::ModuleHelper;
++use cairo_lang_semantic::items::constant::ConstValue;
++use cairo_lang_utils::Intern;
++use cairo_lang_utils::unordered_hash_map::UnorderedHashMap;
++use salsa::Database;
++
++use super::{Node, Operation, Site, Target, call};
++use crate::ids::{FunctionId, SemanticFunctionIdEx};
++use crate::{Lowered, Statement, StatementConst, VarUsage, Variable, VariableId};
++
++pub(super) struct Plan<'db>(Vec<(VarUsage<'db>, u128)>);
++
++impl<'db> Plan<'db> {
++    pub(super) fn select(nodes: &[Node<'db>], op: Operation, target: Target) -> Option<Self> {
++        if nodes.len() < 5
++            || !target.field_sum
++            || !target.const_as_immediate
++            || !target.field_product
++            || !(op == Operation::Add || (op == Operation::Sub && target.field_debit))
++        {
++            return None;
++        }
++        let mut demand = vec![0u128; nodes.len()];
++        *demand.last_mut()? = 1;
++        let mut terms = Vec::<(VarUsage<'db>, u128)>::new();
++        let mut positions = UnorderedHashMap::<VariableId, usize>::default();
++        // Opening balance stays positive even when the same variable
++        // also occurs in the (all negative) remainder.
++        if op == Operation::Sub {
++            terms.push((nodes[0].inputs[0], 1));
++        }
++        for (i, node) in nodes.iter().enumerate().rev() {
++            let weight = demand[i];
++            if weight == 0 {
++                return None;
++            }
++            if op == Operation::Sub && (node.deps != [i.checked_sub(1), None] || weight != 1) {
++                return None;
++            }
++            for (j, operand) in node.inputs.iter().enumerate() {
++                if let Some(k) = node.deps[j] {
++                    if k >= i {
++                        return None;
++                    }
++                    demand[k] = demand[k].checked_add(weight)?;
++                } else if op == Operation::Add || j == 1 {
++                    let pos = *positions.entry(operand.var_id).or_insert_with(|| {
++                        terms.push((*operand, 0));
++                        terms.len() - 1
++                    });
++                    terms[pos].1 = terms[pos].1.checked_add(weight)?;
++                }
++            }
++        }
++        let width = terms.iter().try_fold(0u128, |n, (_, k)| n.checked_add(*k))?;
++        if width != nodes.last()?.width || width > super::MAX_LEAVES {
++            return None;
++        }
++        let scales = terms.iter().filter(|(_, k)| *k > 1).count();
++        // Charge for both a materialized coefficient and its product.
++        let priced = terms.len().checked_sub(1)? + 2 * scales;
++        (priced < nodes.len() && target.prefers_balance(nodes.len(), priced)).then_some(Self(terms))
++    }
++
++    pub(super) fn emit(
++        self,
++        db: &'db dyn Database,
++        lowered: &mut Lowered<'db>,
++        site: Site<'db>,
++        lift: FunctionId<'db>,
++        combine: FunctionId<'db>,
++    ) -> VarUsage<'db> {
++        let field = db.core_info().felt252;
++        let mul = ModuleHelper::core(db).function_id("felt252_mul", vec![]).lowered(db);
++        let mut result = None;
++        for (input, k) in self.0 {
++            let mut v = call(db, lowered, site, lift, vec![input], field);
++            if k != 1 {
++                let id = lowered.variables.alloc(Variable::with_default_context(db, field, site.1));
++                let literal = ConstValue::Int(k.into(), field).intern(db);
++                lowered.blocks[site.0]
++                    .statements
++                    .push(Statement::Const(StatementConst::new_flat(literal, id)));
++                let c = VarUsage { var_id: id, location: site.1 };
++                v = call(db, lowered, site, mul, vec![v, c], field);
++            }
++            result = Some(match result {
++                None => v,
++                Some(acc) => call(db, lowered, site, combine, vec![acc, v], field),
++            });
++        }
++        result.expect("Certified region has at least one leaf")
++    }
++}
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/wide_region.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/wide_region.rs
+index ef5f090c9..5bbfeccc4 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/wide_region.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/wide_region.rs
+@@ -18,6 +18,9 @@ use crate::analysis::def_site::DefSites;
+ use crate::ids::{FunctionId, LocationId, SemanticFunctionIdEx};
+ use crate::{BlockId, Lowered, MatchExternInfo, Statement, StatementCall, VarUsage, Variable};
+ 
++#[path = "balance.rs"]
++mod balance;
++
+ /// Every leaf lies in [0, 2^128). Count a shared sub-expression again
+ /// on every edge, so every lifted node is below 2^250 < PRIME.
+ pub(super) const MAX_LEAVES: u128 = 1 << 122;
+@@ -229,9 +232,11 @@ pub(super) fn fuse<'db>(
+         && target.prefers_field_sum(nodes.len());
+     let typed = Subtotal::plan(db, lowered, nodes, op, defs, limit)
+         .filter(|plan| plan.count == nodes.len() || !field || op == Operation::Sub);
++    let plan =
++        if unsigned && typed.is_none() { balance::Plan::select(nodes, op, target) } else { None };
+     let chosen = if let Some(plan) = &typed {
+         &nodes[..plan.count]
+-    } else if field {
++    } else if field || plan.is_some() {
+         nodes
+     } else {
+         return None;
+@@ -241,7 +246,7 @@ pub(super) fn fuse<'db>(
+     if let Some(plan) = typed {
+         plan.emit(db, lowered, block, &mut end);
+     } else {
+-        field_balance(db, lowered, chosen, op, &mut end);
++        field_balance(db, lowered, chosen, op, plan, &mut end);
+     }
+     connect(lowered, chosen, end, covered);
+     Some(())
+@@ -252,6 +257,7 @@ fn field_balance<'db>(
+     lowered: &mut Lowered<'db>,
+     nodes: &[Node<'db>],
+     op: Operation,
++    plan: Option<balance::Plan<'db>>,
+     end: &mut MatchExternInfo<'db>,
+ ) {
+     let core = ModuleHelper::core(db);
+@@ -264,21 +270,26 @@ fn field_balance<'db>(
+     };
+     let combine = core.function_id(name, vec![]).lowered(db);
+     let field = db.core_info().felt252;
+-    let mut values = Vec::with_capacity(nodes.len());
+-    for node in nodes {
+-        let site = (node.block, node.location);
+-        let inputs = [0, 1].map(|i| {
+-            if let Some(j) = node.deps[i] {
+-                values[j]
+-            } else {
+-                call(db, lowered, site, lift, vec![node.inputs[i]], field)
+-            }
+-        });
+-        values.push(call(db, lowered, site, combine, inputs.to_vec(), field));
+-    }
++    let result = if let Some(plan) = plan {
++        plan.emit(db, lowered, (nodes.last().unwrap().block, end.location), lift, combine)
++    } else {
++        let mut values = Vec::with_capacity(nodes.len());
++        for node in nodes {
++            let site = (node.block, node.location);
++            let inputs = [0, 1].map(|i| {
++                if let Some(j) = node.deps[i] {
++                    values[j]
++                } else {
++                    call(db, lowered, site, lift, vec![node.inputs[i]], field)
++                }
++            });
++            values.push(call(db, lowered, site, combine, inputs.to_vec(), field));
++        }
++        values[nodes.len() - 1]
++    };
+     let (function, selectors) = split(db);
+     end.function = function;
+-    end.inputs = vec![values[nodes.len() - 1]];
++    end.inputs = vec![result];
+     for (arm, selector) in end.arms.iter_mut().zip(selectors) {
+         arm.arm_selector = selector;
+     }
+diff --git a/crates/cairo-lang-lowering/src/optimizations/proof/cost.rs b/crates/cairo-lang-lowering/src/optimizations/proof/cost.rs
+index 9c2fc7b77..40407f53a 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/proof/cost.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/proof/cost.rs
+@@ -164,8 +164,13 @@ impl OptimizationTarget {
+     /// success and no increase in either worst-case local resource.
+     /// Early failure can still take longer after moving the check.
+     pub(crate) fn prefers_field_sum(self, count: usize) -> bool {
++        self.prefers_balance(count, count)
++    }
++
++    /// Price the chosen representation against the original checked chain.
++    pub(crate) fn prefers_balance(self, count: usize, operations: usize) -> bool {
+         let n = count as u128;
+-        let additions = n * u128::from(self.max_materializations);
++        let additions = operations as u128 * u128::from(self.max_materializations);
+         self.field_sum && n >= 3 && additions + 2 <= 3 * n && additions + 11 <= 3 * n + 2
+     }
+ 
+diff --git a/crates/cairo-lang-lowering/src/optimizations/test_data/wide_regions b/crates/cairo-lang-lowering/src/optimizations/test_data/wide_regions
+index d24887260..f709ce2f6 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/test_data/wide_regions
++++ b/crates/cairo-lang-lowering/src/optimizations/test_data/wide_regions
+@@ -460,32 +460,28 @@ Parameters: v0: core::integer::u128, v1: core::integer::u128
+ blk0 (root):
+ Statements:
+   (v2: core::felt252) <- core::integer::u128_to_felt252(v0)
+-  (v3: core::felt252) <- core::integer::u128_to_felt252(v1)
+-  (v4: core::felt252) <- core::felt252_add(v2, v3)
+-  (v5: core::felt252) <- core::felt252_add(v4, v4)
+-  (v6: core::felt252) <- core::felt252_add(v5, v5)
+-  (v7: core::felt252) <- core::felt252_add(v6, v6)
+-  (v8: core::felt252) <- core::felt252_add(v7, v7)
+-  (v9: core::felt252) <- core::felt252_add(v8, v8)
+-  (v10: core::felt252) <- core::felt252_add(v9, v9)
+-  (v11: core::felt252) <- core::felt252_add(v10, v10)
+-  (v12: core::felt252) <- core::felt252_add(v11, v11)
+-End:
+-  Match(match core::integer::u128s_from_felt252(v12) {
+-    U128sFromFelt252Result::Narrow(v13) => blk1,
+-    U128sFromFelt252Result::Wide(v14, v15) => blk2,
++  (v3: core::felt252) <- 256
++  (v4: core::felt252) <- core::felt252_mul(v2, v3)
++  (v5: core::felt252) <- core::integer::u128_to_felt252(v1)
++  (v6: core::felt252) <- 256
++  (v7: core::felt252) <- core::felt252_mul(v5, v6)
++  (v8: core::felt252) <- core::felt252_add(v4, v7)
++End:
++  Match(match core::integer::u128s_from_felt252(v8) {
++    U128sFromFelt252Result::Narrow(v9) => blk1,
++    U128sFromFelt252Result::Wide(v10, v11) => blk2,
+   })
+ 
+ blk1:
+ Statements:
+ End:
+-  Return(v13)
++  Return(v9)
+ 
+ blk2:
+ Statements:
+-  (v16: core::integer::u128) <- 0
++  (v12: core::integer::u128) <- 0
+ End:
+-  Return(v16)
++  Return(v12)
+ 
+ //! > ==========================================================================
+ 
+-- 
+2.52.0
+
