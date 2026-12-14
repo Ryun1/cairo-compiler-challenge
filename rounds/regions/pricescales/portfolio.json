@@ -1,0 +1,2404 @@
+{
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "074e5b2d8978a547460cf5ba29db995b68601d784a770ee05118fb25d46182cc",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "7c54ebf09b3c9d7eb2904a89a8e26654cc7c691e",
+      "driver": "ed4cb165dc017fb2c22544d708fe0984cc9dec8aa0215a12a16ef104ba54bada",
+      "tree": "bf26a24aa9de654080ab0e292272608871a9e074"
+    },
+    "B": {
+      "binary": "a0278dedb64d51e85bb0de081bff21d26c15ac582f74992eb91065895e87d7a2",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "327cadb770d22cb9f88a34c65572b0ee7f9e5833",
+      "driver": "b18273e0a739aa7cc62ecd2c9f4425203833f4972d29727d85ea98c9df2b0b0d",
+      "tree": "cd08b3d7fc4b909e83912a16e937662dd59ba14e"
+    }
+  },
+  "sources": {
+    "../../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../../flow/link.py": "766d1408f3382d4f628f1fe90974dd31a3aa0e7063d736335db652bd1a78ac60",
+    "../../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "contract.py": "89f1b9ea4706ad3e41507f55c4948c271f1b6c452e94fcf67b8018f0b36fb8d0",
+    "portfolio/cairo_project.toml": "78a37c3c08bb65b56982838bea3bd7d982199c596b887212efe07b46ccd3bf83",
+    "portfolio/lib.cairo": "d13fb69c9a0333b0cafb056cdc640afbe5a514eee757646b145b70e32fe3e97a"
+  },
+  "trials": [
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "portfolio::IPortfolio",
+                "name": "Portfolio",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quantity",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "price_wad",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "index_ray",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "haircut_wad",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "portfolio::Position",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<portfolio::Position>"
+                  }
+                ],
+                "name": "core::array::Span::<portfolio::Position>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<portfolio::Position>"
+                      }
+                    ],
+                    "name": "book",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "available",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "portfolio::IPortfolio",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "portfolio::portfolio::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1675,
+            "compiled_hash": "0x3c82f7d719cad2bbe06b66de81c150c9a0dcad9c1d5a87b1defdefa6de5e6c1",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x1ab313675136c9bce6a3dfbd97460804f2a6ddf6d3f53ddda1562fabfe4b98b"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2cdae0a4be9f587cfc6338a773943ec4359c412e5a7c43534badc1add55a421"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 690,
+            "unsupported": null
+          },
+          "vm": {
+            "portfolio::tests::empty": {
+              "builtin.range_check_builtin": 22,
+              "gas": 383510,
+              "holes": 73,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::high_limb": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3050630,
+              "holes": 73,
+              "steps": 23203,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::large": {
+              "builtin.range_check_builtin": 21526,
+              "gas": 10976790,
+              "holes": 73,
+              "steps": 90599,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::one": {
+              "builtin.range_check_builtin": 106,
+              "gas": 424890,
+              "holes": 73,
+              "steps": 839,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::regular": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::reserves": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::tiny": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "portfolio::IPortfolio",
+                "name": "Portfolio",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quantity",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "price_wad",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "index_ray",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "haircut_wad",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "portfolio::Position",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<portfolio::Position>"
+                  }
+                ],
+                "name": "core::array::Span::<portfolio::Position>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<portfolio::Position>"
+                      }
+                    ],
+                    "name": "book",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "available",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "portfolio::IPortfolio",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "portfolio::portfolio::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1675,
+            "compiled_hash": "0x3c82f7d719cad2bbe06b66de81c150c9a0dcad9c1d5a87b1defdefa6de5e6c1",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x1ab313675136c9bce6a3dfbd97460804f2a6ddf6d3f53ddda1562fabfe4b98b"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2cdae0a4be9f587cfc6338a773943ec4359c412e5a7c43534badc1add55a421"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 690,
+            "unsupported": null
+          },
+          "vm": {
+            "portfolio::tests::empty": {
+              "builtin.range_check_builtin": 22,
+              "gas": 383510,
+              "holes": 73,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::high_limb": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3050630,
+              "holes": 73,
+              "steps": 23203,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::large": {
+              "builtin.range_check_builtin": 21526,
+              "gas": 10976790,
+              "holes": 73,
+              "steps": 90599,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::one": {
+              "builtin.range_check_builtin": 106,
+              "gas": 424890,
+              "holes": 73,
+              "steps": 839,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::regular": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::reserves": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::tiny": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "portfolio::IPortfolio",
+                "name": "Portfolio",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quantity",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "price_wad",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "index_ray",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "haircut_wad",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "portfolio::Position",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<portfolio::Position>"
+                  }
+                ],
+                "name": "core::array::Span::<portfolio::Position>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<portfolio::Position>"
+                      }
+                    ],
+                    "name": "book",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "available",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "portfolio::IPortfolio",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "portfolio::portfolio::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1675,
+            "compiled_hash": "0x3c82f7d719cad2bbe06b66de81c150c9a0dcad9c1d5a87b1defdefa6de5e6c1",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x1ab313675136c9bce6a3dfbd97460804f2a6ddf6d3f53ddda1562fabfe4b98b"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2cdae0a4be9f587cfc6338a773943ec4359c412e5a7c43534badc1add55a421"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 690,
+            "unsupported": null
+          },
+          "vm": {
+            "portfolio::tests::empty": {
+              "builtin.range_check_builtin": 22,
+              "gas": 383510,
+              "holes": 73,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::high_limb": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3050630,
+              "holes": 73,
+              "steps": 23203,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::large": {
+              "builtin.range_check_builtin": 21526,
+              "gas": 10976790,
+              "holes": 73,
+              "steps": 90599,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::one": {
+              "builtin.range_check_builtin": 106,
+              "gas": 424890,
+              "holes": 73,
+              "steps": 839,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::regular": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::reserves": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::tiny": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "portfolio::IPortfolio",
+                "name": "Portfolio",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quantity",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "price_wad",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "index_ray",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "haircut_wad",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "portfolio::Position",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<portfolio::Position>"
+                  }
+                ],
+                "name": "core::array::Span::<portfolio::Position>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<portfolio::Position>"
+                      }
+                    ],
+                    "name": "book",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "available",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "portfolio::IPortfolio",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "portfolio::portfolio::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1675,
+            "compiled_hash": "0x3c82f7d719cad2bbe06b66de81c150c9a0dcad9c1d5a87b1defdefa6de5e6c1",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x1ab313675136c9bce6a3dfbd97460804f2a6ddf6d3f53ddda1562fabfe4b98b"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2cdae0a4be9f587cfc6338a773943ec4359c412e5a7c43534badc1add55a421"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 690,
+            "unsupported": null
+          },
+          "vm": {
+            "portfolio::tests::empty": {
+              "builtin.range_check_builtin": 22,
+              "gas": 383510,
+              "holes": 73,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::high_limb": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3050630,
+              "holes": 73,
+              "steps": 23203,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::large": {
+              "builtin.range_check_builtin": 21526,
+              "gas": 10976790,
+              "holes": 73,
+              "steps": 90599,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::one": {
+              "builtin.range_check_builtin": 106,
+              "gas": 424890,
+              "holes": 73,
+              "steps": 839,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::regular": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::reserves": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::tiny": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        }
+      ],
+      "second": "A"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "portfolio::IPortfolio",
+                "name": "Portfolio",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quantity",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "price_wad",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "index_ray",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "haircut_wad",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "portfolio::Position",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<portfolio::Position>"
+                  }
+                ],
+                "name": "core::array::Span::<portfolio::Position>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<portfolio::Position>"
+                      }
+                    ],
+                    "name": "book",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "available",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "portfolio::IPortfolio",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "portfolio::portfolio::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1675,
+            "compiled_hash": "0x3c82f7d719cad2bbe06b66de81c150c9a0dcad9c1d5a87b1defdefa6de5e6c1",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x1ab313675136c9bce6a3dfbd97460804f2a6ddf6d3f53ddda1562fabfe4b98b"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2cdae0a4be9f587cfc6338a773943ec4359c412e5a7c43534badc1add55a421"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 690,
+            "unsupported": null
+          },
+          "vm": {
+            "portfolio::tests::empty": {
+              "builtin.range_check_builtin": 22,
+              "gas": 383510,
+              "holes": 73,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::high_limb": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3050630,
+              "holes": 73,
+              "steps": 23203,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::large": {
+              "builtin.range_check_builtin": 21526,
+              "gas": 10976790,
+              "holes": 73,
+              "steps": 90599,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::one": {
+              "builtin.range_check_builtin": 106,
+              "gas": 424890,
+              "holes": 73,
+              "steps": 839,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::regular": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::reserves": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::tiny": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "portfolio::IPortfolio",
+                "name": "Portfolio",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quantity",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "price_wad",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "index_ray",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "haircut_wad",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "portfolio::Position",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<portfolio::Position>"
+                  }
+                ],
+                "name": "core::array::Span::<portfolio::Position>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<portfolio::Position>"
+                      }
+                    ],
+                    "name": "book",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "available",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "portfolio::IPortfolio",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "portfolio::portfolio::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1512,
+            "compiled_hash": "0x7626b0c998187183f597f3bec9cd7192f797b24ac42c541571773d1bd57a20b",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x1ab313675136c9bce6a3dfbd97460804f2a6ddf6d3f53ddda1562fabfe4b98b"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2cdae0a4be9f587cfc6338a773943ec4359c412e5a7c43534badc1add55a421"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 785,
+            "unsupported": null
+          },
+          "vm": {
+            "portfolio::tests::empty": {
+              "builtin.range_check_builtin": 22,
+              "gas": 383510,
+              "holes": 73,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::high_limb": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1992610,
+              "holes": 107,
+              "steps": 14469,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::large": {
+              "builtin.range_check_builtin": 12054,
+              "gas": 6786070,
+              "holes": 585,
+              "steps": 56039,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::one": {
+              "builtin.range_check_builtin": 69,
+              "gas": 408520,
+              "holes": 75,
+              "steps": 704,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::regular": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1984150,
+              "holes": 201,
+              "steps": 14375,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::reserves": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1984150,
+              "holes": 201,
+              "steps": 14375,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::tiny": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1984150,
+              "holes": 201,
+              "steps": 14375,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "portfolio::IPortfolio",
+                "name": "Portfolio",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quantity",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "price_wad",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "index_ray",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "haircut_wad",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "portfolio::Position",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<portfolio::Position>"
+                  }
+                ],
+                "name": "core::array::Span::<portfolio::Position>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<portfolio::Position>"
+                      }
+                    ],
+                    "name": "book",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "available",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "portfolio::IPortfolio",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "portfolio::portfolio::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1512,
+            "compiled_hash": "0x7626b0c998187183f597f3bec9cd7192f797b24ac42c541571773d1bd57a20b",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x1ab313675136c9bce6a3dfbd97460804f2a6ddf6d3f53ddda1562fabfe4b98b"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2cdae0a4be9f587cfc6338a773943ec4359c412e5a7c43534badc1add55a421"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 785,
+            "unsupported": null
+          },
+          "vm": {
+            "portfolio::tests::empty": {
+              "builtin.range_check_builtin": 22,
+              "gas": 383510,
+              "holes": 73,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::high_limb": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1992610,
+              "holes": 107,
+              "steps": 14469,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::large": {
+              "builtin.range_check_builtin": 12054,
+              "gas": 6786070,
+              "holes": 585,
+              "steps": 56039,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::one": {
+              "builtin.range_check_builtin": 69,
+              "gas": 408520,
+              "holes": 75,
+              "steps": 704,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::regular": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1984150,
+              "holes": 201,
+              "steps": 14375,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::reserves": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1984150,
+              "holes": 201,
+              "steps": 14375,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::tiny": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1984150,
+              "holes": 201,
+              "steps": 14375,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "portfolio::IPortfolio",
+                "name": "Portfolio",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quantity",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "price_wad",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "index_ray",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "haircut_wad",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "portfolio::Position",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<portfolio::Position>"
+                  }
+                ],
+                "name": "core::array::Span::<portfolio::Position>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<portfolio::Position>"
+                      }
+                    ],
+                    "name": "book",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "available",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "portfolio::IPortfolio",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "portfolio::portfolio::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1675,
+            "compiled_hash": "0x3c82f7d719cad2bbe06b66de81c150c9a0dcad9c1d5a87b1defdefa6de5e6c1",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x1ab313675136c9bce6a3dfbd97460804f2a6ddf6d3f53ddda1562fabfe4b98b"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2cdae0a4be9f587cfc6338a773943ec4359c412e5a7c43534badc1add55a421"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 690,
+            "unsupported": null
+          },
+          "vm": {
+            "portfolio::tests::empty": {
+              "builtin.range_check_builtin": 22,
+              "gas": 383510,
+              "holes": 73,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::high_limb": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3050630,
+              "holes": 73,
+              "steps": 23203,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::large": {
+              "builtin.range_check_builtin": 21526,
+              "gas": 10976790,
+              "holes": 73,
+              "steps": 90599,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::one": {
+              "builtin.range_check_builtin": 106,
+              "gas": 424890,
+              "holes": 73,
+              "steps": 839,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::regular": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::reserves": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::tiny": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        }
+      ],
+      "second": "B"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "portfolio::IPortfolio",
+                "name": "Portfolio",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quantity",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "price_wad",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "index_ray",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "haircut_wad",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "portfolio::Position",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<portfolio::Position>"
+                  }
+                ],
+                "name": "core::array::Span::<portfolio::Position>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<portfolio::Position>"
+                      }
+                    ],
+                    "name": "book",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "available",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "portfolio::IPortfolio",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "portfolio::portfolio::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1675,
+            "compiled_hash": "0x3c82f7d719cad2bbe06b66de81c150c9a0dcad9c1d5a87b1defdefa6de5e6c1",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x1ab313675136c9bce6a3dfbd97460804f2a6ddf6d3f53ddda1562fabfe4b98b"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2cdae0a4be9f587cfc6338a773943ec4359c412e5a7c43534badc1add55a421"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 690,
+            "unsupported": null
+          },
+          "vm": {
+            "portfolio::tests::empty": {
+              "builtin.range_check_builtin": 22,
+              "gas": 383510,
+              "holes": 73,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::high_limb": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3050630,
+              "holes": 73,
+              "steps": 23203,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::large": {
+              "builtin.range_check_builtin": 21526,
+              "gas": 10976790,
+              "holes": 73,
+              "steps": 90599,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::one": {
+              "builtin.range_check_builtin": 106,
+              "gas": 424890,
+              "holes": 73,
+              "steps": 839,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::regular": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::reserves": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::tiny": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "portfolio::IPortfolio",
+                "name": "Portfolio",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quantity",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "price_wad",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "index_ray",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "haircut_wad",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "portfolio::Position",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<portfolio::Position>"
+                  }
+                ],
+                "name": "core::array::Span::<portfolio::Position>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<portfolio::Position>"
+                      }
+                    ],
+                    "name": "book",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "available",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "portfolio::IPortfolio",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "portfolio::portfolio::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1512,
+            "compiled_hash": "0x7626b0c998187183f597f3bec9cd7192f797b24ac42c541571773d1bd57a20b",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x1ab313675136c9bce6a3dfbd97460804f2a6ddf6d3f53ddda1562fabfe4b98b"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2cdae0a4be9f587cfc6338a773943ec4359c412e5a7c43534badc1add55a421"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 785,
+            "unsupported": null
+          },
+          "vm": {
+            "portfolio::tests::empty": {
+              "builtin.range_check_builtin": 22,
+              "gas": 383510,
+              "holes": 73,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::high_limb": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1992610,
+              "holes": 107,
+              "steps": 14469,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::large": {
+              "builtin.range_check_builtin": 12054,
+              "gas": 6786070,
+              "holes": 585,
+              "steps": 56039,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::one": {
+              "builtin.range_check_builtin": 69,
+              "gas": 408520,
+              "holes": 75,
+              "steps": 704,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::regular": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1984150,
+              "holes": 201,
+              "steps": 14375,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::reserves": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1984150,
+              "holes": 201,
+              "steps": 14375,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::tiny": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1984150,
+              "holes": 201,
+              "steps": 14375,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "portfolio::IPortfolio",
+                "name": "Portfolio",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quantity",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "price_wad",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "index_ray",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "haircut_wad",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "portfolio::Position",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<portfolio::Position>"
+                  }
+                ],
+                "name": "core::array::Span::<portfolio::Position>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<portfolio::Position>"
+                      }
+                    ],
+                    "name": "book",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "available",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "portfolio::IPortfolio",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "portfolio::portfolio::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1512,
+            "compiled_hash": "0x7626b0c998187183f597f3bec9cd7192f797b24ac42c541571773d1bd57a20b",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x1ab313675136c9bce6a3dfbd97460804f2a6ddf6d3f53ddda1562fabfe4b98b"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2cdae0a4be9f587cfc6338a773943ec4359c412e5a7c43534badc1add55a421"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 785,
+            "unsupported": null
+          },
+          "vm": {
+            "portfolio::tests::empty": {
+              "builtin.range_check_builtin": 22,
+              "gas": 383510,
+              "holes": 73,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::high_limb": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1992610,
+              "holes": 107,
+              "steps": 14469,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::large": {
+              "builtin.range_check_builtin": 12054,
+              "gas": 6786070,
+              "holes": 585,
+              "steps": 56039,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::one": {
+              "builtin.range_check_builtin": 69,
+              "gas": 408520,
+              "holes": 75,
+              "steps": 704,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::regular": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1984150,
+              "holes": 201,
+              "steps": 14375,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::reserves": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1984150,
+              "holes": 201,
+              "steps": 14375,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::tiny": {
+              "builtin.range_check_builtin": 3030,
+              "gas": 1984150,
+              "holes": 201,
+              "steps": 14375,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "portfolio::IPortfolio",
+                "name": "Portfolio",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "low",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "high",
+                    "type": "core::integer::u128"
+                  }
+                ],
+                "name": "core::integer::u256",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "quantity",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "price_wad",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "index_ray",
+                    "type": "core::integer::u128"
+                  },
+                  {
+                    "name": "haircut_wad",
+                    "type": "core::integer::u64"
+                  }
+                ],
+                "name": "portfolio::Position",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<portfolio::Position>"
+                  }
+                ],
+                "name": "core::array::Span::<portfolio::Position>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "amount",
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "name": "deposit",
+                    "outputs": [],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [
+                      {
+                        "name": "positions",
+                        "type": "core::array::Span::<portfolio::Position>"
+                      }
+                    ],
+                    "name": "book",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "available",
+                    "outputs": [
+                      {
+                        "type": "core::integer::u256"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "portfolio::IPortfolio",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "portfolio::portfolio::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 1675,
+            "compiled_hash": "0x3c82f7d719cad2bbe06b66de81c150c9a0dcad9c1d5a87b1defdefa6de5e6c1",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0xc73f681176fc7b3f9693986fd7b14581e8d540519e27400e88b8713932be01"
+                },
+                {
+                  "function_idx": 2,
+                  "selector": "0x1ab313675136c9bce6a3dfbd97460804f2a6ddf6d3f53ddda1562fabfe4b98b"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x2cdae0a4be9f587cfc6338a773943ec4359c412e5a7c43534badc1add55a421"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 690,
+            "unsupported": null
+          },
+          "vm": {
+            "portfolio::tests::empty": {
+              "builtin.range_check_builtin": 22,
+              "gas": 383510,
+              "holes": 73,
+              "steps": 487,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::high_limb": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3050630,
+              "holes": 73,
+              "steps": 23203,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::large": {
+              "builtin.range_check_builtin": 21526,
+              "gas": 10976790,
+              "holes": 73,
+              "steps": 90599,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::one": {
+              "builtin.range_check_builtin": 106,
+              "gas": 424890,
+              "holes": 73,
+              "steps": 839,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::regular": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::reserves": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            },
+            "portfolio::tests::tiny": {
+              "builtin.range_check_builtin": 5398,
+              "gas": 3031830,
+              "holes": 73,
+              "steps": 23015,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 6,
+              "syscall.StorageWrite": 4
+            }
+          }
+        }
+      ],
+      "second": "B"
+    }
+  ]
+}
