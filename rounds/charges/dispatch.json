@@ -1,0 +1,1798 @@
+{
+  "libraries": {
+    "A": {
+      "cairo_lang_compiler": "92c03ee3e05474674a31b7ee30352c169dd9c1317d67144929b0943e64c48661",
+      "cairo_lang_filesystem": "240dc503659b0f86f56c95a1bbfe0447a2aaaf532855be856c9b45a4132fd80e",
+      "cairo_lang_lowering": "dedc8755eaae91079bdcdbb3b81f7d96ca9ad14c8b551ff551dbfe8dbf1c1df2",
+      "cairo_lang_starknet": "665d33c013a5e29e7a7553826f264b6a8eafca4c3d1638114ce29d3a56d2524d",
+      "cairo_lang_starknet_classes": "ee36508e57a361c3d38ae4e78bedf660190c14bd3ffb63ac8f5325a5434e6f4f",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    },
+    "B": {
+      "cairo_lang_compiler": "43815137e19e4b0b895257703177648788c1c292673dcd800b0300a8add7e6b7",
+      "cairo_lang_filesystem": "013d511fcf6080d8b8b7b8a6e0ac0eb5dfb5eab3dc03a8fb5f42fdd2434cf782",
+      "cairo_lang_lowering": "7a77d073c5c2cd63ce679948d965d75bfb1d34e21652ac02a6863e4e3f5e5272",
+      "cairo_lang_starknet": "254e9c6733b430e8c005435af9a712ae1be24fa15ff6bc74f5caf9f8b2f33b15",
+      "cairo_lang_starknet_classes": "a00673bff5aae121fb3ba3cdb81af5dfb1de4aa42922990337a4e9dd8c441669",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    }
+  },
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "da3014835c9e668c1fb83232df2a1e3fb80e67b94cae62f38ffdbd68d7aabd2d",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "482fea4d1d22856919776b4846aa75bc0b1a82f9",
+      "driver": "d51080aa63be23e0e8803ca6d036ae5ceb55e8ca3c8345a5ef6be408035d1520",
+      "tree": "71bf6327a7af951aca77344da13e1694d724f95c"
+    },
+    "B": {
+      "binary": "70965a7454d620e968d379e0e045e387e2c3a42adbeccba95f6c80f0ef5f758e",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "eeba8580cb17838990a788393f29deb5fb2f81d8",
+      "driver": "3273124ce5aea4d7f3b3e5d147e2a71e22de3da13c005cfe22921d366c552e5a",
+      "tree": "64a52b3f17bddf831d1ece53f43e1600791df7f6"
+    }
+  },
+  "sources": {
+    "../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "../linearmul/deployed.py": "3bdf4633e9d5bfc9484368a78b49c58b57a233f94df9e8fff445d2f1d0b15986",
+    "contract.py": "ba4fd42bc3f422183c998533a9eb6c4b05f263cd9c20bcd07fd605ee2918bd87",
+    "escrow/cairo_project.toml": "013439742321e91c2b5ba6ea2c001f3e77115a2faf6a1179b7b1b1527a68aff7",
+    "escrow/lib.cairo": "b65eaccbff53c81201cd04bd4d791e37ce4440455782d3239b87a853ebd26dec"
+  },
+  "trials": [
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "escrow::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "principal",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "fee",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "tip",
+                    "type": "core::integer::i16"
+                  }
+                ],
+                "name": "escrow::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<escrow::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<escrow::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<escrow::Payment>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "escrow::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "escrow::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 899,
+            "compiled_hash": "0x36fc931ce8836c623bb7bedb58b4aca98e53dbc45dfc4fb4f992d19a1bbe4b0",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 536,
+            "unsupported": null
+          },
+          "vm": {
+            "escrow::tests::batch": {
+              "builtin.range_check_builtin": 1049,
+              "gas": 1180750,
+              "holes": 6,
+              "steps": 8497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::empty": {
+              "builtin.range_check_builtin": 28,
+              "gas": 310580,
+              "holes": 6,
+              "steps": 510,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::large": {
+              "builtin.range_check_builtin": 4121,
+              "gas": 3795790,
+              "holes": 6,
+              "steps": 32497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::one": {
+              "builtin.range_check_builtin": 41,
+              "gas": 322690,
+              "holes": 6,
+              "steps": 622,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::single": {
+              "builtin.range_check_builtin": 19,
+              "gas": 198840,
+              "holes": 4,
+              "steps": 308,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "escrow::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "principal",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "fee",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "tip",
+                    "type": "core::integer::i16"
+                  }
+                ],
+                "name": "escrow::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<escrow::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<escrow::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<escrow::Payment>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "escrow::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "escrow::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 899,
+            "compiled_hash": "0x36fc931ce8836c623bb7bedb58b4aca98e53dbc45dfc4fb4f992d19a1bbe4b0",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 536,
+            "unsupported": null
+          },
+          "vm": {
+            "escrow::tests::batch": {
+              "builtin.range_check_builtin": 1049,
+              "gas": 1180750,
+              "holes": 6,
+              "steps": 8497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::empty": {
+              "builtin.range_check_builtin": 28,
+              "gas": 310580,
+              "holes": 6,
+              "steps": 510,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::large": {
+              "builtin.range_check_builtin": 4121,
+              "gas": 3795790,
+              "holes": 6,
+              "steps": 32497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::one": {
+              "builtin.range_check_builtin": 41,
+              "gas": 322690,
+              "holes": 6,
+              "steps": 622,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::single": {
+              "builtin.range_check_builtin": 19,
+              "gas": 198840,
+              "holes": 4,
+              "steps": 308,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "escrow::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "principal",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "fee",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "tip",
+                    "type": "core::integer::i16"
+                  }
+                ],
+                "name": "escrow::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<escrow::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<escrow::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<escrow::Payment>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "escrow::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "escrow::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 899,
+            "compiled_hash": "0x36fc931ce8836c623bb7bedb58b4aca98e53dbc45dfc4fb4f992d19a1bbe4b0",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 536,
+            "unsupported": null
+          },
+          "vm": {
+            "escrow::tests::batch": {
+              "builtin.range_check_builtin": 1049,
+              "gas": 1180750,
+              "holes": 6,
+              "steps": 8497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::empty": {
+              "builtin.range_check_builtin": 28,
+              "gas": 310580,
+              "holes": 6,
+              "steps": 510,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::large": {
+              "builtin.range_check_builtin": 4121,
+              "gas": 3795790,
+              "holes": 6,
+              "steps": 32497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::one": {
+              "builtin.range_check_builtin": 41,
+              "gas": 322690,
+              "holes": 6,
+              "steps": 622,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::single": {
+              "builtin.range_check_builtin": 19,
+              "gas": 198840,
+              "holes": 4,
+              "steps": 308,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "escrow::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "principal",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "fee",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "tip",
+                    "type": "core::integer::i16"
+                  }
+                ],
+                "name": "escrow::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<escrow::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<escrow::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<escrow::Payment>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "escrow::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "escrow::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 899,
+            "compiled_hash": "0x36fc931ce8836c623bb7bedb58b4aca98e53dbc45dfc4fb4f992d19a1bbe4b0",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 536,
+            "unsupported": null
+          },
+          "vm": {
+            "escrow::tests::batch": {
+              "builtin.range_check_builtin": 1049,
+              "gas": 1180750,
+              "holes": 6,
+              "steps": 8497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::empty": {
+              "builtin.range_check_builtin": 28,
+              "gas": 310580,
+              "holes": 6,
+              "steps": 510,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::large": {
+              "builtin.range_check_builtin": 4121,
+              "gas": 3795790,
+              "holes": 6,
+              "steps": 32497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::one": {
+              "builtin.range_check_builtin": 41,
+              "gas": 322690,
+              "holes": 6,
+              "steps": 622,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::single": {
+              "builtin.range_check_builtin": 19,
+              "gas": 198840,
+              "holes": 4,
+              "steps": 308,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "A"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "escrow::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "principal",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "fee",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "tip",
+                    "type": "core::integer::i16"
+                  }
+                ],
+                "name": "escrow::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<escrow::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<escrow::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<escrow::Payment>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "escrow::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "escrow::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 899,
+            "compiled_hash": "0x36fc931ce8836c623bb7bedb58b4aca98e53dbc45dfc4fb4f992d19a1bbe4b0",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 536,
+            "unsupported": null
+          },
+          "vm": {
+            "escrow::tests::batch": {
+              "builtin.range_check_builtin": 1049,
+              "gas": 1180750,
+              "holes": 6,
+              "steps": 8497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::empty": {
+              "builtin.range_check_builtin": 28,
+              "gas": 310580,
+              "holes": 6,
+              "steps": 510,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::large": {
+              "builtin.range_check_builtin": 4121,
+              "gas": 3795790,
+              "holes": 6,
+              "steps": 32497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::one": {
+              "builtin.range_check_builtin": 41,
+              "gas": 322690,
+              "holes": 6,
+              "steps": 622,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::single": {
+              "builtin.range_check_builtin": 19,
+              "gas": 198840,
+              "holes": 4,
+              "steps": 308,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "escrow::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "principal",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "fee",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "tip",
+                    "type": "core::integer::i16"
+                  }
+                ],
+                "name": "escrow::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<escrow::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<escrow::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<escrow::Payment>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "escrow::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "escrow::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 808,
+            "compiled_hash": "0x56e223f8964cbe77d55c8660fe9e9ecda7b21e2e78ff87a75a052576433338d",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 506,
+            "unsupported": null
+          },
+          "vm": {
+            "escrow::tests::batch": {
+              "builtin.range_check_builtin": 862,
+              "gas": 1105260,
+              "holes": 6,
+              "steps": 7873,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::empty": {
+              "builtin.range_check_builtin": 29,
+              "gas": 310950,
+              "holes": 6,
+              "steps": 513,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::large": {
+              "builtin.range_check_builtin": 3358,
+              "gas": 3487980,
+              "holes": 6,
+              "steps": 29953,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::one": {
+              "builtin.range_check_builtin": 43,
+              "gas": 323430,
+              "holes": 6,
+              "steps": 628,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::single": {
+              "builtin.range_check_builtin": 20,
+              "gas": 199210,
+              "holes": 4,
+              "steps": 311,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "escrow::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "principal",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "fee",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "tip",
+                    "type": "core::integer::i16"
+                  }
+                ],
+                "name": "escrow::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<escrow::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<escrow::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<escrow::Payment>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "escrow::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "escrow::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 808,
+            "compiled_hash": "0x56e223f8964cbe77d55c8660fe9e9ecda7b21e2e78ff87a75a052576433338d",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 506,
+            "unsupported": null
+          },
+          "vm": {
+            "escrow::tests::batch": {
+              "builtin.range_check_builtin": 862,
+              "gas": 1105260,
+              "holes": 6,
+              "steps": 7873,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::empty": {
+              "builtin.range_check_builtin": 29,
+              "gas": 310950,
+              "holes": 6,
+              "steps": 513,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::large": {
+              "builtin.range_check_builtin": 3358,
+              "gas": 3487980,
+              "holes": 6,
+              "steps": 29953,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::one": {
+              "builtin.range_check_builtin": 43,
+              "gas": 323430,
+              "holes": 6,
+              "steps": 628,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::single": {
+              "builtin.range_check_builtin": 20,
+              "gas": 199210,
+              "holes": 4,
+              "steps": 311,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "escrow::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "principal",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "fee",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "tip",
+                    "type": "core::integer::i16"
+                  }
+                ],
+                "name": "escrow::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<escrow::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<escrow::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<escrow::Payment>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "escrow::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "escrow::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 899,
+            "compiled_hash": "0x36fc931ce8836c623bb7bedb58b4aca98e53dbc45dfc4fb4f992d19a1bbe4b0",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 536,
+            "unsupported": null
+          },
+          "vm": {
+            "escrow::tests::batch": {
+              "builtin.range_check_builtin": 1049,
+              "gas": 1180750,
+              "holes": 6,
+              "steps": 8497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::empty": {
+              "builtin.range_check_builtin": 28,
+              "gas": 310580,
+              "holes": 6,
+              "steps": 510,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::large": {
+              "builtin.range_check_builtin": 4121,
+              "gas": 3795790,
+              "holes": 6,
+              "steps": 32497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::one": {
+              "builtin.range_check_builtin": 41,
+              "gas": 322690,
+              "holes": 6,
+              "steps": 622,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::single": {
+              "builtin.range_check_builtin": 19,
+              "gas": 198840,
+              "holes": 4,
+              "steps": 308,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "B"
+    },
+    {
+      "samples": [
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "escrow::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "principal",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "fee",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "tip",
+                    "type": "core::integer::i16"
+                  }
+                ],
+                "name": "escrow::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<escrow::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<escrow::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<escrow::Payment>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "escrow::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "escrow::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 899,
+            "compiled_hash": "0x36fc931ce8836c623bb7bedb58b4aca98e53dbc45dfc4fb4f992d19a1bbe4b0",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 536,
+            "unsupported": null
+          },
+          "vm": {
+            "escrow::tests::batch": {
+              "builtin.range_check_builtin": 1049,
+              "gas": 1180750,
+              "holes": 6,
+              "steps": 8497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::empty": {
+              "builtin.range_check_builtin": 28,
+              "gas": 310580,
+              "holes": 6,
+              "steps": 510,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::large": {
+              "builtin.range_check_builtin": 4121,
+              "gas": 3795790,
+              "holes": 6,
+              "steps": 32497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::one": {
+              "builtin.range_check_builtin": 41,
+              "gas": 322690,
+              "holes": 6,
+              "steps": 622,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::single": {
+              "builtin.range_check_builtin": 19,
+              "gas": 198840,
+              "holes": 4,
+              "steps": 308,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "escrow::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "principal",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "fee",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "tip",
+                    "type": "core::integer::i16"
+                  }
+                ],
+                "name": "escrow::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<escrow::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<escrow::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<escrow::Payment>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "escrow::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "escrow::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 808,
+            "compiled_hash": "0x56e223f8964cbe77d55c8660fe9e9ecda7b21e2e78ff87a75a052576433338d",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 506,
+            "unsupported": null
+          },
+          "vm": {
+            "escrow::tests::batch": {
+              "builtin.range_check_builtin": 862,
+              "gas": 1105260,
+              "holes": 6,
+              "steps": 7873,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::empty": {
+              "builtin.range_check_builtin": 29,
+              "gas": 310950,
+              "holes": 6,
+              "steps": 513,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::large": {
+              "builtin.range_check_builtin": 3358,
+              "gas": 3487980,
+              "holes": 6,
+              "steps": 29953,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::one": {
+              "builtin.range_check_builtin": 43,
+              "gas": 323430,
+              "holes": 6,
+              "steps": 628,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::single": {
+              "builtin.range_check_builtin": 20,
+              "gas": 199210,
+              "holes": 4,
+              "steps": 311,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "B",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "escrow::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "principal",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "fee",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "tip",
+                    "type": "core::integer::i16"
+                  }
+                ],
+                "name": "escrow::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<escrow::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<escrow::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<escrow::Payment>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "escrow::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "escrow::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 808,
+            "compiled_hash": "0x56e223f8964cbe77d55c8660fe9e9ecda7b21e2e78ff87a75a052576433338d",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 506,
+            "unsupported": null
+          },
+          "vm": {
+            "escrow::tests::batch": {
+              "builtin.range_check_builtin": 862,
+              "gas": 1105260,
+              "holes": 6,
+              "steps": 7873,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::empty": {
+              "builtin.range_check_builtin": 29,
+              "gas": 310950,
+              "holes": 6,
+              "steps": 513,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::large": {
+              "builtin.range_check_builtin": 3358,
+              "gas": 3487980,
+              "holes": 6,
+              "steps": 29953,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::one": {
+              "builtin.range_check_builtin": 43,
+              "gas": 323430,
+              "holes": 6,
+              "steps": 628,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::single": {
+              "builtin.range_check_builtin": 20,
+              "gas": 199210,
+              "holes": 4,
+              "steps": 311,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        },
+        {
+          "arm": "A",
+          "contract": {
+            "abi": [
+              {
+                "interface_name": "escrow::ILedger",
+                "name": "Ledger",
+                "type": "impl"
+              },
+              {
+                "members": [
+                  {
+                    "name": "principal",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "fee",
+                    "type": "core::integer::i16"
+                  },
+                  {
+                    "name": "tip",
+                    "type": "core::integer::i16"
+                  }
+                ],
+                "name": "escrow::Payment",
+                "type": "struct"
+              },
+              {
+                "members": [
+                  {
+                    "name": "snapshot",
+                    "type": "@core::array::Array::<escrow::Payment>"
+                  }
+                ],
+                "name": "core::array::Span::<escrow::Payment>",
+                "type": "struct"
+              },
+              {
+                "items": [
+                  {
+                    "inputs": [
+                      {
+                        "name": "records",
+                        "type": "core::array::Span::<escrow::Payment>"
+                      }
+                    ],
+                    "name": "settle",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "external",
+                    "type": "function"
+                  },
+                  {
+                    "inputs": [],
+                    "name": "total",
+                    "outputs": [
+                      {
+                        "type": "core::integer::i128"
+                      }
+                    ],
+                    "state_mutability": "view",
+                    "type": "function"
+                  }
+                ],
+                "name": "escrow::ILedger",
+                "type": "interface"
+              },
+              {
+                "kind": "enum",
+                "name": "escrow::ledger::Event",
+                "type": "event",
+                "variants": []
+              }
+            ],
+            "bytecode": 899,
+            "compiled_hash": "0x36fc931ce8836c623bb7bedb58b4aca98e53dbc45dfc4fb4f992d19a1bbe4b0",
+            "entries": {
+              "CONSTRUCTOR": [],
+              "EXTERNAL": [
+                {
+                  "function_idx": 0,
+                  "selector": "0x1482408710165f49db4f7b422428870c37d86b0624cd661b387e24aa64f0249"
+                },
+                {
+                  "function_idx": 1,
+                  "selector": "0x16fe21f3868c26f2df6590c1b8b1e9a1561c30f79a0ed3b625e04d4bd402e40"
+                }
+              ],
+              "L1_HANDLER": []
+            },
+            "sierra": 536,
+            "unsupported": null
+          },
+          "vm": {
+            "escrow::tests::batch": {
+              "builtin.range_check_builtin": 1049,
+              "gas": 1180750,
+              "holes": 6,
+              "steps": 8497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::empty": {
+              "builtin.range_check_builtin": 28,
+              "gas": 310580,
+              "holes": 6,
+              "steps": 510,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::large": {
+              "builtin.range_check_builtin": 4121,
+              "gas": 3795790,
+              "holes": 6,
+              "steps": 32497,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::one": {
+              "builtin.range_check_builtin": 41,
+              "gas": 322690,
+              "holes": 6,
+              "steps": 622,
+              "syscall.LibraryCall": 3,
+              "syscall.StorageRead": 3,
+              "syscall.StorageWrite": 2
+            },
+            "escrow::tests::single": {
+              "builtin.range_check_builtin": 19,
+              "gas": 198840,
+              "holes": 4,
+              "steps": 308,
+              "syscall.LibraryCall": 2,
+              "syscall.StorageRead": 2,
+              "syscall.StorageWrite": 1
+            }
+          }
+        }
+      ],
+      "second": "B"
+    }
+  ]
+}

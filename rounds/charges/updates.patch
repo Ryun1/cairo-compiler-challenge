@@ -1,0 +1,860 @@
+From eeba8580cb17838990a788393f29deb5fb2f81d8 Mon Sep 17 00:00:00 2001
+From: Theodore Pender <teddyjfpender@gmail.com>
+Date: Mon, 14 Dec 2026 05:20:11 +0400
+Subject: [PATCH] perf(lowering): bound ordered updates to the same private
+ loop total
+
+Debit independent signed margins for every widened term on every possible visit. Only follow unobserved, uniquely bound success values to the zero-origin slot. Keep the checked induction and failure path.
+
+Checked with scripts/rust_fmt.sh, scripts/clippy.sh -p cairo-lang-lowering and cargo test --release --locked -p cairo-lang-compiler -p cairo-lang-lowering --lib. Apple M4 Max, one worker, pilot over 133 cases. At 256 rows, net steps 11172 to 6591 and checks 1787 to 261. At one row steps 66 to 75. Repeated measurements and Lean recurrence in cairo-compiler-challenge/rounds/charges.
+---
+ .../src/lower/test_data/while                 | 514 ++++++++++++++++++
+ .../const_folding/arithmetic/indexed.rs       | 235 +++++---
+ 2 files changed, 669 insertions(+), 80 deletions(-)
+
+diff --git a/crates/cairo-lang-lowering/src/lower/test_data/while b/crates/cairo-lang-lowering/src/lower/test_data/while
+index 5ddc41f9e..13bac016f 100644
+--- a/crates/cairo-lang-lowering/src/lower/test_data/while
++++ b/crates/cairo-lang-lowering/src/lower/test_data/while
+@@ -2018,3 +2018,517 @@ Statements:
+   (v38: core::panics::PanicResult::<(core::array::Array::<core::integer::u32>, core::integer::u32, ())>) <- PanicResult::Err(v37)
+ End:
+   Return(v6, v7, v38)
++
++//! > ==========================================================================
++
++//! > Two checked adjustments share a final projection when every prefix fits.
++
++//! > test_runner_name
++test_generated_function
++
++//! > cairo_code
++#[target_function]
++fn foo(items: Span<(i16, i16)>) -> i64 {
++    let mut i = 0;
++    let mut sum = 0_i64;
++    while i < items.len() {
++        let (a, b) = *items.at(i);
++        sum += a.into();
++        sum -= b.into();
++        i += 1;
++    }
++    sum
++}
++
++//! > semantic_diagnostics
++
++//! > lowering_diagnostics
++
++//! > lowering_flat
++
++//! > lowering
++Main:
++Parameters: v0: core::array::Span::<(core::integer::i16, core::integer::i16)>
++blk0 (root):
++Statements:
++  (v1: core::integer::u32) <- 0
++  (v2: core::integer::i64) <- 0
++  (v4: core::integer::i64, v5: core::integer::u32, v3: ()) <- test::foo::{loop#0}(v1, v0, v2)
++End:
++  Return(v4)
++
++
++Final lowering:
++Parameters: v0: core::RangeCheck, v1: core::gas::GasBuiltin, v2: core::array::Span::<(core::integer::i16, core::integer::i16)>
++blk0 (root):
++Statements:
++  (v3: core::RangeCheck, v4: core::gas::GasBuiltin, v5: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- test::foo::{loop#0}{0, NotSpecialized, 0, }(v0, v1, v2)
++End:
++  Match(match_enum(v5) {
++    PanicResult::Ok(v6) => blk1,
++    PanicResult::Err(v7) => blk2,
++  })
++
++blk1:
++Statements:
++  (v8: core::gas::GasBuiltin) <- core::gas::redeposit_gas(v4)
++  (v9: core::integer::i64, v10: core::integer::u32, v11: ()) <- struct_destructure(v6)
++  (v12: (core::integer::i64,)) <- struct_construct(v9)
++  (v13: core::panics::PanicResult::<(core::integer::i64,)>) <- PanicResult::Ok(v12)
++End:
++  Return(v3, v8, v13)
++
++blk2:
++Statements:
++  (v14: core::panics::PanicResult::<(core::integer::i64,)>) <- PanicResult::Err(v7)
++End:
++  Return(v3, v4, v14)
++
++
++Generated loop lowering for source location:
++      while i < items.len() {
++ _____^
++| ...
++|     }
++|_____^
++
++Parameters: v0: core::integer::u32, v1: core::array::Span::<(core::integer::i16, core::integer::i16)>, v2: core::integer::i64
++blk0 (root):
++Statements:
++  (v3: core::integer::u32) <- core::array::SpanImpl::<(core::integer::i16, core::integer::i16)>::len(v1)
++  (v4: core::bool) <- core::integer::U32PartialOrd::lt(v0, v3)
++End:
++  Match(match_enum(v4) {
++    bool::False(v22) => blk2,
++    bool::True(v5) => blk1,
++  })
++
++blk1:
++Statements:
++  (v6: @(core::integer::i16, core::integer::i16)) <- core::array::SpanImpl::<(core::integer::i16, core::integer::i16)>::at(v1, v0)
++  (v7: (core::integer::i16, core::integer::i16)) <- desnap(v6)
++  (v8: core::integer::i16, v9: core::integer::i16) <- struct_destructure(v7)
++  (v10: core::integer::i64) <- core::integer::UpcastableInto::<core::integer::i16, core::integer::i64, core::integer::UpcastableI16I64>::into(v8)
++  (v12: core::integer::i64, v11: ()) <- core::ops::arith::DeprecatedAddAssign::<core::integer::i64, core::integer::op_eq_by_op::AddEqImpl::<core::integer::i64, core::integer::I64Add>>::add_assign(v2, v10)
++  (v13: core::integer::i64) <- core::integer::UpcastableInto::<core::integer::i16, core::integer::i64, core::integer::UpcastableI16I64>::into(v9)
++  (v15: core::integer::i64, v14: ()) <- core::ops::arith::DeprecatedSubAssign::<core::integer::i64, core::integer::op_eq_by_op::SubEqImpl::<core::integer::i64, core::integer::I64Sub>>::sub_assign(v12, v13)
++  (v16: core::integer::u32) <- 1
++  (v18: core::integer::u32, v17: ()) <- core::ops::arith::DeprecatedAddAssign::<core::integer::u32, core::integer::op_eq_by_op::AddEqImpl::<core::integer::u32, core::integer::U32Add>>::add_assign(v0, v16)
++  (v20: core::integer::i64, v21: core::integer::u32, v19: ()) <- test::foo::{loop#0}(v18, v1, v15)
++End:
++  Return(v20, v21, v19)
++
++blk2:
++Statements:
++  (v23: ()) <- struct_construct()
++End:
++  Return(v2, v0, v23)
++
++
++Final lowering:
++Parameters: v0: core::RangeCheck, v1: core::gas::GasBuiltin, v2: core::integer::u32, v3: core::array::Span::<(core::integer::i16, core::integer::i16)>, v4: core::felt252
++blk0 (root):
++Statements:
++End:
++  Match(match core::gas::withdraw_gas(v0, v1) {
++    Option::Some(v5, v6) => blk1,
++    Option::None(v7, v8) => blk8,
++  })
++
++blk1:
++Statements:
++  (v9: @core::array::Array::<(core::integer::i16, core::integer::i16)>) <- struct_destructure(v3)
++End:
++  Match(match core::array::array_snapshot_pop_front::<(core::integer::i16, core::integer::i16)>(v9) {
++    Option::Some(v10, v11) => blk2,
++    Option::None(v12) => blk5,
++  })
++
++blk2:
++Statements:
++  (v13: @(core::integer::i16, core::integer::i16)) <- unbox(v11)
++  (v14: (core::integer::i16, core::integer::i16)) <- desnap(v13)
++  (v15: core::integer::i16, v16: core::integer::i16) <- struct_destructure(v14)
++  (v17: core::integer::i64) <- core::internal::bounded_int::upcast::<core::integer::i16, core::integer::i64>(v15)
++  (v18: core::felt252) <- core::integer::i64_to_felt252(v17)
++  (v19: core::integer::i64) <- core::internal::bounded_int::upcast::<core::integer::i16, core::integer::i64>(v16)
++  (v20: core::felt252) <- core::integer::i64_to_felt252(v19)
++End:
++  Match(match core::internal::bounded_int::bounded_int_trim_max::<core::integer::u32, core::internal::bounded_int::trim_impl::Max::<core::integer::u32, 0, 4294967294>>(v2) {
++    OptionRev::None => blk3,
++    OptionRev::Some(v21) => blk4,
++  })
++
++blk3:
++Statements:
++  (v22: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<155785504323917466144735657540098748279>()
++  (v23: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Err(v22)
++End:
++  Return(v5, v6, v23)
++
++blk4:
++Statements:
++  (v24: core::gas::GasBuiltin) <- core::gas::redeposit_gas(v6)
++  (v25: core::internal::bounded_int::BoundedInt::<1, 1>) <- 1
++  (v26: core::internal::bounded_int::BoundedInt::<1, 4294967295>) <- core::internal::bounded_int::bounded_int_add::<core::internal::bounded_int::BoundedInt::<0, 4294967294>, core::internal::bounded_int::BoundedInt::<1, 1>, core::internal::bounded_int::AddOneToU32Helper>(v21, v25)
++  (v27: core::integer::u32) <- core::internal::bounded_int::upcast::<core::internal::bounded_int::BoundedInt::<1, 4294967295>, core::integer::u32>(v26)
++  (v28: core::felt252) <- core::felt252_add(v4, v18)
++  (v29: core::felt252) <- core::felt252_sub(v28, v20)
++  (v30: core::array::Span::<(core::integer::i16, core::integer::i16)>) <- struct_construct(v10)
++  (v31: core::RangeCheck, v32: core::gas::GasBuiltin, v33: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- test::foo::{loop#0}(v5, v24, v27, v30, v29)
++End:
++  Return(v31, v32, v33)
++
++blk5:
++Statements:
++End:
++  Match(match core::integer::i64_try_from_felt252(v5, v4) {
++    Option::Some(v34, v35) => blk6,
++    Option::None(v36) => blk7,
++  })
++
++blk6:
++Statements:
++  (v37: core::gas::GasBuiltin) <- core::gas::redeposit_gas(v6)
++  (v38: ()) <- struct_construct()
++  (v39: (core::integer::i64, core::integer::u32, ())) <- struct_construct(v35, v2, v38)
++  (v40: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Ok(v39)
++End:
++  Return(v34, v37, v40)
++
++blk7:
++Statements:
++  (v41: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<35801698772452681588875905231230325256055>()
++  (v42: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Err(v41)
++End:
++  Return(v36, v6, v42)
++
++blk8:
++Statements:
++  (v43: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<375233589013918064796019>()
++  (v44: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Err(v43)
++End:
++  Return(v7, v8, v44)
++
++
++Final lowering of specialized call "test::foo::{loop#0}{0, NotSpecialized, 0, }":
++Parameters: v0: core::RangeCheck, v1: core::gas::GasBuiltin, v2: core::array::Span::<(core::integer::i16, core::integer::i16)>
++blk0 (root):
++Statements:
++End:
++  Match(match core::gas::withdraw_gas(v0, v1) {
++    Option::Some(v3, v4) => blk1,
++    Option::None(v5, v6) => blk4,
++  })
++
++blk1:
++Statements:
++  (v7: @core::array::Array::<(core::integer::i16, core::integer::i16)>) <- struct_destructure(v2)
++End:
++  Match(match core::array::array_snapshot_pop_front::<(core::integer::i16, core::integer::i16)>(v7) {
++    Option::Some(v8, v9) => blk2,
++    Option::None(v10) => blk3,
++  })
++
++blk2:
++Statements:
++  (v11: core::gas::GasBuiltin) <- core::gas::redeposit_gas(v4)
++  (v12: @(core::integer::i16, core::integer::i16)) <- unbox(v9)
++  (v13: (core::integer::i16, core::integer::i16)) <- desnap(v12)
++  (v14: core::integer::i16, v15: core::integer::i16) <- struct_destructure(v13)
++  (v16: core::internal::bounded_int::BoundedInt::<-65535, 65535>) <- core::internal::bounded_int::bounded_int_sub::<core::integer::i16, core::integer::i16, Generated core::internal::bounded_int::SubHelper::<core::integer::i16, core::integer::i16>>(v14, v15)
++  (v17: core::integer::i64) <- core::internal::bounded_int::upcast::<core::internal::bounded_int::BoundedInt::<-65535, 65535>, core::integer::i64>(v16)
++  (v18: core::felt252) <- core::integer::i64_to_felt252(v17)
++  (v19: core::integer::u32) <- 1
++  (v20: core::array::Span::<(core::integer::i16, core::integer::i16)>) <- struct_construct(v8)
++  (v21: core::RangeCheck, v22: core::gas::GasBuiltin, v23: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- test::foo::{loop#0}(v3, v11, v19, v20, v18)
++End:
++  Return(v21, v22, v23)
++
++blk3:
++Statements:
++  (v24: core::gas::GasBuiltin) <- core::gas::redeposit_gas(v4)
++  (v25: core::integer::u32) <- 0
++  (v26: core::integer::i64) <- 0
++  (v27: ()) <- struct_construct()
++  (v28: (core::integer::i64, core::integer::u32, ())) <- struct_construct(v26, v25, v27)
++  (v29: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Ok(v28)
++End:
++  Return(v3, v24, v29)
++
++blk4:
++Statements:
++  (v30: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<375233589013918064796019>()
++  (v31: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Err(v30)
++End:
++  Return(v5, v6, v31)
++
++//! > ==========================================================================
++
++//! > Keep both checks when jointly charged prefixes exceed the signed limit.
++
++//! > test_runner_name
++test_generated_function
++
++//! > cairo_code
++#[target_function]
++fn foo(items: Span<(i32, i32)>) -> i64 {
++    let mut i = 0;
++    let mut sum = 0_i64;
++    while i < items.len() {
++        let (a, b) = *items.at(i);
++        sum += a.into();
++        sum -= b.into();
++        i += 1;
++    }
++    sum
++}
++
++//! > semantic_diagnostics
++
++//! > lowering_diagnostics
++
++//! > lowering_flat
++
++//! > lowering
++Main:
++Parameters: v0: core::array::Span::<(core::integer::i32, core::integer::i32)>
++blk0 (root):
++Statements:
++  (v1: core::integer::u32) <- 0
++  (v2: core::integer::i64) <- 0
++  (v4: core::integer::i64, v5: core::integer::u32, v3: ()) <- test::foo::{loop#0}(v1, v0, v2)
++End:
++  Return(v4)
++
++
++Final lowering:
++Parameters: v0: core::RangeCheck, v1: core::gas::GasBuiltin, v2: core::array::Span::<(core::integer::i32, core::integer::i32)>
++blk0 (root):
++Statements:
++  (v3: core::RangeCheck, v4: core::gas::GasBuiltin, v5: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- test::foo::{loop#0}{0, NotSpecialized, 0, }(v0, v1, v2)
++End:
++  Match(match_enum(v5) {
++    PanicResult::Ok(v6) => blk1,
++    PanicResult::Err(v7) => blk2,
++  })
++
++blk1:
++Statements:
++  (v8: core::gas::GasBuiltin) <- core::gas::redeposit_gas(v4)
++  (v9: core::integer::i64, v10: core::integer::u32, v11: ()) <- struct_destructure(v6)
++  (v12: (core::integer::i64,)) <- struct_construct(v9)
++  (v13: core::panics::PanicResult::<(core::integer::i64,)>) <- PanicResult::Ok(v12)
++End:
++  Return(v3, v8, v13)
++
++blk2:
++Statements:
++  (v14: core::panics::PanicResult::<(core::integer::i64,)>) <- PanicResult::Err(v7)
++End:
++  Return(v3, v4, v14)
++
++
++Generated loop lowering for source location:
++      while i < items.len() {
++ _____^
++| ...
++|     }
++|_____^
++
++Parameters: v0: core::integer::u32, v1: core::array::Span::<(core::integer::i32, core::integer::i32)>, v2: core::integer::i64
++blk0 (root):
++Statements:
++  (v3: core::integer::u32) <- core::array::SpanImpl::<(core::integer::i32, core::integer::i32)>::len(v1)
++  (v4: core::bool) <- core::integer::U32PartialOrd::lt(v0, v3)
++End:
++  Match(match_enum(v4) {
++    bool::False(v22) => blk2,
++    bool::True(v5) => blk1,
++  })
++
++blk1:
++Statements:
++  (v6: @(core::integer::i32, core::integer::i32)) <- core::array::SpanImpl::<(core::integer::i32, core::integer::i32)>::at(v1, v0)
++  (v7: (core::integer::i32, core::integer::i32)) <- desnap(v6)
++  (v8: core::integer::i32, v9: core::integer::i32) <- struct_destructure(v7)
++  (v10: core::integer::i64) <- core::integer::UpcastableInto::<core::integer::i32, core::integer::i64, core::integer::UpcastableI32I64>::into(v8)
++  (v12: core::integer::i64, v11: ()) <- core::ops::arith::DeprecatedAddAssign::<core::integer::i64, core::integer::op_eq_by_op::AddEqImpl::<core::integer::i64, core::integer::I64Add>>::add_assign(v2, v10)
++  (v13: core::integer::i64) <- core::integer::UpcastableInto::<core::integer::i32, core::integer::i64, core::integer::UpcastableI32I64>::into(v9)
++  (v15: core::integer::i64, v14: ()) <- core::ops::arith::DeprecatedSubAssign::<core::integer::i64, core::integer::op_eq_by_op::SubEqImpl::<core::integer::i64, core::integer::I64Sub>>::sub_assign(v12, v13)
++  (v16: core::integer::u32) <- 1
++  (v18: core::integer::u32, v17: ()) <- core::ops::arith::DeprecatedAddAssign::<core::integer::u32, core::integer::op_eq_by_op::AddEqImpl::<core::integer::u32, core::integer::U32Add>>::add_assign(v0, v16)
++  (v20: core::integer::i64, v21: core::integer::u32, v19: ()) <- test::foo::{loop#0}(v18, v1, v15)
++End:
++  Return(v20, v21, v19)
++
++blk2:
++Statements:
++  (v23: ()) <- struct_construct()
++End:
++  Return(v2, v0, v23)
++
++
++Final lowering:
++Parameters: v0: core::RangeCheck, v1: core::gas::GasBuiltin, v2: core::integer::u32, v3: core::array::Span::<(core::integer::i32, core::integer::i32)>, v4: core::integer::i64
++blk0 (root):
++Statements:
++End:
++  Match(match core::gas::withdraw_gas(v0, v1) {
++    Option::Some(v5, v6) => blk1,
++    Option::None(v7, v8) => blk12,
++  })
++
++blk1:
++Statements:
++  (v9: @core::array::Array::<(core::integer::i32, core::integer::i32)>) <- struct_destructure(v3)
++End:
++  Match(match core::array::array_snapshot_pop_front::<(core::integer::i32, core::integer::i32)>(v9) {
++    Option::Some(v10, v11) => blk2,
++    Option::None(v12) => blk11,
++  })
++
++blk2:
++Statements:
++  (v13: @(core::integer::i32, core::integer::i32)) <- unbox(v11)
++  (v14: (core::integer::i32, core::integer::i32)) <- desnap(v13)
++  (v15: core::integer::i32, v16: core::integer::i32) <- struct_destructure(v14)
++  (v17: core::integer::i64) <- core::internal::bounded_int::upcast::<core::integer::i32, core::integer::i64>(v15)
++End:
++  Match(match core::integer::i64_overflowing_add_impl(v5, v4, v17) {
++    SignedIntegerResult::InRange(v18, v19) => blk3,
++    SignedIntegerResult::Underflow(v20, v21) => blk9,
++    SignedIntegerResult::Overflow(v22, v23) => blk10,
++  })
++
++blk3:
++Statements:
++  (v24: core::integer::i64) <- core::internal::bounded_int::upcast::<core::integer::i32, core::integer::i64>(v16)
++End:
++  Match(match core::integer::i64_overflowing_sub_impl(v18, v19, v24) {
++    SignedIntegerResult::InRange(v25, v26) => blk4,
++    SignedIntegerResult::Underflow(v27, v28) => blk7,
++    SignedIntegerResult::Overflow(v29, v30) => blk8,
++  })
++
++blk4:
++Statements:
++End:
++  Match(match core::internal::bounded_int::bounded_int_trim_max::<core::integer::u32, core::internal::bounded_int::trim_impl::Max::<core::integer::u32, 0, 4294967294>>(v2) {
++    OptionRev::None => blk5,
++    OptionRev::Some(v31) => blk6,
++  })
++
++blk5:
++Statements:
++  (v32: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<155785504323917466144735657540098748279>()
++  (v33: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Err(v32)
++End:
++  Return(v25, v6, v33)
++
++blk6:
++Statements:
++  (v34: core::gas::GasBuiltin) <- core::gas::redeposit_gas(v6)
++  (v35: core::internal::bounded_int::BoundedInt::<1, 1>) <- 1
++  (v36: core::internal::bounded_int::BoundedInt::<1, 4294967295>) <- core::internal::bounded_int::bounded_int_add::<core::internal::bounded_int::BoundedInt::<0, 4294967294>, core::internal::bounded_int::BoundedInt::<1, 1>, core::internal::bounded_int::AddOneToU32Helper>(v31, v35)
++  (v37: core::integer::u32) <- core::internal::bounded_int::upcast::<core::internal::bounded_int::BoundedInt::<1, 4294967295>, core::integer::u32>(v36)
++  (v38: core::array::Span::<(core::integer::i32, core::integer::i32)>) <- struct_construct(v10)
++  (v39: core::RangeCheck, v40: core::gas::GasBuiltin, v41: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- test::foo::{loop#0}(v25, v34, v37, v38, v26)
++End:
++  Return(v39, v40, v41)
++
++blk7:
++Statements:
++  (v42: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<35801698773884047341447986944824088227703>()
++  (v43: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Err(v42)
++End:
++  Return(v27, v6, v43)
++
++blk8:
++Statements:
++  (v44: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<139850385835484559927101106393950482295>()
++  (v45: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Err(v44)
++End:
++  Return(v29, v6, v45)
++
++blk9:
++Statements:
++  (v46: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<35801698772452681588875905231230325256055>()
++  (v47: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Err(v46)
++End:
++  Return(v20, v6, v47)
++
++blk10:
++Statements:
++  (v48: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<139850385829893287456116412200224845687>()
++  (v49: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Err(v48)
++End:
++  Return(v22, v6, v49)
++
++blk11:
++Statements:
++  (v50: core::gas::GasBuiltin) <- core::gas::redeposit_gas(v6)
++  (v51: ()) <- struct_construct()
++  (v52: (core::integer::i64, core::integer::u32, ())) <- struct_construct(v4, v2, v51)
++  (v53: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Ok(v52)
++End:
++  Return(v5, v50, v53)
++
++blk12:
++Statements:
++  (v54: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<375233589013918064796019>()
++  (v55: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Err(v54)
++End:
++  Return(v7, v8, v55)
++
++
++Final lowering of specialized call "test::foo::{loop#0}{0, NotSpecialized, 0, }":
++Parameters: v0: core::RangeCheck, v1: core::gas::GasBuiltin, v2: core::array::Span::<(core::integer::i32, core::integer::i32)>
++blk0 (root):
++Statements:
++End:
++  Match(match core::gas::withdraw_gas(v0, v1) {
++    Option::Some(v3, v4) => blk1,
++    Option::None(v5, v6) => blk4,
++  })
++
++blk1:
++Statements:
++  (v7: @core::array::Array::<(core::integer::i32, core::integer::i32)>) <- struct_destructure(v2)
++End:
++  Match(match core::array::array_snapshot_pop_front::<(core::integer::i32, core::integer::i32)>(v7) {
++    Option::Some(v8, v9) => blk2,
++    Option::None(v10) => blk3,
++  })
++
++blk2:
++Statements:
++  (v11: core::gas::GasBuiltin) <- core::gas::redeposit_gas(v4)
++  (v12: @(core::integer::i32, core::integer::i32)) <- unbox(v9)
++  (v13: (core::integer::i32, core::integer::i32)) <- desnap(v12)
++  (v14: core::integer::i32, v15: core::integer::i32) <- struct_destructure(v13)
++  (v16: core::internal::bounded_int::BoundedInt::<-4294967295, 4294967295>) <- core::internal::bounded_int::bounded_int_sub::<core::integer::i32, core::integer::i32, Generated core::internal::bounded_int::SubHelper::<core::integer::i32, core::integer::i32>>(v14, v15)
++  (v17: core::integer::i64) <- core::internal::bounded_int::upcast::<core::internal::bounded_int::BoundedInt::<-4294967295, 4294967295>, core::integer::i64>(v16)
++  (v18: core::integer::u32) <- 1
++  (v19: core::array::Span::<(core::integer::i32, core::integer::i32)>) <- struct_construct(v8)
++  (v20: core::RangeCheck, v21: core::gas::GasBuiltin, v22: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- test::foo::{loop#0}(v3, v11, v18, v19, v17)
++End:
++  Return(v20, v21, v22)
++
++blk3:
++Statements:
++  (v23: core::gas::GasBuiltin) <- core::gas::redeposit_gas(v4)
++  (v24: core::integer::u32) <- 0
++  (v25: core::integer::i64) <- 0
++  (v26: ()) <- struct_construct()
++  (v27: (core::integer::i64, core::integer::u32, ())) <- struct_construct(v25, v24, v26)
++  (v28: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Ok(v27)
++End:
++  Return(v3, v23, v28)
++
++blk4:
++Statements:
++  (v29: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<375233589013918064796019>()
++  (v30: core::panics::PanicResult::<(core::integer::i64, core::integer::u32, ())>) <- PanicResult::Err(v29)
++End:
++  Return(v5, v6, v30)
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/indexed.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/indexed.rs
+index 9c598194f..dea7e1666 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/indexed.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/arithmetic/indexed.rs
+@@ -1,7 +1,8 @@
+ //! Promote independent zero-based totals to field values in a private loop.
+ //!
+ //! A checked unsigned counter increment on every back edge bounds the number of
+-//! updates by max(counter)+1. Count even the update before a failing increment.
++//! visits by max(counter)+1. Charge every update for every visit, including
++//! the visit ending in a failed increment. Never depend on cancellation.
+ //! No assumption about array lengths, available gas, or the number of back edges
+ //! actually taken is needed for this arithmetic bound. Convert back on exit.
+ use std::cell::OnceCell;
+@@ -10,12 +11,14 @@ use cairo_lang_semantic::corelib::{self, CorelibSemantic};
+ use cairo_lang_semantic::helper::ModuleHelper;
+ use cairo_lang_semantic::items::functions::GenericFunctionId;
+ use cairo_lang_semantic::{GenericArgumentId, MatchArmSelector, TypeId};
++use cairo_lang_utils::unordered_hash_map::UnorderedHashMap;
+ use cairo_lang_utils::unordered_hash_set::UnorderedHashSet;
+ use num_traits::{One, Zero};
+ use salsa::Database;
+ 
+ use super::{Operation, Target, priv_const_folding_info, wide};
+ use crate::analysis::def_site::{DefSiteAnalysis, DefSites};
++use crate::analysis::forward::compute_predecessor_counts;
+ use crate::analysis::use_sites::UseSites;
+ use crate::analysis::{DefLocation, UseLocation};
+ use crate::db::LoweringGroup;
+@@ -238,6 +241,7 @@ struct Region {
+     defs: DefSites,
+     uses: UseSites,
+     starts: Vec<bool>,
++    origins: OnceCell<UnorderedHashMap<VariableId, BlockId>>,
+     count: u128,
+ }
+ 
+@@ -255,19 +259,64 @@ impl Region {
+             .zip(&back.inputs)
+             .filter_map(|(&index, arg)| iterations(db, body, &defs, index, arg.var_id))
+             .min()?;
+-        Some(Self { defs, uses: UseSites::analyze(body), starts: zero_slots(db, f)?, count })
++        Some(Self {
++            defs,
++            origins: OnceCell::new(),
++            uses: UseSites::analyze(body),
++            starts: zero_slots(db, f)?,
++            count,
++        })
++    }
++}
++
++/// Keep positive and negative headroom independent. The two endpoints
++/// need not be attainable together or by any complete iteration.
++#[derive(Clone, Copy)]
++struct Headroom {
++    negative: u128,
++    positive: u128,
++}
++
++impl Headroom {
++    fn charge(self, negative: u128, positive: u128) -> Option<Self> {
++        Some(Self {
++            negative: self.negative.checked_sub(negative)?,
++            positive: self.positive.checked_sub(positive)?,
++        })
+     }
+ }
+ 
+ struct Plan<'db> {
+     slot: usize,
+-    block: BlockId,
+     exit: BlockId,
++    updates: Vec<Update<'db>>,
++}
++
++struct Update<'db> {
++    block: BlockId,
+     total: VarUsage<'db>,
+     term: VarUsage<'db>,
+     op: Operation,
+ }
+ 
++/// A raw success binding is an unambiguous predecessor. In particular
++/// never follow a phi, a failure arm, or a join with another definition.
++fn origins(body: &Lowered<'_>) -> UnorderedHashMap<VariableId, BlockId> {
++    let preds = compute_predecessor_counts(body);
++    let mut result = UnorderedHashMap::default();
++    for (b, block) in body.blocks.iter() {
++        if let BlockEnd::Match { info: MatchInfo::Extern(info) } = &block.end
++            && let Some(ok) = info.arms.first()
++            && let [v] = ok.var_ids.as_slice()
++            && preds[ok.block_id.0] == 1
++            && ok.block_id.0 > b.0
++        {
++            result.insert(*v, b);
++        }
++    }
++    result
++}
++
+ fn plan<'db>(
+     db: &'db dyn Database,
+     f: ConcreteFunctionWithBodyId<'db>,
+@@ -280,79 +329,99 @@ fn plan<'db>(
+         return None;
+     };
+     let lib = priv_const_folding_info(db);
+-    let id = cast.function.get_extern(db)?.0;
+-    let target = Target::get(db);
+-    let (signed, op) = if lib.uadd_fns.contains(&id) {
+-        (false, Operation::Add)
+-    } else if lib.iadd_fns.contains(&id) {
+-        (true, Operation::Add)
+-    } else if lib.isub_fns.contains(&id) && target.field_debit {
+-        (true, Operation::Sub)
+-    } else {
+-        return None;
+-    };
+-    let arity = if signed { 3 } else { 2 };
+-    if cast.arms.len() != arity || cast.arms.iter().any(|a| a.var_ids.len() != 1) {
+-        return None;
+-    }
+-    // The recurrent result must be passed directly at the same argument
+-    // position. This also supports term + total and ignores incidental
+-    // parameters that may themselves supply the term.
+-    let next = cast.arms[0].var_ids[0];
+-    let slot = back.inputs.iter().position(|x| x.var_id == next)?;
++    let [next] = cast.arms.first()?.var_ids.as_slice() else { return None };
++    let slot = back.inputs.iter().position(|x| x.var_id == *next)?;
+     let param = body.parameters[slot];
+-    let (total, term) = match cast.inputs.as_slice() {
+-        [total, term] if total.var_id == param => (*total, *term),
+-        [term, total] if op == Operation::Add && total.var_id == param => (*total, *term),
+-        _ => return None,
+-    };
+-    let ty = body.variables[total.var_id].ty;
++    let ty = body.variables[param].ty;
+     let core = db.core_info();
+-    let supported = if signed {
+-        (ty == core.i64 && target.signed64_cast) || (ty == core.i128 && target.signed128_cast)
++    let target = Target::get(db);
++    let signed = ty == core.i64 || ty == core.i128;
++    let mut room = if signed {
++        if !(if ty == core.i64 { target.signed64_cast } else { target.signed128_cast }) {
++            return None;
++        }
++        let range = lib.signed_interval(db, ty)?;
++        Headroom { negative: range.lo.unsigned_abs(), positive: range.hi as u128 }
+     } else {
+-        ty == core.u128 || (ty == core.u64 && target.downcast)
++        if !(ty == core.u128 || (ty == core.u64 && target.downcast)) {
++            return None;
++        }
++        Headroom { negative: 0, positive: lib.unsigned_interval(db, ty)?.hi }
+     };
+-    if !supported || body.variables[term.var_id].ty != ty {
+-        return None;
+-    }
+     let region = analysis.get_or_init(|| Region::analyze(db, f, body, back)).as_ref()?;
+     let uses = &region.uses;
+-    if !*region.starts.get(slot)?
+-        || uses.use_count(total.var_id) != 2
+-        || uses.use_count(next) != 1
+-        || cast.arms[1..]
+-            .iter()
+-            .any(|arm| uses.use_count(arm.var_ids[0]) != 0 || !closed_failure(body, arm.block_id))
+-    {
++    if !*region.starts.get(slot)? || uses.use_count(param) != 2 {
+         return None;
+     }
+-    let source = widened(db, body, &region.defs, term.var_id)?;
+-    let source_ty = body.variables[source].ty;
+-    let bounded = if signed {
+-        // Signed widening and product witnesses may straddle zero. Both
+-        // underflow and overflow must be impossible at every prefix.
+-        let amount = lib.signed_interval(db, source_ty)?;
+-        let limit = lib.signed_interval(db, ty)?;
+-        limit.includes(amount.prefixes(op, region.count)?)
+-    } else {
+-        let amount = lib.unsigned_interval(db, source_ty)?.hi;
+-        let limit = lib.unsigned_interval(db, ty)?.hi;
+-        amount <= limit / region.count
+-    };
+-    if !bounded {
+-        return None;
++    let mut updates = Vec::new();
++    let mut block = b;
++    loop {
++        let BlockEnd::Match { info: MatchInfo::Extern(update) } = &body.blocks[block].end else {
++            return None;
++        };
++        let id = update.function.get_extern(db)?.0;
++        let op =
++            if (signed && lib.iadd_fns.contains(&id)) || (!signed && lib.uadd_fns.contains(&id)) {
++                Operation::Add
++            } else if signed && target.field_debit && lib.isub_fns.contains(&id) {
++                Operation::Sub
++            } else {
++                return None;
++            };
++        if updates.len() == 16
++            || update.arms.len() != if signed { 3 } else { 2 }
++            || update
++                .arms
++                .iter()
++                .any(|a| a.var_ids.len() != 1 || body.variables[a.var_ids[0]].ty != ty)
++            || uses.use_count(update.arms[0].var_ids[0]) != 1
++            || update.arms[1..]
++                .iter()
++                .any(|a| uses.use_count(a.var_ids[0]) != 0 || !closed_failure(body, a.block_id))
++        {
++            return None;
++        }
++        let [x, y] = update.inputs.as_slice() else { return None };
++        if body.variables[x.var_id].ty != ty || body.variables[y.var_id].ty != ty {
++            return None;
++        }
++        let source = |v: VarUsage<'db>| widened(db, body, &region.defs, v.var_id);
++        let (total, term, input) = if let Some(input) = source(*y) {
++            (*x, *y, input)
++        } else if op == Operation::Add {
++            (*y, *x, source(*x)?)
++        } else {
++            return None;
++        };
++        let source_ty = body.variables[input].ty;
++        room = if signed {
++            let amount = lib.signed_interval(db, source_ty)?.prefixes(op, region.count)?;
++            room.charge(amount.lo.unsigned_abs(), amount.hi as u128)?
++        } else {
++            let amount = lib.unsigned_interval(db, source_ty)?.hi;
++            room.charge(0, amount.checked_mul(region.count)?)?
++        };
++        updates.push(Update { block, total, term, op });
++        if total.var_id == param {
++            break;
++        }
++        let prior = *region.origins.get_or_init(|| origins(body)).get(&total.var_id)?;
++        if prior.0 >= block.0 {
++            return None;
++        }
++        block = prior;
+     }
+-    // Exactly one terminal observer and one update. The next value
+-    // has only the recursive use. Neither can feed a sibling update.
+-    let exit = uses.use_locs(total.var_id).find_map(|(location, _)| {
++    updates.reverse();
++    // The only observer of the original parameter besides the first
++    // update must be the final return. Every intermediate is single-use.
++    let exit = uses.use_locs(param).find_map(|(location, _)| {
+         let UseLocation::Statement((id, i)) = location else { return None };
+         let block = &body.blocks[id];
+         (matches!(block.end, BlockEnd::Return(..))
+             && matches!(block.statements[i], Statement::StructConstruct(_)))
+         .then_some(id)
+     })?;
+-    Some(Plan { slot, block: b, exit, total, term, op })
++    Some(Plan { slot, exit, updates })
+ }
+ 
+ /// Replace the update in place. Chain projections by moving the
+@@ -365,33 +434,39 @@ fn apply<'db>(
+     plan: Plan<'db>,
+     exit: BlockId,
+ ) -> Option<BlockId> {
+-    let Plan { slot, block: b, total, term, op, .. } = plan;
+-    let BlockEnd::Match { info: MatchInfo::Extern(cast) } = &body.blocks[b].end else {
++    let Plan { slot, updates, .. } = plan;
++    let first = updates.first()?;
++    let BlockEnd::Match { info: MatchInfo::Extern(cast) } = &body.blocks[first.block].end else {
+         return None;
+     };
++    let mut cast = cast.clone();
++    let total = first.total;
+     let core = db.core_info();
+     let ty = body.variables[total.var_id].ty;
+     let signed = ty == core.i64 || ty == core.i128;
+-    let mut cast = cast.clone();
+-    let next = cast.arms[0].var_ids[0];
+     let field = core.felt252;
+     out.signature.params[slot] = field;
+     out.variables[total.var_id] = Variable::with_default_context(db, field, total.location);
+-    out.variables[next] = Variable::with_default_context(db, field, cast.location);
+-    let name = if op == Operation::Sub { "felt252_sub" } else { "felt252_add" };
+-    let update = ModuleHelper::core(db).function_id(name, vec![]).lowered(db);
+-    let site = (b, cast.location);
+-    let delta = wide::call(db, out, site, lift(db, ty), vec![term], field);
+-    out.blocks[b].statements.push(Statement::Call(StatementCall {
+-        function: update,
+-        inputs: vec![total, delta],
+-        outputs: vec![next],
+-        location: cast.location,
+-        with_coupon: false,
+-        is_specialization_base_call: false,
+-    }));
+-    out.blocks[b].end = BlockEnd::Goto(cast.arms[0].block_id, Default::default());
+-
++    for Update { block: b, total, term, op } in updates {
++        let BlockEnd::Match { info: MatchInfo::Extern(cast) } = &body.blocks[b].end else {
++            return None;
++        };
++        let next = cast.arms[0].var_ids[0];
++        out.variables[next] = Variable::with_default_context(db, field, cast.location);
++        let name = if op == Operation::Sub { "felt252_sub" } else { "felt252_add" };
++        let update = ModuleHelper::core(db).function_id(name, vec![]).lowered(db);
++        let site = (b, cast.location);
++        let delta = wide::call(db, out, site, lift(db, ty), vec![term], field);
++        out.blocks[b].statements.push(Statement::Call(StatementCall {
++            function: update,
++            inputs: vec![total, delta],
++            outputs: vec![next],
++            location: cast.location,
++            with_coupon: false,
++            is_specialization_base_call: false,
++        }));
++        out.blocks[b].end = BlockEnd::Goto(cast.arms[0].block_id, Default::default());
++    }
+     let restored = out.variables.alloc(body.variables[total.var_id].clone());
+     let mut success = std::mem::take(&mut out.blocks[exit]);
+     for stmt in &mut success.statements {
+-- 
+2.52.0
+
