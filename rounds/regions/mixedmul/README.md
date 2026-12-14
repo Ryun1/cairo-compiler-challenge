@@ -130,7 +130,8 @@ The 738 active corelib tests include 12 lower step and range-check
 counts, 14 lower gas and hole counts and no increases. The existing
 u256_div_mod_n test moves from 4,232 to 3,826 steps and 1,335 to
 1,237 range checks. Both secp256k1 and secp256r1 verify_signature
-tests move from 1,067 to 951 steps, 296 to 268 checks, and 34 to
+tests move from 1,067 to 951 steps and 296 to 268 checks. Their
+hole counts move from 34 and 35 respectively to
 27 holes. The gas improvement is small relative to syscall costs.
 The literal u256_wide_mul test folds to four steps. It is excluded
 from the runtime examples above. The 146 language cases, seven
