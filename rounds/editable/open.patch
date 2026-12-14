@@ -1,0 +1,98 @@
+From 12d7258afc9464cbbebf34f9f32fc9a17c297410 Mon Sep 17 00:00:00 2001
+From: Theodore Pender <teddyjfpender@gmail.com>
+Date: Mon, 14 Dec 2026 07:46:15 +0400
+Subject: [PATCH] perf(filesystem): isolate new editable buffer revisions on
+ initial load
+
+Keep the registered core library on medium durability and let ordinary buffers start low. Both remain editable and existing explicit policies are preserved. Ran rust_fmt.sh, scoped clippy.sh and locked release filesystem, semantic, compiler and lowering library tests. Timing qualification pending.
+---
+ crates/cairo-lang-filesystem/src/db.rs      | 33 ++++++++++++++++++++-
+ crates/cairo-lang-filesystem/src/db_test.rs | 24 +++++++++++++++
+ 2 files changed, 56 insertions(+), 1 deletion(-)
+
+diff --git a/crates/cairo-lang-filesystem/src/db.rs b/crates/cairo-lang-filesystem/src/db.rs
+index 601c547f3..a5a159e5c 100644
+--- a/crates/cairo-lang-filesystem/src/db.rs
++++ b/crates/cairo-lang-filesystem/src/db.rs
+@@ -305,6 +305,33 @@ impl FilesGroupInput {
+         )
+     }
+ 
++    /// Treat a new user document as editable from its very first revision.
++    /// Otherwise its first edit also invalidates medium-durability queries
++    /// on unrelated libraries. This hint never disables a content update.
++    fn open_snapshot(self, db: &mut dyn Database, snapshot: OverrideMap) {
++        let core = self.crate_configs(db).as_ref().and_then(|configs| {
++            let key = CrateInput::Real { name: CORELIB_CRATE_NAME.into(), discriminator: None };
++            let DirectoryInput::Real(root) = &configs.get(&key)?.root else { return None };
++            Some(root)
++        });
++        let initial: OverrideSlots = snapshot
++            .into_iter()
++            .map(|(file, text)| {
++                let stability = match &file {
++                    FileInput::OnDisk(path) if core.is_some_and(|root| path.starts_with(root)) => {
++                        salsa::Durability::MEDIUM
++                    }
++                    _ => salsa::Durability::LOW,
++                };
++                (file, FileOverride::builder(text).durability(stability).new(db))
++            })
++            .collect();
++        self.set_base_slots(db)
++            .with_durability(salsa::Durability::MEDIUM)
++            .to(Some(initial.clone()));
++        self.set_override_slots(db).with_durability(salsa::Durability::LOW).to(Some(initial));
++    }
++
+     /// Replace a client-managed snapshot of source buffers. The caller must
+     /// supply the complete set of overrides each time, including any unsaved
+     /// edits. Files outside the set continue to come from disk.
+@@ -438,7 +465,11 @@ impl Setter for BulkOverrides<'_> {
+             // A continuing file can keep its slot even across reordering.
+             // Explicit durability requests below must republish every slot,
+             // including those whose content has not changed.
+-            self.input.refresh_file_overrides(self.db, snapshot);
++            if previous.as_ref().is_none_or(|map| map.is_empty()) && !snapshot.is_empty() {
++                self.input.open_snapshot(self.db, snapshot);
++            } else {
++                self.input.refresh_file_overrides(self.db, snapshot);
++            }
+             return previous;
+         }
+         let next =
+diff --git a/crates/cairo-lang-filesystem/src/db_test.rs b/crates/cairo-lang-filesystem/src/db_test.rs
+index 4c61b993c..296001702 100644
+--- a/crates/cairo-lang-filesystem/src/db_test.rs
++++ b/crates/cairo-lang-filesystem/src/db_test.rs
+@@ -376,3 +376,27 @@ fn default_bulk_updates_keep_identity_and_return_the_original_order() {
+     assert!(set(&mut db, &two).is_none());
+     assert!(group.file_overrides(&db).as_ref().unwrap().iter().eq(two.iter()));
+ }
++
++#[test]
++fn both_user_and_core_sources_remain_editable() {
++    use salsa::Setter;
++
++    use super::{OverrideMap, files_group_input, init_dev_corelib};
++    use crate::ids::FileInput;
++
++    let mut db = FilesDatabaseForTesting::default();
++    init_dev_corelib(&mut db, "lib/core".into());
++    let group = files_group_input(&db);
++    let core = FileInput::OnDisk("lib/core/lib.cairo".into());
++    let local = FileInput::OnDisk("lib/core_app/lib.cairo".into());
++    let mut snapshot: OverrideMap =
++        [(core.clone(), "core".into()), (local.clone(), "app".into())].into_iter().collect();
++    for (key, text) in [(&local, "app"), (&local, "changed"), (&core, "new"), (&local, "undo")] {
++        snapshot.insert(key.clone(), text.into());
++        group.set_file_overrides(&mut db).to(Some(snapshot.clone()));
++        for (name, want) in snapshot.iter() {
++            let id = name.clone().into_file_long_id(&db).intern(&db);
++            assert_eq!(db.file_content(id), Some(want.as_ref()));
++        }
++    }
++}
+-- 
+2.52.0
+

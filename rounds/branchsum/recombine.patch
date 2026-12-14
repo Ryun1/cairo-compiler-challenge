@@ -1,0 +1,363 @@
+From 1c764ed2f55472ef63e467ecb68a74d728ffac81 Mon Sep 17 00:00:00 2001
+From: Theodore Pender <teddyjfpender@gmail.com>
+Date: Mon, 14 Dec 2026 07:37:40 +0400
+Subject: [PATCH] perf(lowering): reuse checked arithmetic identities across
+ parallel block arguments
+
+A pair of parts can jointly determine a typed witness, even when neither has a useful equation on its own. Check every reachable incoming edge and retain all prior observable failures. Bound the edge, term and search costs. rust_fmt.sh, scoped clippy.sh and locked release lowering and compiler library tests passed. The new snapshot drops the checked addition while keeping both subtractions. External VM measurements pending.
+---
+ .../optimizations/const_folding/relations.rs  |  16 +-
+ .../const_folding/relations_join.rs           | 128 ++++++++++++++
+ .../optimizations/test_data/linear_witness    | 156 ++++++++++++++++++
+ 3 files changed, 298 insertions(+), 2 deletions(-)
+ create mode 100644 crates/cairo-lang-lowering/src/optimizations/const_folding/relations_join.rs
+
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/relations.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/relations.rs
+index 7b2d716ad..febc63e32 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/const_folding/relations.rs
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/relations.rs
+@@ -12,6 +12,8 @@ use super::{ConstFoldingContext, ConstFoldingLibfuncInfo, priv_const_folding_inf
+ use crate::ids::ConcreteFunctionWithBodyId;
+ use crate::optimizations::reorder_statements::reorder_statements;
+ 
++#[path = "relations_join.rs"]
++mod join;
+ #[path = "residual.rs"]
+ mod residual;
+ use crate::analysis::dominator::Dominators;
+@@ -145,8 +147,8 @@ fn has_signed_checks<'db>(
+         })
+ }
+ 
+-/// Run after CSE on a topologically ordered graph. Do not transport
+-/// identities through phis: the merged variable is a fresh atom. An
++/// Run after CSE on a topologically ordered graph. Treat a merged
++/// argument as a fresh atom unless all edges certify a witness. An
+ /// individual leaf dominates all transitive uses of its derived values.
+ /// A different expression with the same form requires a dominance check.
+ pub(crate) fn fold<'db>(
+@@ -166,6 +168,7 @@ pub(crate) fn fold<'db>(
+     let mut edits = vec![];
+     let mut search = residual::Search::default();
+     let mut pairs = vec![];
++    let mut joins = None;
+     for (id, block) in lowered.blocks.iter() {
+         if through_bounds {
+             for stmt in &block.statements {
+@@ -226,6 +229,15 @@ pub(crate) fn fold<'db>(
+                 .map(|(_, v)| *v),
+             _ => None,
+         };
++        let witness = witness.or_else(|| {
++            if lowered.blocks.len() > 512 {
++                return None;
++            }
++            let counts = preds.as_deref()?;
++            joins
++                .get_or_insert_with(|| join::Joins::new(lowered, counts))
++                .witness(lowered, counts, &forms, &form, *out)
++        });
+         if let Some(src) = witness {
+             let mut args = VarRemapping::default();
+             args.insert(*out, VarUsage { var_id: src, location: info.location });
+diff --git a/crates/cairo-lang-lowering/src/optimizations/const_folding/relations_join.rs b/crates/cairo-lang-lowering/src/optimizations/const_folding/relations_join.rs
+new file mode 100644
+index 000000000..af7c48441
+--- /dev/null
++++ b/crates/cairo-lang-lowering/src/optimizations/const_folding/relations_join.rs
+@@ -0,0 +1,128 @@
++//! An individual block argument may have no useful equation. Translate
++//! the entire demand along each incoming parallel assignment instead.
++//! A successful check is redundant only if all edges give the same
++//! in-scope, correctly typed witness. Never hoist a check onto an edge.
++use cairo_lang_utils::unordered_hash_map::UnorderedHashMap;
++
++use super::{Atom, Form, Forms, resolve};
++use crate::{BlockId, Lowered, VarRemapping, VariableId};
++
++const EDGES: usize = 8;
++const WIDTH: usize = 8;
++
++#[derive(Default)]
++pub(super) struct Joins {
++    owner: UnorderedHashMap<VariableId, BlockId>,
++    inputs: UnorderedHashMap<BlockId, Vec<BlockId>>,
++    attempts: usize,
++}
++
++impl Joins {
++    pub(super) fn new(lowered: &Lowered<'_>, counts: &[usize]) -> Self {
++        let mut joins = Self::default();
++        if counts.iter().any(|&n| n >= 2) {
++            for (from, block) in lowered.blocks.iter() {
++                if (from == BlockId::root() || counts[from.0] > 0)
++                    && let crate::BlockEnd::Goto(to, args) = &block.end
++                {
++                    joins.observe(from, *to, args, counts[to.0]);
++                }
++            }
++        }
++        joins
++    }
++
++    fn observe(&mut self, from: BlockId, to: BlockId, args: &VarRemapping<'_>, count: usize) {
++        if !(2..=EDGES).contains(&count) || !(1..=WIDTH).contains(&args.len()) || from.0 >= to.0 {
++            return;
++        }
++        let sources = self.inputs.entry(to).or_default();
++        if sources.is_empty() {
++            for &arg in args.keys() {
++                self.owner.insert(arg, to);
++            }
++        }
++        sources.push(from);
++    }
++
++    pub(super) fn witness(
++        &mut self,
++        lowered: &Lowered<'_>,
++        counts: &[usize],
++        forms: &Forms,
++        goal: &Form,
++        out: VariableId,
++    ) -> Option<VariableId> {
++        if self.owner.is_empty() || goal.0.len() > WIDTH || self.attempts >= 128 {
++            return None;
++        }
++        // Only translate variables from a single join. Every other SSA
++        // name in the equation is left unchanged.
++        let join = goal.0.iter().find_map(|(atom, _)| match atom {
++            Atom::Value(v) => self.owner.get(v).copied(),
++            Atom::Product(..) => None,
++        })?;
++        let sources = self.inputs.get(&join)?;
++        if sources.len() != counts[join.0] {
++            return None;
++        }
++        self.attempts += 1;
++        let mut candidates = Vec::new();
++        for (i, &src) in sources.iter().enumerate() {
++            let crate::BlockEnd::Goto(dest, args) = &lowered.blocks[src].end else { return None };
++            if *dest != join || args.iter().any(|(v, input)| {
++                self.owner.get(v) != Some(&join)
++                    || lowered.variables[*v].ty != lowered.variables[input.var_id].ty
++            }) || goal.0.iter().any(|(atom, _)| {
++                matches!(atom, Atom::Value(v) if self.owner.get(v) == Some(&join) && !args.contains_key(v))
++            }) {
++                return None;
++            }
++            let value = project(forms, goal, args)?;
++            if i == 0 {
++                // A shared leaf must be present in the expression on
++                // every edge. Alternatively the very same join can
++                // carry a different witness on each incoming edge.
++                if let [(Atom::Value(v), 1)] = value.0.as_slice()
++                    && !args.contains_key(v)
++                {
++                    candidates.push(*v);
++                }
++                candidates.extend(args.keys().copied());
++            }
++            candidates.retain(|&v| {
++                lowered.variables[v].ty == lowered.variables[out].ty
++                    && lowered.variables[v].info.copyable.is_ok()
++                    && match args.get(&v) {
++                        Some(input) => resolve(forms, input.var_id) == value,
++                        None => value.0.as_slice() == [(Atom::Value(v), 1)],
++                    }
++            });
++            if candidates.is_empty() {
++                return None;
++            }
++        }
++        candidates.first().copied()
++    }
++}
++
++/// Substitute once, simultaneously. The input equation of a block
++/// argument contains only names defined before this parallel assignment.
++fn project(forms: &Forms, goal: &Form, args: &VarRemapping<'_>) -> Option<Form> {
++    let mut total = Form(vec![]);
++    for &(atom, k) in &goal.0 {
++        let part = match atom {
++            Atom::Value(v) if let Some(input) = args.get(&v) => {
++                let mut part = resolve(forms, input.var_id);
++                for (_, coeff) in &mut part.0 {
++                    *coeff = coeff.checked_mul(k)?;
++                }
++                part
++            }
++            Atom::Product(x, y) if args.contains_key(&x) || args.contains_key(&y) => return None,
++            _ => Form(vec![(atom, k)]),
++        };
++        total = total.combine(&part, false)?;
++    }
++    Some(total)
++}
+diff --git a/crates/cairo-lang-lowering/src/optimizations/test_data/linear_witness b/crates/cairo-lang-lowering/src/optimizations/test_data/linear_witness
+index dc8f2e59f..9a8cb79b1 100644
+--- a/crates/cairo-lang-lowering/src/optimizations/test_data/linear_witness
++++ b/crates/cairo-lang-lowering/src/optimizations/test_data/linear_witness
+@@ -453,3 +453,159 @@ Statements:
+   (v5: core::integer::u32) <- 200
+ End:
+   Return(v5)
++
++//! > ==========================================================================
++
++//! > Recombine a debit and its complement across a permutation.
++
++//! > test_runner_name
++test_relations
++
++//! > cairo_code
++#[feature("corelib-internal-use")]
++#[target_function]
++fn evaluate(total: u128, a: u128, b: u128, switch: bool) -> u128 {
++    let (x, y) = if switch {
++        (total - a, a)
++    } else {
++        (b, total - b)
++    };
++    let Ok(out) = core::integer::u128_overflowing_add(x, y) else {
++        return 9;
++    };
++    out
++}
++
++//! > semantic_diagnostics
++
++//! > lowering_diagnostics
++
++//! > before
++Parameters: v0: core::integer::u128, v1: core::integer::u128, v2: core::integer::u128, v3: core::bool
++blk0 (root):
++Statements:
++End:
++  Match(match_enum(v3) {
++    bool::False(v4) => blk1,
++    bool::True(v5) => blk4,
++  })
++
++blk1:
++Statements:
++End:
++  Match(match core::integer::u128_overflowing_sub(v0, v2) {
++    Result::Ok(v6) => blk2,
++    Result::Err(v7) => blk3,
++  })
++
++blk2:
++Statements:
++End:
++  Goto(blk6, {v2 -> v8, v6 -> v9})
++
++blk3:
++Statements:
++  (v10: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<39878429859763533771555484554338820190071>()
++  (v11: core::panics::PanicResult::<(core::integer::u128,)>) <- PanicResult::Err(v10)
++End:
++  Return(v11)
++
++blk4:
++Statements:
++End:
++  Match(match core::integer::u128_overflowing_sub(v0, v1) {
++    Result::Ok(v12) => blk5,
++    Result::Err(v13) => blk9,
++  })
++
++blk5:
++Statements:
++End:
++  Goto(blk6, {v12 -> v8, v1 -> v9})
++
++blk6:
++Statements:
++End:
++  Match(match core::integer::u128_overflowing_add(v8, v9) {
++    Result::Ok(v14) => blk7,
++    Result::Err(v15) => blk8,
++  })
++
++blk7:
++Statements:
++  (v16: (core::integer::u128,)) <- struct_construct(v14)
++  (v17: core::panics::PanicResult::<(core::integer::u128,)>) <- PanicResult::Ok(v16)
++End:
++  Return(v17)
++
++blk8:
++Statements:
++  (v18: core::integer::u128) <- 9
++  (v19: (core::integer::u128,)) <- struct_construct(v18)
++  (v20: core::panics::PanicResult::<(core::integer::u128,)>) <- PanicResult::Ok(v19)
++End:
++  Return(v20)
++
++blk9:
++Statements:
++  (v21: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<39878429859763533771555484554338820190071>()
++  (v22: core::panics::PanicResult::<(core::integer::u128,)>) <- PanicResult::Err(v21)
++End:
++  Return(v22)
++
++//! > after
++Parameters: v0: core::integer::u128, v1: core::integer::u128, v2: core::integer::u128, v3: core::bool
++blk0 (root):
++Statements:
++End:
++  Match(match_enum(v3) {
++    bool::False(v4) => blk1,
++    bool::True(v5) => blk4,
++  })
++
++blk1:
++Statements:
++End:
++  Match(match core::integer::u128_overflowing_sub(v0, v2) {
++    Result::Ok(v6) => blk2,
++    Result::Err(v7) => blk3,
++  })
++
++blk2:
++Statements:
++End:
++  Goto(blk6, {})
++
++blk3:
++Statements:
++  (v8: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<39878429859763533771555484554338820190071>()
++  (v9: core::panics::PanicResult::<(core::integer::u128,)>) <- PanicResult::Err(v8)
++End:
++  Return(v9)
++
++blk4:
++Statements:
++End:
++  Match(match core::integer::u128_overflowing_sub(v0, v1) {
++    Result::Ok(v10) => blk5,
++    Result::Err(v11) => blk7,
++  })
++
++blk5:
++Statements:
++End:
++  Goto(blk6, {})
++
++blk6:
++Statements:
++  (v12: (core::integer::u128,)) <- struct_construct(v0)
++  (v13: core::panics::PanicResult::<(core::integer::u128,)>) <- PanicResult::Ok(v12)
++End:
++  Return(v13)
++
++blk7:
++Statements:
++  (v14: (core::panics::Panic, core::array::Array::<core::felt252>)) <- core::panic_with_const_felt252::<39878429859763533771555484554338820190071>()
++  (v15: core::panics::PanicResult::<(core::integer::u128,)>) <- PanicResult::Err(v14)
++End:
++  Return(v15)
+-- 
+2.52.0
+

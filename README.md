@@ -10,6 +10,14 @@ runner, incremental analysis and a Scarb consumer. The long-term target is 100×
 workloads. Each result needs a specific unit, workload and comparison boundary.
 [Two-sided integer ranges](rounds/partition/README.md) · [Guarded loop arithmetic](rounds/induction/README.md) · [Incremental class selection](rounds/dependencies/README.md) · [Class size limits](rounds/targets/README.md) · [Unsigned ranges through functions and loops](rounds/calls/README.md) · [Pedersen requirements by entry point](rounds/builtins/README.md) · [Cross-branch integer ranges](rounds/global/README.md) · [Verified bounded arithmetic and product fusion](rounds/proof/README.md) · [Application execution and compiler optimization](rounds/flow/RESULTS.md) · [Incremental compilation and verified scalar rewrites](rounds/incremental/README.md) · [First review and measured tradeoffs](receipts/README.md) · [Review and adoption rules](REVIEW.md) · [Research targets](TASK.md) · [Pins](challenge.json)
 
+## Published compiler and results
+
+Start with the [integrated Cairo compiler](https://github.com/teddyjfpender/cairo/tree/perf/equinox)
+and [measurements against its upstream parent](rounds/stock/README.md).
+The [research checkpoint](rounds/adoption/CHECKPOINT.md) links the
+separate experiments, reproduction commands, development history and
+known limitations. The parent revision remains unchanged on the fork's main branch.
+
 ## Quick start
 
 Use macOS or Linux, Python 3.9+, Git, Cargo with a Rust toolchain compatible with Cairo
