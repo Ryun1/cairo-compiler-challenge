@@ -1,0 +1,3241 @@
+{
+  "application": false,
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "0301bc6e6e12fecc0c99cf71de3f811a8679984ddbc132310c102b0077886b4d",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "7c6cc792ad8e6376cd7b2fd8fdb0d2e966dc99dc",
+      "tree": "c9d58b2760e033d11822dca688d532b21d8d42fc"
+    },
+    "B": {
+      "binary": "0d2f03c0b6ef64c1cb3500f1eab8778e7caa92302b78ab51fd8dbd8f9371f7da",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "7f05bb25bf5b3e0b004217c3f461c900ab2da9cd",
+      "tree": "508a5665293aeaff8c5ed5b36466cb0eef288ee6"
+    }
+  },
+  "samples": [
+    {
+      "arm": "A",
+      "vm": {
+        "cases::cases::credit_first": {
+          "builtin.range_check_builtin": 2,
+          "gas": 8320,
+          "holes": 1,
+          "steps": 59
+        },
+        "cases::cases::fee_first": {
+          "builtin.range_check_builtin": 4,
+          "gas": 8720,
+          "holes": 1,
+          "steps": 70
+        },
+        "cases::cases::short_1": {
+          "builtin.range_check_builtin": 1,
+          "gas": 7040,
+          "holes": 1,
+          "steps": 55
+        },
+        "cases::cases::short_128": {
+          "builtin.range_check_builtin": 128,
+          "gas": 344530,
+          "holes": 1,
+          "steps": 3338
+        },
+        "cases::cases::short_16": {
+          "builtin.range_check_builtin": 16,
+          "gas": 46490,
+          "holes": 1,
+          "steps": 436
+        },
+        "cases::cases::short_2": {
+          "builtin.range_check_builtin": 2,
+          "gas": 9710,
+          "holes": 1,
+          "steps": 78
+        },
+        "cases::cases::short_256": {
+          "builtin.range_check_builtin": 256,
+          "gas": 686290,
+          "holes": 1,
+          "steps": 6666
+        },
+        "cases::cases::short_3": {
+          "builtin.range_check_builtin": 3,
+          "gas": 12380,
+          "holes": 1,
+          "steps": 104
+        },
+        "cases::cases::short_32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 88410,
+          "holes": 1,
+          "steps": 844
+        },
+        "cases::cases::short_4": {
+          "builtin.range_check_builtin": 4,
+          "gas": 14950,
+          "holes": 1,
+          "steps": 129
+        },
+        "cases::cases::short_64": {
+          "builtin.range_check_builtin": 64,
+          "gas": 173650,
+          "holes": 1,
+          "steps": 1674
+        },
+        "cases::cases::short_8": {
+          "builtin.range_check_builtin": 8,
+          "gas": 25530,
+          "holes": 1,
+          "steps": 232
+        },
+        "cases::cases::short_96": {
+          "builtin.range_check_builtin": 96,
+          "gas": 259090,
+          "holes": 1,
+          "steps": 2506
+        },
+        "cases::cases::t_audited_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6910,
+          "holes": 8,
+          "steps": 68
+        },
+        "cases::cases::t_audited_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12820,
+          "holes": 1,
+          "steps": 125
+        },
+        "cases::cases::t_audited_128": {
+          "builtin.range_check_builtin": 260,
+          "gas": 613100,
+          "holes": 1,
+          "steps": 5950
+        },
+        "cases::cases::t_audited_16": {
+          "builtin.range_check_builtin": 36,
+          "gas": 83820,
+          "holes": 1,
+          "steps": 814
+        },
+        "cases::cases::t_audited_2": {
+          "builtin.range_check_builtin": 8,
+          "gas": 17460,
+          "holes": 1,
+          "steps": 170
+        },
+        "cases::cases::t_audited_256": {
+          "builtin.range_check_builtin": 516,
+          "gas": 1219820,
+          "holes": 1,
+          "steps": 11838
+        },
+        "cases::cases::t_audited_3": {
+          "builtin.range_check_builtin": 10,
+          "gas": 22200,
+          "holes": 1,
+          "steps": 216
+        },
+        "cases::cases::t_audited_32": {
+          "builtin.range_check_builtin": 68,
+          "gas": 158860,
+          "holes": 1,
+          "steps": 1542
+        },
+        "cases::cases::t_audited_4": {
+          "builtin.range_check_builtin": 12,
+          "gas": 26940,
+          "holes": 1,
+          "steps": 262
+        },
+        "cases::cases::t_audited_64": {
+          "builtin.range_check_builtin": 132,
+          "gas": 309740,
+          "holes": 1,
+          "steps": 3006
+        },
+        "cases::cases::t_audited_8": {
+          "builtin.range_check_builtin": 20,
+          "gas": 46300,
+          "holes": 1,
+          "steps": 450
+        },
+        "cases::cases::t_audited_96": {
+          "builtin.range_check_builtin": 196,
+          "gas": 461420,
+          "holes": 1,
+          "steps": 4478
+        },
+        "cases::cases::t_choose_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_choose_1": {
+          "builtin.range_check_builtin": 7,
+          "gas": 8490,
+          "holes": 1,
+          "steps": 81
+        },
+        "cases::cases::t_choose_128": {
+          "builtin.range_check_builtin": 673,
+          "gas": 499810,
+          "holes": 1,
+          "steps": 4528
+        },
+        "cases::cases::t_choose_16": {
+          "builtin.range_check_builtin": 85,
+          "gas": 66650,
+          "holes": 1,
+          "steps": 608
+        },
+        "cases::cases::t_choose_2": {
+          "builtin.range_check_builtin": 11,
+          "gas": 11870,
+          "holes": 1,
+          "steps": 112
+        },
+        "cases::cases::t_choose_256": {
+          "builtin.range_check_builtin": 1333,
+          "gas": 989210,
+          "holes": 1,
+          "steps": 8960
+        },
+        "cases::cases::t_choose_3": {
+          "builtin.range_check_builtin": 15,
+          "gas": 15050,
+          "holes": 1,
+          "steps": 141
+        },
+        "cases::cases::t_choose_32": {
+          "builtin.range_check_builtin": 169,
+          "gas": 128530,
+          "holes": 1,
+          "steps": 1168
+        },
+        "cases::cases::t_choose_4": {
+          "builtin.range_check_builtin": 19,
+          "gas": 18430,
+          "holes": 1,
+          "steps": 172
+        },
+        "cases::cases::t_choose_64": {
+          "builtin.range_check_builtin": 337,
+          "gas": 252290,
+          "holes": 1,
+          "steps": 2288
+        },
+        "cases::cases::t_choose_8": {
+          "builtin.range_check_builtin": 43,
+          "gas": 35710,
+          "holes": 1,
+          "steps": 328
+        },
+        "cases::cases::t_choose_96": {
+          "builtin.range_check_builtin": 505,
+          "gas": 376050,
+          "holes": 1,
+          "steps": 3408
+        },
+        "cases::cases::t_excessive_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3770,
+          "holes": 1,
+          "steps": 38
+        },
+        "cases::cases::t_excessive_1": {
+          "builtin.range_check_builtin": 2,
+          "gas": 5940,
+          "holes": 1,
+          "steps": 59
+        },
+        "cases::cases::t_excessive_128": {
+          "builtin.range_check_builtin": 637,
+          "gas": 457290,
+          "holes": 1,
+          "steps": 4128
+        },
+        "cases::cases::t_excessive_16": {
+          "builtin.range_check_builtin": 77,
+          "gas": 59690,
+          "holes": 1,
+          "steps": 544
+        },
+        "cases::cases::t_excessive_2": {
+          "builtin.range_check_builtin": 7,
+          "gas": 9390,
+          "holes": 1,
+          "steps": 90
+        },
+        "cases::cases::t_excessive_256": {
+          "builtin.range_check_builtin": 1277,
+          "gas": 911690,
+          "holes": 1,
+          "steps": 8224
+        },
+        "cases::cases::t_excessive_3": {
+          "builtin.range_check_builtin": 12,
+          "gas": 13040,
+          "holes": 1,
+          "steps": 123
+        },
+        "cases::cases::t_excessive_32": {
+          "builtin.range_check_builtin": 157,
+          "gas": 116490,
+          "holes": 1,
+          "steps": 1056
+        },
+        "cases::cases::t_excessive_4": {
+          "builtin.range_check_builtin": 17,
+          "gas": 16690,
+          "holes": 1,
+          "steps": 156
+        },
+        "cases::cases::t_excessive_64": {
+          "builtin.range_check_builtin": 317,
+          "gas": 230090,
+          "holes": 1,
+          "steps": 2080
+        },
+        "cases::cases::t_excessive_8": {
+          "builtin.range_check_builtin": 37,
+          "gas": 31290,
+          "holes": 1,
+          "steps": 288
+        },
+        "cases::cases::t_excessive_96": {
+          "builtin.range_check_builtin": 477,
+          "gas": 343690,
+          "holes": 1,
+          "steps": 3104
+        },
+        "cases::cases::t_frame_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4170,
+          "holes": 1,
+          "steps": 42
+        },
+        "cases::cases::t_frame_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 7480,
+          "holes": 1,
+          "steps": 73
+        },
+        "cases::cases::t_frame_128": {
+          "builtin.range_check_builtin": 131,
+          "gas": 344970,
+          "holes": 1,
+          "steps": 3359
+        },
+        "cases::cases::t_frame_16": {
+          "builtin.range_check_builtin": 19,
+          "gas": 46930,
+          "holes": 1,
+          "steps": 457
+        },
+        "cases::cases::t_frame_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 9950,
+          "holes": 1,
+          "steps": 97
+        },
+        "cases::cases::t_frame_256": {
+          "builtin.range_check_builtin": 259,
+          "gas": 686730,
+          "holes": 1,
+          "steps": 6687
+        },
+        "cases::cases::t_frame_3": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12720,
+          "holes": 1,
+          "steps": 124
+        },
+        "cases::cases::t_frame_32": {
+          "builtin.range_check_builtin": 35,
+          "gas": 88850,
+          "holes": 1,
+          "steps": 865
+        },
+        "cases::cases::t_frame_4": {
+          "builtin.range_check_builtin": 7,
+          "gas": 15290,
+          "holes": 1,
+          "steps": 149
+        },
+        "cases::cases::t_frame_64": {
+          "builtin.range_check_builtin": 67,
+          "gas": 174090,
+          "holes": 1,
+          "steps": 1695
+        },
+        "cases::cases::t_frame_8": {
+          "builtin.range_check_builtin": 11,
+          "gas": 25970,
+          "holes": 1,
+          "steps": 253
+        },
+        "cases::cases::t_frame_96": {
+          "builtin.range_check_builtin": 99,
+          "gas": 259530,
+          "holes": 1,
+          "steps": 2527
+        },
+        "cases::cases::t_loads_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_loads_1": {
+          "builtin.range_check_builtin": 3,
+          "gas": 7310,
+          "holes": 1,
+          "steps": 72
+        },
+        "cases::cases::t_loads_128": {
+          "builtin.range_check_builtin": 257,
+          "gas": 388090,
+          "holes": 1,
+          "steps": 3702
+        },
+        "cases::cases::t_loads_16": {
+          "builtin.range_check_builtin": 33,
+          "gas": 53210,
+          "holes": 1,
+          "steps": 510
+        },
+        "cases::cases::t_loads_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 10450,
+          "holes": 1,
+          "steps": 102
+        },
+        "cases::cases::t_loads_256": {
+          "builtin.range_check_builtin": 513,
+          "gas": 770810,
+          "holes": 1,
+          "steps": 7350
+        },
+        "cases::cases::t_loads_3": {
+          "builtin.range_check_builtin": 7,
+          "gas": 13590,
+          "holes": 1,
+          "steps": 132
+        },
+        "cases::cases::t_loads_32": {
+          "builtin.range_check_builtin": 65,
+          "gas": 101050,
+          "holes": 1,
+          "steps": 966
+        },
+        "cases::cases::t_loads_4": {
+          "builtin.range_check_builtin": 9,
+          "gas": 16730,
+          "holes": 1,
+          "steps": 162
+        },
+        "cases::cases::t_loads_64": {
+          "builtin.range_check_builtin": 129,
+          "gas": 196730,
+          "holes": 1,
+          "steps": 1878
+        },
+        "cases::cases::t_loads_8": {
+          "builtin.range_check_builtin": 17,
+          "gas": 29290,
+          "holes": 1,
+          "steps": 282
+        },
+        "cases::cases::t_loads_96": {
+          "builtin.range_check_builtin": 193,
+          "gas": 292410,
+          "holes": 1,
+          "steps": 2790
+        },
+        "cases::cases::t_net_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_net_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 7820,
+          "holes": 1,
+          "steps": 75
+        },
+        "cases::cases::t_net_128": {
+          "builtin.range_check_builtin": 133,
+          "gas": 341910,
+          "holes": 1,
+          "steps": 3327
+        },
+        "cases::cases::t_net_16": {
+          "builtin.range_check_builtin": 21,
+          "gas": 48470,
+          "holes": 1,
+          "steps": 471
+        },
+        "cases::cases::t_net_2": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10590,
+          "holes": 1,
+          "steps": 102
+        },
+        "cases::cases::t_net_256": {
+          "builtin.range_check_builtin": 261,
+          "gas": 677270,
+          "holes": 1,
+          "steps": 6591
+        },
+        "cases::cases::t_net_3": {
+          "builtin.range_check_builtin": 8,
+          "gas": 13660,
+          "holes": 1,
+          "steps": 132
+        },
+        "cases::cases::t_net_32": {
+          "builtin.range_check_builtin": 37,
+          "gas": 90390,
+          "holes": 1,
+          "steps": 879
+        },
+        "cases::cases::t_net_4": {
+          "builtin.range_check_builtin": 9,
+          "gas": 16430,
+          "holes": 1,
+          "steps": 159
+        },
+        "cases::cases::t_net_64": {
+          "builtin.range_check_builtin": 69,
+          "gas": 174230,
+          "holes": 1,
+          "steps": 1695
+        },
+        "cases::cases::t_net_8": {
+          "builtin.range_check_builtin": 13,
+          "gas": 27510,
+          "holes": 1,
+          "steps": 267
+        },
+        "cases::cases::t_net_96": {
+          "builtin.range_check_builtin": 101,
+          "gas": 258070,
+          "holes": 1,
+          "steps": 2511
+        },
+        "cases::cases::t_opening_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4270,
+          "holes": 1,
+          "steps": 43
+        },
+        "cases::cases::t_opening_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 7920,
+          "holes": 1,
+          "steps": 76
+        },
+        "cases::cases::t_opening_128": {
+          "builtin.range_check_builtin": 641,
+          "gas": 459270,
+          "holes": 1,
+          "steps": 4145
+        },
+        "cases::cases::t_opening_16": {
+          "builtin.range_check_builtin": 81,
+          "gas": 61670,
+          "holes": 1,
+          "steps": 561
+        },
+        "cases::cases::t_opening_2": {
+          "builtin.range_check_builtin": 11,
+          "gas": 11570,
+          "holes": 1,
+          "steps": 109
+        },
+        "cases::cases::t_opening_256": {
+          "builtin.range_check_builtin": 1281,
+          "gas": 913670,
+          "holes": 1,
+          "steps": 8241
+        },
+        "cases::cases::t_opening_3": {
+          "builtin.range_check_builtin": 16,
+          "gas": 15020,
+          "holes": 1,
+          "steps": 140
+        },
+        "cases::cases::t_opening_32": {
+          "builtin.range_check_builtin": 161,
+          "gas": 118470,
+          "holes": 1,
+          "steps": 1073
+        },
+        "cases::cases::t_opening_4": {
+          "builtin.range_check_builtin": 21,
+          "gas": 18670,
+          "holes": 1,
+          "steps": 173
+        },
+        "cases::cases::t_opening_64": {
+          "builtin.range_check_builtin": 321,
+          "gas": 232070,
+          "holes": 1,
+          "steps": 2097
+        },
+        "cases::cases::t_opening_8": {
+          "builtin.range_check_builtin": 41,
+          "gas": 33270,
+          "holes": 1,
+          "steps": 305
+        },
+        "cases::cases::t_opening_96": {
+          "builtin.range_check_builtin": 481,
+          "gas": 345670,
+          "holes": 1,
+          "steps": 3121
+        },
+        "cases::cases::t_settle_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3770,
+          "holes": 1,
+          "steps": 38
+        },
+        "cases::cases::t_settle_1": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6710,
+          "holes": 1,
+          "steps": 66
+        },
+        "cases::cases::t_settle_128": {
+          "builtin.range_check_builtin": 130,
+          "gas": 327800,
+          "holes": 1,
+          "steps": 3188
+        },
+        "cases::cases::t_settle_16": {
+          "builtin.range_check_builtin": 18,
+          "gas": 45560,
+          "holes": 1,
+          "steps": 444
+        },
+        "cases::cases::t_settle_2": {
+          "builtin.range_check_builtin": 4,
+          "gas": 9380,
+          "holes": 1,
+          "steps": 92
+        },
+        "cases::cases::t_settle_256": {
+          "builtin.range_check_builtin": 258,
+          "gas": 650360,
+          "holes": 1,
+          "steps": 6324
+        },
+        "cases::cases::t_settle_3": {
+          "builtin.range_check_builtin": 5,
+          "gas": 12050,
+          "holes": 1,
+          "steps": 118
+        },
+        "cases::cases::t_settle_32": {
+          "builtin.range_check_builtin": 34,
+          "gas": 85880,
+          "holes": 1,
+          "steps": 836
+        },
+        "cases::cases::t_settle_4": {
+          "builtin.range_check_builtin": 6,
+          "gas": 14720,
+          "holes": 1,
+          "steps": 144
+        },
+        "cases::cases::t_settle_64": {
+          "builtin.range_check_builtin": 66,
+          "gas": 166520,
+          "holes": 1,
+          "steps": 1620
+        },
+        "cases::cases::t_settle_8": {
+          "builtin.range_check_builtin": 10,
+          "gas": 25400,
+          "holes": 1,
+          "steps": 248
+        },
+        "cases::cases::t_settle_96": {
+          "builtin.range_check_builtin": 98,
+          "gas": 247160,
+          "holes": 1,
+          "steps": 2404
+        },
+        "cases::cases::t_snapshots_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6910,
+          "holes": 8,
+          "steps": 68
+        },
+        "cases::cases::t_snapshots_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 12180,
+          "holes": 1,
+          "steps": 120
+        },
+        "cases::cases::t_snapshots_128": {
+          "builtin.range_check_builtin": 766,
+          "gas": 786720,
+          "holes": 1,
+          "steps": 7332
+        },
+        "cases::cases::t_snapshots_16": {
+          "builtin.range_check_builtin": 94,
+          "gas": 104080,
+          "holes": 1,
+          "steps": 976
+        },
+        "cases::cases::t_snapshots_2": {
+          "builtin.range_check_builtin": 10,
+          "gas": 18100,
+          "holes": 1,
+          "steps": 175
+        },
+        "cases::cases::t_snapshots_256": {
+          "builtin.range_check_builtin": 1534,
+          "gas": 1566880,
+          "holes": 1,
+          "steps": 14596
+        },
+        "cases::cases::t_snapshots_3": {
+          "builtin.range_check_builtin": 16,
+          "gas": 24320,
+          "holes": 1,
+          "steps": 233
+        },
+        "cases::cases::t_snapshots_32": {
+          "builtin.range_check_builtin": 190,
+          "gas": 201600,
+          "holes": 1,
+          "steps": 1884
+        },
+        "cases::cases::t_snapshots_4": {
+          "builtin.range_check_builtin": 22,
+          "gas": 30440,
+          "holes": 1,
+          "steps": 290
+        },
+        "cases::cases::t_snapshots_64": {
+          "builtin.range_check_builtin": 382,
+          "gas": 396640,
+          "holes": 1,
+          "steps": 3700
+        },
+        "cases::cases::t_snapshots_8": {
+          "builtin.range_check_builtin": 46,
+          "gas": 55320,
+          "holes": 1,
+          "steps": 522
+        },
+        "cases::cases::t_snapshots_96": {
+          "builtin.range_check_builtin": 574,
+          "gas": 591680,
+          "holes": 1,
+          "steps": 5516
+        },
+        "cases::cases::t_too_wide_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_too_wide_1": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6910,
+          "holes": 1,
+          "steps": 68
+        },
+        "cases::cases::t_too_wide_128": {
+          "builtin.range_check_builtin": 257,
+          "gas": 342690,
+          "holes": 1,
+          "steps": 3248
+        },
+        "cases::cases::t_too_wide_16": {
+          "builtin.range_check_builtin": 33,
+          "gas": 47010,
+          "holes": 1,
+          "steps": 448
+        },
+        "cases::cases::t_too_wide_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 9650,
+          "holes": 1,
+          "steps": 94
+        },
+        "cases::cases::t_too_wide_256": {
+          "builtin.range_check_builtin": 513,
+          "gas": 680610,
+          "holes": 1,
+          "steps": 6448
+        },
+        "cases::cases::t_too_wide_3": {
+          "builtin.range_check_builtin": 7,
+          "gas": 12190,
+          "holes": 1,
+          "steps": 118
+        },
+        "cases::cases::t_too_wide_32": {
+          "builtin.range_check_builtin": 65,
+          "gas": 89250,
+          "holes": 1,
+          "steps": 848
+        },
+        "cases::cases::t_too_wide_4": {
+          "builtin.range_check_builtin": 9,
+          "gas": 14930,
+          "holes": 1,
+          "steps": 144
+        },
+        "cases::cases::t_too_wide_64": {
+          "builtin.range_check_builtin": 129,
+          "gas": 173730,
+          "holes": 1,
+          "steps": 1648
+        },
+        "cases::cases::t_too_wide_8": {
+          "builtin.range_check_builtin": 17,
+          "gas": 25890,
+          "holes": 1,
+          "steps": 248
+        },
+        "cases::cases::t_too_wide_96": {
+          "builtin.range_check_builtin": 193,
+          "gas": 258210,
+          "holes": 1,
+          "steps": 2448
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::cases::credit_first": {
+          "builtin.range_check_builtin": 2,
+          "gas": 8320,
+          "holes": 1,
+          "steps": 59
+        },
+        "cases::cases::fee_first": {
+          "builtin.range_check_builtin": 4,
+          "gas": 8720,
+          "holes": 1,
+          "steps": 70
+        },
+        "cases::cases::short_1": {
+          "builtin.range_check_builtin": 1,
+          "gas": 7040,
+          "holes": 1,
+          "steps": 55
+        },
+        "cases::cases::short_128": {
+          "builtin.range_check_builtin": 128,
+          "gas": 344530,
+          "holes": 1,
+          "steps": 3338
+        },
+        "cases::cases::short_16": {
+          "builtin.range_check_builtin": 16,
+          "gas": 46490,
+          "holes": 1,
+          "steps": 436
+        },
+        "cases::cases::short_2": {
+          "builtin.range_check_builtin": 2,
+          "gas": 9710,
+          "holes": 1,
+          "steps": 78
+        },
+        "cases::cases::short_256": {
+          "builtin.range_check_builtin": 256,
+          "gas": 686290,
+          "holes": 1,
+          "steps": 6666
+        },
+        "cases::cases::short_3": {
+          "builtin.range_check_builtin": 3,
+          "gas": 12380,
+          "holes": 1,
+          "steps": 104
+        },
+        "cases::cases::short_32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 88410,
+          "holes": 1,
+          "steps": 844
+        },
+        "cases::cases::short_4": {
+          "builtin.range_check_builtin": 4,
+          "gas": 14950,
+          "holes": 1,
+          "steps": 129
+        },
+        "cases::cases::short_64": {
+          "builtin.range_check_builtin": 64,
+          "gas": 173650,
+          "holes": 1,
+          "steps": 1674
+        },
+        "cases::cases::short_8": {
+          "builtin.range_check_builtin": 8,
+          "gas": 25530,
+          "holes": 1,
+          "steps": 232
+        },
+        "cases::cases::short_96": {
+          "builtin.range_check_builtin": 96,
+          "gas": 259090,
+          "holes": 1,
+          "steps": 2506
+        },
+        "cases::cases::t_audited_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6910,
+          "holes": 8,
+          "steps": 68
+        },
+        "cases::cases::t_audited_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12820,
+          "holes": 1,
+          "steps": 125
+        },
+        "cases::cases::t_audited_128": {
+          "builtin.range_check_builtin": 260,
+          "gas": 613100,
+          "holes": 1,
+          "steps": 5950
+        },
+        "cases::cases::t_audited_16": {
+          "builtin.range_check_builtin": 36,
+          "gas": 83820,
+          "holes": 1,
+          "steps": 814
+        },
+        "cases::cases::t_audited_2": {
+          "builtin.range_check_builtin": 8,
+          "gas": 17460,
+          "holes": 1,
+          "steps": 170
+        },
+        "cases::cases::t_audited_256": {
+          "builtin.range_check_builtin": 516,
+          "gas": 1219820,
+          "holes": 1,
+          "steps": 11838
+        },
+        "cases::cases::t_audited_3": {
+          "builtin.range_check_builtin": 10,
+          "gas": 22200,
+          "holes": 1,
+          "steps": 216
+        },
+        "cases::cases::t_audited_32": {
+          "builtin.range_check_builtin": 68,
+          "gas": 158860,
+          "holes": 1,
+          "steps": 1542
+        },
+        "cases::cases::t_audited_4": {
+          "builtin.range_check_builtin": 12,
+          "gas": 26940,
+          "holes": 1,
+          "steps": 262
+        },
+        "cases::cases::t_audited_64": {
+          "builtin.range_check_builtin": 132,
+          "gas": 309740,
+          "holes": 1,
+          "steps": 3006
+        },
+        "cases::cases::t_audited_8": {
+          "builtin.range_check_builtin": 20,
+          "gas": 46300,
+          "holes": 1,
+          "steps": 450
+        },
+        "cases::cases::t_audited_96": {
+          "builtin.range_check_builtin": 196,
+          "gas": 461420,
+          "holes": 1,
+          "steps": 4478
+        },
+        "cases::cases::t_choose_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_choose_1": {
+          "builtin.range_check_builtin": 7,
+          "gas": 8490,
+          "holes": 1,
+          "steps": 81
+        },
+        "cases::cases::t_choose_128": {
+          "builtin.range_check_builtin": 673,
+          "gas": 499810,
+          "holes": 1,
+          "steps": 4528
+        },
+        "cases::cases::t_choose_16": {
+          "builtin.range_check_builtin": 85,
+          "gas": 66650,
+          "holes": 1,
+          "steps": 608
+        },
+        "cases::cases::t_choose_2": {
+          "builtin.range_check_builtin": 11,
+          "gas": 11870,
+          "holes": 1,
+          "steps": 112
+        },
+        "cases::cases::t_choose_256": {
+          "builtin.range_check_builtin": 1333,
+          "gas": 989210,
+          "holes": 1,
+          "steps": 8960
+        },
+        "cases::cases::t_choose_3": {
+          "builtin.range_check_builtin": 15,
+          "gas": 15050,
+          "holes": 1,
+          "steps": 141
+        },
+        "cases::cases::t_choose_32": {
+          "builtin.range_check_builtin": 169,
+          "gas": 128530,
+          "holes": 1,
+          "steps": 1168
+        },
+        "cases::cases::t_choose_4": {
+          "builtin.range_check_builtin": 19,
+          "gas": 18430,
+          "holes": 1,
+          "steps": 172
+        },
+        "cases::cases::t_choose_64": {
+          "builtin.range_check_builtin": 337,
+          "gas": 252290,
+          "holes": 1,
+          "steps": 2288
+        },
+        "cases::cases::t_choose_8": {
+          "builtin.range_check_builtin": 43,
+          "gas": 35710,
+          "holes": 1,
+          "steps": 328
+        },
+        "cases::cases::t_choose_96": {
+          "builtin.range_check_builtin": 505,
+          "gas": 376050,
+          "holes": 1,
+          "steps": 3408
+        },
+        "cases::cases::t_excessive_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3770,
+          "holes": 1,
+          "steps": 38
+        },
+        "cases::cases::t_excessive_1": {
+          "builtin.range_check_builtin": 2,
+          "gas": 5940,
+          "holes": 1,
+          "steps": 59
+        },
+        "cases::cases::t_excessive_128": {
+          "builtin.range_check_builtin": 637,
+          "gas": 457290,
+          "holes": 1,
+          "steps": 4128
+        },
+        "cases::cases::t_excessive_16": {
+          "builtin.range_check_builtin": 77,
+          "gas": 59690,
+          "holes": 1,
+          "steps": 544
+        },
+        "cases::cases::t_excessive_2": {
+          "builtin.range_check_builtin": 7,
+          "gas": 9390,
+          "holes": 1,
+          "steps": 90
+        },
+        "cases::cases::t_excessive_256": {
+          "builtin.range_check_builtin": 1277,
+          "gas": 911690,
+          "holes": 1,
+          "steps": 8224
+        },
+        "cases::cases::t_excessive_3": {
+          "builtin.range_check_builtin": 12,
+          "gas": 13040,
+          "holes": 1,
+          "steps": 123
+        },
+        "cases::cases::t_excessive_32": {
+          "builtin.range_check_builtin": 157,
+          "gas": 116490,
+          "holes": 1,
+          "steps": 1056
+        },
+        "cases::cases::t_excessive_4": {
+          "builtin.range_check_builtin": 17,
+          "gas": 16690,
+          "holes": 1,
+          "steps": 156
+        },
+        "cases::cases::t_excessive_64": {
+          "builtin.range_check_builtin": 317,
+          "gas": 230090,
+          "holes": 1,
+          "steps": 2080
+        },
+        "cases::cases::t_excessive_8": {
+          "builtin.range_check_builtin": 37,
+          "gas": 31290,
+          "holes": 1,
+          "steps": 288
+        },
+        "cases::cases::t_excessive_96": {
+          "builtin.range_check_builtin": 477,
+          "gas": 343690,
+          "holes": 1,
+          "steps": 3104
+        },
+        "cases::cases::t_frame_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4170,
+          "holes": 1,
+          "steps": 42
+        },
+        "cases::cases::t_frame_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 7480,
+          "holes": 1,
+          "steps": 73
+        },
+        "cases::cases::t_frame_128": {
+          "builtin.range_check_builtin": 131,
+          "gas": 344970,
+          "holes": 1,
+          "steps": 3359
+        },
+        "cases::cases::t_frame_16": {
+          "builtin.range_check_builtin": 19,
+          "gas": 46930,
+          "holes": 1,
+          "steps": 457
+        },
+        "cases::cases::t_frame_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 9950,
+          "holes": 1,
+          "steps": 97
+        },
+        "cases::cases::t_frame_256": {
+          "builtin.range_check_builtin": 259,
+          "gas": 686730,
+          "holes": 1,
+          "steps": 6687
+        },
+        "cases::cases::t_frame_3": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12720,
+          "holes": 1,
+          "steps": 124
+        },
+        "cases::cases::t_frame_32": {
+          "builtin.range_check_builtin": 35,
+          "gas": 88850,
+          "holes": 1,
+          "steps": 865
+        },
+        "cases::cases::t_frame_4": {
+          "builtin.range_check_builtin": 7,
+          "gas": 15290,
+          "holes": 1,
+          "steps": 149
+        },
+        "cases::cases::t_frame_64": {
+          "builtin.range_check_builtin": 67,
+          "gas": 174090,
+          "holes": 1,
+          "steps": 1695
+        },
+        "cases::cases::t_frame_8": {
+          "builtin.range_check_builtin": 11,
+          "gas": 25970,
+          "holes": 1,
+          "steps": 253
+        },
+        "cases::cases::t_frame_96": {
+          "builtin.range_check_builtin": 99,
+          "gas": 259530,
+          "holes": 1,
+          "steps": 2527
+        },
+        "cases::cases::t_loads_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_loads_1": {
+          "builtin.range_check_builtin": 3,
+          "gas": 7310,
+          "holes": 1,
+          "steps": 72
+        },
+        "cases::cases::t_loads_128": {
+          "builtin.range_check_builtin": 257,
+          "gas": 388090,
+          "holes": 1,
+          "steps": 3702
+        },
+        "cases::cases::t_loads_16": {
+          "builtin.range_check_builtin": 33,
+          "gas": 53210,
+          "holes": 1,
+          "steps": 510
+        },
+        "cases::cases::t_loads_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 10450,
+          "holes": 1,
+          "steps": 102
+        },
+        "cases::cases::t_loads_256": {
+          "builtin.range_check_builtin": 513,
+          "gas": 770810,
+          "holes": 1,
+          "steps": 7350
+        },
+        "cases::cases::t_loads_3": {
+          "builtin.range_check_builtin": 7,
+          "gas": 13590,
+          "holes": 1,
+          "steps": 132
+        },
+        "cases::cases::t_loads_32": {
+          "builtin.range_check_builtin": 65,
+          "gas": 101050,
+          "holes": 1,
+          "steps": 966
+        },
+        "cases::cases::t_loads_4": {
+          "builtin.range_check_builtin": 9,
+          "gas": 16730,
+          "holes": 1,
+          "steps": 162
+        },
+        "cases::cases::t_loads_64": {
+          "builtin.range_check_builtin": 129,
+          "gas": 196730,
+          "holes": 1,
+          "steps": 1878
+        },
+        "cases::cases::t_loads_8": {
+          "builtin.range_check_builtin": 17,
+          "gas": 29290,
+          "holes": 1,
+          "steps": 282
+        },
+        "cases::cases::t_loads_96": {
+          "builtin.range_check_builtin": 193,
+          "gas": 292410,
+          "holes": 1,
+          "steps": 2790
+        },
+        "cases::cases::t_net_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_net_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 7820,
+          "holes": 1,
+          "steps": 75
+        },
+        "cases::cases::t_net_128": {
+          "builtin.range_check_builtin": 133,
+          "gas": 341910,
+          "holes": 1,
+          "steps": 3327
+        },
+        "cases::cases::t_net_16": {
+          "builtin.range_check_builtin": 21,
+          "gas": 48470,
+          "holes": 1,
+          "steps": 471
+        },
+        "cases::cases::t_net_2": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10590,
+          "holes": 1,
+          "steps": 102
+        },
+        "cases::cases::t_net_256": {
+          "builtin.range_check_builtin": 261,
+          "gas": 677270,
+          "holes": 1,
+          "steps": 6591
+        },
+        "cases::cases::t_net_3": {
+          "builtin.range_check_builtin": 8,
+          "gas": 13660,
+          "holes": 1,
+          "steps": 132
+        },
+        "cases::cases::t_net_32": {
+          "builtin.range_check_builtin": 37,
+          "gas": 90390,
+          "holes": 1,
+          "steps": 879
+        },
+        "cases::cases::t_net_4": {
+          "builtin.range_check_builtin": 9,
+          "gas": 16430,
+          "holes": 1,
+          "steps": 159
+        },
+        "cases::cases::t_net_64": {
+          "builtin.range_check_builtin": 69,
+          "gas": 174230,
+          "holes": 1,
+          "steps": 1695
+        },
+        "cases::cases::t_net_8": {
+          "builtin.range_check_builtin": 13,
+          "gas": 27510,
+          "holes": 1,
+          "steps": 267
+        },
+        "cases::cases::t_net_96": {
+          "builtin.range_check_builtin": 101,
+          "gas": 258070,
+          "holes": 1,
+          "steps": 2511
+        },
+        "cases::cases::t_opening_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4270,
+          "holes": 1,
+          "steps": 43
+        },
+        "cases::cases::t_opening_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 7920,
+          "holes": 1,
+          "steps": 76
+        },
+        "cases::cases::t_opening_128": {
+          "builtin.range_check_builtin": 641,
+          "gas": 459270,
+          "holes": 1,
+          "steps": 4145
+        },
+        "cases::cases::t_opening_16": {
+          "builtin.range_check_builtin": 81,
+          "gas": 61670,
+          "holes": 1,
+          "steps": 561
+        },
+        "cases::cases::t_opening_2": {
+          "builtin.range_check_builtin": 11,
+          "gas": 11570,
+          "holes": 1,
+          "steps": 109
+        },
+        "cases::cases::t_opening_256": {
+          "builtin.range_check_builtin": 1281,
+          "gas": 913670,
+          "holes": 1,
+          "steps": 8241
+        },
+        "cases::cases::t_opening_3": {
+          "builtin.range_check_builtin": 16,
+          "gas": 15020,
+          "holes": 1,
+          "steps": 140
+        },
+        "cases::cases::t_opening_32": {
+          "builtin.range_check_builtin": 161,
+          "gas": 118470,
+          "holes": 1,
+          "steps": 1073
+        },
+        "cases::cases::t_opening_4": {
+          "builtin.range_check_builtin": 21,
+          "gas": 18670,
+          "holes": 1,
+          "steps": 173
+        },
+        "cases::cases::t_opening_64": {
+          "builtin.range_check_builtin": 321,
+          "gas": 232070,
+          "holes": 1,
+          "steps": 2097
+        },
+        "cases::cases::t_opening_8": {
+          "builtin.range_check_builtin": 41,
+          "gas": 33270,
+          "holes": 1,
+          "steps": 305
+        },
+        "cases::cases::t_opening_96": {
+          "builtin.range_check_builtin": 481,
+          "gas": 345670,
+          "holes": 1,
+          "steps": 3121
+        },
+        "cases::cases::t_settle_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3770,
+          "holes": 1,
+          "steps": 38
+        },
+        "cases::cases::t_settle_1": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6710,
+          "holes": 1,
+          "steps": 66
+        },
+        "cases::cases::t_settle_128": {
+          "builtin.range_check_builtin": 130,
+          "gas": 327800,
+          "holes": 1,
+          "steps": 3188
+        },
+        "cases::cases::t_settle_16": {
+          "builtin.range_check_builtin": 18,
+          "gas": 45560,
+          "holes": 1,
+          "steps": 444
+        },
+        "cases::cases::t_settle_2": {
+          "builtin.range_check_builtin": 4,
+          "gas": 9380,
+          "holes": 1,
+          "steps": 92
+        },
+        "cases::cases::t_settle_256": {
+          "builtin.range_check_builtin": 258,
+          "gas": 650360,
+          "holes": 1,
+          "steps": 6324
+        },
+        "cases::cases::t_settle_3": {
+          "builtin.range_check_builtin": 5,
+          "gas": 12050,
+          "holes": 1,
+          "steps": 118
+        },
+        "cases::cases::t_settle_32": {
+          "builtin.range_check_builtin": 34,
+          "gas": 85880,
+          "holes": 1,
+          "steps": 836
+        },
+        "cases::cases::t_settle_4": {
+          "builtin.range_check_builtin": 6,
+          "gas": 14720,
+          "holes": 1,
+          "steps": 144
+        },
+        "cases::cases::t_settle_64": {
+          "builtin.range_check_builtin": 66,
+          "gas": 166520,
+          "holes": 1,
+          "steps": 1620
+        },
+        "cases::cases::t_settle_8": {
+          "builtin.range_check_builtin": 10,
+          "gas": 25400,
+          "holes": 1,
+          "steps": 248
+        },
+        "cases::cases::t_settle_96": {
+          "builtin.range_check_builtin": 98,
+          "gas": 247160,
+          "holes": 1,
+          "steps": 2404
+        },
+        "cases::cases::t_snapshots_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6910,
+          "holes": 8,
+          "steps": 68
+        },
+        "cases::cases::t_snapshots_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 12180,
+          "holes": 1,
+          "steps": 120
+        },
+        "cases::cases::t_snapshots_128": {
+          "builtin.range_check_builtin": 766,
+          "gas": 786720,
+          "holes": 1,
+          "steps": 7332
+        },
+        "cases::cases::t_snapshots_16": {
+          "builtin.range_check_builtin": 94,
+          "gas": 104080,
+          "holes": 1,
+          "steps": 976
+        },
+        "cases::cases::t_snapshots_2": {
+          "builtin.range_check_builtin": 10,
+          "gas": 18100,
+          "holes": 1,
+          "steps": 175
+        },
+        "cases::cases::t_snapshots_256": {
+          "builtin.range_check_builtin": 1534,
+          "gas": 1566880,
+          "holes": 1,
+          "steps": 14596
+        },
+        "cases::cases::t_snapshots_3": {
+          "builtin.range_check_builtin": 16,
+          "gas": 24320,
+          "holes": 1,
+          "steps": 233
+        },
+        "cases::cases::t_snapshots_32": {
+          "builtin.range_check_builtin": 190,
+          "gas": 201600,
+          "holes": 1,
+          "steps": 1884
+        },
+        "cases::cases::t_snapshots_4": {
+          "builtin.range_check_builtin": 22,
+          "gas": 30440,
+          "holes": 1,
+          "steps": 290
+        },
+        "cases::cases::t_snapshots_64": {
+          "builtin.range_check_builtin": 382,
+          "gas": 396640,
+          "holes": 1,
+          "steps": 3700
+        },
+        "cases::cases::t_snapshots_8": {
+          "builtin.range_check_builtin": 46,
+          "gas": 55320,
+          "holes": 1,
+          "steps": 522
+        },
+        "cases::cases::t_snapshots_96": {
+          "builtin.range_check_builtin": 574,
+          "gas": 591680,
+          "holes": 1,
+          "steps": 5516
+        },
+        "cases::cases::t_too_wide_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_too_wide_1": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6910,
+          "holes": 1,
+          "steps": 68
+        },
+        "cases::cases::t_too_wide_128": {
+          "builtin.range_check_builtin": 257,
+          "gas": 342690,
+          "holes": 1,
+          "steps": 3248
+        },
+        "cases::cases::t_too_wide_16": {
+          "builtin.range_check_builtin": 33,
+          "gas": 47010,
+          "holes": 1,
+          "steps": 448
+        },
+        "cases::cases::t_too_wide_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 9650,
+          "holes": 1,
+          "steps": 94
+        },
+        "cases::cases::t_too_wide_256": {
+          "builtin.range_check_builtin": 513,
+          "gas": 680610,
+          "holes": 1,
+          "steps": 6448
+        },
+        "cases::cases::t_too_wide_3": {
+          "builtin.range_check_builtin": 7,
+          "gas": 12190,
+          "holes": 1,
+          "steps": 118
+        },
+        "cases::cases::t_too_wide_32": {
+          "builtin.range_check_builtin": 65,
+          "gas": 89250,
+          "holes": 1,
+          "steps": 848
+        },
+        "cases::cases::t_too_wide_4": {
+          "builtin.range_check_builtin": 9,
+          "gas": 14930,
+          "holes": 1,
+          "steps": 144
+        },
+        "cases::cases::t_too_wide_64": {
+          "builtin.range_check_builtin": 129,
+          "gas": 173730,
+          "holes": 1,
+          "steps": 1648
+        },
+        "cases::cases::t_too_wide_8": {
+          "builtin.range_check_builtin": 17,
+          "gas": 25890,
+          "holes": 1,
+          "steps": 248
+        },
+        "cases::cases::t_too_wide_96": {
+          "builtin.range_check_builtin": 193,
+          "gas": 258210,
+          "holes": 1,
+          "steps": 2448
+        }
+      }
+    },
+    {
+      "arm": "B",
+      "vm": {
+        "cases::cases::credit_first": {
+          "builtin.range_check_builtin": 2,
+          "gas": 8320,
+          "holes": 1,
+          "steps": 59
+        },
+        "cases::cases::fee_first": {
+          "builtin.range_check_builtin": 4,
+          "gas": 8720,
+          "holes": 1,
+          "steps": 70
+        },
+        "cases::cases::short_1": {
+          "builtin.range_check_builtin": 1,
+          "gas": 7040,
+          "holes": 1,
+          "steps": 55
+        },
+        "cases::cases::short_128": {
+          "builtin.range_check_builtin": 128,
+          "gas": 344530,
+          "holes": 1,
+          "steps": 3338
+        },
+        "cases::cases::short_16": {
+          "builtin.range_check_builtin": 16,
+          "gas": 46490,
+          "holes": 1,
+          "steps": 436
+        },
+        "cases::cases::short_2": {
+          "builtin.range_check_builtin": 2,
+          "gas": 9710,
+          "holes": 1,
+          "steps": 78
+        },
+        "cases::cases::short_256": {
+          "builtin.range_check_builtin": 256,
+          "gas": 686290,
+          "holes": 1,
+          "steps": 6666
+        },
+        "cases::cases::short_3": {
+          "builtin.range_check_builtin": 3,
+          "gas": 12380,
+          "holes": 1,
+          "steps": 104
+        },
+        "cases::cases::short_32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 88410,
+          "holes": 1,
+          "steps": 844
+        },
+        "cases::cases::short_4": {
+          "builtin.range_check_builtin": 4,
+          "gas": 14950,
+          "holes": 1,
+          "steps": 129
+        },
+        "cases::cases::short_64": {
+          "builtin.range_check_builtin": 64,
+          "gas": 173650,
+          "holes": 1,
+          "steps": 1674
+        },
+        "cases::cases::short_8": {
+          "builtin.range_check_builtin": 8,
+          "gas": 25530,
+          "holes": 1,
+          "steps": 232
+        },
+        "cases::cases::short_96": {
+          "builtin.range_check_builtin": 96,
+          "gas": 259090,
+          "holes": 1,
+          "steps": 2506
+        },
+        "cases::cases::t_audited_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6910,
+          "holes": 8,
+          "steps": 68
+        },
+        "cases::cases::t_audited_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12820,
+          "holes": 1,
+          "steps": 125
+        },
+        "cases::cases::t_audited_128": {
+          "builtin.range_check_builtin": 260,
+          "gas": 613100,
+          "holes": 1,
+          "steps": 5950
+        },
+        "cases::cases::t_audited_16": {
+          "builtin.range_check_builtin": 36,
+          "gas": 83820,
+          "holes": 1,
+          "steps": 814
+        },
+        "cases::cases::t_audited_2": {
+          "builtin.range_check_builtin": 8,
+          "gas": 17460,
+          "holes": 1,
+          "steps": 170
+        },
+        "cases::cases::t_audited_256": {
+          "builtin.range_check_builtin": 516,
+          "gas": 1219820,
+          "holes": 1,
+          "steps": 11838
+        },
+        "cases::cases::t_audited_3": {
+          "builtin.range_check_builtin": 10,
+          "gas": 22200,
+          "holes": 1,
+          "steps": 216
+        },
+        "cases::cases::t_audited_32": {
+          "builtin.range_check_builtin": 68,
+          "gas": 158860,
+          "holes": 1,
+          "steps": 1542
+        },
+        "cases::cases::t_audited_4": {
+          "builtin.range_check_builtin": 12,
+          "gas": 26940,
+          "holes": 1,
+          "steps": 262
+        },
+        "cases::cases::t_audited_64": {
+          "builtin.range_check_builtin": 132,
+          "gas": 309740,
+          "holes": 1,
+          "steps": 3006
+        },
+        "cases::cases::t_audited_8": {
+          "builtin.range_check_builtin": 20,
+          "gas": 46300,
+          "holes": 1,
+          "steps": 450
+        },
+        "cases::cases::t_audited_96": {
+          "builtin.range_check_builtin": 196,
+          "gas": 461420,
+          "holes": 1,
+          "steps": 4478
+        },
+        "cases::cases::t_choose_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_choose_1": {
+          "builtin.range_check_builtin": 7,
+          "gas": 8490,
+          "holes": 1,
+          "steps": 81
+        },
+        "cases::cases::t_choose_128": {
+          "builtin.range_check_builtin": 673,
+          "gas": 499810,
+          "holes": 1,
+          "steps": 4528
+        },
+        "cases::cases::t_choose_16": {
+          "builtin.range_check_builtin": 85,
+          "gas": 66650,
+          "holes": 1,
+          "steps": 608
+        },
+        "cases::cases::t_choose_2": {
+          "builtin.range_check_builtin": 11,
+          "gas": 11870,
+          "holes": 1,
+          "steps": 112
+        },
+        "cases::cases::t_choose_256": {
+          "builtin.range_check_builtin": 1333,
+          "gas": 989210,
+          "holes": 1,
+          "steps": 8960
+        },
+        "cases::cases::t_choose_3": {
+          "builtin.range_check_builtin": 15,
+          "gas": 15050,
+          "holes": 1,
+          "steps": 141
+        },
+        "cases::cases::t_choose_32": {
+          "builtin.range_check_builtin": 169,
+          "gas": 128530,
+          "holes": 1,
+          "steps": 1168
+        },
+        "cases::cases::t_choose_4": {
+          "builtin.range_check_builtin": 19,
+          "gas": 18430,
+          "holes": 1,
+          "steps": 172
+        },
+        "cases::cases::t_choose_64": {
+          "builtin.range_check_builtin": 337,
+          "gas": 252290,
+          "holes": 1,
+          "steps": 2288
+        },
+        "cases::cases::t_choose_8": {
+          "builtin.range_check_builtin": 43,
+          "gas": 35710,
+          "holes": 1,
+          "steps": 328
+        },
+        "cases::cases::t_choose_96": {
+          "builtin.range_check_builtin": 505,
+          "gas": 376050,
+          "holes": 1,
+          "steps": 3408
+        },
+        "cases::cases::t_excessive_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3770,
+          "holes": 1,
+          "steps": 38
+        },
+        "cases::cases::t_excessive_1": {
+          "builtin.range_check_builtin": 2,
+          "gas": 5940,
+          "holes": 1,
+          "steps": 59
+        },
+        "cases::cases::t_excessive_128": {
+          "builtin.range_check_builtin": 637,
+          "gas": 457290,
+          "holes": 1,
+          "steps": 4128
+        },
+        "cases::cases::t_excessive_16": {
+          "builtin.range_check_builtin": 77,
+          "gas": 59690,
+          "holes": 1,
+          "steps": 544
+        },
+        "cases::cases::t_excessive_2": {
+          "builtin.range_check_builtin": 7,
+          "gas": 9390,
+          "holes": 1,
+          "steps": 90
+        },
+        "cases::cases::t_excessive_256": {
+          "builtin.range_check_builtin": 1277,
+          "gas": 911690,
+          "holes": 1,
+          "steps": 8224
+        },
+        "cases::cases::t_excessive_3": {
+          "builtin.range_check_builtin": 12,
+          "gas": 13040,
+          "holes": 1,
+          "steps": 123
+        },
+        "cases::cases::t_excessive_32": {
+          "builtin.range_check_builtin": 157,
+          "gas": 116490,
+          "holes": 1,
+          "steps": 1056
+        },
+        "cases::cases::t_excessive_4": {
+          "builtin.range_check_builtin": 17,
+          "gas": 16690,
+          "holes": 1,
+          "steps": 156
+        },
+        "cases::cases::t_excessive_64": {
+          "builtin.range_check_builtin": 317,
+          "gas": 230090,
+          "holes": 1,
+          "steps": 2080
+        },
+        "cases::cases::t_excessive_8": {
+          "builtin.range_check_builtin": 37,
+          "gas": 31290,
+          "holes": 1,
+          "steps": 288
+        },
+        "cases::cases::t_excessive_96": {
+          "builtin.range_check_builtin": 477,
+          "gas": 343690,
+          "holes": 1,
+          "steps": 3104
+        },
+        "cases::cases::t_frame_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4170,
+          "holes": 1,
+          "steps": 42
+        },
+        "cases::cases::t_frame_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 7480,
+          "holes": 1,
+          "steps": 73
+        },
+        "cases::cases::t_frame_128": {
+          "builtin.range_check_builtin": 131,
+          "gas": 344970,
+          "holes": 1,
+          "steps": 3359
+        },
+        "cases::cases::t_frame_16": {
+          "builtin.range_check_builtin": 19,
+          "gas": 46930,
+          "holes": 1,
+          "steps": 457
+        },
+        "cases::cases::t_frame_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 9950,
+          "holes": 1,
+          "steps": 97
+        },
+        "cases::cases::t_frame_256": {
+          "builtin.range_check_builtin": 259,
+          "gas": 686730,
+          "holes": 1,
+          "steps": 6687
+        },
+        "cases::cases::t_frame_3": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12720,
+          "holes": 1,
+          "steps": 124
+        },
+        "cases::cases::t_frame_32": {
+          "builtin.range_check_builtin": 35,
+          "gas": 88850,
+          "holes": 1,
+          "steps": 865
+        },
+        "cases::cases::t_frame_4": {
+          "builtin.range_check_builtin": 7,
+          "gas": 15290,
+          "holes": 1,
+          "steps": 149
+        },
+        "cases::cases::t_frame_64": {
+          "builtin.range_check_builtin": 67,
+          "gas": 174090,
+          "holes": 1,
+          "steps": 1695
+        },
+        "cases::cases::t_frame_8": {
+          "builtin.range_check_builtin": 11,
+          "gas": 25970,
+          "holes": 1,
+          "steps": 253
+        },
+        "cases::cases::t_frame_96": {
+          "builtin.range_check_builtin": 99,
+          "gas": 259530,
+          "holes": 1,
+          "steps": 2527
+        },
+        "cases::cases::t_loads_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_loads_1": {
+          "builtin.range_check_builtin": 3,
+          "gas": 7310,
+          "holes": 1,
+          "steps": 72
+        },
+        "cases::cases::t_loads_128": {
+          "builtin.range_check_builtin": 257,
+          "gas": 388090,
+          "holes": 1,
+          "steps": 3702
+        },
+        "cases::cases::t_loads_16": {
+          "builtin.range_check_builtin": 33,
+          "gas": 53210,
+          "holes": 1,
+          "steps": 510
+        },
+        "cases::cases::t_loads_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 10450,
+          "holes": 1,
+          "steps": 102
+        },
+        "cases::cases::t_loads_256": {
+          "builtin.range_check_builtin": 513,
+          "gas": 770810,
+          "holes": 1,
+          "steps": 7350
+        },
+        "cases::cases::t_loads_3": {
+          "builtin.range_check_builtin": 7,
+          "gas": 13590,
+          "holes": 1,
+          "steps": 132
+        },
+        "cases::cases::t_loads_32": {
+          "builtin.range_check_builtin": 65,
+          "gas": 101050,
+          "holes": 1,
+          "steps": 966
+        },
+        "cases::cases::t_loads_4": {
+          "builtin.range_check_builtin": 9,
+          "gas": 16730,
+          "holes": 1,
+          "steps": 162
+        },
+        "cases::cases::t_loads_64": {
+          "builtin.range_check_builtin": 129,
+          "gas": 196730,
+          "holes": 1,
+          "steps": 1878
+        },
+        "cases::cases::t_loads_8": {
+          "builtin.range_check_builtin": 17,
+          "gas": 29290,
+          "holes": 1,
+          "steps": 282
+        },
+        "cases::cases::t_loads_96": {
+          "builtin.range_check_builtin": 193,
+          "gas": 292410,
+          "holes": 1,
+          "steps": 2790
+        },
+        "cases::cases::t_net_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_net_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 7820,
+          "holes": 1,
+          "steps": 75
+        },
+        "cases::cases::t_net_128": {
+          "builtin.range_check_builtin": 133,
+          "gas": 341910,
+          "holes": 1,
+          "steps": 3327
+        },
+        "cases::cases::t_net_16": {
+          "builtin.range_check_builtin": 21,
+          "gas": 48470,
+          "holes": 1,
+          "steps": 471
+        },
+        "cases::cases::t_net_2": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10590,
+          "holes": 1,
+          "steps": 102
+        },
+        "cases::cases::t_net_256": {
+          "builtin.range_check_builtin": 261,
+          "gas": 677270,
+          "holes": 1,
+          "steps": 6591
+        },
+        "cases::cases::t_net_3": {
+          "builtin.range_check_builtin": 8,
+          "gas": 13660,
+          "holes": 1,
+          "steps": 132
+        },
+        "cases::cases::t_net_32": {
+          "builtin.range_check_builtin": 37,
+          "gas": 90390,
+          "holes": 1,
+          "steps": 879
+        },
+        "cases::cases::t_net_4": {
+          "builtin.range_check_builtin": 9,
+          "gas": 16430,
+          "holes": 1,
+          "steps": 159
+        },
+        "cases::cases::t_net_64": {
+          "builtin.range_check_builtin": 69,
+          "gas": 174230,
+          "holes": 1,
+          "steps": 1695
+        },
+        "cases::cases::t_net_8": {
+          "builtin.range_check_builtin": 13,
+          "gas": 27510,
+          "holes": 1,
+          "steps": 267
+        },
+        "cases::cases::t_net_96": {
+          "builtin.range_check_builtin": 101,
+          "gas": 258070,
+          "holes": 1,
+          "steps": 2511
+        },
+        "cases::cases::t_opening_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4270,
+          "holes": 1,
+          "steps": 43
+        },
+        "cases::cases::t_opening_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 7920,
+          "holes": 1,
+          "steps": 76
+        },
+        "cases::cases::t_opening_128": {
+          "builtin.range_check_builtin": 641,
+          "gas": 459270,
+          "holes": 1,
+          "steps": 4145
+        },
+        "cases::cases::t_opening_16": {
+          "builtin.range_check_builtin": 81,
+          "gas": 61670,
+          "holes": 1,
+          "steps": 561
+        },
+        "cases::cases::t_opening_2": {
+          "builtin.range_check_builtin": 11,
+          "gas": 11570,
+          "holes": 1,
+          "steps": 109
+        },
+        "cases::cases::t_opening_256": {
+          "builtin.range_check_builtin": 1281,
+          "gas": 913670,
+          "holes": 1,
+          "steps": 8241
+        },
+        "cases::cases::t_opening_3": {
+          "builtin.range_check_builtin": 16,
+          "gas": 15020,
+          "holes": 1,
+          "steps": 140
+        },
+        "cases::cases::t_opening_32": {
+          "builtin.range_check_builtin": 161,
+          "gas": 118470,
+          "holes": 1,
+          "steps": 1073
+        },
+        "cases::cases::t_opening_4": {
+          "builtin.range_check_builtin": 21,
+          "gas": 18670,
+          "holes": 1,
+          "steps": 173
+        },
+        "cases::cases::t_opening_64": {
+          "builtin.range_check_builtin": 321,
+          "gas": 232070,
+          "holes": 1,
+          "steps": 2097
+        },
+        "cases::cases::t_opening_8": {
+          "builtin.range_check_builtin": 41,
+          "gas": 33270,
+          "holes": 1,
+          "steps": 305
+        },
+        "cases::cases::t_opening_96": {
+          "builtin.range_check_builtin": 481,
+          "gas": 345670,
+          "holes": 1,
+          "steps": 3121
+        },
+        "cases::cases::t_settle_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3770,
+          "holes": 1,
+          "steps": 38
+        },
+        "cases::cases::t_settle_1": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6710,
+          "holes": 1,
+          "steps": 66
+        },
+        "cases::cases::t_settle_128": {
+          "builtin.range_check_builtin": 130,
+          "gas": 327800,
+          "holes": 1,
+          "steps": 3188
+        },
+        "cases::cases::t_settle_16": {
+          "builtin.range_check_builtin": 18,
+          "gas": 45560,
+          "holes": 1,
+          "steps": 444
+        },
+        "cases::cases::t_settle_2": {
+          "builtin.range_check_builtin": 4,
+          "gas": 9380,
+          "holes": 1,
+          "steps": 92
+        },
+        "cases::cases::t_settle_256": {
+          "builtin.range_check_builtin": 258,
+          "gas": 650360,
+          "holes": 1,
+          "steps": 6324
+        },
+        "cases::cases::t_settle_3": {
+          "builtin.range_check_builtin": 5,
+          "gas": 12050,
+          "holes": 1,
+          "steps": 118
+        },
+        "cases::cases::t_settle_32": {
+          "builtin.range_check_builtin": 34,
+          "gas": 85880,
+          "holes": 1,
+          "steps": 836
+        },
+        "cases::cases::t_settle_4": {
+          "builtin.range_check_builtin": 6,
+          "gas": 14720,
+          "holes": 1,
+          "steps": 144
+        },
+        "cases::cases::t_settle_64": {
+          "builtin.range_check_builtin": 66,
+          "gas": 166520,
+          "holes": 1,
+          "steps": 1620
+        },
+        "cases::cases::t_settle_8": {
+          "builtin.range_check_builtin": 10,
+          "gas": 25400,
+          "holes": 1,
+          "steps": 248
+        },
+        "cases::cases::t_settle_96": {
+          "builtin.range_check_builtin": 98,
+          "gas": 247160,
+          "holes": 1,
+          "steps": 2404
+        },
+        "cases::cases::t_snapshots_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6910,
+          "holes": 8,
+          "steps": 68
+        },
+        "cases::cases::t_snapshots_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 12180,
+          "holes": 1,
+          "steps": 120
+        },
+        "cases::cases::t_snapshots_128": {
+          "builtin.range_check_builtin": 766,
+          "gas": 786720,
+          "holes": 1,
+          "steps": 7332
+        },
+        "cases::cases::t_snapshots_16": {
+          "builtin.range_check_builtin": 94,
+          "gas": 104080,
+          "holes": 1,
+          "steps": 976
+        },
+        "cases::cases::t_snapshots_2": {
+          "builtin.range_check_builtin": 10,
+          "gas": 18100,
+          "holes": 1,
+          "steps": 175
+        },
+        "cases::cases::t_snapshots_256": {
+          "builtin.range_check_builtin": 1534,
+          "gas": 1566880,
+          "holes": 1,
+          "steps": 14596
+        },
+        "cases::cases::t_snapshots_3": {
+          "builtin.range_check_builtin": 16,
+          "gas": 24320,
+          "holes": 1,
+          "steps": 233
+        },
+        "cases::cases::t_snapshots_32": {
+          "builtin.range_check_builtin": 190,
+          "gas": 201600,
+          "holes": 1,
+          "steps": 1884
+        },
+        "cases::cases::t_snapshots_4": {
+          "builtin.range_check_builtin": 22,
+          "gas": 30440,
+          "holes": 1,
+          "steps": 290
+        },
+        "cases::cases::t_snapshots_64": {
+          "builtin.range_check_builtin": 382,
+          "gas": 396640,
+          "holes": 1,
+          "steps": 3700
+        },
+        "cases::cases::t_snapshots_8": {
+          "builtin.range_check_builtin": 46,
+          "gas": 55320,
+          "holes": 1,
+          "steps": 522
+        },
+        "cases::cases::t_snapshots_96": {
+          "builtin.range_check_builtin": 574,
+          "gas": 591680,
+          "holes": 1,
+          "steps": 5516
+        },
+        "cases::cases::t_too_wide_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_too_wide_1": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6910,
+          "holes": 1,
+          "steps": 68
+        },
+        "cases::cases::t_too_wide_128": {
+          "builtin.range_check_builtin": 257,
+          "gas": 342690,
+          "holes": 1,
+          "steps": 3248
+        },
+        "cases::cases::t_too_wide_16": {
+          "builtin.range_check_builtin": 33,
+          "gas": 47010,
+          "holes": 1,
+          "steps": 448
+        },
+        "cases::cases::t_too_wide_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 9650,
+          "holes": 1,
+          "steps": 94
+        },
+        "cases::cases::t_too_wide_256": {
+          "builtin.range_check_builtin": 513,
+          "gas": 680610,
+          "holes": 1,
+          "steps": 6448
+        },
+        "cases::cases::t_too_wide_3": {
+          "builtin.range_check_builtin": 7,
+          "gas": 12190,
+          "holes": 1,
+          "steps": 118
+        },
+        "cases::cases::t_too_wide_32": {
+          "builtin.range_check_builtin": 65,
+          "gas": 89250,
+          "holes": 1,
+          "steps": 848
+        },
+        "cases::cases::t_too_wide_4": {
+          "builtin.range_check_builtin": 9,
+          "gas": 14930,
+          "holes": 1,
+          "steps": 144
+        },
+        "cases::cases::t_too_wide_64": {
+          "builtin.range_check_builtin": 129,
+          "gas": 173730,
+          "holes": 1,
+          "steps": 1648
+        },
+        "cases::cases::t_too_wide_8": {
+          "builtin.range_check_builtin": 17,
+          "gas": 25890,
+          "holes": 1,
+          "steps": 248
+        },
+        "cases::cases::t_too_wide_96": {
+          "builtin.range_check_builtin": 193,
+          "gas": 258210,
+          "holes": 1,
+          "steps": 2448
+        }
+      }
+    },
+    {
+      "arm": "A",
+      "vm": {
+        "cases::cases::credit_first": {
+          "builtin.range_check_builtin": 2,
+          "gas": 8320,
+          "holes": 1,
+          "steps": 59
+        },
+        "cases::cases::fee_first": {
+          "builtin.range_check_builtin": 4,
+          "gas": 8720,
+          "holes": 1,
+          "steps": 70
+        },
+        "cases::cases::short_1": {
+          "builtin.range_check_builtin": 1,
+          "gas": 7040,
+          "holes": 1,
+          "steps": 55
+        },
+        "cases::cases::short_128": {
+          "builtin.range_check_builtin": 128,
+          "gas": 344530,
+          "holes": 1,
+          "steps": 3338
+        },
+        "cases::cases::short_16": {
+          "builtin.range_check_builtin": 16,
+          "gas": 46490,
+          "holes": 1,
+          "steps": 436
+        },
+        "cases::cases::short_2": {
+          "builtin.range_check_builtin": 2,
+          "gas": 9710,
+          "holes": 1,
+          "steps": 78
+        },
+        "cases::cases::short_256": {
+          "builtin.range_check_builtin": 256,
+          "gas": 686290,
+          "holes": 1,
+          "steps": 6666
+        },
+        "cases::cases::short_3": {
+          "builtin.range_check_builtin": 3,
+          "gas": 12380,
+          "holes": 1,
+          "steps": 104
+        },
+        "cases::cases::short_32": {
+          "builtin.range_check_builtin": 32,
+          "gas": 88410,
+          "holes": 1,
+          "steps": 844
+        },
+        "cases::cases::short_4": {
+          "builtin.range_check_builtin": 4,
+          "gas": 14950,
+          "holes": 1,
+          "steps": 129
+        },
+        "cases::cases::short_64": {
+          "builtin.range_check_builtin": 64,
+          "gas": 173650,
+          "holes": 1,
+          "steps": 1674
+        },
+        "cases::cases::short_8": {
+          "builtin.range_check_builtin": 8,
+          "gas": 25530,
+          "holes": 1,
+          "steps": 232
+        },
+        "cases::cases::short_96": {
+          "builtin.range_check_builtin": 96,
+          "gas": 259090,
+          "holes": 1,
+          "steps": 2506
+        },
+        "cases::cases::t_audited_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6910,
+          "holes": 8,
+          "steps": 68
+        },
+        "cases::cases::t_audited_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12820,
+          "holes": 1,
+          "steps": 125
+        },
+        "cases::cases::t_audited_128": {
+          "builtin.range_check_builtin": 260,
+          "gas": 613100,
+          "holes": 1,
+          "steps": 5950
+        },
+        "cases::cases::t_audited_16": {
+          "builtin.range_check_builtin": 36,
+          "gas": 83820,
+          "holes": 1,
+          "steps": 814
+        },
+        "cases::cases::t_audited_2": {
+          "builtin.range_check_builtin": 8,
+          "gas": 17460,
+          "holes": 1,
+          "steps": 170
+        },
+        "cases::cases::t_audited_256": {
+          "builtin.range_check_builtin": 516,
+          "gas": 1219820,
+          "holes": 1,
+          "steps": 11838
+        },
+        "cases::cases::t_audited_3": {
+          "builtin.range_check_builtin": 10,
+          "gas": 22200,
+          "holes": 1,
+          "steps": 216
+        },
+        "cases::cases::t_audited_32": {
+          "builtin.range_check_builtin": 68,
+          "gas": 158860,
+          "holes": 1,
+          "steps": 1542
+        },
+        "cases::cases::t_audited_4": {
+          "builtin.range_check_builtin": 12,
+          "gas": 26940,
+          "holes": 1,
+          "steps": 262
+        },
+        "cases::cases::t_audited_64": {
+          "builtin.range_check_builtin": 132,
+          "gas": 309740,
+          "holes": 1,
+          "steps": 3006
+        },
+        "cases::cases::t_audited_8": {
+          "builtin.range_check_builtin": 20,
+          "gas": 46300,
+          "holes": 1,
+          "steps": 450
+        },
+        "cases::cases::t_audited_96": {
+          "builtin.range_check_builtin": 196,
+          "gas": 461420,
+          "holes": 1,
+          "steps": 4478
+        },
+        "cases::cases::t_choose_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_choose_1": {
+          "builtin.range_check_builtin": 7,
+          "gas": 8490,
+          "holes": 1,
+          "steps": 81
+        },
+        "cases::cases::t_choose_128": {
+          "builtin.range_check_builtin": 673,
+          "gas": 499810,
+          "holes": 1,
+          "steps": 4528
+        },
+        "cases::cases::t_choose_16": {
+          "builtin.range_check_builtin": 85,
+          "gas": 66650,
+          "holes": 1,
+          "steps": 608
+        },
+        "cases::cases::t_choose_2": {
+          "builtin.range_check_builtin": 11,
+          "gas": 11870,
+          "holes": 1,
+          "steps": 112
+        },
+        "cases::cases::t_choose_256": {
+          "builtin.range_check_builtin": 1333,
+          "gas": 989210,
+          "holes": 1,
+          "steps": 8960
+        },
+        "cases::cases::t_choose_3": {
+          "builtin.range_check_builtin": 15,
+          "gas": 15050,
+          "holes": 1,
+          "steps": 141
+        },
+        "cases::cases::t_choose_32": {
+          "builtin.range_check_builtin": 169,
+          "gas": 128530,
+          "holes": 1,
+          "steps": 1168
+        },
+        "cases::cases::t_choose_4": {
+          "builtin.range_check_builtin": 19,
+          "gas": 18430,
+          "holes": 1,
+          "steps": 172
+        },
+        "cases::cases::t_choose_64": {
+          "builtin.range_check_builtin": 337,
+          "gas": 252290,
+          "holes": 1,
+          "steps": 2288
+        },
+        "cases::cases::t_choose_8": {
+          "builtin.range_check_builtin": 43,
+          "gas": 35710,
+          "holes": 1,
+          "steps": 328
+        },
+        "cases::cases::t_choose_96": {
+          "builtin.range_check_builtin": 505,
+          "gas": 376050,
+          "holes": 1,
+          "steps": 3408
+        },
+        "cases::cases::t_excessive_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3770,
+          "holes": 1,
+          "steps": 38
+        },
+        "cases::cases::t_excessive_1": {
+          "builtin.range_check_builtin": 2,
+          "gas": 5940,
+          "holes": 1,
+          "steps": 59
+        },
+        "cases::cases::t_excessive_128": {
+          "builtin.range_check_builtin": 637,
+          "gas": 457290,
+          "holes": 1,
+          "steps": 4128
+        },
+        "cases::cases::t_excessive_16": {
+          "builtin.range_check_builtin": 77,
+          "gas": 59690,
+          "holes": 1,
+          "steps": 544
+        },
+        "cases::cases::t_excessive_2": {
+          "builtin.range_check_builtin": 7,
+          "gas": 9390,
+          "holes": 1,
+          "steps": 90
+        },
+        "cases::cases::t_excessive_256": {
+          "builtin.range_check_builtin": 1277,
+          "gas": 911690,
+          "holes": 1,
+          "steps": 8224
+        },
+        "cases::cases::t_excessive_3": {
+          "builtin.range_check_builtin": 12,
+          "gas": 13040,
+          "holes": 1,
+          "steps": 123
+        },
+        "cases::cases::t_excessive_32": {
+          "builtin.range_check_builtin": 157,
+          "gas": 116490,
+          "holes": 1,
+          "steps": 1056
+        },
+        "cases::cases::t_excessive_4": {
+          "builtin.range_check_builtin": 17,
+          "gas": 16690,
+          "holes": 1,
+          "steps": 156
+        },
+        "cases::cases::t_excessive_64": {
+          "builtin.range_check_builtin": 317,
+          "gas": 230090,
+          "holes": 1,
+          "steps": 2080
+        },
+        "cases::cases::t_excessive_8": {
+          "builtin.range_check_builtin": 37,
+          "gas": 31290,
+          "holes": 1,
+          "steps": 288
+        },
+        "cases::cases::t_excessive_96": {
+          "builtin.range_check_builtin": 477,
+          "gas": 343690,
+          "holes": 1,
+          "steps": 3104
+        },
+        "cases::cases::t_frame_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4170,
+          "holes": 1,
+          "steps": 42
+        },
+        "cases::cases::t_frame_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 7480,
+          "holes": 1,
+          "steps": 73
+        },
+        "cases::cases::t_frame_128": {
+          "builtin.range_check_builtin": 131,
+          "gas": 344970,
+          "holes": 1,
+          "steps": 3359
+        },
+        "cases::cases::t_frame_16": {
+          "builtin.range_check_builtin": 19,
+          "gas": 46930,
+          "holes": 1,
+          "steps": 457
+        },
+        "cases::cases::t_frame_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 9950,
+          "holes": 1,
+          "steps": 97
+        },
+        "cases::cases::t_frame_256": {
+          "builtin.range_check_builtin": 259,
+          "gas": 686730,
+          "holes": 1,
+          "steps": 6687
+        },
+        "cases::cases::t_frame_3": {
+          "builtin.range_check_builtin": 6,
+          "gas": 12720,
+          "holes": 1,
+          "steps": 124
+        },
+        "cases::cases::t_frame_32": {
+          "builtin.range_check_builtin": 35,
+          "gas": 88850,
+          "holes": 1,
+          "steps": 865
+        },
+        "cases::cases::t_frame_4": {
+          "builtin.range_check_builtin": 7,
+          "gas": 15290,
+          "holes": 1,
+          "steps": 149
+        },
+        "cases::cases::t_frame_64": {
+          "builtin.range_check_builtin": 67,
+          "gas": 174090,
+          "holes": 1,
+          "steps": 1695
+        },
+        "cases::cases::t_frame_8": {
+          "builtin.range_check_builtin": 11,
+          "gas": 25970,
+          "holes": 1,
+          "steps": 253
+        },
+        "cases::cases::t_frame_96": {
+          "builtin.range_check_builtin": 99,
+          "gas": 259530,
+          "holes": 1,
+          "steps": 2527
+        },
+        "cases::cases::t_loads_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_loads_1": {
+          "builtin.range_check_builtin": 3,
+          "gas": 7310,
+          "holes": 1,
+          "steps": 72
+        },
+        "cases::cases::t_loads_128": {
+          "builtin.range_check_builtin": 257,
+          "gas": 388090,
+          "holes": 1,
+          "steps": 3702
+        },
+        "cases::cases::t_loads_16": {
+          "builtin.range_check_builtin": 33,
+          "gas": 53210,
+          "holes": 1,
+          "steps": 510
+        },
+        "cases::cases::t_loads_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 10450,
+          "holes": 1,
+          "steps": 102
+        },
+        "cases::cases::t_loads_256": {
+          "builtin.range_check_builtin": 513,
+          "gas": 770810,
+          "holes": 1,
+          "steps": 7350
+        },
+        "cases::cases::t_loads_3": {
+          "builtin.range_check_builtin": 7,
+          "gas": 13590,
+          "holes": 1,
+          "steps": 132
+        },
+        "cases::cases::t_loads_32": {
+          "builtin.range_check_builtin": 65,
+          "gas": 101050,
+          "holes": 1,
+          "steps": 966
+        },
+        "cases::cases::t_loads_4": {
+          "builtin.range_check_builtin": 9,
+          "gas": 16730,
+          "holes": 1,
+          "steps": 162
+        },
+        "cases::cases::t_loads_64": {
+          "builtin.range_check_builtin": 129,
+          "gas": 196730,
+          "holes": 1,
+          "steps": 1878
+        },
+        "cases::cases::t_loads_8": {
+          "builtin.range_check_builtin": 17,
+          "gas": 29290,
+          "holes": 1,
+          "steps": 282
+        },
+        "cases::cases::t_loads_96": {
+          "builtin.range_check_builtin": 193,
+          "gas": 292410,
+          "holes": 1,
+          "steps": 2790
+        },
+        "cases::cases::t_net_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_net_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 7820,
+          "holes": 1,
+          "steps": 75
+        },
+        "cases::cases::t_net_128": {
+          "builtin.range_check_builtin": 133,
+          "gas": 341910,
+          "holes": 1,
+          "steps": 3327
+        },
+        "cases::cases::t_net_16": {
+          "builtin.range_check_builtin": 21,
+          "gas": 48470,
+          "holes": 1,
+          "steps": 471
+        },
+        "cases::cases::t_net_2": {
+          "builtin.range_check_builtin": 7,
+          "gas": 10590,
+          "holes": 1,
+          "steps": 102
+        },
+        "cases::cases::t_net_256": {
+          "builtin.range_check_builtin": 261,
+          "gas": 677270,
+          "holes": 1,
+          "steps": 6591
+        },
+        "cases::cases::t_net_3": {
+          "builtin.range_check_builtin": 8,
+          "gas": 13660,
+          "holes": 1,
+          "steps": 132
+        },
+        "cases::cases::t_net_32": {
+          "builtin.range_check_builtin": 37,
+          "gas": 90390,
+          "holes": 1,
+          "steps": 879
+        },
+        "cases::cases::t_net_4": {
+          "builtin.range_check_builtin": 9,
+          "gas": 16430,
+          "holes": 1,
+          "steps": 159
+        },
+        "cases::cases::t_net_64": {
+          "builtin.range_check_builtin": 69,
+          "gas": 174230,
+          "holes": 1,
+          "steps": 1695
+        },
+        "cases::cases::t_net_8": {
+          "builtin.range_check_builtin": 13,
+          "gas": 27510,
+          "holes": 1,
+          "steps": 267
+        },
+        "cases::cases::t_net_96": {
+          "builtin.range_check_builtin": 101,
+          "gas": 258070,
+          "holes": 1,
+          "steps": 2511
+        },
+        "cases::cases::t_opening_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 4270,
+          "holes": 1,
+          "steps": 43
+        },
+        "cases::cases::t_opening_1": {
+          "builtin.range_check_builtin": 6,
+          "gas": 7920,
+          "holes": 1,
+          "steps": 76
+        },
+        "cases::cases::t_opening_128": {
+          "builtin.range_check_builtin": 641,
+          "gas": 459270,
+          "holes": 1,
+          "steps": 4145
+        },
+        "cases::cases::t_opening_16": {
+          "builtin.range_check_builtin": 81,
+          "gas": 61670,
+          "holes": 1,
+          "steps": 561
+        },
+        "cases::cases::t_opening_2": {
+          "builtin.range_check_builtin": 11,
+          "gas": 11570,
+          "holes": 1,
+          "steps": 109
+        },
+        "cases::cases::t_opening_256": {
+          "builtin.range_check_builtin": 1281,
+          "gas": 913670,
+          "holes": 1,
+          "steps": 8241
+        },
+        "cases::cases::t_opening_3": {
+          "builtin.range_check_builtin": 16,
+          "gas": 15020,
+          "holes": 1,
+          "steps": 140
+        },
+        "cases::cases::t_opening_32": {
+          "builtin.range_check_builtin": 161,
+          "gas": 118470,
+          "holes": 1,
+          "steps": 1073
+        },
+        "cases::cases::t_opening_4": {
+          "builtin.range_check_builtin": 21,
+          "gas": 18670,
+          "holes": 1,
+          "steps": 173
+        },
+        "cases::cases::t_opening_64": {
+          "builtin.range_check_builtin": 321,
+          "gas": 232070,
+          "holes": 1,
+          "steps": 2097
+        },
+        "cases::cases::t_opening_8": {
+          "builtin.range_check_builtin": 41,
+          "gas": 33270,
+          "holes": 1,
+          "steps": 305
+        },
+        "cases::cases::t_opening_96": {
+          "builtin.range_check_builtin": 481,
+          "gas": 345670,
+          "holes": 1,
+          "steps": 3121
+        },
+        "cases::cases::t_settle_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3770,
+          "holes": 1,
+          "steps": 38
+        },
+        "cases::cases::t_settle_1": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6710,
+          "holes": 1,
+          "steps": 66
+        },
+        "cases::cases::t_settle_128": {
+          "builtin.range_check_builtin": 130,
+          "gas": 327800,
+          "holes": 1,
+          "steps": 3188
+        },
+        "cases::cases::t_settle_16": {
+          "builtin.range_check_builtin": 18,
+          "gas": 45560,
+          "holes": 1,
+          "steps": 444
+        },
+        "cases::cases::t_settle_2": {
+          "builtin.range_check_builtin": 4,
+          "gas": 9380,
+          "holes": 1,
+          "steps": 92
+        },
+        "cases::cases::t_settle_256": {
+          "builtin.range_check_builtin": 258,
+          "gas": 650360,
+          "holes": 1,
+          "steps": 6324
+        },
+        "cases::cases::t_settle_3": {
+          "builtin.range_check_builtin": 5,
+          "gas": 12050,
+          "holes": 1,
+          "steps": 118
+        },
+        "cases::cases::t_settle_32": {
+          "builtin.range_check_builtin": 34,
+          "gas": 85880,
+          "holes": 1,
+          "steps": 836
+        },
+        "cases::cases::t_settle_4": {
+          "builtin.range_check_builtin": 6,
+          "gas": 14720,
+          "holes": 1,
+          "steps": 144
+        },
+        "cases::cases::t_settle_64": {
+          "builtin.range_check_builtin": 66,
+          "gas": 166520,
+          "holes": 1,
+          "steps": 1620
+        },
+        "cases::cases::t_settle_8": {
+          "builtin.range_check_builtin": 10,
+          "gas": 25400,
+          "holes": 1,
+          "steps": 248
+        },
+        "cases::cases::t_settle_96": {
+          "builtin.range_check_builtin": 98,
+          "gas": 247160,
+          "holes": 1,
+          "steps": 2404
+        },
+        "cases::cases::t_snapshots_0": {
+          "builtin.range_check_builtin": 2,
+          "gas": 6910,
+          "holes": 8,
+          "steps": 68
+        },
+        "cases::cases::t_snapshots_1": {
+          "builtin.range_check_builtin": 4,
+          "gas": 12180,
+          "holes": 1,
+          "steps": 120
+        },
+        "cases::cases::t_snapshots_128": {
+          "builtin.range_check_builtin": 766,
+          "gas": 786720,
+          "holes": 1,
+          "steps": 7332
+        },
+        "cases::cases::t_snapshots_16": {
+          "builtin.range_check_builtin": 94,
+          "gas": 104080,
+          "holes": 1,
+          "steps": 976
+        },
+        "cases::cases::t_snapshots_2": {
+          "builtin.range_check_builtin": 10,
+          "gas": 18100,
+          "holes": 1,
+          "steps": 175
+        },
+        "cases::cases::t_snapshots_256": {
+          "builtin.range_check_builtin": 1534,
+          "gas": 1566880,
+          "holes": 1,
+          "steps": 14596
+        },
+        "cases::cases::t_snapshots_3": {
+          "builtin.range_check_builtin": 16,
+          "gas": 24320,
+          "holes": 1,
+          "steps": 233
+        },
+        "cases::cases::t_snapshots_32": {
+          "builtin.range_check_builtin": 190,
+          "gas": 201600,
+          "holes": 1,
+          "steps": 1884
+        },
+        "cases::cases::t_snapshots_4": {
+          "builtin.range_check_builtin": 22,
+          "gas": 30440,
+          "holes": 1,
+          "steps": 290
+        },
+        "cases::cases::t_snapshots_64": {
+          "builtin.range_check_builtin": 382,
+          "gas": 396640,
+          "holes": 1,
+          "steps": 3700
+        },
+        "cases::cases::t_snapshots_8": {
+          "builtin.range_check_builtin": 46,
+          "gas": 55320,
+          "holes": 1,
+          "steps": 522
+        },
+        "cases::cases::t_snapshots_96": {
+          "builtin.range_check_builtin": 574,
+          "gas": 591680,
+          "holes": 1,
+          "steps": 5516
+        },
+        "cases::cases::t_too_wide_0": {
+          "builtin.range_check_builtin": 1,
+          "gas": 3970,
+          "holes": 1,
+          "steps": 40
+        },
+        "cases::cases::t_too_wide_1": {
+          "builtin.range_check_builtin": 3,
+          "gas": 6910,
+          "holes": 1,
+          "steps": 68
+        },
+        "cases::cases::t_too_wide_128": {
+          "builtin.range_check_builtin": 257,
+          "gas": 342690,
+          "holes": 1,
+          "steps": 3248
+        },
+        "cases::cases::t_too_wide_16": {
+          "builtin.range_check_builtin": 33,
+          "gas": 47010,
+          "holes": 1,
+          "steps": 448
+        },
+        "cases::cases::t_too_wide_2": {
+          "builtin.range_check_builtin": 5,
+          "gas": 9650,
+          "holes": 1,
+          "steps": 94
+        },
+        "cases::cases::t_too_wide_256": {
+          "builtin.range_check_builtin": 513,
+          "gas": 680610,
+          "holes": 1,
+          "steps": 6448
+        },
+        "cases::cases::t_too_wide_3": {
+          "builtin.range_check_builtin": 7,
+          "gas": 12190,
+          "holes": 1,
+          "steps": 118
+        },
+        "cases::cases::t_too_wide_32": {
+          "builtin.range_check_builtin": 65,
+          "gas": 89250,
+          "holes": 1,
+          "steps": 848
+        },
+        "cases::cases::t_too_wide_4": {
+          "builtin.range_check_builtin": 9,
+          "gas": 14930,
+          "holes": 1,
+          "steps": 144
+        },
+        "cases::cases::t_too_wide_64": {
+          "builtin.range_check_builtin": 129,
+          "gas": 173730,
+          "holes": 1,
+          "steps": 1648
+        },
+        "cases::cases::t_too_wide_8": {
+          "builtin.range_check_builtin": 17,
+          "gas": 25890,
+          "holes": 1,
+          "steps": 248
+        },
+        "cases::cases::t_too_wide_96": {
+          "builtin.range_check_builtin": 193,
+          "gas": 258210,
+          "holes": 1,
+          "steps": 2448
+        }
+      }
+    }
+  ],
+  "source": "c14b4474b42b5ee499e17a876a8200b35442e877d9b38840a1273faae85103ee"
+}

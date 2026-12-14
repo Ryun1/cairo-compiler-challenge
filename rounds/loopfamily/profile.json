@@ -1,0 +1,135 @@
+{
+  "driver": "60d42873118c83efbc4d0f4234369c8aff8fecae480b392bd00c2d0a99ef06c3",
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "revisions": {
+    "A": {
+      "binary": "0301bc6e6e12fecc0c99cf71de3f811a8679984ddbc132310c102b0077886b4d",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "7c6cc792ad8e6376cd7b2fd8fdb0d2e966dc99dc",
+      "tree": "c9d58b2760e033d11822dca688d532b21d8d42fc"
+    },
+    "B": {
+      "binary": "0d2f03c0b6ef64c1cb3500f1eab8778e7caa92302b78ab51fd8dbd8f9371f7da",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "7f05bb25bf5b3e0b004217c3f461c900ab2da9cd",
+      "tree": "508a5665293aeaff8c5ed5b36466cb0eef288ee6"
+    }
+  },
+  "runs": [
+    [
+      "A",
+      {
+        "test_debit_226": {
+          "profile": {
+            "array_append": 97792,
+            "array_get": 1910,
+            "array_new": 382,
+            "downcast": 1154,
+            "enum_match_v2": 2,
+            "function_call": 386,
+            "store_temp": 100877,
+            "u64_eq": 3,
+            "u64_overflowing_sub": 1149,
+            "withdraw_gas": 1158
+          },
+          "resources": {
+            "builtin.range_check_builtin": 1535,
+            "gas": 20627350,
+            "holes": 1,
+            "steps": 205200
+          }
+        }
+      }
+    ],
+    [
+      "B",
+      {
+        "test_debit_226": {
+          "profile": {
+            "array_append": 256,
+            "array_new": 1,
+            "array_snapshot_pop_front": 768,
+            "downcast": 1154,
+            "enum_match_v2": 2,
+            "finalize_locals": 1,
+            "function_call": 386,
+            "store_local": 2,
+            "store_temp": 2969,
+            "u64_eq": 3,
+            "u64_overflowing_sub": 1149,
+            "withdraw_gas": 1158
+          },
+          "resources": {
+            "builtin.range_check_builtin": 1153,
+            "gas": 904210,
+            "holes": 1,
+            "steps": 8236
+          }
+        }
+      }
+    ],
+    [
+      "B",
+      {
+        "test_debit_226": {
+          "profile": {
+            "array_append": 256,
+            "array_new": 1,
+            "array_snapshot_pop_front": 768,
+            "downcast": 1154,
+            "enum_match_v2": 2,
+            "finalize_locals": 1,
+            "function_call": 386,
+            "store_local": 2,
+            "store_temp": 2969,
+            "u64_eq": 3,
+            "u64_overflowing_sub": 1149,
+            "withdraw_gas": 1158
+          },
+          "resources": {
+            "builtin.range_check_builtin": 1153,
+            "gas": 904210,
+            "holes": 1,
+            "steps": 8236
+          }
+        }
+      }
+    ],
+    [
+      "A",
+      {
+        "test_debit_226": {
+          "profile": {
+            "array_append": 97792,
+            "array_get": 1910,
+            "array_new": 382,
+            "downcast": 1154,
+            "enum_match_v2": 2,
+            "function_call": 386,
+            "store_temp": 100877,
+            "u64_eq": 3,
+            "u64_overflowing_sub": 1149,
+            "withdraw_gas": 1158
+          },
+          "resources": {
+            "builtin.range_check_builtin": 1535,
+            "gas": 20627350,
+            "holes": 1,
+            "steps": 205200
+          }
+        }
+      }
+    ]
+  ],
+  "source": {
+    "test_debit_226": "2a4bb8c1b0dfde52cc9a2a6cda78d0503af089f2e92766425f489bbe36cb2666"
+  }
+}
