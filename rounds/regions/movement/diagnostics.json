@@ -1,0 +1,150 @@
+{
+  "clis": {
+    "A": "f66da1b8dc7ac00bb58f6ffde4826f8caa4bcfa12a892135b497a178c3241450",
+    "B": "f840076bf540611a149270260df20346146a4bfd527b99cabc4146b7e216b77b"
+  },
+  "order": "ABBA",
+  "runs": {
+    "alias/avoid": {
+      "code": 0,
+      "sierra": "2d40c6fa9f4d5576cdb66e5864dc747fcb2721fdd9c211e39938bf0b22556de3",
+      "source": "8c115494c4361d5161d95f833f5c2a2a36de2b4e239ea5f9c0c70d6bdccb6b31",
+      "stderr": "",
+      "stdout": ""
+    },
+    "alias/default": {
+      "code": 0,
+      "sierra": "e33fba7e3409860c6fb8db2fcbb146a6e5c7eeeb26161a7f1cf86243c60a0a98",
+      "source": "8c115494c4361d5161d95f833f5c2a2a36de2b4e239ea5f9c0c70d6bdccb6b31",
+      "stderr": "",
+      "stdout": ""
+    },
+    "bad_branch/avoid": {
+      "code": 1,
+      "sierra": null,
+      "source": "148363e30ab04c62c776dac7b8b2e8773bba278e83eb9e5df3c17cdeedcef3ad",
+      "stderr": "error[E2042]: Unexpected return type. Expected: \"Result::<u32, u32>\", found: \"Result::<u32, bool>\".\n --> <tmp>/input.cairo:3:48\n    let Some(x) = xs.pop_front() else { return Result::Err(true); };\n                                               ^^^^^^^^^^^^^^^^^\n\nError: Compilation failed.\n",
+      "stdout": ""
+    },
+    "bad_branch/default": {
+      "code": 1,
+      "sierra": null,
+      "source": "148363e30ab04c62c776dac7b8b2e8773bba278e83eb9e5df3c17cdeedcef3ad",
+      "stderr": "error[E2042]: Unexpected return type. Expected: \"Result::<u32, u32>\", found: \"Result::<u32, bool>\".\n --> <tmp>/input.cairo:3:48\n    let Some(x) = xs.pop_front() else { return Result::Err(true); };\n                                               ^^^^^^^^^^^^^^^^^\n\nError: Compilation failed.\n",
+      "stdout": ""
+    },
+    "branch_join/avoid": {
+      "code": 0,
+      "sierra": "8eeed73f0356a6156769f528df70f2deaac87fb57a3d91e6c6f1ec5ed37ab1be",
+      "source": "1b5c7c83658fbeaf94a67b8a0096dc386716860ee84e1ac5195d6379873b89e7",
+      "stderr": "",
+      "stdout": ""
+    },
+    "branch_join/default": {
+      "code": 0,
+      "sierra": "8197db17b0e75619c2e62cf7ba457a234ee1b6df984732de506c8a288229db81",
+      "source": "1b5c7c83658fbeaf94a67b8a0096dc386716860ee84e1ac5195d6379873b89e7",
+      "stderr": "",
+      "stdout": ""
+    },
+    "duplicate/avoid": {
+      "code": 1,
+      "sierra": null,
+      "source": "89d73b43c04810ecdb4e5330960a616781b52a5f41a1ca1d9c9aa80c67f807f4",
+      "stderr": "error[E2118]: The name `f` is defined multiple times.\n --> <tmp>/input.cairo:2:8\npub fn f() {}\n       ^\n\nError: Compilation failed.\n",
+      "stdout": ""
+    },
+    "duplicate/default": {
+      "code": 1,
+      "sierra": null,
+      "source": "89d73b43c04810ecdb4e5330960a616781b52a5f41a1ca1d9c9aa80c67f807f4",
+      "stderr": "error[E2118]: The name `f` is defined multiple times.\n --> <tmp>/input.cairo:2:8\npub fn f() {}\n       ^\n\nError: Compilation failed.\n",
+      "stdout": ""
+    },
+    "empty/avoid": {
+      "code": 0,
+      "sierra": "47860d74512363b3c98754adf5ae472fe09ede680fe39cefd3b5dcb5fb45924f",
+      "source": "93494f8c19e50a1ba875fe3b8540f6aa0c972c12b7a5ad25d384abefa034be20",
+      "stderr": "",
+      "stdout": ""
+    },
+    "empty/default": {
+      "code": 0,
+      "sierra": "47860d74512363b3c98754adf5ae472fe09ede680fe39cefd3b5dcb5fb45924f",
+      "source": "93494f8c19e50a1ba875fe3b8540f6aa0c972c12b7a5ad25d384abefa034be20",
+      "stderr": "",
+      "stdout": ""
+    },
+    "malformed/avoid": {
+      "code": 1,
+      "sierra": null,
+      "source": "623e5245c0cd100c32d4e74162f73072f0700f0ada3e538815686e882d8fea23",
+      "stderr": "error[E1001]: Missing token '}'.\n --> <tmp>/input.cairo:1:70\npub fn f(x: felt252) -> u8 { let Some(v) = x.try_into() else { 0 }; v\n                                                                     ^\n\nerror[E2195]: `else` clause of `let...else` must exit the scope. Consider using `return`, `continue`, ...\n --> <tmp>/input.cairo:1:62\npub fn f(x: felt252) -> u8 { let Some(v) = x.try_into() else { 0 }; v\n                                                             ^^^^^\n\nError: Compilation failed.\n",
+      "stdout": ""
+    },
+    "malformed/default": {
+      "code": 1,
+      "sierra": null,
+      "source": "623e5245c0cd100c32d4e74162f73072f0700f0ada3e538815686e882d8fea23",
+      "stderr": "error[E1001]: Missing token '}'.\n --> <tmp>/input.cairo:1:70\npub fn f(x: felt252) -> u8 { let Some(v) = x.try_into() else { 0 }; v\n                                                                     ^\n\nerror[E2195]: `else` clause of `let...else` must exit the scope. Consider using `return`, `continue`, ...\n --> <tmp>/input.cairo:1:62\npub fn f(x: felt252) -> u8 { let Some(v) = x.try_into() else { 0 }; v\n                                                             ^^^^^\n\nError: Compilation failed.\n",
+      "stdout": ""
+    },
+    "ownership/avoid": {
+      "code": 1,
+      "sierra": null,
+      "source": "4d0782bac8e0cacf682d9564792c74fd00d1c23ac8bd7591d2475ba23e66b1b4",
+      "stderr": "error[E3001]: Variable was previously moved.\n --> <tmp>/input.cairo:2:61\npub fn f(xs: Array<u32>) -> (Array<u32>, Array<u32>) { (xs, xs) }\n                                                            ^^\nnote: variable was previously used here:\n  --> <tmp>/input.cairo:2:57\npub fn f(xs: Array<u32>) -> (Array<u32>, Array<u32>) { (xs, xs) }\n                                                        ^^\nnote: Trait has no implementation in context: Copy::<Array::<u32>>.\n\nError: Compilation failed.\n",
+      "stdout": ""
+    },
+    "ownership/default": {
+      "code": 1,
+      "sierra": null,
+      "source": "4d0782bac8e0cacf682d9564792c74fd00d1c23ac8bd7591d2475ba23e66b1b4",
+      "stderr": "error[E3001]: Variable was previously moved.\n --> <tmp>/input.cairo:2:61\npub fn f(xs: Array<u32>) -> (Array<u32>, Array<u32>) { (xs, xs) }\n                                                            ^^\nnote: variable was previously used here:\n  --> <tmp>/input.cairo:2:57\npub fn f(xs: Array<u32>) -> (Array<u32>, Array<u32>) { (xs, xs) }\n                                                        ^^\nnote: Trait has no implementation in context: Copy::<Array::<u32>>.\n\nError: Compilation failed.\n",
+      "stdout": ""
+    },
+    "repeated/avoid": {
+      "code": 0,
+      "sierra": "227c11ebce541efea739991dde981249caa406cb02a7fedc38977572414e5ec1",
+      "source": "f46f32156b877a83c3803f6a2eb95911bf025dd8569a8092fe4b6ec68f9247fc",
+      "stderr": "",
+      "stdout": ""
+    },
+    "repeated/default": {
+      "code": 0,
+      "sierra": "77197cd2bda1fdf1ac2463c149addc116e497fe509ccc973c3d54cc2fe4a000c",
+      "source": "f46f32156b877a83c3803f6a2eb95911bf025dd8569a8092fe4b6ec68f9247fc",
+      "stderr": "",
+      "stdout": ""
+    },
+    "tracked/avoid": {
+      "code": 0,
+      "sierra": "010ca45b1855ca49fbf54a1cca05a10b7ef2d8d50c225414759ab44c58feffe7",
+      "source": "3444aad206e01c423d092188d98f2a0c410b7f27369a3bc66a56a22e5060a231",
+      "stderr": "",
+      "stdout": ""
+    },
+    "tracked/default": {
+      "code": 0,
+      "sierra": "e9311c28ddb02902d6bc216eb14139204d1ae6a5f24f80d8a12cc540869cd903",
+      "source": "3444aad206e01c423d092188d98f2a0c410b7f27369a3bc66a56a22e5060a231",
+      "stderr": "",
+      "stdout": ""
+    },
+    "unused/avoid": {
+      "code": 1,
+      "sierra": null,
+      "source": "9486fb0e1715e947bca71b2e4dbf68743cd205e8e3956205061028dc88521839",
+      "stderr": "warning[E0001]: Unused variable. Consider ignoring by prefixing with `_`.\n --> <tmp>/input.cairo:1:31\npub fn f(x: u32) -> u32 { let unused = x + 1; x }\n                              ^^^^^^\n\nError: Compilation failed.\n",
+      "stdout": ""
+    },
+    "unused/default": {
+      "code": 1,
+      "sierra": null,
+      "source": "9486fb0e1715e947bca71b2e4dbf68743cd205e8e3956205061028dc88521839",
+      "stderr": "warning[E0001]: Unused variable. Consider ignoring by prefixing with `_`.\n --> <tmp>/input.cairo:1:31\npub fn f(x: u32) -> u32 { let unused = x + 1; x }\n                              ^^^^^^\n\nError: Compilation failed.\n",
+      "stdout": ""
+    }
+  },
+  "script": "55ecebbab21695ae1253ebd4217d8a546c58590dec47743138bb5ee7d084f23c"
+}
