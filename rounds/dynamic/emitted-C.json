@@ -1,0 +1,507 @@
+{
+  "caps": {
+    "libraries": {
+      "cairo_lang_compiler": "123d9d30b94ff206afa395adbab9d445d95356591d35b85321de2a1fd863ff50",
+      "cairo_lang_filesystem": "3f09390b0e8680b5fed959755854660f8b4115cd0a5c30d67b994367a5c457ac",
+      "cairo_lang_lowering": "6faca8ec469e906dbbb426b8de344947c4fbe1c6ee88444f1a1512ac68959e0b",
+      "cairo_lang_starknet": "f75b735185ad59f01f317d20ed9d77e21cb5a1ad2446d1e81ec4aaca47d1b7ad",
+      "cairo_lang_starknet_classes": "b9b05466d5d305820cd906b1ffc9bf0644684817e202d0519dd7d2a21e3bc21e",
+      "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+    },
+    "outputs": {
+      "array_snapshot_pop_front": {
+        "frame": "0de97eb324dacb988a03fea96ebb90b862b7b86d1d94edef392850fa9385ef7c",
+        "sample": "b9c9f5ab5f1f64df2a76a3aca135f2534005d382016dfe72bfd4c367ceb74e38"
+      },
+      "full": {
+        "frame": "8fb7cc9ebf875ad48d66ab5d11b7f1408624802758a43698c752a5f5e9f08005",
+        "sample": "eb1b835569e9a97b4f3c8c9b9d2f7acbc046cd9b98d74a251eb5377c0b47b5b0"
+      },
+      "u32_eq": {
+        "frame": "0de97eb324dacb988a03fea96ebb90b862b7b86d1d94edef392850fa9385ef7c",
+        "sample": "0bada2eb0de7fc7729737bbb020425cc59df14f8a321150b6134b53a472969cb"
+      }
+    }
+  },
+  "metrics": {
+    "chunks": {
+      "casm": "9fb7490e6b69aebc13fcbb26f713737f5fce57ea0a2d3babe6131c1a7feb44d2",
+      "ops": {
+        "changed": [
+          "array_slice",
+          "array_len",
+          "u32_overflowing_sub",
+          "array_slice",
+          "function_call"
+        ],
+        "count_only": [
+          "array_slice",
+          "array_len",
+          "function_call"
+        ],
+        "different": [
+          "array_slice",
+          "array_len",
+          "u32_overflowing_sub",
+          "array_slice",
+          "function_call"
+        ],
+        "head": [
+          "array_slice",
+          "function_call"
+        ],
+        "live": [
+          "array_slice",
+          "array_len",
+          "u32_overflowing_sub",
+          "array_slice",
+          "function_call"
+        ],
+        "nonzero": [
+          "array_slice",
+          "array_len",
+          "u32_overflowing_sub",
+          "array_slice",
+          "function_call"
+        ],
+        "strict": [
+          "array_slice",
+          "array_len",
+          "u32_eq",
+          "function_call"
+        ],
+        "tail": [
+          "array_len",
+          "u32_overflowing_sub",
+          "array_slice",
+          "function_call"
+        ]
+      },
+      "raw": "a09836e4cf43f36b2efe26671f5b5752791938164a92e6cdea66e87cc49cb783",
+      "sierra": "0a083ac7b6c79dbc313f18707715c0f8c44073f35899d7f31506cae21dad22e5",
+      "source": "01e35000c35c09af6ab1f0e954902dcc4e6d0ba348be5f497ff8cab319022296",
+      "words": 569
+    },
+    "frame": {
+      "casm": "6c0eede065e17f9cd1f0bc1a8874534f7210e263c9ebde74a03feb76530ce455",
+      "ops": {
+        "exact": [
+          "array_snapshot_pop_front",
+          "u32_try_from_felt252",
+          "array_slice",
+          "array_len",
+          "u32_eq"
+        ]
+      },
+      "raw": "661794af0ee72df2c844d066b3a3826b8e51d5b9aee0ccb96604ec48e584ebb4",
+      "sierra": "8fb7cc9ebf875ad48d66ab5d11b7f1408624802758a43698c752a5f5e9f08005",
+      "source": "5ac1f2c7aa669e27a1a708c645a7f3675f4a1598a1a5a91124802d7e2d4ed41f",
+      "words": 94
+    },
+    "sample": {
+      "casm": "895baea74d5bb591283fe47ae8439029dfd3415142ed6e583095993ce04704bc",
+      "ops": {
+        "head": [
+          "array_slice",
+          "function_call"
+        ],
+        "strict": [
+          "array_slice",
+          "array_len",
+          "u32_eq",
+          "function_call"
+        ],
+        "tail": [
+          "array_len",
+          "u32_overflowing_sub",
+          "array_slice",
+          "function_call"
+        ]
+      },
+      "raw": "50a5f492c7b4cf69d755347c3be384f33fb539485015f4a28607c44ad0ce3516",
+      "sierra": "eb1b835569e9a97b4f3c8c9b9d2f7acbc046cd9b98d74a251eb5377c0b47b5b0",
+      "source": "733d15e02699835c3600fe933a33df388f25db5b01b2b3a62b879c404bd3b407",
+      "words": 168
+    },
+    "trial": {
+      "casm": "939f21a16b61a5b23fd09a7e65de28884511a0c5aa66d6f755ca724ad69a2903",
+      "ops": {
+        "decode": [
+          "array_snapshot_pop_front",
+          "u32_try_from_felt252",
+          "array_slice",
+          "array_len",
+          "u32_overflowing_sub",
+          "array_slice"
+        ],
+        "exact": [
+          "array_snapshot_pop_front",
+          "u32_try_from_felt252",
+          "array_slice",
+          "array_len",
+          "u32_eq"
+        ],
+        "first": [
+          "array_snapshot_pop_front",
+          "u32_try_from_felt252",
+          "array_slice",
+          "array_snapshot_pop_front"
+        ],
+        "flag": [
+          "array_snapshot_pop_front",
+          "u32_try_from_felt252",
+          "array_slice"
+        ],
+        "list": [
+          "array_snapshot_pop_front",
+          "function_call"
+        ],
+        "next": [
+          "array_snapshot_pop_front",
+          "u32_try_from_felt252",
+          "array_len",
+          "u32_overflowing_sub",
+          "array_slice",
+          "array_snapshot_pop_front"
+        ],
+        "one": [
+          "array_snapshot_pop_front",
+          "u32_try_from_felt252",
+          "array_slice"
+        ],
+        "skip_count": [
+          "array_snapshot_pop_front",
+          "u32_try_from_felt252",
+          "array_len",
+          "u32_overflowing_sub",
+          "array_slice",
+          "array_len"
+        ],
+        "vectors": [
+          "array_snapshot_pop_front",
+          "function_call"
+        ],
+        "width": [
+          "array_snapshot_pop_front",
+          "u32_try_from_felt252",
+          "array_slice"
+        ]
+      },
+      "raw": "2440931d38a54576b3d04505e6762918d1604624495bb9c13e51c3df657df0dd",
+      "sierra": "0a59a11da2b128b3d77f9445d4951a3fd120a386a2d9a8931af3f5920a402b28",
+      "source": "66ed184849241f5f9dfc68f1ee8122f51a87abc33be47a48d2b6a2b1224e83be",
+      "words": 1027
+    }
+  },
+  "projection": {
+    "casm": "[ap + 0] = 0, ap++; // 0\n[fp + -4] = [ap + 0] + [fp + -5], ap++; // 2\n[ap + 0] = [ap + -2] + [fp + -3], ap++; // 3\n[ap + 0] = [ap + -1] * 2, ap++; // 4\n%{ memory[ap + 0] = memory[ap + -1] <= memory[ap + -3] %}\njmp rel 8 if [ap + 0] != 0, ap++; // 6\n[ap + 0] = [ap + -4] + 1, ap++; // 8\n[ap + -3] = [ap + 0] + [ap + -1], ap++; // 10\n[ap + -1] = [[fp + -6] + 0]; // 11\njmp rel 17; // 12\n[ap + -4] = [ap + 0] + [ap + -2], ap++; // 14\n[ap + -1] = [[fp + -6] + 0]; // 15\n[ap + 0] = [ap + -6] * 2, ap++; // 16\nap += 8; // 18\n[ap + 0] = [fp + -6] + 1, ap++; // 20\n[ap + 0] = 0, ap++; // 22\n[ap + 0] = 0, ap++; // 24\n[ap + 0] = [fp + -5] + [ap + -12], ap++; // 26\n[ap + 0] = [fp + -5] + [ap + -16], ap++; // 27\nret; // 28\ncall rel 127; // 29\n[ap + 0] = [fp + -6] + 1, ap++; // 31\n[ap + 0] = 1, ap++; // 33\n[ap + 0] = 0, ap++; // 35\n[ap + 0] = [ap + -5], ap++; // 37\n[ap + 0] = [ap + -5], ap++; // 38\nret; // 39\n[fp + -4] = [ap + 0] + [fp + -5], ap++; // 40\n[ap + -1] = [ap + 0] * 2, ap++; // 41\n[ap + -1] = [ap + 1] + [fp + -3], ap++; // 43\n%{ memory[ap + -1] = memory[ap + 0] < 4294967296 %}\njmp rel 7 if [ap + -1] != 0, ap++; // 44\n[ap + 0] = [ap + -1] + 340282366920938463463374607431768211456, ap++; // 46\n[ap + -1] = [[fp + -6] + 0]; // 48\njmp rel 34; // 49\n[ap + -1] = [[fp + -6] + 0]; // 51\n[fp + -4] = [ap + 0] + [fp + -5], ap++; // 52\n[ap + 0] = [fp + -3] + [ap + -2], ap++; // 53\n[ap + 0] = [ap + -1] * 2, ap++; // 54\n%{ memory[ap + 0] = memory[ap + -1] <= memory[ap + -3] %}\njmp rel 8 if [ap + 0] != 0, ap++; // 56\n[ap + 0] = [ap + -4] + 1, ap++; // 58\n[ap + -3] = [ap + 0] + [ap + -1], ap++; // 60\n[ap + -1] = [[fp + -6] + 1]; // 61\njmp rel 17; // 62\n[ap + -4] = [ap + 0] + [ap + -2], ap++; // 64\n[ap + -1] = [[fp + -6] + 1]; // 65\n[ap + 0] = [fp + -3] * 2, ap++; // 66\nap += 9; // 68\n[ap + 0] = [fp + -6] + 2, ap++; // 70\n[ap + 0] = 0, ap++; // 72\n[ap + 0] = 0, ap++; // 74\n[ap + 0] = [fp + -5] + [ap + -13], ap++; // 76\n[ap + 0] = [fp + -5] + [ap + -17], ap++; // 77\nret; // 78\n[ap + 0] = [fp + -6] + 2, ap++; // 79\njmp rel 6; // 81\nap += 5; // 83\n[ap + 0] = [fp + -6] + 1, ap++; // 85\ncall rel 69; // 87\n[ap + 0] = [ap + -9], ap++; // 89\n[ap + 0] = 1, ap++; // 90\n[ap + 0] = 0, ap++; // 92\n[ap + 0] = [ap + -5], ap++; // 94\n[ap + 0] = [ap + -5], ap++; // 95\nret; // 96\n[ap + 0] = 0, ap++; // 97\n[fp + -4] = [ap + 0] + [fp + -5], ap++; // 99\n[ap + 0] = [ap + -2] + [fp + -3], ap++; // 100\n[ap + 0] = [ap + -1] * 2, ap++; // 101\n%{ memory[ap + 0] = memory[ap + -1] <= memory[ap + -3] %}\njmp rel 8 if [ap + 0] != 0, ap++; // 103\n[ap + 0] = [ap + -4] + 1, ap++; // 105\n[ap + -3] = [ap + 0] + [ap + -1], ap++; // 107\n[ap + -1] = [[fp + -6] + 0]; // 108\njmp rel 36; // 109\n[ap + -4] = [ap + 0] + [ap + -2], ap++; // 111\n[ap + -1] = [[fp + -6] + 0]; // 112\n[ap + 0] = [ap + -6] * 2, ap++; // 113\nap += 5; // 115\n[fp + -4] = [ap + 0] + [fp + -5], ap++; // 117\n[ap + -1] = [ap + 0] * 2, ap++; // 118\n[ap + -1] = [ap + 0] + [fp + -3], ap++; // 120\njmp rel 4 if [ap + -1] != 0; // 121\njmp rel 13; // 123\n[ap + 0] = [fp + -6] + 1, ap++; // 125\n[ap + 0] = 0, ap++; // 127\n[ap + 0] = 1, ap++; // 129\n[ap + 0] = 0, ap++; // 131\n[ap + 0] = 0, ap++; // 133\nret; // 135\n[ap + 0] = [fp + -6] + 1, ap++; // 136\n[ap + 0] = 0, ap++; // 138\n[ap + 0] = 0, ap++; // 140\n[ap + 0] = [fp + -5] + [ap + -12], ap++; // 142\n[ap + 0] = [fp + -5] + [ap + -16], ap++; // 143\nret; // 144\ncall rel 11; // 145\n[ap + 0] = [fp + -6] + 1, ap++; // 147\n[ap + 0] = 1, ap++; // 149\n[ap + 0] = 0, ap++; // 151\n[ap + 0] = [ap + -5], ap++; // 153\n[ap + 0] = [ap + -5], ap++; // 154\nret; // 155\n[ap + 0] = 1637570914057682275393755530660268060279989363, ap++; // 156\ncall rel 3; // 158\nret; // 160\n%{ memory[ap + 0] = segments.add() %}\nap += 1; // 161\n[fp + -3] = [[ap + -1] + 0]; // 163\n[ap + 0] = [ap + -1], ap++; // 164\n[ap + 0] = [ap + -2] + 1, ap++; // 165\nret; // 167\n",
+    "cc": "6a41cf5fcb2c01e7f02c7de64ccd55a0b42dde37972d011cc97b372f12be7d41",
+    "entries": [
+      0,
+      40,
+      97,
+      156,
+      161
+    ],
+    "libraries": {
+      "cairo_lang_sierra": "a4bd79ddc0853fbe3a57161c6ac6efc16908bf8a57f0031802f7b5e6b8fda155",
+      "cairo_lang_sierra_to_casm": "3d14c62bb1291dec9f060e52abd09a9da47ea6973233cf43dd81701c8e3698e8",
+      "cairo_lang_sierra_type_size": "9c029c3a815bf2f6231a1baaba8fb7a23f3c2478676c98415ce49191dda8efe7"
+    },
+    "metadata": "[(6, [Core(Core(TestLessThanOrEqual { lhs: Deref(CellRef { register: AP, offset: -1 }), rhs: Deref(CellRef { register: AP, offset: -3 }), dst: CellRef { register: AP, offset: 0 } }))]), (44, [Core(Core(TestLessThan { lhs: Deref(CellRef { register: AP, offset: 0 }), rhs: Immediate(BigIntAsHex { value: 4294967296 }), dst: CellRef { register: AP, offset: -1 } }))]), (56, [Core(Core(TestLessThanOrEqual { lhs: Deref(CellRef { register: AP, offset: -1 }), rhs: Deref(CellRef { register: AP, offset: -3 }), dst: CellRef { register: AP, offset: 0 } }))]), (103, [Core(Core(TestLessThanOrEqual { lhs: Deref(CellRef { register: AP, offset: -1 }), rhs: Deref(CellRef { register: AP, offset: -3 }), dst: CellRef { register: AP, offset: 0 } }))]), (161, [Core(Core(AllocSegment { dst: CellRef { register: AP, offset: 0 } }))])]",
+    "named": "type u32 = u32 [storable: true, drop: true, dup: true, zero_sized: false];\ntype core::panics::Panic = Struct<ut@core::panics::Panic> [storable: true, drop: true, dup: true, zero_sized: true];\ntype Array<felt252> = Array<felt252> [storable: true, drop: true, dup: false, zero_sized: false];\ntype Const<felt252, 1637570914057682275393755530660268060279989363> = Const<felt252, 1637570914057682275393755530660268060279989363> [storable: false, drop: false, dup: false, zero_sized: false];\ntype felt252 = felt252 [storable: true, drop: true, dup: true, zero_sized: false];\ntype Unit = Struct<ut@Tuple> [storable: true, drop: true, dup: true, zero_sized: true];\ntype Tuple<core::panics::Panic, Array<felt252>> = Struct<ut@Tuple, core::panics::Panic, Array<felt252>> [storable: true, drop: true, dup: false, zero_sized: false];\ntype Array<core::integer::u256> = Array<core::integer::u256> [storable: true, drop: true, dup: false, zero_sized: false];\ntype Snapshot<Array<core::integer::u256>> = Snapshot<Array<core::integer::u256>> [storable: true, drop: true, dup: true, zero_sized: false];\ntype core::array::Span::<core::integer::u256> = Struct<ut@core::array::Span::<core::integer::u256>, Snapshot<Array<core::integer::u256>>> [storable: true, drop: true, dup: true, zero_sized: false];\ntype core::option::Option::<core::array::Span::<core::integer::u256>> = Enum<ut@core::option::Option::<core::array::Span::<core::integer::u256>>, core::array::Span::<core::integer::u256>, Unit> [storable: true, drop: true, dup: true, zero_sized: false];\ntype Tuple<core::option::Option::<core::array::Span::<core::integer::u256>>> = Struct<ut@Tuple, core::option::Option::<core::array::Span::<core::integer::u256>>> [storable: true, drop: true, dup: true, zero_sized: false];\ntype core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)> = Enum<ut@core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>, Tuple<core::option::Option::<core::array::Span::<core::integer::u256>>>, Tuple<core::panics::Panic, Array<felt252>>> [storable: true, drop: true, dup: false, zero_sized: false];\ntype u128 = u128 [storable: true, drop: true, dup: true, zero_sized: false];\ntype core::integer::u256 = Struct<ut@core::integer::u256, u128, u128> [storable: true, drop: true, dup: true, zero_sized: false];\ntype RangeCheck = RangeCheck [storable: true, drop: false, dup: false, zero_sized: false];\ntype Const<u32, 0> = Const<u32, 0> [storable: false, drop: false, dup: false, zero_sized: false];\n\nlibfunc const_as_immediate<Const<u32, 0>> = const_as_immediate<Const<u32, 0>>;\nlibfunc struct_deconstruct<core::array::Span::<core::integer::u256>> = struct_deconstruct<core::array::Span::<core::integer::u256>>;\nlibfunc store_temp<u32> = store_temp<u32>;\nlibfunc array_slice<core::integer::u256> = array_slice<core::integer::u256>;\nlibfunc branch_align = branch_align;\nlibfunc struct_construct<core::array::Span::<core::integer::u256>> = struct_construct<core::array::Span::<core::integer::u256>>;\nlibfunc enum_init<core::option::Option::<core::array::Span::<core::integer::u256>>, 0> = enum_init<core::option::Option::<core::array::Span::<core::integer::u256>>, 0>;\nlibfunc struct_construct<Tuple<core::option::Option::<core::array::Span::<core::integer::u256>>>> = struct_construct<Tuple<core::option::Option::<core::array::Span::<core::integer::u256>>>>;\nlibfunc enum_init<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>, 0> = enum_init<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>, 0>;\nlibfunc store_temp<RangeCheck> = store_temp<RangeCheck>;\nlibfunc store_temp<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>> = store_temp<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>>;\nlibfunc function_call<user@core::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>> = function_call<user@core::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>>;\nlibfunc enum_init<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>, 1> = enum_init<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>, 1>;\nlibfunc dup<Snapshot<Array<core::integer::u256>>> = dup<Snapshot<Array<core::integer::u256>>>;\nlibfunc array_len<core::integer::u256> = array_len<core::integer::u256>;\nlibfunc dup<u32> = dup<u32>;\nlibfunc u32_overflowing_sub = u32_overflowing_sub;\nlibfunc jump = jump;\nlibfunc drop<u32> = drop<u32>;\nlibfunc drop<Snapshot<Array<core::integer::u256>>> = drop<Snapshot<Array<core::integer::u256>>>;\nlibfunc u32_eq = u32_eq;\nlibfunc struct_construct<Unit> = struct_construct<Unit>;\nlibfunc enum_init<core::option::Option::<core::array::Span::<core::integer::u256>>, 1> = enum_init<core::option::Option::<core::array::Span::<core::integer::u256>>, 1>;\nlibfunc const_as_immediate<Const<felt252, 1637570914057682275393755530660268060279989363>> = const_as_immediate<Const<felt252, 1637570914057682275393755530660268060279989363>>;\nlibfunc store_temp<felt252> = store_temp<felt252>;\nlibfunc function_call<user@core::panic_with_felt252> = function_call<user@core::panic_with_felt252>;\nlibfunc array_new<felt252> = array_new<felt252>;\nlibfunc array_append<felt252> = array_append<felt252>;\nlibfunc struct_construct<core::panics::Panic> = struct_construct<core::panics::Panic>;\nlibfunc struct_construct<Tuple<core::panics::Panic, Array<felt252>>> = struct_construct<Tuple<core::panics::Panic, Array<felt252>>>;\nlibfunc store_temp<Tuple<core::panics::Panic, Array<felt252>>> = store_temp<Tuple<core::panics::Panic, Array<felt252>>>;\n\nF0:\nconst_as_immediate<Const<u32, 0>>() -> ([3]);\nstruct_deconstruct<core::array::Span::<core::integer::u256>>([1]) -> ([4]);\nstore_temp<u32>([3]) -> ([3]);\narray_slice<core::integer::u256>([0], [4], [3], [2]) { fallthrough([5], [6]) F0_B0([7]) };\nbranch_align() -> ();\nstruct_construct<core::array::Span::<core::integer::u256>>([6]) -> ([8]);\nenum_init<core::option::Option::<core::array::Span::<core::integer::u256>>, 0>([8]) -> ([9]);\nstruct_construct<Tuple<core::option::Option::<core::array::Span::<core::integer::u256>>>>([9]) -> ([10]);\nenum_init<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>, 0>([10]) -> ([11]);\nstore_temp<RangeCheck>([5]) -> ([5]);\nstore_temp<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>>([11]) -> ([11]);\nreturn([5], [11]);\nF0_B0:\nbranch_align() -> ();\nfunction_call<user@core::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>>() -> ([12]);\nenum_init<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>, 1>([12]) -> ([13]);\nstore_temp<RangeCheck>([7]) -> ([7]);\nstore_temp<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>>([13]) -> ([13]);\nreturn([7], [13]);\nF1:\nstruct_deconstruct<core::array::Span::<core::integer::u256>>([1]) -> ([3]);\ndup<Snapshot<Array<core::integer::u256>>>([3]) -> ([3], [4]);\narray_len<core::integer::u256>([4]) -> ([5]);\ndup<u32>([2]) -> ([2], [6]);\nstore_temp<u32>([5]) -> ([5]);\nu32_overflowing_sub([0], [5], [6]) { fallthrough([7], [8]) F1_B1([9], [10]) };\nbranch_align() -> ();\narray_slice<core::integer::u256>([7], [3], [2], [8]) { fallthrough([11], [12]) F1_B0([13]) };\nbranch_align() -> ();\nstruct_construct<core::array::Span::<core::integer::u256>>([12]) -> ([14]);\nenum_init<core::option::Option::<core::array::Span::<core::integer::u256>>, 0>([14]) -> ([15]);\nstruct_construct<Tuple<core::option::Option::<core::array::Span::<core::integer::u256>>>>([15]) -> ([16]);\nenum_init<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>, 0>([16]) -> ([17]);\nstore_temp<RangeCheck>([11]) -> ([11]);\nstore_temp<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>>([17]) -> ([17]);\nreturn([11], [17]);\nF1_B0:\nbranch_align() -> ();\nstore_temp<RangeCheck>([13]) -> ([18]);\njump() { F1_B2() };\nF1_B1:\nbranch_align() -> ();\ndrop<u32>([10]) -> ();\ndrop<Snapshot<Array<core::integer::u256>>>([3]) -> ();\ndrop<u32>([2]) -> ();\nstore_temp<RangeCheck>([9]) -> ([18]);\nF1_B2:\nfunction_call<user@core::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>>() -> ([19]);\nenum_init<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>, 1>([19]) -> ([20]);\nstore_temp<RangeCheck>([18]) -> ([18]);\nstore_temp<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>>([20]) -> ([20]);\nreturn([18], [20]);\nF2:\nconst_as_immediate<Const<u32, 0>>() -> ([3]);\nstruct_deconstruct<core::array::Span::<core::integer::u256>>([1]) -> ([4]);\ndup<Snapshot<Array<core::integer::u256>>>([4]) -> ([4], [5]);\ndup<u32>([2]) -> ([2], [6]);\nstore_temp<u32>([3]) -> ([3]);\narray_slice<core::integer::u256>([0], [5], [3], [6]) { fallthrough([7], [8]) F2_B1([9]) };\nbranch_align() -> ();\narray_len<core::integer::u256>([4]) -> ([10]);\nstore_temp<u32>([10]) -> ([10]);\nu32_eq([10], [2]) { fallthrough() F2_B0() };\nbranch_align() -> ();\ndrop<Snapshot<Array<core::integer::u256>>>([8]) -> ();\nstruct_construct<Unit>() -> ([11]);\nenum_init<core::option::Option::<core::array::Span::<core::integer::u256>>, 1>([11]) -> ([12]);\nstruct_construct<Tuple<core::option::Option::<core::array::Span::<core::integer::u256>>>>([12]) -> ([13]);\nenum_init<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>, 0>([13]) -> ([14]);\nstore_temp<RangeCheck>([7]) -> ([7]);\nstore_temp<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>>([14]) -> ([14]);\nreturn([7], [14]);\nF2_B0:\nbranch_align() -> ();\nstruct_construct<core::array::Span::<core::integer::u256>>([8]) -> ([15]);\nenum_init<core::option::Option::<core::array::Span::<core::integer::u256>>, 0>([15]) -> ([16]);\nstruct_construct<Tuple<core::option::Option::<core::array::Span::<core::integer::u256>>>>([16]) -> ([17]);\nenum_init<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>, 0>([17]) -> ([18]);\nstore_temp<RangeCheck>([7]) -> ([7]);\nstore_temp<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>>([18]) -> ([18]);\nreturn([7], [18]);\nF2_B1:\nbranch_align() -> ();\ndrop<Snapshot<Array<core::integer::u256>>>([4]) -> ();\ndrop<u32>([2]) -> ();\nfunction_call<user@core::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>>() -> ([19]);\nenum_init<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>, 1>([19]) -> ([20]);\nstore_temp<RangeCheck>([9]) -> ([9]);\nstore_temp<core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>>([20]) -> ([20]);\nreturn([9], [20]);\nF3:\nconst_as_immediate<Const<felt252, 1637570914057682275393755530660268060279989363>>() -> ([0]);\nstore_temp<felt252>([0]) -> ([0]);\nfunction_call<user@core::panic_with_felt252>([0]) -> ([1]);\nreturn([1]);\nF4:\narray_new<felt252>() -> ([1]);\narray_append<felt252>([1], [0]) -> ([2]);\nstruct_construct<core::panics::Panic>() -> ([3]);\nstruct_construct<Tuple<core::panics::Panic, Array<felt252>>>([3], [2]) -> ([4]);\nstore_temp<Tuple<core::panics::Panic, Array<felt252>>>([4]) -> ([4]);\nreturn([4]);\n\nsample::sample::head@F0([0]: RangeCheck, [1]: core::array::Span::<core::integer::u256>, [2]: u32) -> (RangeCheck, core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>);\nsample::sample::tail@F1([0]: RangeCheck, [1]: core::array::Span::<core::integer::u256>, [2]: u32) -> (RangeCheck, core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>);\nsample::sample::strict@F2([0]: RangeCheck, [1]: core::array::Span::<core::integer::u256>, [2]: u32) -> (RangeCheck, core::panics::PanicResult::<(core::option::Option::<core::array::Span::<core::integer::u256>>,)>);\ncore::panic_with_const_felt252::<1637570914057682275393755530660268060279989363>@F3() -> (Tuple<core::panics::Panic, Array<felt252>>);\ncore::panic_with_felt252@F4([0]: felt252) -> (Tuple<core::panics::Panic, Array<felt252>>);\n",
+    "proof": {
+      "functions": {
+        "head": {
+          "feasible": [
+            {
+              "ap": 20,
+              "hints": 1,
+              "path": [
+                1
+              ],
+              "rc": 1
+            },
+            {
+              "ap": 20,
+              "hints": 1,
+              "path": [
+                0
+              ],
+              "rc": 1
+            }
+          ],
+          "omitted_rc": {
+            "11": [
+              0,
+              0
+            ],
+            "15": [
+              0,
+              1
+            ]
+          },
+          "paths": 2
+        },
+        "strict": {
+          "feasible": [
+            {
+              "ap": 20,
+              "hints": 1,
+              "path": [
+                1,
+                1
+              ],
+              "rc": 1
+            },
+            {
+              "ap": 20,
+              "hints": 1,
+              "path": [
+                1,
+                0
+              ],
+              "rc": 1
+            },
+            {
+              "ap": 20,
+              "hints": 1,
+              "path": [
+                0
+              ],
+              "rc": 1
+            }
+          ],
+          "omitted_rc": {
+            "108": [
+              0,
+              0
+            ],
+            "112": [
+              0,
+              1
+            ]
+          },
+          "paths": 3
+        },
+        "tail": {
+          "feasible": [
+            {
+              "ap": 24,
+              "hints": 2,
+              "path": [
+                1,
+                1
+              ],
+              "rc": 2
+            },
+            {
+              "ap": 24,
+              "hints": 1,
+              "path": [
+                0
+              ],
+              "rc": 1
+            }
+          ],
+          "omitted_rc": {
+            "48": [
+              0,
+              0
+            ],
+            "51": [
+              0,
+              1
+            ],
+            "61": [
+              0,
+              0
+            ],
+            "65": null
+          },
+          "paths": 3
+        }
+      },
+      "words": 168
+    },
+    "raw": [
+      5189976364521848832,
+      0,
+      5199827962936983548,
+      5199546496550076416,
+      5207427813077909504,
+      2,
+      722405534170316800,
+      8,
+      5198420613822971904,
+      1,
+      5201798304953827325,
+      4612389708016287743,
+      74168662805676031,
+      17,
+      5201798300658860028,
+      4612389708016287743,
+      5207427813077581824,
+      2,
+      290341444919459839,
+      8,
+      5198983563776262144,
+      1,
+      5189976364521848832,
+      0,
+      5189976364521848832,
+      0,
+      5202361207662280704,
+      5202361190482411520,
+      2345108766317314046,
+      1226245742482522112,
+      127,
+      5198983563776262144,
+      1,
+      5189976364521848832,
+      1,
+      5189976364521848832,
+      0,
+      5193354038472572928,
+      5193354038472572928,
+      2345108766317314046,
+      5199827962936983548,
+      5207427813077975039,
+      2,
+      5199546496550273023,
+      722405534170316799,
+      7,
+      5198420613823168512,
+      340282366920938463463374607431768211456,
+      4612389708016287743,
+      74168662805676031,
+      34,
+      4612389708016287743,
+      5199827962936983548,
+      5202361250612084736,
+      5207427813077909504,
+      2,
+      722405534170316800,
+      8,
+      5198420613822971904,
+      1,
+      5201798304953827325,
+      4612389712311255039,
+      74168662805676031,
+      17,
+      5201798300658860028,
+      4612389712311255039,
+      5207990763031199744,
+      2,
+      290341444919459839,
+      9,
+      5198983563776262144,
+      2,
+      5189976364521848832,
+      0,
+      5189976364521848832,
+      0,
+      5202361203367313408,
+      5202361186187444224,
+      2345108766317314046,
+      5198983563776262144,
+      2,
+      74168662805676031,
+      6,
+      290341444919459839,
+      5,
+      5198983563776262144,
+      1,
+      1226245742482522112,
+      69,
+      5193354021292703744,
+      5189976364521848832,
+      1,
+      5189976364521848832,
+      0,
+      5193354038472572928,
+      5193354038472572928,
+      2345108766317314046,
+      5189976364521848832,
+      0,
+      5199827962936983548,
+      5199546496550076416,
+      5207427813077909504,
+      2,
+      722405534170316800,
+      8,
+      5198420613822971904,
+      1,
+      5201798304953827325,
+      4612389708016287743,
+      74168662805676031,
+      36,
+      5201798300658860028,
+      4612389708016287743,
+      5207427813077581824,
+      2,
+      290341444919459839,
+      5,
+      5199827962936983548,
+      5207427813077975039,
+      2,
+      5199546496550207487,
+      145944781866893311,
+      4,
+      74168662805676031,
+      13,
+      5198983563776262144,
+      1,
+      5189976364521848832,
+      0,
+      5189976364521848832,
+      1,
+      5189976364521848832,
+      0,
+      5189976364521848832,
+      0,
+      2345108766317314046,
+      5198983563776262144,
+      1,
+      5189976364521848832,
+      0,
+      5189976364521848832,
+      0,
+      5202361207662280704,
+      5202361190482411520,
+      2345108766317314046,
+      1226245742482522112,
+      11,
+      5198983563776262144,
+      1,
+      5189976364521848832,
+      1,
+      5189976364521848832,
+      0,
+      5193354038472572928,
+      5193354038472572928,
+      2345108766317314046,
+      5189976364521848832,
+      1637570914057682275393755530660268060279989363,
+      1226245742482522112,
+      3,
+      2345108766317314046,
+      290341444919459839,
+      1,
+      4612108233039904765,
+      5193354055652442112,
+      5198420613823102976,
+      1,
+      2345108766317314046
+    ],
+    "sc": "535ac16f9da95fe8cca551df62a3d622fb0ec0d04722ba9c01199bb8da81e730",
+    "sierra": "50a5f492c7b4cf69d755347c3be384f33fb539485015f4a28607c44ad0ce3516",
+    "source": "733d15e02699835c3600fe933a33df388f25db5b01b2b3a62b879c404bd3b407"
+  },
+  "revision": {
+    "binary": "dc2efb77719c94b68b41e731c0fa51797191d039b7383d40d6e3adf17f9b68f8",
+    "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+    "commit": "0ccce99177627856084f4ab51e6a6c623e92a364",
+    "tree": "63b3223b483b415128cdcd73af2a28474fd7ca9d"
+  }
+}
