@@ -1,0 +1,4539 @@
+{
+  "controls": {
+    "A": {
+      "default-balances": "e6e50a912d8b466b421d65e2afe163c91e24a7936e584ffe190f4715b0d16955",
+      "default-gas": "abc33ecb932388a26b807f919e810dec9db1b7f30ad67b92ddbe2709b57bc334",
+      "default-guards": "a40fef8de87ee9f311f97f54e8182f9bf6d88cae7c9a544514f575b9f8d2cd99",
+      "default-settlement": "0a3a81e8cd123726a81c862694ac43c0d8e249585849ecd54403a6bb34135c75",
+      "meter-default": "statements 201\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 16870)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 17270)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 20310)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "meter-off": "statements 201\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 16870)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 17270)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 20310)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "meter-on": "statements 201\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 16870)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 17270)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 20310)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "meter-rollback": "statements 201\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 16870)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 17270)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 20310)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "meter-ungassed": "statements 198\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 195950)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 195950)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 187850)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "meter-ungassed-on": "statements 198\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 195950)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 195950)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 187850)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "ungassed-balances": "fbc8c77c3a37ad9ab8eef480bf78d1a1af92461a65c6946df6fa07832cafa1f2",
+      "ungassed-gas": "68d2b34ff3f9e748988e9f1c23e3d650f6e6eb5d382bc1fee8b2d7f8d05661e8",
+      "ungassed-guards": "f870d32ec9fee81a969b728383e0f079e36011f92c068efc3dd364457ab62e71"
+    },
+    "B": {
+      "default-balances": "e6e50a912d8b466b421d65e2afe163c91e24a7936e584ffe190f4715b0d16955",
+      "default-gas": "abc33ecb932388a26b807f919e810dec9db1b7f30ad67b92ddbe2709b57bc334",
+      "default-guards": "a40fef8de87ee9f311f97f54e8182f9bf6d88cae7c9a544514f575b9f8d2cd99",
+      "default-settlement": "0a3a81e8cd123726a81c862694ac43c0d8e249585849ecd54403a6bb34135c75",
+      "meter-default": "statements 201\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 16870)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 17270)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 20310)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "meter-off": "statements 201\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 16870)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 17270)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 20310)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "meter-on": "statements 191\nrunning 3 tests\ntest gas::gas::direct ... fail (gas usage est.: 16500)\n    steps: 121\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 6)\ntest gas::gas::called ... fail (gas usage est.: 16900)\n    steps: 125\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 6)\ntest gas::gas::two_calls ... fail (gas usage est.: 18770)\n    steps: 143\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\nfailures:\n   gas::gas::direct - Panicked with 0x64697265637420726566756e64 ('direct refund').\n   gas::gas::called - Panicked with 0x63616c6c656520726566756e64 ('callee refund').\n   gas::gas::two_calls - Panicked with 0x636f6d706f73656420726566756e64 ('composed refund').\n\n",
+      "meter-rollback": "statements 201\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 16870)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 17270)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 20310)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "meter-ungassed": "statements 198\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 195950)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 195950)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 187850)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "meter-ungassed-on": "statements 188\nrunning 3 tests\ntest gas::gas::direct ... fail (gas usage est.: 200000)\n    steps: 121\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 6)\ntest gas::gas::called ... fail (gas usage est.: 200000)\n    steps: 125\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 6)\ntest gas::gas::two_calls ... fail (gas usage est.: 195950)\n    steps: 143\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\nfailures:\n   gas::gas::direct - Panicked with 0x64697265637420726566756e64 ('direct refund').\n   gas::gas::called - Panicked with 0x63616c6c656520726566756e64 ('callee refund').\n   gas::gas::two_calls - Panicked with 0x636f6d706f73656420726566756e64 ('composed refund').\n\n",
+      "ungassed-balances": "fbc8c77c3a37ad9ab8eef480bf78d1a1af92461a65c6946df6fa07832cafa1f2",
+      "ungassed-gas": "68d2b34ff3f9e748988e9f1c23e3d650f6e6eb5d382bc1fee8b2d7f8d05661e8",
+      "ungassed-guards": "f870d32ec9fee81a969b728383e0f079e36011f92c068efc3dd364457ab62e71"
+    },
+    "C": {
+      "default-balances": "e6e50a912d8b466b421d65e2afe163c91e24a7936e584ffe190f4715b0d16955",
+      "default-gas": "abc33ecb932388a26b807f919e810dec9db1b7f30ad67b92ddbe2709b57bc334",
+      "default-guards": "a40fef8de87ee9f311f97f54e8182f9bf6d88cae7c9a544514f575b9f8d2cd99",
+      "default-settlement": "0a3a81e8cd123726a81c862694ac43c0d8e249585849ecd54403a6bb34135c75",
+      "meter-default": "statements 201\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 16870)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 17270)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 20310)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "meter-off": "statements 201\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 16870)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 17270)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 20310)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "meter-on": "statements 191\nrunning 3 tests\ntest gas::gas::direct ... fail (gas usage est.: 16500)\n    steps: 121\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 6)\ntest gas::gas::called ... fail (gas usage est.: 16900)\n    steps: 125\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 6)\ntest gas::gas::two_calls ... fail (gas usage est.: 18770)\n    steps: 143\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\nfailures:\n   gas::gas::direct - Panicked with 0x64697265637420726566756e64 ('direct refund').\n   gas::gas::called - Panicked with 0x63616c6c656520726566756e64 ('callee refund').\n   gas::gas::two_calls - Panicked with 0x636f6d706f73656420726566756e64 ('composed refund').\n\n",
+      "meter-rollback": "statements 201\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 16870)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 17270)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 20310)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "meter-ungassed": "statements 198\nrunning 3 tests\ntest gas::gas::direct ... ok (gas usage est.: 195950)\n    steps: 124\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::called ... ok (gas usage est.: 195950)\n    steps: 128\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\ntest gas::gas::two_calls ... ok (gas usage est.: 187850)\n    steps: 157\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 9)\ntest result: ok. 3 passed; 0 failed; 0 ignored; 0 filtered out;\n",
+      "meter-ungassed-on": "statements 188\nrunning 3 tests\ntest gas::gas::direct ... fail (gas usage est.: 200000)\n    steps: 121\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 6)\ntest gas::gas::called ... fail (gas usage est.: 200000)\n    steps: 125\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 6)\ntest gas::gas::two_calls ... fail (gas usage est.: 195950)\n    steps: 143\n    memory holes: 2\n    builtins: (\"range_check_builtin\": 7)\nfailures:\n   gas::gas::direct - Panicked with 0x64697265637420726566756e64 ('direct refund').\n   gas::gas::called - Panicked with 0x63616c6c656520726566756e64 ('callee refund').\n   gas::gas::two_calls - Panicked with 0x636f6d706f73656420726566756e64 ('composed refund').\n\n",
+      "ungassed-balances": "fbc8c77c3a37ad9ab8eef480bf78d1a1af92461a65c6946df6fa07832cafa1f2",
+      "ungassed-gas": "68d2b34ff3f9e748988e9f1c23e3d650f6e6eb5d382bc1fee8b2d7f8d05661e8",
+      "ungassed-guards": "f870d32ec9fee81a969b728383e0f079e36011f92c068efc3dd364457ab62e71"
+    }
+  },
+  "drivers": {
+    "A": {
+      "classes": {
+        "cairo_lang_compiler": "2bc9585ee50bd2ecca0a3049daf53060491a99956721d1920ec760ffe09dc4e0",
+        "cairo_lang_filesystem": "5c3e95689e1d37997281b03b1640d83e4bb61501e3fe447e9e6c40c5133366a6",
+        "cairo_lang_lowering": "97935d7f2398336fded33e7396447389dedcf8f890bd1b0a6f14f57e1cdd92ec",
+        "cairo_lang_starknet": "e200319618e48fac6134e4fb59c7cad9105f3b0b5f1c989609a6c76e90210c90",
+        "cairo_lang_starknet_classes": "550a129be562173e43e10eb3d6177e1224251af7dca9025b532dd6f42946f341",
+        "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+      },
+      "libraries": {
+        "cairo_lang_compiler": "2bc9585ee50bd2ecca0a3049daf53060491a99956721d1920ec760ffe09dc4e0",
+        "cairo_lang_filesystem": "5c3e95689e1d37997281b03b1640d83e4bb61501e3fe447e9e6c40c5133366a6",
+        "cairo_lang_lowering": "97935d7f2398336fded33e7396447389dedcf8f890bd1b0a6f14f57e1cdd92ec",
+        "cairo_lang_starknet": "e200319618e48fac6134e4fb59c7cad9105f3b0b5f1c989609a6c76e90210c90",
+        "cairo_lang_test_plugin": "8a7618da1c7ea8eb2a82e2e28390236264dce31773ac57acf8dcc1190f11ce82",
+        "cairo_lang_test_runner": "a46235560eaf91779ff085919564ea7a1cc92e87205c22fa4071ef28b5bc644a"
+      },
+      "normal": "4a2e8bb46cfbc62ee331374d972d3da40779cc28a78625045054dcc7ca9cea6e",
+      "test": "a1e6b5e1fc68ad57e2bc1070676adea702e883f26ccd9ea7be9745add27eb7b4"
+    },
+    "B": {
+      "classes": {
+        "cairo_lang_compiler": "cd296fa00eee79fb3a8f5caa4981acd0a31e25067d9fc5eee758da9314bc0a89",
+        "cairo_lang_filesystem": "e9b968248806c6665150c24fee32f3934ab476339cab2a79678c75ba58980b17",
+        "cairo_lang_lowering": "c1498542208c25809e52773dc6b1439f9357e657d4e9abc78d35b95d93e55c45",
+        "cairo_lang_starknet": "5b80a6cffdad9eb26ed4d38bad0bb9ae8cc9211cbc777027985385d1124058b1",
+        "cairo_lang_starknet_classes": "8f4ce2551c6488a867ac3661d2b682ea3c2311fda6ffb138aeed7c3a694cb51a",
+        "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+      },
+      "libraries": {
+        "cairo_lang_compiler": "cd296fa00eee79fb3a8f5caa4981acd0a31e25067d9fc5eee758da9314bc0a89",
+        "cairo_lang_filesystem": "e9b968248806c6665150c24fee32f3934ab476339cab2a79678c75ba58980b17",
+        "cairo_lang_lowering": "c1498542208c25809e52773dc6b1439f9357e657d4e9abc78d35b95d93e55c45",
+        "cairo_lang_starknet": "5b80a6cffdad9eb26ed4d38bad0bb9ae8cc9211cbc777027985385d1124058b1",
+        "cairo_lang_test_plugin": "3d83f9d68fed7d50ef3a83b03ff932c93b5c38eb1b5bf097c84eed5317df18c5",
+        "cairo_lang_test_runner": "f675992da784d31ee23e6dc8977da3b88564c355f5112008dc3b3b778b8dc0b1"
+      },
+      "normal": "62519eb42b64a45ce7df7c574f05c5212b1046ce5101b953ff5f74a15cb6fac3",
+      "opted": "955d631441ef2232d0a2c683cff56860952a75020003d3d1e07de53426da0acf",
+      "test": "2cc998b2fdb8c405215b57597a3b1e28386b09b5f7861abb59e6a943d606b9cc"
+    },
+    "C": {
+      "classes": {
+        "cairo_lang_compiler": "9d25df7e126715372d0a3fb5afa9b6d803d6ef0710fa646f1582676313762fd8",
+        "cairo_lang_filesystem": "6114d4a76e0ddea84924655370d41d86ae6c8baeeb68711620d213a3ff7bf1af",
+        "cairo_lang_lowering": "92698f78b7f0ce7e0392a5c29529f1b23720d476da48e21823dcb922f714ff31",
+        "cairo_lang_starknet": "a78f89b9b7bf74f56643c882511fbd9e8c11fff63931a0bd281f19aa330d794c",
+        "cairo_lang_starknet_classes": "538fe1660b8bf40a084c5de35d3cf08ee390c0e9cd821f5e1e8a8ca14087aa1e",
+        "serde_json": "b56e538f6f1fabfc082c94027dfaf1e4d68732abf956b22af59dc3b8c31eebb3"
+      },
+      "libraries": {
+        "cairo_lang_compiler": "9d25df7e126715372d0a3fb5afa9b6d803d6ef0710fa646f1582676313762fd8",
+        "cairo_lang_filesystem": "6114d4a76e0ddea84924655370d41d86ae6c8baeeb68711620d213a3ff7bf1af",
+        "cairo_lang_lowering": "92698f78b7f0ce7e0392a5c29529f1b23720d476da48e21823dcb922f714ff31",
+        "cairo_lang_starknet": "a78f89b9b7bf74f56643c882511fbd9e8c11fff63931a0bd281f19aa330d794c",
+        "cairo_lang_test_plugin": "34283491f531643cb049bfe23b9c2a5cc900604194693581f5176f656b48155a",
+        "cairo_lang_test_runner": "81fd057655c6a018f26f8ad740ee2b20ca975459c32507721047919e1e569d27"
+      },
+      "normal": "f1b8e17bda8041ad81ed3f4d46447df3da8a4cbd4eb640b8ee328431298b78a7",
+      "opted": "2458c15d4e3d7e301d0c666fde78402aa30f660fc8f33125dd3b92e17c7551d9",
+      "test": "8ec6aa67d36530dd56045feded37f2be8fc706ccb4cc481cc9510c168979a2ca"
+    }
+  },
+  "hashes": [
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "off": "c55bb089165ad2f2a60dc9541b53074894b05ec6c53bcc46a5b2ca832b2b744d",
+      "on": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "rollback": "c55bb089165ad2f2a60dc9541b53074894b05ec6c53bcc46a5b2ca832b2b744d",
+      "ungassed": "6631c7a6979562f4ba2b2ed17cd4b66779ed1de4c336635238f35b0c51b92a80",
+      "ungassed-on": "6631c7a6979562f4ba2b2ed17cd4b66779ed1de4c336635238f35b0c51b92a80"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "off": "c55bb089165ad2f2a60dc9541b53074894b05ec6c53bcc46a5b2ca832b2b744d",
+      "on": "2e012577f4f18928e4ccfb91dcbfb886b82f1be889e4145eece085de1a39d35e",
+      "rollback": "c55bb089165ad2f2a60dc9541b53074894b05ec6c53bcc46a5b2ca832b2b744d",
+      "ungassed": "6631c7a6979562f4ba2b2ed17cd4b66779ed1de4c336635238f35b0c51b92a80",
+      "ungassed-on": "4fb89c868593a9c2b7db48cd4df914b6fb81254eabc1adc5c0c431ea4f5ef3e3"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "2e012577f4f18928e4ccfb91dcbfb886b82f1be889e4145eece085de1a39d35e"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "2e012577f4f18928e4ccfb91dcbfb886b82f1be889e4145eece085de1a39d35e"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "2e012577f4f18928e4ccfb91dcbfb886b82f1be889e4145eece085de1a39d35e"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "off": "c55bb089165ad2f2a60dc9541b53074894b05ec6c53bcc46a5b2ca832b2b744d",
+      "on": "9b3ba6949d0b1ebbdeb835eb8b52170d89dc68b582e7315d32f87ed8adc59883",
+      "rollback": "c55bb089165ad2f2a60dc9541b53074894b05ec6c53bcc46a5b2ca832b2b744d",
+      "ungassed": "6631c7a6979562f4ba2b2ed17cd4b66779ed1de4c336635238f35b0c51b92a80",
+      "ungassed-on": "7c4c498e879eed01376bfc1b29ecdfb08247f30ff64dc034ec2355249ac84118"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "9b3ba6949d0b1ebbdeb835eb8b52170d89dc68b582e7315d32f87ed8adc59883"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "9b3ba6949d0b1ebbdeb835eb8b52170d89dc68b582e7315d32f87ed8adc59883"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "9b3ba6949d0b1ebbdeb835eb8b52170d89dc68b582e7315d32f87ed8adc59883"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "2e012577f4f18928e4ccfb91dcbfb886b82f1be889e4145eece085de1a39d35e"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "9b3ba6949d0b1ebbdeb835eb8b52170d89dc68b582e7315d32f87ed8adc59883"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "9b3ba6949d0b1ebbdeb835eb8b52170d89dc68b582e7315d32f87ed8adc59883"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "2e012577f4f18928e4ccfb91dcbfb886b82f1be889e4145eece085de1a39d35e"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "2e012577f4f18928e4ccfb91dcbfb886b82f1be889e4145eece085de1a39d35e"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "9b3ba6949d0b1ebbdeb835eb8b52170d89dc68b582e7315d32f87ed8adc59883"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "9b3ba6949d0b1ebbdeb835eb8b52170d89dc68b582e7315d32f87ed8adc59883"
+    },
+    {
+      "default": "b9f4ef696d9673229918130f55a7b2b3ccbc579fe770a0538aa0329dcaafff77",
+      "on": "2e012577f4f18928e4ccfb91dcbfb886b82f1be889e4145eece085de1a39d35e"
+    }
+  ],
+  "machine": {
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "cpu": "Apple M4 Max",
+    "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "logical_cores": 14,
+    "platform": "macOS-15.3.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "rust": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "order": "AAAAABBAABBAACCAACCABCCBBCCB",
+  "revisions": {
+    "A": {
+      "binary": "40e6cce37e877d2627b004142281e74e499b09616e892d3875a2d57346e2462c",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "983dbfadb7f4f017b8baac9da60b152d067bf3ee",
+      "tree": "48d748af9e2b44220945506e18d41b52c79e262e"
+    },
+    "B": {
+      "binary": "4497ed99df4fdb0874b2dbc50ed825e204b6224a79fc41cb8ad1bf601596a286",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "b19f72e5ec15a79628d860a78d602dd225be31c7",
+      "tree": "c1524fafe4d81949336436496a2f99ad9b31a79d"
+    },
+    "C": {
+      "binary": "ed10e5693e59413d225edf0ef301b11fd9d3f13b48bf4de5ce0c646a3b8e5c1c",
+      "cargo_lock": "132c6144f6c679d46c7ed6f28efb9f5f7e5a267e5c96a1991240a7a42e1af16a",
+      "commit": "01d86e41631fd84b0e7dfb0c41f13f5385eef18a",
+      "tree": "2fd475c633dc51512f28a70690b2a4a2fd83e1e2"
+    }
+  },
+  "samples": {
+    "A": {
+      "default": {
+        "class": {
+          "abi": [
+            {
+              "interface_name": "settlement::ISettlement",
+              "name": "Settlement",
+              "type": "impl"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<(core::felt252, core::felt252)>"
+                }
+              ],
+              "name": "core::array::Span::<(core::felt252, core::felt252)>",
+              "type": "struct"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<(core::felt252, core::integer::u64)>"
+                }
+              ],
+              "name": "core::array::Span::<(core::felt252, core::integer::u64)>",
+              "type": "struct"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<core::integer::u32>"
+                }
+              ],
+              "name": "core::array::Span::<core::integer::u32>",
+              "type": "struct"
+            },
+            {
+              "items": [
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::felt252)>"
+                    }
+                  ],
+                  "name": "rewards",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::felt252, core::felt252)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::integer::u64)>"
+                    }
+                  ],
+                  "name": "distribute",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::integer::u64, core::integer::u64)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::integer::u64)>"
+                    }
+                  ],
+                  "name": "reconcile",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::integer::u64, core::integer::u64)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<core::integer::u32>"
+                    }
+                  ],
+                  "name": "count",
+                  "outputs": [
+                    {
+                      "type": "core::integer::u32"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                }
+              ],
+              "name": "settlement::ISettlement",
+              "type": "interface"
+            },
+            {
+              "kind": "enum",
+              "name": "settlement::settlement::Event",
+              "type": "event",
+              "variants": []
+            }
+          ],
+          "bytecode": 3803,
+          "compiled_hash": "0x250981315020f9f23df71ed084f691bdb03087f2e8990b5c17c27b09e27aa56",
+          "entries": {
+            "CONSTRUCTOR": [],
+            "EXTERNAL": [
+              {
+                "function_idx": 3,
+                "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+              },
+              {
+                "function_idx": 0,
+                "selector": "0xc4f69c5a540b12dc1972f35b6a4d869e650b9e8617cf155838305cfb43cfde"
+              },
+              {
+                "function_idx": 2,
+                "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+              },
+              {
+                "function_idx": 1,
+                "selector": "0x3f5ee3ea5f89bb62c6dbf9e6a46fac86b15fc7c224cb0f88a13f89aeded9e1f"
+              }
+            ],
+            "L1_HANDLER": []
+          },
+          "sierra": 1668,
+          "unsupported": null
+        },
+        "statements": {
+          "balances": 4174,
+          "guards": 5397,
+          "settlement": 6241
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 8979,
+            "gas": 8087000,
+            "holes": 2245,
+            "steps": 74218
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 14,
+            "gas": 37440,
+            "holes": 37,
+            "steps": 317
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 33,
+            "gas": 61160,
+            "holes": 3,
+            "steps": 544
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 10695,
+            "gas": 9906630,
+            "holes": 3079,
+            "steps": 90155
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 43,
+            "gas": 70150,
+            "holes": 11,
+            "steps": 590
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 17,
+            "gas": 48060,
+            "holes": 6,
+            "steps": 278
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 8255,
+            "gas": 7746620,
+            "holes": 2054,
+            "steps": 71323
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 7231,
+            "gas": 7243940,
+            "holes": 4,
+            "steps": 67218
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1927,
+            "gas": 2052540,
+            "holes": 262,
+            "steps": 16939
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1799,
+            "gas": 1976900,
+            "holes": 4,
+            "steps": 16298
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 22,
+            "gas": 60150,
+            "holes": 6,
+            "steps": 471
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23870,
+            "holes": 5,
+            "steps": 193
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "gas": 16900,
+            "holes": 2,
+            "steps": 125
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 11,
+            "gas": 27460,
+            "holes": 3,
+            "steps": 227
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 8,
+            "gas": 24850,
+            "holes": 3,
+            "steps": 203
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 9,
+            "gas": 24820,
+            "holes": 3,
+            "steps": 202
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 11,
+            "gas": 29700,
+            "holes": 7,
+            "steps": 249
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 13,
+            "gas": 48450,
+            "holes": 7,
+            "steps": 389
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 12,
+            "gas": 33770,
+            "holes": 4,
+            "steps": 238
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 20,
+            "gas": 69380,
+            "holes": 7,
+            "steps": 325
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 16,
+            "gas": 51360,
+            "holes": 5,
+            "steps": 341
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "gas": 20470,
+            "holes": 2,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 11,
+            "gas": 32170,
+            "holes": 3,
+            "steps": 257
+          },
+          "settlement::tests::baskets": {
+            "builtin.range_check_builtin": 13464,
+            "gas": 12502450,
+            "holes": 2246,
+            "steps": 114624,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::empty": {
+            "builtin.range_check_builtin": 24,
+            "gas": 185740,
+            "holes": 39,
+            "steps": 575,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::keys": {
+            "builtin.range_check_builtin": 54,
+            "gas": 170730,
+            "holes": 4,
+            "steps": 1016,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::mixed_credit": {
+            "builtin.range_check_builtin": 15180,
+            "gas": 15273580,
+            "holes": 3080,
+            "steps": 140076,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::one": {
+            "builtin.range_check_builtin": 67,
+            "gas": 238530,
+            "holes": 13,
+            "steps": 1039,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::repeated_credit": {
+            "builtin.range_check_builtin": 12404,
+            "gas": 12765250,
+            "holes": 2055,
+            "steps": 117996,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::repeated_points": {
+            "builtin.range_check_builtin": 9300,
+            "gas": 11596970,
+            "holes": 5,
+            "steps": 108691,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_credit": {
+            "builtin.range_check_builtin": 3212,
+            "gas": 3534690,
+            "holes": 263,
+            "steps": 30252,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_points": {
+            "builtin.range_check_builtin": 2316,
+            "gas": 3213290,
+            "holes": 5,
+            "steps": 27691,
+            "syscall.LibraryCall": 1
+          }
+        }
+      },
+      "off": {
+        "statements": {
+          "balances": 4174,
+          "guards": 5397,
+          "settlement": 6241
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 8979,
+            "gas": 8087000,
+            "holes": 2245,
+            "steps": 74218
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 14,
+            "gas": 37440,
+            "holes": 37,
+            "steps": 317
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 33,
+            "gas": 61160,
+            "holes": 3,
+            "steps": 544
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 10695,
+            "gas": 9906630,
+            "holes": 3079,
+            "steps": 90155
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 43,
+            "gas": 70150,
+            "holes": 11,
+            "steps": 590
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 17,
+            "gas": 48060,
+            "holes": 6,
+            "steps": 278
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 8255,
+            "gas": 7746620,
+            "holes": 2054,
+            "steps": 71323
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 7231,
+            "gas": 7243940,
+            "holes": 4,
+            "steps": 67218
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1927,
+            "gas": 2052540,
+            "holes": 262,
+            "steps": 16939
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1799,
+            "gas": 1976900,
+            "holes": 4,
+            "steps": 16298
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 22,
+            "gas": 60150,
+            "holes": 6,
+            "steps": 471
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23870,
+            "holes": 5,
+            "steps": 193
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "gas": 16900,
+            "holes": 2,
+            "steps": 125
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 11,
+            "gas": 27460,
+            "holes": 3,
+            "steps": 227
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 8,
+            "gas": 24850,
+            "holes": 3,
+            "steps": 203
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 9,
+            "gas": 24820,
+            "holes": 3,
+            "steps": 202
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 11,
+            "gas": 29700,
+            "holes": 7,
+            "steps": 249
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 13,
+            "gas": 48450,
+            "holes": 7,
+            "steps": 389
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 12,
+            "gas": 33770,
+            "holes": 4,
+            "steps": 238
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 20,
+            "gas": 69380,
+            "holes": 7,
+            "steps": 325
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 16,
+            "gas": 51360,
+            "holes": 5,
+            "steps": 341
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "gas": 20470,
+            "holes": 2,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 11,
+            "gas": 32170,
+            "holes": 3,
+            "steps": 257
+          },
+          "settlement::tests::baskets": {
+            "builtin.range_check_builtin": 13464,
+            "gas": 12502450,
+            "holes": 2246,
+            "steps": 114624,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::empty": {
+            "builtin.range_check_builtin": 24,
+            "gas": 185740,
+            "holes": 39,
+            "steps": 575,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::keys": {
+            "builtin.range_check_builtin": 54,
+            "gas": 170730,
+            "holes": 4,
+            "steps": 1016,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::mixed_credit": {
+            "builtin.range_check_builtin": 15180,
+            "gas": 15273580,
+            "holes": 3080,
+            "steps": 140076,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::one": {
+            "builtin.range_check_builtin": 67,
+            "gas": 238530,
+            "holes": 13,
+            "steps": 1039,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::repeated_credit": {
+            "builtin.range_check_builtin": 12404,
+            "gas": 12765250,
+            "holes": 2055,
+            "steps": 117996,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::repeated_points": {
+            "builtin.range_check_builtin": 9300,
+            "gas": 11596970,
+            "holes": 5,
+            "steps": 108691,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_credit": {
+            "builtin.range_check_builtin": 3212,
+            "gas": 3534690,
+            "holes": 263,
+            "steps": 30252,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_points": {
+            "builtin.range_check_builtin": 2316,
+            "gas": 3213290,
+            "holes": 5,
+            "steps": 27691,
+            "syscall.LibraryCall": 1
+          }
+        }
+      },
+      "on": {
+        "class": {
+          "abi": [
+            {
+              "interface_name": "settlement::ISettlement",
+              "name": "Settlement",
+              "type": "impl"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<(core::felt252, core::felt252)>"
+                }
+              ],
+              "name": "core::array::Span::<(core::felt252, core::felt252)>",
+              "type": "struct"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<(core::felt252, core::integer::u64)>"
+                }
+              ],
+              "name": "core::array::Span::<(core::felt252, core::integer::u64)>",
+              "type": "struct"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<core::integer::u32>"
+                }
+              ],
+              "name": "core::array::Span::<core::integer::u32>",
+              "type": "struct"
+            },
+            {
+              "items": [
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::felt252)>"
+                    }
+                  ],
+                  "name": "rewards",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::felt252, core::felt252)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::integer::u64)>"
+                    }
+                  ],
+                  "name": "distribute",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::integer::u64, core::integer::u64)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::integer::u64)>"
+                    }
+                  ],
+                  "name": "reconcile",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::integer::u64, core::integer::u64)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<core::integer::u32>"
+                    }
+                  ],
+                  "name": "count",
+                  "outputs": [
+                    {
+                      "type": "core::integer::u32"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                }
+              ],
+              "name": "settlement::ISettlement",
+              "type": "interface"
+            },
+            {
+              "kind": "enum",
+              "name": "settlement::settlement::Event",
+              "type": "event",
+              "variants": []
+            }
+          ],
+          "bytecode": 3803,
+          "compiled_hash": "0x250981315020f9f23df71ed084f691bdb03087f2e8990b5c17c27b09e27aa56",
+          "entries": {
+            "CONSTRUCTOR": [],
+            "EXTERNAL": [
+              {
+                "function_idx": 3,
+                "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+              },
+              {
+                "function_idx": 0,
+                "selector": "0xc4f69c5a540b12dc1972f35b6a4d869e650b9e8617cf155838305cfb43cfde"
+              },
+              {
+                "function_idx": 2,
+                "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+              },
+              {
+                "function_idx": 1,
+                "selector": "0x3f5ee3ea5f89bb62c6dbf9e6a46fac86b15fc7c224cb0f88a13f89aeded9e1f"
+              }
+            ],
+            "L1_HANDLER": []
+          },
+          "sierra": 1668,
+          "unsupported": null
+        },
+        "statements": {
+          "balances": 4174,
+          "guards": 5397,
+          "settlement": 6241
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 8979,
+            "gas": 8087000,
+            "holes": 2245,
+            "steps": 74218
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 14,
+            "gas": 37440,
+            "holes": 37,
+            "steps": 317
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 33,
+            "gas": 61160,
+            "holes": 3,
+            "steps": 544
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 10695,
+            "gas": 9906630,
+            "holes": 3079,
+            "steps": 90155
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 43,
+            "gas": 70150,
+            "holes": 11,
+            "steps": 590
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 17,
+            "gas": 48060,
+            "holes": 6,
+            "steps": 278
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 8255,
+            "gas": 7746620,
+            "holes": 2054,
+            "steps": 71323
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 7231,
+            "gas": 7243940,
+            "holes": 4,
+            "steps": 67218
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1927,
+            "gas": 2052540,
+            "holes": 262,
+            "steps": 16939
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1799,
+            "gas": 1976900,
+            "holes": 4,
+            "steps": 16298
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 22,
+            "gas": 60150,
+            "holes": 6,
+            "steps": 471
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23870,
+            "holes": 5,
+            "steps": 193
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "gas": 16900,
+            "holes": 2,
+            "steps": 125
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 11,
+            "gas": 27460,
+            "holes": 3,
+            "steps": 227
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 8,
+            "gas": 24850,
+            "holes": 3,
+            "steps": 203
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 9,
+            "gas": 24820,
+            "holes": 3,
+            "steps": 202
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 11,
+            "gas": 29700,
+            "holes": 7,
+            "steps": 249
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 13,
+            "gas": 48450,
+            "holes": 7,
+            "steps": 389
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 12,
+            "gas": 33770,
+            "holes": 4,
+            "steps": 238
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 20,
+            "gas": 69380,
+            "holes": 7,
+            "steps": 325
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 16,
+            "gas": 51360,
+            "holes": 5,
+            "steps": 341
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "gas": 20470,
+            "holes": 2,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 11,
+            "gas": 32170,
+            "holes": 3,
+            "steps": 257
+          },
+          "settlement::tests::baskets": {
+            "builtin.range_check_builtin": 13464,
+            "gas": 12502450,
+            "holes": 2246,
+            "steps": 114624,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::empty": {
+            "builtin.range_check_builtin": 24,
+            "gas": 185740,
+            "holes": 39,
+            "steps": 575,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::keys": {
+            "builtin.range_check_builtin": 54,
+            "gas": 170730,
+            "holes": 4,
+            "steps": 1016,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::mixed_credit": {
+            "builtin.range_check_builtin": 15180,
+            "gas": 15273580,
+            "holes": 3080,
+            "steps": 140076,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::one": {
+            "builtin.range_check_builtin": 67,
+            "gas": 238530,
+            "holes": 13,
+            "steps": 1039,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::repeated_credit": {
+            "builtin.range_check_builtin": 12404,
+            "gas": 12765250,
+            "holes": 2055,
+            "steps": 117996,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::repeated_points": {
+            "builtin.range_check_builtin": 9300,
+            "gas": 11596970,
+            "holes": 5,
+            "steps": 108691,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_credit": {
+            "builtin.range_check_builtin": 3212,
+            "gas": 3534690,
+            "holes": 263,
+            "steps": 30252,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_points": {
+            "builtin.range_check_builtin": 2316,
+            "gas": 3213290,
+            "holes": 5,
+            "steps": 27691,
+            "syscall.LibraryCall": 1
+          }
+        }
+      },
+      "rollback": {
+        "statements": {
+          "balances": 4174,
+          "guards": 5397,
+          "settlement": 6241
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 8979,
+            "gas": 8087000,
+            "holes": 2245,
+            "steps": 74218
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 14,
+            "gas": 37440,
+            "holes": 37,
+            "steps": 317
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 33,
+            "gas": 61160,
+            "holes": 3,
+            "steps": 544
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 10695,
+            "gas": 9906630,
+            "holes": 3079,
+            "steps": 90155
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 43,
+            "gas": 70150,
+            "holes": 11,
+            "steps": 590
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 17,
+            "gas": 48060,
+            "holes": 6,
+            "steps": 278
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 8255,
+            "gas": 7746620,
+            "holes": 2054,
+            "steps": 71323
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 7231,
+            "gas": 7243940,
+            "holes": 4,
+            "steps": 67218
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1927,
+            "gas": 2052540,
+            "holes": 262,
+            "steps": 16939
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1799,
+            "gas": 1976900,
+            "holes": 4,
+            "steps": 16298
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 22,
+            "gas": 60150,
+            "holes": 6,
+            "steps": 471
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23870,
+            "holes": 5,
+            "steps": 193
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "gas": 16900,
+            "holes": 2,
+            "steps": 125
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 11,
+            "gas": 27460,
+            "holes": 3,
+            "steps": 227
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 8,
+            "gas": 24850,
+            "holes": 3,
+            "steps": 203
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 9,
+            "gas": 24820,
+            "holes": 3,
+            "steps": 202
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 11,
+            "gas": 29700,
+            "holes": 7,
+            "steps": 249
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 13,
+            "gas": 48450,
+            "holes": 7,
+            "steps": 389
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 12,
+            "gas": 33770,
+            "holes": 4,
+            "steps": 238
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 20,
+            "gas": 69380,
+            "holes": 7,
+            "steps": 325
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 16,
+            "gas": 51360,
+            "holes": 5,
+            "steps": 341
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "gas": 20470,
+            "holes": 2,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 11,
+            "gas": 32170,
+            "holes": 3,
+            "steps": 257
+          },
+          "settlement::tests::baskets": {
+            "builtin.range_check_builtin": 13464,
+            "gas": 12502450,
+            "holes": 2246,
+            "steps": 114624,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::empty": {
+            "builtin.range_check_builtin": 24,
+            "gas": 185740,
+            "holes": 39,
+            "steps": 575,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::keys": {
+            "builtin.range_check_builtin": 54,
+            "gas": 170730,
+            "holes": 4,
+            "steps": 1016,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::mixed_credit": {
+            "builtin.range_check_builtin": 15180,
+            "gas": 15273580,
+            "holes": 3080,
+            "steps": 140076,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::one": {
+            "builtin.range_check_builtin": 67,
+            "gas": 238530,
+            "holes": 13,
+            "steps": 1039,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::repeated_credit": {
+            "builtin.range_check_builtin": 12404,
+            "gas": 12765250,
+            "holes": 2055,
+            "steps": 117996,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::repeated_points": {
+            "builtin.range_check_builtin": 9300,
+            "gas": 11596970,
+            "holes": 5,
+            "steps": 108691,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_credit": {
+            "builtin.range_check_builtin": 3212,
+            "gas": 3534690,
+            "holes": 263,
+            "steps": 30252,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_points": {
+            "builtin.range_check_builtin": 2316,
+            "gas": 3213290,
+            "holes": 5,
+            "steps": 27691,
+            "syscall.LibraryCall": 1
+          }
+        }
+      },
+      "ungassed": {
+        "statements": {
+          "balances": 4042,
+          "guards": 5358
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 6736,
+            "holes": 2246,
+            "refund": 9043650,
+            "steps": 65244
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 8,
+            "holes": 39,
+            "refund": 0,
+            "steps": 276
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 23,
+            "holes": 4,
+            "refund": 28350,
+            "steps": 478
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 8580,
+            "holes": 5194,
+            "refund": 12182400,
+            "steps": 79708
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 31,
+            "holes": 15,
+            "refund": 8100,
+            "steps": 522
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 14,
+            "holes": 6,
+            "refund": 12150,
+            "steps": 269
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 6196,
+            "holes": 2063,
+            "refund": 8262000,
+            "steps": 61044
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 5172,
+            "holes": 13,
+            "refund": 8262000,
+            "steps": 53854
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1540,
+            "holes": 391,
+            "refund": 518400,
+            "steps": 15260
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1412,
+            "holes": 133,
+            "refund": 518400,
+            "steps": 14222
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 16,
+            "holes": 8,
+            "refund": 0,
+            "steps": 441
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 6,
+            "holes": 7,
+            "refund": 4050,
+            "steps": 179
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "holes": 3,
+            "refund": 4050,
+            "steps": 126
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 9,
+            "holes": 5,
+            "refund": 16200,
+            "steps": 217
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 6,
+            "holes": 6,
+            "refund": 4050,
+            "steps": 192
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 7,
+            "holes": 5,
+            "refund": 8100,
+            "steps": 192
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 7,
+            "holes": 9,
+            "refund": 8100,
+            "steps": 227
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 9,
+            "holes": 13,
+            "refund": 4050,
+            "steps": 363
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 10,
+            "holes": 6,
+            "refund": 12150,
+            "steps": 228
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 18,
+            "holes": 9,
+            "refund": 32400,
+            "steps": 315
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 13,
+            "holes": 7,
+            "refund": 20250,
+            "steps": 326
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "holes": 2,
+            "refund": 0,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 8,
+            "holes": 6,
+            "refund": 0,
+            "steps": 241
+          }
+        }
+      },
+      "ungassed-on": {
+        "statements": {
+          "balances": 4042,
+          "guards": 5358
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 6736,
+            "holes": 2246,
+            "refund": 9043650,
+            "steps": 65244
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 8,
+            "holes": 39,
+            "refund": 0,
+            "steps": 276
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 23,
+            "holes": 4,
+            "refund": 28350,
+            "steps": 478
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 8580,
+            "holes": 5194,
+            "refund": 12182400,
+            "steps": 79708
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 31,
+            "holes": 15,
+            "refund": 8100,
+            "steps": 522
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 14,
+            "holes": 6,
+            "refund": 12150,
+            "steps": 269
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 6196,
+            "holes": 2063,
+            "refund": 8262000,
+            "steps": 61044
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 5172,
+            "holes": 13,
+            "refund": 8262000,
+            "steps": 53854
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1540,
+            "holes": 391,
+            "refund": 518400,
+            "steps": 15260
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1412,
+            "holes": 133,
+            "refund": 518400,
+            "steps": 14222
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 16,
+            "holes": 8,
+            "refund": 0,
+            "steps": 441
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 6,
+            "holes": 7,
+            "refund": 4050,
+            "steps": 179
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "holes": 3,
+            "refund": 4050,
+            "steps": 126
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 9,
+            "holes": 5,
+            "refund": 16200,
+            "steps": 217
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 6,
+            "holes": 6,
+            "refund": 4050,
+            "steps": 192
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 7,
+            "holes": 5,
+            "refund": 8100,
+            "steps": 192
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 7,
+            "holes": 9,
+            "refund": 8100,
+            "steps": 227
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 9,
+            "holes": 13,
+            "refund": 4050,
+            "steps": 363
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 10,
+            "holes": 6,
+            "refund": 12150,
+            "steps": 228
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 18,
+            "holes": 9,
+            "refund": 32400,
+            "steps": 315
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 13,
+            "holes": 7,
+            "refund": 20250,
+            "steps": 326
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "holes": 2,
+            "refund": 0,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 8,
+            "holes": 6,
+            "refund": 0,
+            "steps": 241
+          }
+        }
+      }
+    },
+    "B": {
+      "default": {
+        "class": {
+          "abi": [
+            {
+              "interface_name": "settlement::ISettlement",
+              "name": "Settlement",
+              "type": "impl"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<(core::felt252, core::felt252)>"
+                }
+              ],
+              "name": "core::array::Span::<(core::felt252, core::felt252)>",
+              "type": "struct"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<(core::felt252, core::integer::u64)>"
+                }
+              ],
+              "name": "core::array::Span::<(core::felt252, core::integer::u64)>",
+              "type": "struct"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<core::integer::u32>"
+                }
+              ],
+              "name": "core::array::Span::<core::integer::u32>",
+              "type": "struct"
+            },
+            {
+              "items": [
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::felt252)>"
+                    }
+                  ],
+                  "name": "rewards",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::felt252, core::felt252)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::integer::u64)>"
+                    }
+                  ],
+                  "name": "distribute",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::integer::u64, core::integer::u64)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::integer::u64)>"
+                    }
+                  ],
+                  "name": "reconcile",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::integer::u64, core::integer::u64)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<core::integer::u32>"
+                    }
+                  ],
+                  "name": "count",
+                  "outputs": [
+                    {
+                      "type": "core::integer::u32"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                }
+              ],
+              "name": "settlement::ISettlement",
+              "type": "interface"
+            },
+            {
+              "kind": "enum",
+              "name": "settlement::settlement::Event",
+              "type": "event",
+              "variants": []
+            }
+          ],
+          "bytecode": 3803,
+          "compiled_hash": "0x250981315020f9f23df71ed084f691bdb03087f2e8990b5c17c27b09e27aa56",
+          "entries": {
+            "CONSTRUCTOR": [],
+            "EXTERNAL": [
+              {
+                "function_idx": 3,
+                "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+              },
+              {
+                "function_idx": 0,
+                "selector": "0xc4f69c5a540b12dc1972f35b6a4d869e650b9e8617cf155838305cfb43cfde"
+              },
+              {
+                "function_idx": 2,
+                "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+              },
+              {
+                "function_idx": 1,
+                "selector": "0x3f5ee3ea5f89bb62c6dbf9e6a46fac86b15fc7c224cb0f88a13f89aeded9e1f"
+              }
+            ],
+            "L1_HANDLER": []
+          },
+          "sierra": 1668,
+          "unsupported": null
+        },
+        "statements": {
+          "balances": 4174,
+          "guards": 5397,
+          "settlement": 6241
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 8979,
+            "gas": 8087000,
+            "holes": 2245,
+            "steps": 74218
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 14,
+            "gas": 37440,
+            "holes": 37,
+            "steps": 317
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 33,
+            "gas": 61160,
+            "holes": 3,
+            "steps": 544
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 10695,
+            "gas": 9906630,
+            "holes": 3079,
+            "steps": 90155
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 43,
+            "gas": 70150,
+            "holes": 11,
+            "steps": 590
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 17,
+            "gas": 48060,
+            "holes": 6,
+            "steps": 278
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 8255,
+            "gas": 7746620,
+            "holes": 2054,
+            "steps": 71323
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 7231,
+            "gas": 7243940,
+            "holes": 4,
+            "steps": 67218
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1927,
+            "gas": 2052540,
+            "holes": 262,
+            "steps": 16939
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1799,
+            "gas": 1976900,
+            "holes": 4,
+            "steps": 16298
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 22,
+            "gas": 60150,
+            "holes": 6,
+            "steps": 471
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23870,
+            "holes": 5,
+            "steps": 193
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "gas": 16900,
+            "holes": 2,
+            "steps": 125
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 11,
+            "gas": 27460,
+            "holes": 3,
+            "steps": 227
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 8,
+            "gas": 24850,
+            "holes": 3,
+            "steps": 203
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 9,
+            "gas": 24820,
+            "holes": 3,
+            "steps": 202
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 11,
+            "gas": 29700,
+            "holes": 7,
+            "steps": 249
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 13,
+            "gas": 48450,
+            "holes": 7,
+            "steps": 389
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 12,
+            "gas": 33770,
+            "holes": 4,
+            "steps": 238
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 20,
+            "gas": 69380,
+            "holes": 7,
+            "steps": 325
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 16,
+            "gas": 51360,
+            "holes": 5,
+            "steps": 341
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "gas": 20470,
+            "holes": 2,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 11,
+            "gas": 32170,
+            "holes": 3,
+            "steps": 257
+          },
+          "settlement::tests::baskets": {
+            "builtin.range_check_builtin": 13464,
+            "gas": 12502450,
+            "holes": 2246,
+            "steps": 114624,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::empty": {
+            "builtin.range_check_builtin": 24,
+            "gas": 185740,
+            "holes": 39,
+            "steps": 575,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::keys": {
+            "builtin.range_check_builtin": 54,
+            "gas": 170730,
+            "holes": 4,
+            "steps": 1016,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::mixed_credit": {
+            "builtin.range_check_builtin": 15180,
+            "gas": 15273580,
+            "holes": 3080,
+            "steps": 140076,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::one": {
+            "builtin.range_check_builtin": 67,
+            "gas": 238530,
+            "holes": 13,
+            "steps": 1039,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::repeated_credit": {
+            "builtin.range_check_builtin": 12404,
+            "gas": 12765250,
+            "holes": 2055,
+            "steps": 117996,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::repeated_points": {
+            "builtin.range_check_builtin": 9300,
+            "gas": 11596970,
+            "holes": 5,
+            "steps": 108691,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_credit": {
+            "builtin.range_check_builtin": 3212,
+            "gas": 3534690,
+            "holes": 263,
+            "steps": 30252,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_points": {
+            "builtin.range_check_builtin": 2316,
+            "gas": 3213290,
+            "holes": 5,
+            "steps": 27691,
+            "syscall.LibraryCall": 1
+          }
+        }
+      },
+      "off": {
+        "statements": {
+          "balances": 4174,
+          "guards": 5397,
+          "settlement": 6241
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 8979,
+            "gas": 8087000,
+            "holes": 2245,
+            "steps": 74218
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 14,
+            "gas": 37440,
+            "holes": 37,
+            "steps": 317
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 33,
+            "gas": 61160,
+            "holes": 3,
+            "steps": 544
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 10695,
+            "gas": 9906630,
+            "holes": 3079,
+            "steps": 90155
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 43,
+            "gas": 70150,
+            "holes": 11,
+            "steps": 590
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 17,
+            "gas": 48060,
+            "holes": 6,
+            "steps": 278
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 8255,
+            "gas": 7746620,
+            "holes": 2054,
+            "steps": 71323
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 7231,
+            "gas": 7243940,
+            "holes": 4,
+            "steps": 67218
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1927,
+            "gas": 2052540,
+            "holes": 262,
+            "steps": 16939
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1799,
+            "gas": 1976900,
+            "holes": 4,
+            "steps": 16298
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 22,
+            "gas": 60150,
+            "holes": 6,
+            "steps": 471
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23870,
+            "holes": 5,
+            "steps": 193
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "gas": 16900,
+            "holes": 2,
+            "steps": 125
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 11,
+            "gas": 27460,
+            "holes": 3,
+            "steps": 227
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 8,
+            "gas": 24850,
+            "holes": 3,
+            "steps": 203
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 9,
+            "gas": 24820,
+            "holes": 3,
+            "steps": 202
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 11,
+            "gas": 29700,
+            "holes": 7,
+            "steps": 249
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 13,
+            "gas": 48450,
+            "holes": 7,
+            "steps": 389
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 12,
+            "gas": 33770,
+            "holes": 4,
+            "steps": 238
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 20,
+            "gas": 69380,
+            "holes": 7,
+            "steps": 325
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 16,
+            "gas": 51360,
+            "holes": 5,
+            "steps": 341
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "gas": 20470,
+            "holes": 2,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 11,
+            "gas": 32170,
+            "holes": 3,
+            "steps": 257
+          },
+          "settlement::tests::baskets": {
+            "builtin.range_check_builtin": 13464,
+            "gas": 12502450,
+            "holes": 2246,
+            "steps": 114624,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::empty": {
+            "builtin.range_check_builtin": 24,
+            "gas": 185740,
+            "holes": 39,
+            "steps": 575,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::keys": {
+            "builtin.range_check_builtin": 54,
+            "gas": 170730,
+            "holes": 4,
+            "steps": 1016,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::mixed_credit": {
+            "builtin.range_check_builtin": 15180,
+            "gas": 15273580,
+            "holes": 3080,
+            "steps": 140076,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::one": {
+            "builtin.range_check_builtin": 67,
+            "gas": 238530,
+            "holes": 13,
+            "steps": 1039,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::repeated_credit": {
+            "builtin.range_check_builtin": 12404,
+            "gas": 12765250,
+            "holes": 2055,
+            "steps": 117996,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::repeated_points": {
+            "builtin.range_check_builtin": 9300,
+            "gas": 11596970,
+            "holes": 5,
+            "steps": 108691,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_credit": {
+            "builtin.range_check_builtin": 3212,
+            "gas": 3534690,
+            "holes": 263,
+            "steps": 30252,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_points": {
+            "builtin.range_check_builtin": 2316,
+            "gas": 3213290,
+            "holes": 5,
+            "steps": 27691,
+            "syscall.LibraryCall": 1
+          }
+        }
+      },
+      "on": {
+        "class": {
+          "abi": [
+            {
+              "interface_name": "settlement::ISettlement",
+              "name": "Settlement",
+              "type": "impl"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<(core::felt252, core::felt252)>"
+                }
+              ],
+              "name": "core::array::Span::<(core::felt252, core::felt252)>",
+              "type": "struct"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<(core::felt252, core::integer::u64)>"
+                }
+              ],
+              "name": "core::array::Span::<(core::felt252, core::integer::u64)>",
+              "type": "struct"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<core::integer::u32>"
+                }
+              ],
+              "name": "core::array::Span::<core::integer::u32>",
+              "type": "struct"
+            },
+            {
+              "items": [
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::felt252)>"
+                    }
+                  ],
+                  "name": "rewards",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::felt252, core::felt252)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::integer::u64)>"
+                    }
+                  ],
+                  "name": "distribute",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::integer::u64, core::integer::u64)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::integer::u64)>"
+                    }
+                  ],
+                  "name": "reconcile",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::integer::u64, core::integer::u64)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<core::integer::u32>"
+                    }
+                  ],
+                  "name": "count",
+                  "outputs": [
+                    {
+                      "type": "core::integer::u32"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                }
+              ],
+              "name": "settlement::ISettlement",
+              "type": "interface"
+            },
+            {
+              "kind": "enum",
+              "name": "settlement::settlement::Event",
+              "type": "event",
+              "variants": []
+            }
+          ],
+          "bytecode": 3798,
+          "compiled_hash": "0x51974893f6d49b860b8043da5424f6c5de5a245d06b271d7da29dd594613aa1",
+          "entries": {
+            "CONSTRUCTOR": [],
+            "EXTERNAL": [
+              {
+                "function_idx": 3,
+                "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+              },
+              {
+                "function_idx": 0,
+                "selector": "0xc4f69c5a540b12dc1972f35b6a4d869e650b9e8617cf155838305cfb43cfde"
+              },
+              {
+                "function_idx": 2,
+                "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+              },
+              {
+                "function_idx": 1,
+                "selector": "0x3f5ee3ea5f89bb62c6dbf9e6a46fac86b15fc7c224cb0f88a13f89aeded9e1f"
+              }
+            ],
+            "L1_HANDLER": []
+          },
+          "sierra": 1665,
+          "unsupported": null
+        },
+        "statements": {
+          "balances": 4165,
+          "guards": 5368,
+          "settlement": 6232
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 8979,
+            "gas": 8087000,
+            "holes": 2245,
+            "steps": 74218
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 14,
+            "gas": 37440,
+            "holes": 37,
+            "steps": 317
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 28,
+            "gas": 55310,
+            "holes": 3,
+            "steps": 489
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 9671,
+            "gas": 8606150,
+            "holes": 3079,
+            "steps": 77867
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 42,
+            "gas": 68980,
+            "holes": 11,
+            "steps": 579
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 17,
+            "gas": 48060,
+            "holes": 6,
+            "steps": 278
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 8255,
+            "gas": 7746620,
+            "holes": 2054,
+            "steps": 71323
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 6207,
+            "gas": 6045860,
+            "holes": 4,
+            "steps": 55954
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1927,
+            "gas": 2052540,
+            "holes": 262,
+            "steps": 16939
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1671,
+            "gas": 1827140,
+            "holes": 4,
+            "steps": 14890
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 22,
+            "gas": 60150,
+            "holes": 6,
+            "steps": 471
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23870,
+            "holes": 5,
+            "steps": 193
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 5,
+            "gas": 15730,
+            "holes": 2,
+            "steps": 114
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23550,
+            "holes": 3,
+            "steps": 190
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 8,
+            "gas": 24850,
+            "holes": 3,
+            "steps": 203
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 9,
+            "gas": 24820,
+            "holes": 3,
+            "steps": 202
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 11,
+            "gas": 29700,
+            "holes": 7,
+            "steps": 249
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 13,
+            "gas": 48450,
+            "holes": 7,
+            "steps": 389
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 12,
+            "gas": 33770,
+            "holes": 4,
+            "steps": 238
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 17,
+            "gas": 49940,
+            "holes": 7,
+            "steps": 290
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 16,
+            "gas": 51360,
+            "holes": 5,
+            "steps": 341
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "gas": 20470,
+            "holes": 2,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 11,
+            "gas": 32170,
+            "holes": 3,
+            "steps": 257
+          },
+          "settlement::tests::baskets": {
+            "builtin.range_check_builtin": 13464,
+            "gas": 12502450,
+            "holes": 2246,
+            "steps": 114624,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::empty": {
+            "builtin.range_check_builtin": 24,
+            "gas": 185740,
+            "holes": 39,
+            "steps": 575,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::keys": {
+            "builtin.range_check_builtin": 49,
+            "gas": 164880,
+            "holes": 4,
+            "steps": 961,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::mixed_credit": {
+            "builtin.range_check_builtin": 14156,
+            "gas": 13973100,
+            "holes": 3080,
+            "steps": 127788,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::one": {
+            "builtin.range_check_builtin": 66,
+            "gas": 237360,
+            "holes": 13,
+            "steps": 1028,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::repeated_credit": {
+            "builtin.range_check_builtin": 12404,
+            "gas": 12765250,
+            "holes": 2055,
+            "steps": 117996,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::repeated_points": {
+            "builtin.range_check_builtin": 8276,
+            "gas": 10398890,
+            "holes": 5,
+            "steps": 97427,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_credit": {
+            "builtin.range_check_builtin": 3212,
+            "gas": 3534690,
+            "holes": 263,
+            "steps": 30252,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_points": {
+            "builtin.range_check_builtin": 2188,
+            "gas": 3063530,
+            "holes": 5,
+            "steps": 26283,
+            "syscall.LibraryCall": 1
+          }
+        }
+      },
+      "rollback": {
+        "statements": {
+          "balances": 4174,
+          "guards": 5397,
+          "settlement": 6241
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 8979,
+            "gas": 8087000,
+            "holes": 2245,
+            "steps": 74218
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 14,
+            "gas": 37440,
+            "holes": 37,
+            "steps": 317
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 33,
+            "gas": 61160,
+            "holes": 3,
+            "steps": 544
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 10695,
+            "gas": 9906630,
+            "holes": 3079,
+            "steps": 90155
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 43,
+            "gas": 70150,
+            "holes": 11,
+            "steps": 590
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 17,
+            "gas": 48060,
+            "holes": 6,
+            "steps": 278
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 8255,
+            "gas": 7746620,
+            "holes": 2054,
+            "steps": 71323
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 7231,
+            "gas": 7243940,
+            "holes": 4,
+            "steps": 67218
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1927,
+            "gas": 2052540,
+            "holes": 262,
+            "steps": 16939
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1799,
+            "gas": 1976900,
+            "holes": 4,
+            "steps": 16298
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 22,
+            "gas": 60150,
+            "holes": 6,
+            "steps": 471
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23870,
+            "holes": 5,
+            "steps": 193
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "gas": 16900,
+            "holes": 2,
+            "steps": 125
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 11,
+            "gas": 27460,
+            "holes": 3,
+            "steps": 227
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 8,
+            "gas": 24850,
+            "holes": 3,
+            "steps": 203
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 9,
+            "gas": 24820,
+            "holes": 3,
+            "steps": 202
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 11,
+            "gas": 29700,
+            "holes": 7,
+            "steps": 249
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 13,
+            "gas": 48450,
+            "holes": 7,
+            "steps": 389
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 12,
+            "gas": 33770,
+            "holes": 4,
+            "steps": 238
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 20,
+            "gas": 69380,
+            "holes": 7,
+            "steps": 325
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 16,
+            "gas": 51360,
+            "holes": 5,
+            "steps": 341
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "gas": 20470,
+            "holes": 2,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 11,
+            "gas": 32170,
+            "holes": 3,
+            "steps": 257
+          },
+          "settlement::tests::baskets": {
+            "builtin.range_check_builtin": 13464,
+            "gas": 12502450,
+            "holes": 2246,
+            "steps": 114624,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::empty": {
+            "builtin.range_check_builtin": 24,
+            "gas": 185740,
+            "holes": 39,
+            "steps": 575,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::keys": {
+            "builtin.range_check_builtin": 54,
+            "gas": 170730,
+            "holes": 4,
+            "steps": 1016,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::mixed_credit": {
+            "builtin.range_check_builtin": 15180,
+            "gas": 15273580,
+            "holes": 3080,
+            "steps": 140076,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::one": {
+            "builtin.range_check_builtin": 67,
+            "gas": 238530,
+            "holes": 13,
+            "steps": 1039,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::repeated_credit": {
+            "builtin.range_check_builtin": 12404,
+            "gas": 12765250,
+            "holes": 2055,
+            "steps": 117996,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::repeated_points": {
+            "builtin.range_check_builtin": 9300,
+            "gas": 11596970,
+            "holes": 5,
+            "steps": 108691,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_credit": {
+            "builtin.range_check_builtin": 3212,
+            "gas": 3534690,
+            "holes": 263,
+            "steps": 30252,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_points": {
+            "builtin.range_check_builtin": 2316,
+            "gas": 3213290,
+            "holes": 5,
+            "steps": 27691,
+            "syscall.LibraryCall": 1
+          }
+        }
+      },
+      "ungassed": {
+        "statements": {
+          "balances": 4042,
+          "guards": 5358
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 6736,
+            "holes": 2246,
+            "refund": 9043650,
+            "steps": 65244
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 8,
+            "holes": 39,
+            "refund": 0,
+            "steps": 276
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 23,
+            "holes": 4,
+            "refund": 28350,
+            "steps": 478
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 8580,
+            "holes": 5194,
+            "refund": 12182400,
+            "steps": 79708
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 31,
+            "holes": 15,
+            "refund": 8100,
+            "steps": 522
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 14,
+            "holes": 6,
+            "refund": 12150,
+            "steps": 269
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 6196,
+            "holes": 2063,
+            "refund": 8262000,
+            "steps": 61044
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 5172,
+            "holes": 13,
+            "refund": 8262000,
+            "steps": 53854
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1540,
+            "holes": 391,
+            "refund": 518400,
+            "steps": 15260
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1412,
+            "holes": 133,
+            "refund": 518400,
+            "steps": 14222
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 16,
+            "holes": 8,
+            "refund": 0,
+            "steps": 441
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 6,
+            "holes": 7,
+            "refund": 4050,
+            "steps": 179
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "holes": 3,
+            "refund": 4050,
+            "steps": 126
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 9,
+            "holes": 5,
+            "refund": 16200,
+            "steps": 217
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 6,
+            "holes": 6,
+            "refund": 4050,
+            "steps": 192
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 7,
+            "holes": 5,
+            "refund": 8100,
+            "steps": 192
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 7,
+            "holes": 9,
+            "refund": 8100,
+            "steps": 227
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 9,
+            "holes": 13,
+            "refund": 4050,
+            "steps": 363
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 10,
+            "holes": 6,
+            "refund": 12150,
+            "steps": 228
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 18,
+            "holes": 9,
+            "refund": 32400,
+            "steps": 315
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 13,
+            "holes": 7,
+            "refund": 20250,
+            "steps": 326
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "holes": 2,
+            "refund": 0,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 8,
+            "holes": 6,
+            "refund": 0,
+            "steps": 241
+          }
+        }
+      },
+      "ungassed-on": {
+        "statements": {
+          "balances": 4033,
+          "guards": 5329
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 6736,
+            "holes": 2246,
+            "refund": 9043650,
+            "steps": 65244
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 8,
+            "holes": 39,
+            "refund": 0,
+            "steps": 276
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 18,
+            "holes": 4,
+            "refund": 8100,
+            "steps": 423
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 7556,
+            "holes": 5194,
+            "refund": 8035200,
+            "steps": 67420
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 30,
+            "holes": 15,
+            "refund": 4050,
+            "steps": 511
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 14,
+            "holes": 6,
+            "refund": 12150,
+            "steps": 269
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 6196,
+            "holes": 2063,
+            "refund": 8262000,
+            "steps": 61044
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 4148,
+            "holes": 13,
+            "refund": 4114800,
+            "steps": 42590
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1540,
+            "holes": 391,
+            "refund": 518400,
+            "steps": 15260
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1284,
+            "holes": 133,
+            "refund": 0,
+            "steps": 12814
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 16,
+            "holes": 8,
+            "refund": 0,
+            "steps": 441
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 6,
+            "holes": 7,
+            "refund": 4050,
+            "steps": 179
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 5,
+            "holes": 3,
+            "refund": 0,
+            "steps": 115
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 6,
+            "holes": 5,
+            "refund": 4050,
+            "steps": 180
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 6,
+            "holes": 6,
+            "refund": 4050,
+            "steps": 192
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 7,
+            "holes": 5,
+            "refund": 8100,
+            "steps": 192
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 7,
+            "holes": 9,
+            "refund": 8100,
+            "steps": 227
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 9,
+            "holes": 13,
+            "refund": 4050,
+            "steps": 363
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 10,
+            "holes": 6,
+            "refund": 12150,
+            "steps": 228
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 15,
+            "holes": 9,
+            "refund": 20250,
+            "steps": 280
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 13,
+            "holes": 7,
+            "refund": 20250,
+            "steps": 326
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "holes": 2,
+            "refund": 0,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 8,
+            "holes": 6,
+            "refund": 0,
+            "steps": 241
+          }
+        }
+      }
+    },
+    "C": {
+      "default": {
+        "class": {
+          "abi": [
+            {
+              "interface_name": "settlement::ISettlement",
+              "name": "Settlement",
+              "type": "impl"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<(core::felt252, core::felt252)>"
+                }
+              ],
+              "name": "core::array::Span::<(core::felt252, core::felt252)>",
+              "type": "struct"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<(core::felt252, core::integer::u64)>"
+                }
+              ],
+              "name": "core::array::Span::<(core::felt252, core::integer::u64)>",
+              "type": "struct"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<core::integer::u32>"
+                }
+              ],
+              "name": "core::array::Span::<core::integer::u32>",
+              "type": "struct"
+            },
+            {
+              "items": [
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::felt252)>"
+                    }
+                  ],
+                  "name": "rewards",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::felt252, core::felt252)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::integer::u64)>"
+                    }
+                  ],
+                  "name": "distribute",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::integer::u64, core::integer::u64)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::integer::u64)>"
+                    }
+                  ],
+                  "name": "reconcile",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::integer::u64, core::integer::u64)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<core::integer::u32>"
+                    }
+                  ],
+                  "name": "count",
+                  "outputs": [
+                    {
+                      "type": "core::integer::u32"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                }
+              ],
+              "name": "settlement::ISettlement",
+              "type": "interface"
+            },
+            {
+              "kind": "enum",
+              "name": "settlement::settlement::Event",
+              "type": "event",
+              "variants": []
+            }
+          ],
+          "bytecode": 3803,
+          "compiled_hash": "0x250981315020f9f23df71ed084f691bdb03087f2e8990b5c17c27b09e27aa56",
+          "entries": {
+            "CONSTRUCTOR": [],
+            "EXTERNAL": [
+              {
+                "function_idx": 3,
+                "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+              },
+              {
+                "function_idx": 0,
+                "selector": "0xc4f69c5a540b12dc1972f35b6a4d869e650b9e8617cf155838305cfb43cfde"
+              },
+              {
+                "function_idx": 2,
+                "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+              },
+              {
+                "function_idx": 1,
+                "selector": "0x3f5ee3ea5f89bb62c6dbf9e6a46fac86b15fc7c224cb0f88a13f89aeded9e1f"
+              }
+            ],
+            "L1_HANDLER": []
+          },
+          "sierra": 1668,
+          "unsupported": null
+        },
+        "statements": {
+          "balances": 4174,
+          "guards": 5397,
+          "settlement": 6241
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 8979,
+            "gas": 8087000,
+            "holes": 2245,
+            "steps": 74218
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 14,
+            "gas": 37440,
+            "holes": 37,
+            "steps": 317
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 33,
+            "gas": 61160,
+            "holes": 3,
+            "steps": 544
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 10695,
+            "gas": 9906630,
+            "holes": 3079,
+            "steps": 90155
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 43,
+            "gas": 70150,
+            "holes": 11,
+            "steps": 590
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 17,
+            "gas": 48060,
+            "holes": 6,
+            "steps": 278
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 8255,
+            "gas": 7746620,
+            "holes": 2054,
+            "steps": 71323
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 7231,
+            "gas": 7243940,
+            "holes": 4,
+            "steps": 67218
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1927,
+            "gas": 2052540,
+            "holes": 262,
+            "steps": 16939
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1799,
+            "gas": 1976900,
+            "holes": 4,
+            "steps": 16298
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 22,
+            "gas": 60150,
+            "holes": 6,
+            "steps": 471
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23870,
+            "holes": 5,
+            "steps": 193
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "gas": 16900,
+            "holes": 2,
+            "steps": 125
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 11,
+            "gas": 27460,
+            "holes": 3,
+            "steps": 227
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 8,
+            "gas": 24850,
+            "holes": 3,
+            "steps": 203
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 9,
+            "gas": 24820,
+            "holes": 3,
+            "steps": 202
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 11,
+            "gas": 29700,
+            "holes": 7,
+            "steps": 249
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 13,
+            "gas": 48450,
+            "holes": 7,
+            "steps": 389
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 12,
+            "gas": 33770,
+            "holes": 4,
+            "steps": 238
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 20,
+            "gas": 69380,
+            "holes": 7,
+            "steps": 325
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 16,
+            "gas": 51360,
+            "holes": 5,
+            "steps": 341
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "gas": 20470,
+            "holes": 2,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 11,
+            "gas": 32170,
+            "holes": 3,
+            "steps": 257
+          },
+          "settlement::tests::baskets": {
+            "builtin.range_check_builtin": 13464,
+            "gas": 12502450,
+            "holes": 2246,
+            "steps": 114624,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::empty": {
+            "builtin.range_check_builtin": 24,
+            "gas": 185740,
+            "holes": 39,
+            "steps": 575,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::keys": {
+            "builtin.range_check_builtin": 54,
+            "gas": 170730,
+            "holes": 4,
+            "steps": 1016,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::mixed_credit": {
+            "builtin.range_check_builtin": 15180,
+            "gas": 15273580,
+            "holes": 3080,
+            "steps": 140076,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::one": {
+            "builtin.range_check_builtin": 67,
+            "gas": 238530,
+            "holes": 13,
+            "steps": 1039,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::repeated_credit": {
+            "builtin.range_check_builtin": 12404,
+            "gas": 12765250,
+            "holes": 2055,
+            "steps": 117996,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::repeated_points": {
+            "builtin.range_check_builtin": 9300,
+            "gas": 11596970,
+            "holes": 5,
+            "steps": 108691,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_credit": {
+            "builtin.range_check_builtin": 3212,
+            "gas": 3534690,
+            "holes": 263,
+            "steps": 30252,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_points": {
+            "builtin.range_check_builtin": 2316,
+            "gas": 3213290,
+            "holes": 5,
+            "steps": 27691,
+            "syscall.LibraryCall": 1
+          }
+        }
+      },
+      "off": {
+        "statements": {
+          "balances": 4174,
+          "guards": 5397,
+          "settlement": 6241
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 8979,
+            "gas": 8087000,
+            "holes": 2245,
+            "steps": 74218
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 14,
+            "gas": 37440,
+            "holes": 37,
+            "steps": 317
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 33,
+            "gas": 61160,
+            "holes": 3,
+            "steps": 544
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 10695,
+            "gas": 9906630,
+            "holes": 3079,
+            "steps": 90155
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 43,
+            "gas": 70150,
+            "holes": 11,
+            "steps": 590
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 17,
+            "gas": 48060,
+            "holes": 6,
+            "steps": 278
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 8255,
+            "gas": 7746620,
+            "holes": 2054,
+            "steps": 71323
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 7231,
+            "gas": 7243940,
+            "holes": 4,
+            "steps": 67218
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1927,
+            "gas": 2052540,
+            "holes": 262,
+            "steps": 16939
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1799,
+            "gas": 1976900,
+            "holes": 4,
+            "steps": 16298
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 22,
+            "gas": 60150,
+            "holes": 6,
+            "steps": 471
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23870,
+            "holes": 5,
+            "steps": 193
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "gas": 16900,
+            "holes": 2,
+            "steps": 125
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 11,
+            "gas": 27460,
+            "holes": 3,
+            "steps": 227
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 8,
+            "gas": 24850,
+            "holes": 3,
+            "steps": 203
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 9,
+            "gas": 24820,
+            "holes": 3,
+            "steps": 202
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 11,
+            "gas": 29700,
+            "holes": 7,
+            "steps": 249
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 13,
+            "gas": 48450,
+            "holes": 7,
+            "steps": 389
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 12,
+            "gas": 33770,
+            "holes": 4,
+            "steps": 238
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 20,
+            "gas": 69380,
+            "holes": 7,
+            "steps": 325
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 16,
+            "gas": 51360,
+            "holes": 5,
+            "steps": 341
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "gas": 20470,
+            "holes": 2,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 11,
+            "gas": 32170,
+            "holes": 3,
+            "steps": 257
+          },
+          "settlement::tests::baskets": {
+            "builtin.range_check_builtin": 13464,
+            "gas": 12502450,
+            "holes": 2246,
+            "steps": 114624,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::empty": {
+            "builtin.range_check_builtin": 24,
+            "gas": 185740,
+            "holes": 39,
+            "steps": 575,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::keys": {
+            "builtin.range_check_builtin": 54,
+            "gas": 170730,
+            "holes": 4,
+            "steps": 1016,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::mixed_credit": {
+            "builtin.range_check_builtin": 15180,
+            "gas": 15273580,
+            "holes": 3080,
+            "steps": 140076,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::one": {
+            "builtin.range_check_builtin": 67,
+            "gas": 238530,
+            "holes": 13,
+            "steps": 1039,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::repeated_credit": {
+            "builtin.range_check_builtin": 12404,
+            "gas": 12765250,
+            "holes": 2055,
+            "steps": 117996,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::repeated_points": {
+            "builtin.range_check_builtin": 9300,
+            "gas": 11596970,
+            "holes": 5,
+            "steps": 108691,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_credit": {
+            "builtin.range_check_builtin": 3212,
+            "gas": 3534690,
+            "holes": 263,
+            "steps": 30252,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_points": {
+            "builtin.range_check_builtin": 2316,
+            "gas": 3213290,
+            "holes": 5,
+            "steps": 27691,
+            "syscall.LibraryCall": 1
+          }
+        }
+      },
+      "on": {
+        "class": {
+          "abi": [
+            {
+              "interface_name": "settlement::ISettlement",
+              "name": "Settlement",
+              "type": "impl"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<(core::felt252, core::felt252)>"
+                }
+              ],
+              "name": "core::array::Span::<(core::felt252, core::felt252)>",
+              "type": "struct"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<(core::felt252, core::integer::u64)>"
+                }
+              ],
+              "name": "core::array::Span::<(core::felt252, core::integer::u64)>",
+              "type": "struct"
+            },
+            {
+              "members": [
+                {
+                  "name": "snapshot",
+                  "type": "@core::array::Array::<core::integer::u32>"
+                }
+              ],
+              "name": "core::array::Span::<core::integer::u32>",
+              "type": "struct"
+            },
+            {
+              "items": [
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::felt252)>"
+                    }
+                  ],
+                  "name": "rewards",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::felt252, core::felt252)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::integer::u64)>"
+                    }
+                  ],
+                  "name": "distribute",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::integer::u64, core::integer::u64)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<(core::felt252, core::integer::u64)>"
+                    }
+                  ],
+                  "name": "reconcile",
+                  "outputs": [
+                    {
+                      "type": "core::array::Array::<(core::felt252, core::integer::u64, core::integer::u64)>"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                },
+                {
+                  "inputs": [
+                    {
+                      "name": "items",
+                      "type": "core::array::Span::<core::integer::u32>"
+                    }
+                  ],
+                  "name": "count",
+                  "outputs": [
+                    {
+                      "type": "core::integer::u32"
+                    }
+                  ],
+                  "state_mutability": "view",
+                  "type": "function"
+                }
+              ],
+              "name": "settlement::ISettlement",
+              "type": "interface"
+            },
+            {
+              "kind": "enum",
+              "name": "settlement::settlement::Event",
+              "type": "event",
+              "variants": []
+            }
+          ],
+          "bytecode": 3795,
+          "compiled_hash": "0x6c83dbf71f209aeeb52df3abb4c360ffc6fa63fd0fa10966bd2dfbdd1ea22f9",
+          "entries": {
+            "CONSTRUCTOR": [],
+            "EXTERNAL": [
+              {
+                "function_idx": 3,
+                "selector": "0x2306b6ab1b4c67429442feb1e6d238135a6cfcaa471a01b0e336f01b048e38"
+              },
+              {
+                "function_idx": 0,
+                "selector": "0xc4f69c5a540b12dc1972f35b6a4d869e650b9e8617cf155838305cfb43cfde"
+              },
+              {
+                "function_idx": 2,
+                "selector": "0x3d500e65b3ceb5a68d44cf442d658fa88a439c29f2dfbe8a65d67f978a135cd"
+              },
+              {
+                "function_idx": 1,
+                "selector": "0x3f5ee3ea5f89bb62c6dbf9e6a46fac86b15fc7c224cb0f88a13f89aeded9e1f"
+              }
+            ],
+            "L1_HANDLER": []
+          },
+          "sierra": 1661,
+          "unsupported": null
+        },
+        "statements": {
+          "balances": 4153,
+          "guards": 5349,
+          "settlement": 6220
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 7859,
+            "gas": 6776600,
+            "holes": 2245,
+            "steps": 61898
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 14,
+            "gas": 37440,
+            "holes": 37,
+            "steps": 317
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 28,
+            "gas": 55310,
+            "holes": 3,
+            "steps": 489
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 8647,
+            "gas": 7408070,
+            "holes": 3079,
+            "steps": 66603
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 41,
+            "gas": 67810,
+            "holes": 11,
+            "steps": 568
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 15,
+            "gas": 40500,
+            "holes": 6,
+            "steps": 256
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 7231,
+            "gas": 6548540,
+            "holes": 2054,
+            "steps": 60059
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 6207,
+            "gas": 6045860,
+            "holes": 4,
+            "steps": 55954
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1799,
+            "gas": 1902780,
+            "holes": 262,
+            "steps": 15531
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1671,
+            "gas": 1827140,
+            "holes": 4,
+            "steps": 14890
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 22,
+            "gas": 60150,
+            "holes": 6,
+            "steps": 471
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23870,
+            "holes": 5,
+            "steps": 193
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 5,
+            "gas": 15730,
+            "holes": 2,
+            "steps": 114
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23550,
+            "holes": 3,
+            "steps": 190
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 8,
+            "gas": 24850,
+            "holes": 3,
+            "steps": 203
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 9,
+            "gas": 24820,
+            "holes": 3,
+            "steps": 202
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 11,
+            "gas": 29700,
+            "holes": 7,
+            "steps": 249
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 13,
+            "gas": 48450,
+            "holes": 7,
+            "steps": 389
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 11,
+            "gas": 27560,
+            "holes": 4,
+            "steps": 227
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 14,
+            "gas": 31340,
+            "holes": 7,
+            "steps": 257
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 14,
+            "gas": 38620,
+            "holes": 5,
+            "steps": 319
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "gas": 16130,
+            "holes": 2,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 11,
+            "gas": 32170,
+            "holes": 3,
+            "steps": 257
+          },
+          "settlement::tests::baskets": {
+            "builtin.range_check_builtin": 12344,
+            "gas": 11192050,
+            "holes": 2246,
+            "steps": 102304,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::empty": {
+            "builtin.range_check_builtin": 24,
+            "gas": 185740,
+            "holes": 39,
+            "steps": 575,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::keys": {
+            "builtin.range_check_builtin": 49,
+            "gas": 164880,
+            "holes": 4,
+            "steps": 961,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::mixed_credit": {
+            "builtin.range_check_builtin": 13132,
+            "gas": 12775020,
+            "holes": 3080,
+            "steps": 116524,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::one": {
+            "builtin.range_check_builtin": 65,
+            "gas": 236190,
+            "holes": 13,
+            "steps": 1017,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::repeated_credit": {
+            "builtin.range_check_builtin": 11380,
+            "gas": 11567170,
+            "holes": 2055,
+            "steps": 106732,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::repeated_points": {
+            "builtin.range_check_builtin": 8276,
+            "gas": 10398890,
+            "holes": 5,
+            "steps": 97427,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_credit": {
+            "builtin.range_check_builtin": 3084,
+            "gas": 3384930,
+            "holes": 263,
+            "steps": 28844,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_points": {
+            "builtin.range_check_builtin": 2188,
+            "gas": 3063530,
+            "holes": 5,
+            "steps": 26283,
+            "syscall.LibraryCall": 1
+          }
+        }
+      },
+      "rollback": {
+        "statements": {
+          "balances": 4174,
+          "guards": 5397,
+          "settlement": 6241
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 8979,
+            "gas": 8087000,
+            "holes": 2245,
+            "steps": 74218
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 14,
+            "gas": 37440,
+            "holes": 37,
+            "steps": 317
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 33,
+            "gas": 61160,
+            "holes": 3,
+            "steps": 544
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 10695,
+            "gas": 9906630,
+            "holes": 3079,
+            "steps": 90155
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 43,
+            "gas": 70150,
+            "holes": 11,
+            "steps": 590
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 17,
+            "gas": 48060,
+            "holes": 6,
+            "steps": 278
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 8255,
+            "gas": 7746620,
+            "holes": 2054,
+            "steps": 71323
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 7231,
+            "gas": 7243940,
+            "holes": 4,
+            "steps": 67218
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1927,
+            "gas": 2052540,
+            "holes": 262,
+            "steps": 16939
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1799,
+            "gas": 1976900,
+            "holes": 4,
+            "steps": 16298
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 22,
+            "gas": 60150,
+            "holes": 6,
+            "steps": 471
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 8,
+            "gas": 23870,
+            "holes": 5,
+            "steps": 193
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "gas": 16900,
+            "holes": 2,
+            "steps": 125
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 11,
+            "gas": 27460,
+            "holes": 3,
+            "steps": 227
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 8,
+            "gas": 24850,
+            "holes": 3,
+            "steps": 203
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 9,
+            "gas": 24820,
+            "holes": 3,
+            "steps": 202
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 11,
+            "gas": 29700,
+            "holes": 7,
+            "steps": 249
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 13,
+            "gas": 48450,
+            "holes": 7,
+            "steps": 389
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 12,
+            "gas": 33770,
+            "holes": 4,
+            "steps": 238
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 20,
+            "gas": 69380,
+            "holes": 7,
+            "steps": 325
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 16,
+            "gas": 51360,
+            "holes": 5,
+            "steps": 341
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "gas": 20470,
+            "holes": 2,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 11,
+            "gas": 32170,
+            "holes": 3,
+            "steps": 257
+          },
+          "settlement::tests::baskets": {
+            "builtin.range_check_builtin": 13464,
+            "gas": 12502450,
+            "holes": 2246,
+            "steps": 114624,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::empty": {
+            "builtin.range_check_builtin": 24,
+            "gas": 185740,
+            "holes": 39,
+            "steps": 575,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::keys": {
+            "builtin.range_check_builtin": 54,
+            "gas": 170730,
+            "holes": 4,
+            "steps": 1016,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::mixed_credit": {
+            "builtin.range_check_builtin": 15180,
+            "gas": 15273580,
+            "holes": 3080,
+            "steps": 140076,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::one": {
+            "builtin.range_check_builtin": 67,
+            "gas": 238530,
+            "holes": 13,
+            "steps": 1039,
+            "syscall.LibraryCall": 2
+          },
+          "settlement::tests::repeated_credit": {
+            "builtin.range_check_builtin": 12404,
+            "gas": 12765250,
+            "holes": 2055,
+            "steps": 117996,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::repeated_points": {
+            "builtin.range_check_builtin": 9300,
+            "gas": 11596970,
+            "holes": 5,
+            "steps": 108691,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_credit": {
+            "builtin.range_check_builtin": 3212,
+            "gas": 3534690,
+            "holes": 263,
+            "steps": 30252,
+            "syscall.LibraryCall": 1
+          },
+          "settlement::tests::unique_points": {
+            "builtin.range_check_builtin": 2316,
+            "gas": 3213290,
+            "holes": 5,
+            "steps": 27691,
+            "syscall.LibraryCall": 1
+          }
+        }
+      },
+      "ungassed": {
+        "statements": {
+          "balances": 4042,
+          "guards": 5358
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 6736,
+            "holes": 2246,
+            "refund": 9043650,
+            "steps": 65244
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 8,
+            "holes": 39,
+            "refund": 0,
+            "steps": 276
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 23,
+            "holes": 4,
+            "refund": 28350,
+            "steps": 478
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 8580,
+            "holes": 5194,
+            "refund": 12182400,
+            "steps": 79708
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 31,
+            "holes": 15,
+            "refund": 8100,
+            "steps": 522
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 14,
+            "holes": 6,
+            "refund": 12150,
+            "steps": 269
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 6196,
+            "holes": 2063,
+            "refund": 8262000,
+            "steps": 61044
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 5172,
+            "holes": 13,
+            "refund": 8262000,
+            "steps": 53854
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1540,
+            "holes": 391,
+            "refund": 518400,
+            "steps": 15260
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1412,
+            "holes": 133,
+            "refund": 518400,
+            "steps": 14222
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 16,
+            "holes": 8,
+            "refund": 0,
+            "steps": 441
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 6,
+            "holes": 7,
+            "refund": 4050,
+            "steps": 179
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 6,
+            "holes": 3,
+            "refund": 4050,
+            "steps": 126
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 9,
+            "holes": 5,
+            "refund": 16200,
+            "steps": 217
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 6,
+            "holes": 6,
+            "refund": 4050,
+            "steps": 192
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 7,
+            "holes": 5,
+            "refund": 8100,
+            "steps": 192
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 7,
+            "holes": 9,
+            "refund": 8100,
+            "steps": 227
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 9,
+            "holes": 13,
+            "refund": 4050,
+            "steps": 363
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 10,
+            "holes": 6,
+            "refund": 12150,
+            "steps": 228
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 18,
+            "holes": 9,
+            "refund": 32400,
+            "steps": 315
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 13,
+            "holes": 7,
+            "refund": 20250,
+            "steps": 326
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "holes": 2,
+            "refund": 0,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 8,
+            "holes": 6,
+            "refund": 0,
+            "steps": 241
+          }
+        }
+      },
+      "ungassed-on": {
+        "statements": {
+          "balances": 4015,
+          "guards": 5310
+        },
+        "vm": {
+          "balances::balances::baskets": {
+            "builtin.range_check_builtin": 5616,
+            "holes": 2246,
+            "refund": 4507650,
+            "steps": 52924
+          },
+          "balances::balances::empty": {
+            "builtin.range_check_builtin": 8,
+            "holes": 39,
+            "refund": 0,
+            "steps": 276
+          },
+          "balances::balances::keys": {
+            "builtin.range_check_builtin": 18,
+            "holes": 4,
+            "refund": 8100,
+            "steps": 423
+          },
+          "balances::balances::mixed_credit": {
+            "builtin.range_check_builtin": 6532,
+            "holes": 5194,
+            "refund": 3888000,
+            "steps": 56156
+          },
+          "balances::balances::one": {
+            "builtin.range_check_builtin": 29,
+            "holes": 15,
+            "refund": 0,
+            "steps": 500
+          },
+          "balances::balances::overflow": {
+            "builtin.range_check_builtin": 12,
+            "holes": 6,
+            "refund": 4050,
+            "steps": 247
+          },
+          "balances::balances::repeated_credit": {
+            "builtin.range_check_builtin": 5172,
+            "holes": 2063,
+            "refund": 4114800,
+            "steps": 49780
+          },
+          "balances::balances::repeated_points": {
+            "builtin.range_check_builtin": 4148,
+            "holes": 13,
+            "refund": 4114800,
+            "steps": 42590
+          },
+          "balances::balances::unique_credit": {
+            "builtin.range_check_builtin": 1412,
+            "holes": 391,
+            "refund": 0,
+            "steps": 13852
+          },
+          "balances::balances::unique_points": {
+            "builtin.range_check_builtin": 1284,
+            "holes": 133,
+            "refund": 0,
+            "steps": 12814
+          },
+          "guards::guards::another_dictionary": {
+            "builtin.range_check_builtin": 16,
+            "holes": 8,
+            "refund": 0,
+            "steps": 441
+          },
+          "guards::guards::boolean": {
+            "builtin.range_check_builtin": 6,
+            "holes": 7,
+            "refund": 4050,
+            "steps": 179
+          },
+          "guards::guards::boxed": {
+            "builtin.range_check_builtin": 5,
+            "holes": 3,
+            "refund": 0,
+            "steps": 115
+          },
+          "guards::guards::chain": {
+            "builtin.range_check_builtin": 6,
+            "holes": 5,
+            "refund": 4050,
+            "steps": 180
+          },
+          "guards::guards::equal_keys": {
+            "builtin.range_check_builtin": 6,
+            "holes": 6,
+            "refund": 4050,
+            "steps": 192
+          },
+          "guards::guards::intervening_function": {
+            "builtin.range_check_builtin": 7,
+            "holes": 5,
+            "refund": 8100,
+            "steps": 192
+          },
+          "guards::guards::mutable_array": {
+            "builtin.range_check_builtin": 7,
+            "holes": 9,
+            "refund": 8100,
+            "steps": 227
+          },
+          "guards::guards::optional_write": {
+            "builtin.range_check_builtin": 9,
+            "holes": 13,
+            "refund": 4050,
+            "steps": 363
+          },
+          "guards::guards::overdraft": {
+            "builtin.range_check_builtin": 9,
+            "holes": 6,
+            "refund": 8100,
+            "steps": 217
+          },
+          "guards::guards::partial_write": {
+            "builtin.range_check_builtin": 12,
+            "holes": 9,
+            "refund": 8100,
+            "steps": 247
+          },
+          "guards::guards::trim_endpoints": {
+            "builtin.range_check_builtin": 11,
+            "holes": 7,
+            "refund": 12150,
+            "steps": 304
+          },
+          "guards::guards::underflow": {
+            "builtin.range_check_builtin": 5,
+            "holes": 2,
+            "refund": 0,
+            "steps": 118
+          },
+          "guards::guards::unequal_keys": {
+            "builtin.range_check_builtin": 8,
+            "holes": 6,
+            "refund": 0,
+            "steps": 241
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "../flow/classes.rs": "4a5c19f1839b1be0ec1e872fe07a33b64ae3e5dbcba5f60669722bd8f55dd630",
+    "../flow/core.py": "136532ca3773902dd9fa1842e83a8f9694394c9bfcbb1eacac73a0ca1bf17a92",
+    "../flow/measure.py": "2ac135c19f06df78ccc6ae875ba9453d3e06efb11524ef177d616365b2d2f8c5",
+    "../identity/broad.py": "9049434acf6856fdb4e3e5338088f75319ec401ea2c5be380c9719523f2327dc",
+    "../identity/driver.py": "a72d2eccf6fffca28bf35ea6072f68451f1c0c16ff4e38a4dcb02c481458f846",
+    "../identity/execute.rs": "b029b9306c560c9d6c84e1d84426926aad42a665c329d2b782a255a6bfd0340a",
+    "../identity/run.py": "b5f53ea58a47585c1937470e623ecc46126ebcb0a06d218e1277bb6702af5317",
+    "../language/examples.py": "77a1d4ffb5228100925109b35a5df7d0857be6bc0ca7726643e8c601b7f89989",
+    "../linearmul/deployed.py": "3bdf4633e9d5bfc9484368a78b49c58b57a233f94df9e8fff445d2f1d0b15986",
+    "balances.cairo": "35317fbff57899133f693cf483cd32cfbfdc489068738329ea5bfd1bc62efe79",
+    "dispatcher.cairo": "43c83b4fde915f9bfe34e5e1f7eba869857ae903fd33b852ec44243b24fc2a11",
+    "gas.cairo": "f75c637661e0f922b3b10566e7a1177fbdf7540b05153533f211cd0f7ce82481",
+    "guards.cairo": "d947e69b39ea639403ef393c436496856e6f5aeba864f901159c2eb629297cac",
+    "manifest": "e000af8ebf45b8df63232fa04a99f8a5af3323eb4fbd6eb24114d9395c9fa7c0",
+    "opted": "fa8ac35f7e2131f41d147c77b7a3da6027bfe36b4f5acfc06ad8a86205f7b934",
+    "score.py": "3b5bd6160d50e3167744267089eef83b3d8b48737b5d11b4447a8c38ddd1a134",
+    "settlement": "64e2017dd843145841fbcd93b2a1da7856b8918397889ae8221e989120ca9646",
+    "test": "acbb0035f5b0f514d479a613d10e96fce71a3cddc374d69ae3825a4cc38bcd51"
+  }
+}
